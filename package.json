@@ -1,0 +1,27 @@
+{
+  "name": "ispa-element-docs",
+  "version": "0.0.1",
+  "description": "A Component Library for VueJs (Vue 3) base on Tailwind Css.",
+  "main": "index.js",
+  "authors": {
+    "name": "Malayvuong",
+    "email": "malayvuong@gmail.com"
+  },
+  "repository": "https://github.com/malayvuong/ispa-element/docs",
+  "scripts": {
+    "dev": "vuepress dev src",
+    "build": "vuepress build src"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "ispa-element": "^0.1.0",
+    "postcss-import": "^12.0.1",
+    "postcss-loader": "^3.0.0",
+    "vuepress": "^1.5.3"
+  },
+  "dependencies": {
+    "autoprefixer": "^9.8.6",
+    "postcss": "^7.0.35",
+    "tailwindcss": "npm:@tailwindcss/postcss7-compat@^2.0.1"
+  }
+}

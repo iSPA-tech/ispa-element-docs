@@ -1,0 +1,5 @@
+node_modules
+.DS_Store
+package-lock.json
+src/.vuepress/dist/404.html
+src/.vuepress/dist/index.html
