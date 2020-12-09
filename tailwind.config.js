@@ -1,7 +1,7 @@
 const colors = require('tailwindcss/colors');
 module.exports = {
   purge: [
-    './src/**/*.{vue,js,ts,jsx,tsx}',
+    './src/.vuepress/components/**/*',
   ],
   presets: [],
   darkMode: false, // or 'media' or 'class'

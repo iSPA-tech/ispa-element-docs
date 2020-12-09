@@ -1,7 +1,9 @@
 # Getting Started
 
 ::: warning
-This library only use for VueJS version >3.x
+This library only use for VueJS version 3.x and Tailwind Css.
+
+All icons use from Font Awesome Pro 5.
 :::
 
 Firstly, install your supported package
@@ -41,7 +43,7 @@ You can use any tag name, but notes these tag name maybe conflict with others ta
 
 
 # Special Thanks
-Thanks for amazing library [PrimeVue](https://primefaces.org/primevue/showcase/#/), our first version has been inspired from this library.
+Thanks for amazing library [PrimeVue](https://primefaces.org/primevue/showcase/#/) & [Element UI](https://element.eleme.io/#/en-US), our first version has been inspired from these library.
 
 ## Milestone
 

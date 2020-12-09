@@ -21,7 +21,10 @@ module.exports = {
     ['link', { rel: 'icon', href: 'https://ispa.io/img/logo-square.png' }],
     ['meta', { name: 'theme-color', content: '#3eaf7c' }],
     ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
-    ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black' }]
+    ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black' }],
+    ['script', {src: 'https://ispa.io/docs/assets/fas.min.js'}],
+    ['script', {src: 'https://ispa.io/docs/assets/light.min.js'}],
+    ['script', {src: 'https://ispa.io/docs/assets/solid.min.js'}],
   ],
 
   /**
@@ -37,7 +40,7 @@ module.exports = {
     lastUpdated: 'Last Update',
     nav: [
       {text: 'Components', link: '/components/',},
-      {text: 'Config', link: '/config/'},
+      // {text: 'Config', link: '/config/'},
     ],
     sidebar: {
       '/components/': [
@@ -63,7 +66,7 @@ module.exports = {
    * Apply plugins，ref：https://v1.vuepress.vuejs.org/zh/plugin/
    */
   plugins: [
-    '@vuepress/plugin-back-to-top',
+    '@vuepress/back-to-top',
     '@vuepress/nprogress',
   ],
   postcss: {
