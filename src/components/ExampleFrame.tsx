@@ -4,8 +4,25 @@ import { useEffect, useId, useState } from 'react'
 import clsx from 'clsx'
 import { Highlight } from 'prism-react-renderer'
 import { useTheme } from 'next-themes'
+import { usePathname } from 'next/navigation'
+import { resolveLocaleFromPathname } from '@/lib/site-locale'
 
 type Framework = 'vue' | 'blade'
+
+const ui = {
+    en: {
+        framework: 'Framework', view: 'View', preview: 'Preview', code: 'Code', theme: 'Theme', light: 'Light', dark: 'Dark',
+        layer: 'Expressive layer', calm: 'Calm', expressive: 'Expressive', width: 'Width', full: 'Full', source: 'source',
+        unavailable: 'The live example is not available because the example host is not configured. Set',
+        unavailableTail: '{t.unavailableTail}',
+    },
+    vi: {
+        framework: 'Framework', view: 'Chế độ xem', preview: 'Xem trước', code: 'Mã nguồn', theme: 'Giao diện', light: 'Sáng', dark: 'Tối',
+        layer: 'Lớp expressive', calm: 'Calm', expressive: 'Expressive', width: 'Chiều rộng', full: 'Đầy đủ', source: 'mã nguồn',
+        unavailable: 'Không hiển thị được ví dụ trực tiếp vì chưa cấu hình địa chỉ máy chủ ví dụ. Hãy đặt',
+        unavailableTail: 'thành địa chỉ của example harness.',
+    },
+}
 
 // Where the example harness (ispa-element/apps/docs, built as a static site) is served. Empty means not configured.
 const examplesBase = (process.env.NEXT_PUBLIC_ELEMENT_EXAMPLES_URL ?? '').replace(/\/$/, '')
@@ -78,6 +95,7 @@ export function ExampleFrame({
     const [expressive, setExpressive] = useState(false)
     const [narrow, setNarrow] = useState(false)
     const headingId = useId()
+    const t = ui[resolveLocaleFromPathname(usePathname() ?? '/').locale === 'vi' ? 'vi' : 'en']
 
     // Start from the theme of the site; the toggle overrides it for this example only.
     useEffect(() => {
@@ -98,7 +116,7 @@ export function ExampleFrame({
                 </figcaption>
                 {frameworks.length > 1 && (
                     <Segment
-                        label="Framework"
+                        label={t.framework}
                         value={framework}
                         onChange={setFramework}
                         options={[
@@ -108,12 +126,12 @@ export function ExampleFrame({
                     />
                 )}
                 <Segment
-                    label="View"
+                    label={t.view}
                     value={view}
                     onChange={setView}
                     options={[
-                        { value: 'preview', label: 'Preview' },
-                        { value: 'code', label: 'Code' },
+                        { value: 'preview', label: t.preview },
+                        { value: 'code', label: t.code },
                     ]}
                 />
             </div>
@@ -122,29 +140,29 @@ export function ExampleFrame({
                 <>
                     <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800/60">
                         <Segment
-                            label="Theme"
+                            label={t.theme}
                             value={theme}
                             onChange={setTheme}
                             options={[
-                                { value: 'light', label: 'Light' },
-                                { value: 'dark', label: 'Dark' },
+                                { value: 'light', label: t.light },
+                                { value: 'dark', label: t.dark },
                             ]}
                         />
                         <Segment
-                            label="Expressive layer"
+                            label={t.layer}
                             value={expressive ? 'on' : 'off'}
                             onChange={(value) => setExpressive(value === 'on')}
                             options={[
-                                { value: 'off', label: 'Calm' },
-                                { value: 'on', label: 'Expressive' },
+                                { value: 'off', label: t.calm },
+                                { value: 'on', label: t.expressive },
                             ]}
                         />
                         <Segment
-                            label="Width"
+                            label={t.width}
                             value={narrow ? 'narrow' : 'full'}
                             onChange={(value) => setNarrow(value === 'narrow')}
                             options={[
-                                { value: 'full', label: 'Full' },
+                                { value: 'full', label: t.full },
                                 { value: 'narrow', label: '375px' },
                             ]}
                         />
@@ -164,8 +182,8 @@ export function ExampleFrame({
                         </div>
                     ) : (
                         <p className="bg-white p-6 text-sm text-slate-500 dark:bg-slate-900 dark:text-slate-400">
-                            The live example is not available because the example host is not configured. Set{' '}
-                            <code>NEXT_PUBLIC_ELEMENT_EXAMPLES_URL</code> to the address of the example harness.
+                            {t.unavailable}{' '}
+                            <code>NEXT_PUBLIC_ELEMENT_EXAMPLES_URL</code> {t.unavailableTail}
                         </p>
                     )}
                 </>
@@ -174,7 +192,7 @@ export function ExampleFrame({
                     {({ className, style, tokens, getTokenProps }) => (
                         <pre
                             tabIndex={0}
-                            aria-label={`${framework === 'vue' ? 'Vue' : 'Blade'} source`}
+                            aria-label={`${framework === 'vue' ? 'Vue' : 'Blade'} ${t.source}`}
                             className={clsx(className, 'm-0 max-h-96 overflow-auto bg-slate-900 p-4 text-sm leading-6 dark:bg-slate-800/60')}
                             style={style}
                         >

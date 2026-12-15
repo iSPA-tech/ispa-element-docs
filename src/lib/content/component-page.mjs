@@ -1,5 +1,6 @@
 // Turns one contract into the Markdoc source of its component page.
 import { groupOf } from './groups.mjs'
+import { labels } from './labels.mjs'
 
 const esc = (value) => String(value).replace(/\|/g, '\\|').replace(/\n/g, ' ')
 const code = (value) => '`' + String(value).replace(/`/g, "'") + '`'
@@ -35,35 +36,42 @@ function mapping(title, entries) {
   return rows.length ? `**${title}**\n\n${table(['ant-design-vue', 'iSPA Element'], rows.map(([a, b]) => [code(a), code(b)]))}\n` : ''
 }
 
-function replacesSection(replaces) {
-  const parts = [`Replaces ${code(replaces.antd)}.\n`]
-  parts.push(mapping('Props', replaces.props))
-  parts.push(mapping('Events', replaces.events))
-  parts.push(mapping('Slots', replaces.slots))
+function replacesSection(replaces, L) {
+  const parts = [`${L.replacesTag(code(replaces.antd))}\n`]
+  parts.push(mapping(L.props, replaces.props))
+  parts.push(mapping(L.events, replaces.events))
+  parts.push(mapping(L.slots, replaces.slots))
 
   const values = Object.entries(replaces.values ?? {})
   if (values.length) {
     const rows = values.flatMap(([prop, map]) =>
-      Object.entries(map).map(([from, to]) => [code(prop), from === '*' ? 'any other value' : code(from), code(to)]),
+      Object.entries(map).map(([from, to]) => [code(prop), from === '*' ? L.anyOther : code(from), code(to)]),
     )
-    parts.push(`**Prop values**\n\n${table(['Prop', 'ant-design-vue value', 'iSPA Element value'], rows)}\n`)
+    parts.push(`**${L.propValues}**\n\n${table([L.prop, L.antValue, L.elementValue], rows)}\n`)
   }
   const adds = Object.entries(replaces.adds ?? {})
   if (adds.length) {
-    parts.push(`The codemod adds ${adds.map(([k, v]) => `${code(k + '="' + v + '"')}`).join(', ')}.\n`)
+    parts.push(`${L.codemodAdds(adds.map(([k, v]) => `${code(k + '="' + v + '"')}`).join(', '))}\n`)
   }
   if (replaces.unsupported?.length) {
-    parts.push(`Not supported (the codemod leaves a marker): ${list(replaces.unsupported)}.\n`)
+    parts.push(`${L.unsupported(list(replaces.unsupported))}\n`)
   }
   return parts.filter(Boolean).join('\n')
 }
 
 /** @param {{ id: string, title: string, data: any, body: string }} contract
- *  @param {{ vue: Record<string,string>, blade: Record<string,string> } | undefined} examples */
-export function componentPageMarkdown(contract, examples) {
-  const { id, title, data, body } = contract
+ *  @param {{ vue: Record<string,string>, blade: Record<string,string> } | undefined} examples
+ *  @param {'en'|'vi'} locale
+ *  @param {{ summary?: string, body?: string, keyboard?: string[], reduced?: string[] } | null} override
+ *         translated prose of one component (src/content/vi/components/<id>.md); everything else stays as in the contract */
+export function componentPageMarkdown(contract, examples, locale = 'en', override = null) {
+  const L = labels[locale] ?? labels.en
+  const { id, title, data } = contract
+  const body = override?.body ?? contract.body
+  const summaryText = override?.summary ?? data.summary
   const out = []
-  const summary = String(data.summary).replace(/"/g, '\\"')
+  const summary = String(summaryText).replace(/"/g, '\\"')
+  const group = L.groups[groupOf(id)] ?? groupOf(id)
 
   out.push(
     '---',
@@ -71,9 +79,9 @@ export function componentPageMarkdown(contract, examples) {
     `description: "${summary}"`,
     '---',
     '',
-    `${data.summary}`,
+    `${summaryText}`,
     '',
-    `{% status value="${data.status}" group="${groupOf(id)}" /%}`,
+    `{% status value="${data.status}" group="${group}" /%}`,
     '',
   )
 
@@ -81,89 +89,93 @@ export function componentPageMarkdown(contract, examples) {
     (a, b) => (a === 'basic' ? -1 : b === 'basic' ? 1 : a.localeCompare(b)),
   )
   if (names.length) {
-    out.push('## Examples', '')
+    out.push(`## ${L.examples}`, '')
     for (const name of names) out.push(`{% example id="${id}" name="${name}" /%}`, '')
   }
 
   // Prose first: it is what a reader wants after the examples. The reference tables follow.
   if (body.replace(/^#\s+.*\n+/, '').trim()) {
-    out.push('## Guide', '', demote(body), '')
+    out.push(`## ${L.guide}`, '', demote(body), '')
   }
 
-  out.push('## API', '')
+  out.push(`## ${L.api}`, '')
   const props = Object.entries(data.api.props ?? {})
-  out.push('### Props', '')
+  out.push(`### ${L.props}`, '')
   out.push(
     props.length
       ? table(
-          ['Prop', 'Type', 'Default', 'Values'],
+          [L.prop, L.type, L.default, L.values],
           props.map(([name, p]) => [
-            code(name) + (p.deprecated_alias ? ` (alias ${code(p.deprecated_alias)})` : ''),
+            code(name) + (p.deprecated_alias ? ` (${L.alias} ${code(p.deprecated_alias)})` : ''),
             code(p.type),
             formatDefault(p.default),
             p.values ? list(p.values) : '',
           ]),
         )
-      : 'No props.',
+      : L.noProps,
     '',
   )
-  out.push('### Slots', '', data.api.slots?.length ? list(data.api.slots) : 'No slots.', '')
-  out.push('### Events', '', data.api.events?.length ? list(data.api.events) : 'No events.', '')
-  if (data.anatomy?.length) {
-    out.push('### Anatomy', '', `Parts, as ${code('data-part')} values: ${list(data.anatomy)}.`, '')
-  }
-  if (data.states?.length) out.push('### States', '', list(data.states), '')
+  out.push(`### ${L.slots}`, '', data.api.slots?.length ? list(data.api.slots) : L.noSlots, '')
+  out.push(`### ${L.events}`, '', data.api.events?.length ? list(data.api.events) : L.noEvents, '')
+  if (data.anatomy?.length) out.push(`### ${L.anatomy}`, '', L.anatomyIntro(list(data.anatomy)), '')
+  if (data.states?.length) out.push(`### ${L.states}`, '', list(data.states), '')
 
-  out.push('## Keyboard', '')
+  out.push(`## ${L.keyboard}`, '')
   out.push(
     data.keyboard?.length
       ? table(
-          ['Keys', 'Action'],
-          data.keyboard.map((row) => [row.keys.map(code).join(' + ').replace(/` \+ `/g, '`, `'), row.action + (row.wraps ? ' (wraps around)' : '')]),
+          [L.keys, L.action],
+          data.keyboard.map((row, index) => [
+            row.keys.map(code).join(', '),
+            (override?.keyboard?.[index] ?? row.action) + (row.wraps ? L.wraps : ''),
+          ]),
         )
-      : 'The component takes no keyboard input of its own.',
+      : L.noKeyboard,
     '',
   )
 
-  out.push('## Accessibility', '')
+  out.push(`## ${L.accessibility}`, '')
   const aria = []
-  if (data.aria?.role) aria.push(`- Role: ${code(data.aria.role)}`)
-  if (data.aria?.item_role) aria.push(`- Item role: ${code(data.aria.item_role)}`)
-  if (data.aria?.attributes?.length) aria.push(`- Attributes: ${list(data.aria.attributes)}`)
-  out.push(aria.length ? aria.join('\n') : 'The component adds no ARIA attributes of its own.', '')
+  if (data.aria?.role) aria.push(`- ${L.role}: ${code(data.aria.role)}`)
+  if (data.aria?.item_role) aria.push(`- ${L.itemRole}: ${code(data.aria.item_role)}`)
+  if (data.aria?.attributes?.length) aria.push(`- ${L.attributes}: ${list(data.aria.attributes)}`)
+  out.push(aria.length ? aria.join('\n') : L.noAria, '')
 
-  out.push('## Motion', '')
+  out.push(`## ${L.motion}`, '')
   out.push(
     data.motion?.length
       ? table(
-          ['Part', 'Property', 'Duration', 'Curve', 'Reduced motion'],
-          data.motion.map((m) => [code(m.part), list(m.property), code(m.duration), code(m.curve), m.reduced]),
+          [L.part, L.property, L.duration, L.curve, L.reduced],
+          data.motion.map((m, index) => [
+            code(m.part),
+            list(m.property),
+            code(m.duration),
+            code(m.curve),
+            override?.reduced?.[index] ?? m.reduced,
+          ]),
         )
-      : 'The component does not animate.',
+      : L.noMotion,
     '',
   )
 
   const strings = Object.entries(data.strings ?? {})
   if (strings.length) {
-    out.push('## Strings', '', 'Translation keys the component reads. Override them through the locale option of the adapter.', '')
-    out.push(table(['Key', 'Default (English)'], strings.map(([k, v]) => [code(k), v])), '')
+    out.push(`## ${L.strings}`, '', L.stringsIntro, '')
+    out.push(table([L.key, L.defaultEnglish], strings.map(([k, v]) => [code(k), v])), '')
   }
 
   const facts = []
   if (data.depends_on?.length) {
-    facts.push(`- Depends on: ${data.depends_on.map((d) => `[${d}](/components/${d})`).join(', ')}`)
+    facts.push(`- ${L.dependsOn}: ${data.depends_on.map((d) => `[${d}](/components/${d})`).join(', ')}`)
   }
-  facts.push(`- Quality gate: ${list(data.gate ?? [])}`)
-  out.push('## Reference', '', facts.join('\n'), '')
+  facts.push(`- ${L.gate}: ${list(data.gate ?? [])}`)
+  out.push(`## ${L.reference}`, '', facts.join('\n'), '')
 
   const replaces = [data.replaces, ...(data.also_replaces ?? [])].filter(Boolean)
   if (replaces.length) {
-    out.push('## Replacing ant-design-vue', '')
-    out.push(
-      'The codemod `@ispa-tech/element-codemod` rewrites these usages. See [Migrating from Ant Design Vue](/guides/migrating-from-antd).',
-      '',
-    )
-    for (const r of replaces) out.push(replacesSection(r), '')
+    out.push(`## ${L.replacing}`, '')
+    out.push(L.replacingIntro(`[${L.migrationTitle}](/guides/migrating-from-antd)`), '')
+    for (const r of replaces) out.push(replacesSection(r, L), '')
   }
 
   return out.join('\n')

@@ -8,6 +8,7 @@ import yaml from 'js-yaml'
 import { loadContracts, titleCase } from './contracts.mjs'
 import { componentPageMarkdown } from './component-page.mjs'
 import { groupOf, groupOrder } from './groups.mjs'
+import { labels } from './labels.mjs'
 
 export const locales = ['en', 'vi']
 export const defaultLocale = 'en'
@@ -37,25 +38,41 @@ export function parseFrontmatter(markdown) {
 
 const key = (slug) => slug.join('/')
 
-function componentsIndexMarkdown() {
+function componentsIndexMarkdown(locale) {
+  const L = labels[locale] ?? labels.en
   const contracts = loadContracts()
   const out = [
     '---',
-    'title: Components',
-    `description: "${contracts.length} components with Vue and Blade + Alpine adapters, each with a behavior contract."`,
+    `title: ${L.componentsTitle}`,
+    `description: "${L.componentsDescription(contracts.length)}"`,
     '---',
     '',
-    `${contracts.length} components, each with a Vue adapter and, where marked, a Blade + Alpine adapter. Every page is generated from the component's behavior contract, so the props, keyboard map, ARIA attributes and motion on the page are the ones the quality gate checks.`,
+    L.componentsIntro(contracts.length),
     '',
   ]
   for (const group of groupOrder) {
     const inGroup = contracts.filter((c) => groupOf(c.id) === group)
     if (!inGroup.length) continue
-    out.push(`## ${group}`, '')
-    for (const c of inGroup) out.push(`- [${c.title}](/components/${c.id}): ${c.data.summary}`)
+    out.push(`## ${L.groups[group] ?? group}`, '')
+    for (const c of inGroup) {
+      const summary = readOverride(locale, c.id)?.summary ?? c.data.summary
+      out.push(`- [${c.title}](/components/${c.id}): ${summary}`)
+    }
     out.push('')
   }
   return out.join('\n')
+}
+
+/** Translated prose of one component: src/content/<locale>/components/<id>.md, or null. */
+function readOverride(locale, id) {
+  if (locale === defaultLocale) return null
+  const file = path.join(contentRoot, locale, 'components', `${id}.md`)
+  if (!fs.existsSync(file)) return null
+  const raw = fs.readFileSync(file, 'utf8')
+  const match = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/)
+  if (!match) throw new Error(`${file} has no front-matter`)
+  const data = yaml.load(match[1]) ?? {}
+  return { summary: data.summary, keyboard: data.keyboard, reduced: data.reduced, body: match[2].trim() }
 }
 
 const vietnameseNotice =
@@ -90,12 +107,17 @@ export function getPage(locale, slug) {
   }
 
   if (!markdown && slug[0] === 'components') {
-    if (slug.length === 1) markdown = componentsIndexMarkdown()
-    else if (slug.length === 2) {
+    if (slug.length === 1) {
+      markdown = componentsIndexMarkdown(locale)
+    } else if (slug.length === 2) {
       const contract = loadContracts().find((c) => c.id === slug[1])
-      if (contract) markdown = componentPageMarkdown(contract, readExamples()[contract.id])
+      if (contract) {
+        const override = readOverride(locale, contract.id)
+        markdown = componentPageMarkdown(contract, readExamples()[contract.id], override ? locale : 'en', override)
+        // Without a translated override the page is the English one, with the notice.
+        if (locale !== defaultLocale && !override) markdown = withNotice(markdown)
+      }
     }
-    if (markdown && locale !== defaultLocale) markdown = withNotice(markdown)
   }
 
   return markdown ? { markdown, frontmatter: parseFrontmatter(markdown) } : null
