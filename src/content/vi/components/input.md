@@ -30,7 +30,7 @@ Ba nút này không phải điểm dừng của Tab: Tab đi từ ô này sang �
 
 ## Trong biểu mẫu
 
-Ô nhập báo cho form item bao quanh về mọi thay đổi và mọi lần mất focus, thông qua tùy chọn plugin `formField`. Với biểu mẫu của thư viện khác, hãy truyền `Form.useInjectFormItemContext`; khi đó các quy tắc của form item chạy, và trạng thái lỗi của nó tô màu cho ô. `status` (`error` hoặc `warning`) đặt trạng thái thủ công và được ưu tiên hơn form item.
+Ô nhập báo cho form item bao quanh về mọi thay đổi và mọi lần mất focus, thông qua tùy chọn plugin `formField`. Khi nằm trong một biểu mẫu khác, hãy truyền hook ngữ cảnh form item của biểu mẫu đó vào `formField`; khi đó các quy tắc của form item chạy, và trạng thái lỗi của nó tô màu cho ô. `status` (`error` hoặc `warning`) đặt trạng thái thủ công và được ưu tiên hơn form item.
 
 ## Thuộc tính
 

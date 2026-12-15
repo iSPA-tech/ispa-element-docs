@@ -100,4 +100,3 @@ test: { server: { deps: { inline: [/@ispa-tech\/element-/, '@jamescoyle/vue-icon
 
 - [Theming](/guides/theming): ánh xạ bảng màu của bạn vào các token.
 - [Lớp expressive](/guides/expressive): bật chuyển động và chiều sâu phong phú hơn.
-- [Chuyển từ Ant Design Vue](/guides/migrating-from-antd): chuyển một ứng dụng hiện có.

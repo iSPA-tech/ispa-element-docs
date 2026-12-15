@@ -41,7 +41,6 @@ const navigationTitleMap: Record<string, Record<SiteLocale, string>> = {
     Theming: { en: 'Theming', vi: 'Giao diện và token' },
     'Expressive layer': { en: 'Expressive layer', vi: 'Lớp biểu cảm' },
     'Accessibility and motion': { en: 'Accessibility and motion', vi: 'Khả năng truy cập và chuyển động' },
-    'Migrating from Ant Design Vue': { en: 'Migrating from Ant Design Vue', vi: 'Chuyển từ Ant Design Vue' },
     'All components': { en: 'All components', vi: 'Tất cả component' },
     'Components · General': { en: 'Components · General', vi: 'Component · Chung' },
     'Components · Layout': { en: 'Components · Layout', vi: 'Component · Bố cục' },

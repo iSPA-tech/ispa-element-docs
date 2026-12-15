@@ -37,7 +37,6 @@ const staticSections: Navigation[] = [
             { title: 'Theming', href: '/guides/theming' },
             { title: 'Expressive layer', href: '/guides/expressive' },
             { title: 'Accessibility and motion', href: '/guides/accessibility' },
-            { title: 'Migrating from Ant Design Vue', href: '/guides/migrating-from-antd' },
         ],
     },
 ]

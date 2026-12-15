@@ -100,4 +100,3 @@ test: { server: { deps: { inline: [/@ispa-tech\/element-/, '@jamescoyle/vue-icon
 
 - [Theming](/guides/theming): map your palette to the tokens.
 - [Expressive layer](/guides/expressive): turn on richer motion and depth.
-- [Migrating from Ant Design Vue](/guides/migrating-from-antd): move an existing application.

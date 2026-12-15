@@ -29,7 +29,6 @@ iSPA Element là thư viện component mã nguồn mở (MIT) dành cho giao di�
 | `@ispa-tech/element-vue` | Plugin Vue 3, resolver tự động import và các component. |
 | `@ispa-tech/element-alpine` | Plugin Alpine.js 3: hành vi của các component Blade, cùng các directive reveal và count. |
 | `ispa-tech/element-blade` | Package Composer chứa các component Blade. |
-| `@ispa-tech/element-codemod` | Chuyển một ứng dụng Vue từ Ant Design Vue sang iSPA Element. |
 
 ## Nguyên tắc
 

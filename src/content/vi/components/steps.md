@@ -9,7 +9,7 @@ Các bước theo chiều ngang, với dữ liệu nằm trong `items`: `{ title
   ở trạng thái `status` (mặc định `process`), các bước sau nó ở trạng thái chờ. `status` riêng của một item sẽ ghi đè lên quy tắc này.
 - Bước hiện tại mang `aria-current="step"`. Bước đã hoàn thành hoặc bị lỗi sẽ được trình đọc màn hình thông báo, nên màu sắc
   không bao giờ đứng một mình.
-- `size="small"` là biểu tượng 24px, kích thước duy nhất còn lại.
+- `size="small"` là biểu tượng 24px; kích thước còn lại là `default`.
 - Khi các bước hẹp hơn 28rem (điện thoại, hoặc cỡ chữ lớn), chúng xếp chồng: mỗi bước một hàng, đường nối
   chạy xuống từ biểu tượng.
 - Các bước không phải là nút bấm: `onChange` và các bước có thể nhấp không được hỗ trợ.

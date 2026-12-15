@@ -29,7 +29,6 @@ iSPA Element is an open source (MIT) component library for admin interfaces, pub
 | `@ispa-tech/element-vue` | Vue 3 plugin, auto-import resolver and components. |
 | `@ispa-tech/element-alpine` | Alpine.js 3 plugin: the behavior of the Blade components, plus the reveal and count directives. |
 | `ispa-tech/element-blade` | Composer package with the Blade components. |
-| `@ispa-tech/element-codemod` | Moves a Vue application from Ant Design Vue to iSPA Element. |
 
 ## Principles
 
