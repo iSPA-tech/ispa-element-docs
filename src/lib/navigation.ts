@@ -19,7 +19,7 @@ export type ComponentNavItem = {
     status: string
 }
 
-const groupOrder = ['General', 'Layout', 'Navigation', 'Data entry', 'Data display', 'Feedback', 'Other']
+const groupOrder = ['General', 'Layout', 'Navigation', 'Data entry', 'Data display', 'Feedback', 'Marketing', 'Other']
 
 const staticSections: Navigation[] = [
     {

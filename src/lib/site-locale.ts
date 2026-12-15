@@ -49,6 +49,7 @@ const navigationTitleMap: Record<string, Record<SiteLocale, string>> = {
     'Components · Data entry': { en: 'Components · Data entry', vi: 'Component · Nhập liệu' },
     'Components · Data display': { en: 'Components · Data display', vi: 'Component · Hiển thị dữ liệu' },
     'Components · Feedback': { en: 'Components · Feedback', vi: 'Component · Phản hồi' },
+    'Components · Marketing': { en: 'Components · Marketing', vi: 'Component · Trang giới thiệu' },
     'Components · Other': { en: 'Components · Other', vi: 'Component · Khác' },
 }
 
