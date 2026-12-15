@@ -1,6 +1,6 @@
 # iSPA Element documentation
 
-Documentation site of [iSPA Element](https://github.com/iSPA-tech/ispa-element), meant for https://element.ispa.io. Private repository: it is built on the Tailwind UI "Syntax" template (see `LICENSE.md`), derived from the iSPA CMS docs site.
+Documentation site of [iSPA Element](https://github.com/iSPA-tech/ispa-element), live at https://element.ispa.tech. Private repository: it is built on the Tailwind UI "Syntax" template (see `LICENSE.md`), derived from the iSPA CMS docs site.
 
 ## What is generated and what is written
 
