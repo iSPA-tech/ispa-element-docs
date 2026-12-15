@@ -26,7 +26,7 @@ Bọc quanh phần tử mở panel. Slot `overlay` chứa một `i-menu`; menu n
 </i-dropdown>
 ```
 
-`trigger` nhận một tên hoặc một mảng tên. `v-model` (là `v-model:open` trong ant-design) giữ trạng thái mở; khi được
+`trigger` nhận một tên hoặc một mảng tên. `v-model` giữ trạng thái mở; khi được
 bind thì dropdown ở chế độ controlled. Dropdown không thêm phần tử nào bao quanh phần tử kích hoạt.
 
 ## Hành vi

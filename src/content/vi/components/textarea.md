@@ -14,7 +14,7 @@ reduced:
   `maxRows` thì cuộn. Tay nắm ở góc bị bỏ, vì chiều cao đi theo văn bản.
 - `showCount` hiển thị số ký tự dưới ô, và giới hạn nếu có `maxlength`. Ký tự được
   đếm theo cách một người đếm.
-- `change` và `input` mang sự kiện gốc ở mỗi lần gõ phím, giống textarea của ant-design-vue. Không có gì được
+- `change` và `input` mang sự kiện gốc ở mỗi lần gõ phím. Không có gì được
   phát ra trong khi trình gõ (input method) đang soạn.
 
 Một dòng cao 22px và khung thêm 10px, nên một dòng cao bằng một control `base` (32px).

@@ -1,13 +1,11 @@
 ---
-summary: "Bảng dữ liệu với API cột của ant-design: sắp xếp, chọn hàng, hàng mở rộng và hàng dạng cây, cột cố định, phân trang."
+summary: "Bảng dữ liệu với API cột: sắp xếp, chọn hàng, hàng mở rộng và hàng dạng cây, cột cố định, phân trang."
 keyboard:
   - "đi đến từng tiêu đề có thể sắp xếp, rồi đến các checkbox và button của các hàng"
   - "trên tiêu đề có thể sắp xếp: sắp xếp tăng dần, rồi giảm dần, rồi bỏ sắp xếp"
   - "trên checkbox của hàng: chọn hàng"
 ---
 # Table
-
-Cột, dữ liệu và event có cùng hình dạng với ant-design-vue 4.2.6.
 
 ```vue
 <i-table
@@ -39,9 +37,9 @@ Cột, dữ liệu và event có cùng hình dạng với ant-design-vue 4.2.6.
 - **Chọn hàng.** `rowSelection.selectedRowKeys` giữ cả các key của những trang khác, nên lựa chọn vẫn còn khi chuyển trang; `onChange(keys, rows)` báo các hàng từ mọi trang đã xem. Ô ở tiêu đề chọn các hàng đang bật của trang.
 - **Mở rộng.** Slot `expandedRowRender` thêm một cột mở rộng 48px. Các bản ghi có `children` là hàng dạng cây, thụt vào 15px mỗi cấp, với nút mở rộng nằm ở cột đầu tiên.
 - **Cột cố định** là sticky; một bóng đổ hiện ở mép khi bảng đang được cuộn.
-- **Trống.** `i-empty` ở dạng đơn giản với lề 32px (chiều cao trống của bảng trong ant-design), văn bản `locale.emptyText`, hoặc slot `emptyText`.
+- **Trống.** `i-empty` ở dạng đơn giản với lề 32px, văn bản `locale.emptyText`, hoặc slot `emptyText`.
 
-Không hỗ trợ (không có trang quản trị nào dùng): bộ lọc cột, `bordered`, `summary`, `title` và `footer`. Các thẻ con `a-table-column` được viết lại thủ công thành `columns`.
+Không hỗ trợ (không có trang quản trị nào dùng): bộ lọc cột, `bordered`, `summary`, `title` và `footer`. Cột chỉ được khai báo qua `columns`, không khai báo bằng thẻ con.
 
 ## Expressive
 

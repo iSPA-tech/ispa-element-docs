@@ -14,14 +14,10 @@ keyboard:
 - Hoặc đặt các phần tử `i-radio` hoặc `i-radio-button` vào slot.
 - `buttonStyle`: `outline` (mặc định) tô màu viền và chữ của đoạn được chọn, `solid` tô đầy đoạn đó.
 - `size` là chiều cao của các đoạn nút, theo thang của control; mặc định là `base` (32px).
-- `change` mang một event có `target.value` là giá trị đã chọn, giống nhóm radio của ant-design-vue.
+- `change` mang một event có `target.value` là giá trị đã chọn.
 
 ## Bàn phím
 
 Nhóm chỉ là một điểm dừng Tab. Các phím mũi tên đi đến radio kế tiếp hoặc trước đó đang bật và chọn nó, và quay vòng ở hai đầu. Đây là cách trình duyệt xử lý radio gốc; nhóm tự làm việc này để các đoạn nút cũng hoạt động giống như vậy.
 
 Hãy đặt tên cho nhóm bằng `aria-label` hoặc `aria-labelledby`.
-
-## Thay thế ant-design-vue
-
-`a-radio-group`, với `a-radio` và `a-radio-button` bên trong. Kích thước: `small` trở thành `xs`, `middle` trở thành `base`.

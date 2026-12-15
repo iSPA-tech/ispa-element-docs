@@ -14,7 +14,7 @@ reduced:
 ---
 # Time picker
 
-`a-time-picker` của ant-design. Các cột hiển thị được quyết định bởi `format`: `HH:mm` có giờ và phút, `HH:mm:ss` thêm giây, và `use12Hours` (hoặc một token `A` hay `a`) thêm một cột AM và PM.
+Các cột hiển thị được quyết định bởi `format`: `HH:mm` có giờ và phút, `HH:mm:ss` thêm giây, và `use12Hours` (hoặc một token `A` hay `a`) thêm một cột AM và PM.
 
 ## Giá trị
 

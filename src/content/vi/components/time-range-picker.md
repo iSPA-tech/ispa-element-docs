@@ -13,7 +13,7 @@ reduced:
 ---
 # Time range picker
 
-Là `a-time-range-picker` của ant-design (`a-time-picker` với `is-range` trong ant-design-vue). Nó là time picker được dùng hai lần.
+Nó là time picker được dùng hai lần.
 
 - Giá trị là `[start, end]`, cùng các kiểu như time picker.
 - **OK** xác nhận giờ bắt đầu và chuyển sang giờ kết thúc; **OK** ở giờ kết thúc xác nhận cả cặp. Nếu giờ kết thúc nằm trước giờ bắt đầu, hai giờ được đổi chỗ.

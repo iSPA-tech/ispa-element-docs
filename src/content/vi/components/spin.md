@@ -6,7 +6,7 @@ reduced:
 ---
 # Spin
 
-`a-spin` của ant-design.
+Vòng xoay báo trạng thái đang tải.
 
 - Dùng riêng: một vòng xoay, kèm `tip` bên dưới nếu có.
 - Bao quanh nội dung (slot mặc định): khi `spinning`, nội dung bị làm mờ và không thể thao tác (`inert`), còn vòng xoay nằm ở giữa. Khi `spinning` là false, chỉ nội dung được hiển thị.

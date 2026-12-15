@@ -9,7 +9,7 @@ reduced:
 
 Checkbox gốc của trình duyệt với giao diện của element. `v-model` giữ giá trị `true` hoặc `false`.
 
-- `change` trả về event gốc của trình duyệt, giống checkbox của ant-design-vue: `$event.target.checked` là trạng thái mới.
+- `change` trả về event gốc của trình duyệt: `$event.target.checked` là trạng thái mới.
 - `indeterminate` hiển thị một thanh ngang thay cho dấu tick và được đọc là trạng thái hỗn hợp. Prop này chỉ phục vụ hiển thị: trang tự quyết định khi nào một số mục (chưa phải tất cả) được chọn, thường dùng cho ô "chọn tất cả".
 - Bên trong `i-checkbox-group`, hãy đặt `value` cho từng ô; nhóm giữ danh sách các giá trị đã chọn và ô bỏ qua `v-model`.
 - Slot là nhãn. Bấm vào nhãn sẽ bật hoặc tắt ô. Nếu không có nhãn, hãy truyền `aria-label`.

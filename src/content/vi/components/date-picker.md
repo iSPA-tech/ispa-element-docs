@@ -17,11 +17,11 @@ reduced:
 ---
 # Date picker
 
-`a-date-picker` của ant-design: một trường có thể nhập tay, kèm panel lịch bên dưới. Panel được đặt vị trí bởi cùng lớp nổi (floating layer) với select, nên nó tự lật và dịch chuyển để nằm trong viewport, và theo các công tắc expressive.
+Một trường có thể nhập tay, kèm panel lịch bên dưới. Panel được đặt vị trí bởi cùng lớp nổi (floating layer) với select, nên nó tự lật và dịch chuyển để nằm trong viewport, và theo các công tắc expressive.
 
 ## Giá trị
 
-- Giá trị **dayjs** được trả về dưới dạng dayjs. Giá trị **chuỗi** được trả về dưới dạng chuỗi viết theo `valueFormat`. Giá trị `Date` được trả về dưới dạng `Date`. Khi chưa có giá trị, nếu đã đặt `valueFormat` thì kết quả là chuỗi, ngược lại là giá trị dayjs, giống ant-design. `dayjs` là một peer tùy chọn: chỉ được nạp khi cần đến giá trị dayjs.
+- Giá trị **dayjs** được trả về dưới dạng dayjs. Giá trị **chuỗi** được trả về dưới dạng chuỗi viết theo `valueFormat`. Giá trị `Date` được trả về dưới dạng `Date`. Khi chưa có giá trị, nếu đã đặt `valueFormat` thì kết quả là chuỗi, ngược lại là giá trị dayjs. `dayjs` là một peer tùy chọn: chỉ được nạp khi cần đến giá trị dayjs.
 - `format` là định dạng hiển thị trong trường (`YYYY-MM-DD`, kèm giờ là `YYYY-MM-DD HH:mm:ss`, `YYYY-MM` cho `month`, `YYYY-[Q]Q` cho `quarter`, `YYYY` cho `year`, `YYYY-[W]WW` cho `week`). Các token: `YYYY YY MM M DD D HH H hh h mm m ss s A a Q WW W` và `[text]`. Các dạng tên (`MMMM`) vẫn hiển thị nhưng không thể nhập ngược lại.
 - Giá trị `week`, `month`, `quarter` hoặc `year` là ngày đầu tiên của khoảng thời gian đó.
 - Chọn một ngày sẽ giữ nguyên giờ của giá trị hiện tại, hoặc là nửa đêm nếu chưa có giá trị.

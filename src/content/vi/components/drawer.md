@@ -18,7 +18,7 @@ Panel trượt vào từ cạnh phải theo mặc định, dùng cho một form 
 </i-drawer>
 ```
 
-Component không bao giờ tự đóng: nút đóng, thao tác bấm vào vùng tối và phím Escape đều phát `close` và `update:modelValue` với giá trị `false`; trang tự đặt `modelValue`. Đây là cách drawer của ant-design hoạt động.
+Component không bao giờ tự đóng: nút đóng, thao tác bấm vào vùng tối và phím Escape đều phát `close` và `update:modelValue` với giá trị `false`; trang tự đặt `modelValue`.
 
 ## Hành vi
 

@@ -15,7 +15,7 @@ keyboard:
 
 `change(page, pageSize)` được phát khi trang hoặc kích thước trang thay đổi. `showSizeChange(current, size)` được phát khi kích thước thay đổi. `size="small"` trở thành `xs` (các mục 24px); mặc định là `base` (32px).
 
-Bộ đổi kích thước trang hiển thị khi `showSizeChanger` là true, hoặc khi prop này bị bỏ trống và `total` lớn hơn 50, giống ant-design. Đó là một `i-select` với `pageSizeOptions` và các nhãn "N / page"; kích thước trang không có trong danh sách sẽ được thêm vào. `showTotal(total, [from, to])` trả về văn bản hiển thị trước các trang.
+Bộ đổi kích thước trang hiển thị khi `showSizeChanger` là true, hoặc khi prop này bị bỏ trống và `total` lớn hơn 50. Đó là một `i-select` với `pageSizeOptions` và các nhãn "N / page"; kích thước trang không có trong danh sách sẽ được thêm vào. `showTotal(total, [from, to])` trả về văn bản hiển thị trước các trang.
 
 `showQuickJumper` không được hỗ trợ (chưa có trang nào dùng).
 
@@ -25,7 +25,7 @@ Tối đa bảy trang được hiển thị đầy đủ (năm trang với `show
 
 ## Hành vi
 
-- Kích thước trang mới giữ nguyên trang hiện tại, nhưng bị giới hạn ở trang cuối của kích thước mới (như ant-design 4.2.6). Component phát `update:pageSize`, rồi `update:modelValue` nếu trang thay đổi, rồi `showSizeChange`, rồi `change`.
+- Kích thước trang mới giữ nguyên trang hiện tại, nhưng bị giới hạn ở trang cuối của kích thước mới. Component phát `update:pageSize`, rồi `update:modelValue` nếu trang thay đổi, rồi `showSizeChange`, rồi `change`.
 - Nhấp vào trang hiện tại không phát gì. Trang hiện tại có `aria-current="page"`.
 - `simple` hiển thị nút trước, một ô nhập số trang, "/ total" và nút sau. Enter đưa đến trang đã nhập.
 

@@ -25,10 +25,6 @@ keyboard:
 - Biểu tượng đi theo variant và chỉ mang tính trang trí. Đặt `showIcon` thành false để bỏ biểu tượng.
 - Slot `action` nằm ở cuối thông báo, trước nút đóng: có thể là một liên kết hoặc một nút nhỏ.
 
-## Chuyển từ ant-design
-
-Các trang dùng `a-alert` giữ nguyên props. `type="error"` tương ứng với variant `danger`. `message` và `description` là các văn bản theo kiểu ant-design: khi có description (hoặc có nội dung trong slot mặc định), `message` là tiêu đề; khi đứng một mình, `message` là chính nội dung thông báo, với độ đậm bình thường như ant-design hiển thị. `closable` tương ứng với `dismissible`.
-
 ## Khoảng cách
 
 Alert giữ lề dưới (`mb-2`) của bản 0.x, vì các trang hiện có đang phụ thuộc vào đó.

@@ -25,7 +25,7 @@ Chọn từ một danh sách. `v-model` giữ giá trị được chọn; là m�
 
 ## Tìm kiếm
 
-`showSearch` cho phép người dùng gõ vào trường. Danh sách được lọc theo `optionFilterProp` (mặc định là `value` của tùy chọn, giống ant-design-vue; `label` là lựa chọn thường dùng, còn `children` là văn bản của một `i-select-option`). `filterOption` nhận một hàm `(input, option)` cho quy tắc lọc khác, hoặc `false` để không lọc: khi đó trang trả lời event `search` bằng các tùy chọn mới, dùng cho tìm kiếm phía server.
+`showSearch` cho phép người dùng gõ vào trường. Danh sách được lọc theo `optionFilterProp` (mặc định là `value` của tùy chọn; `label` là lựa chọn thường dùng, còn `children` là văn bản của một `i-select-option`). `filterOption` nhận một hàm `(input, option)` cho quy tắc lọc khác, hoặc `false` để không lọc: khi đó trang trả lời event `search` bằng các tùy chọn mới, dùng cho tìm kiếm phía server.
 
 Khi không có `showSearch`, không thể gõ vào trường, và một chữ cái sẽ nhảy đến tùy chọn bắt đầu bằng chữ cái đó.
 
@@ -35,11 +35,11 @@ Khi không có `showSearch`, không thể gõ vào trường, và một chữ c�
 
 ## Không có gì để chọn
 
-Khi không có tùy chọn nào, danh sách hiển thị chuỗi `ispa.select.empty` ("No data"), văn bản `notFoundContent`, hoặc slot `notFoundContent`. `:not-found-content="null"` không hiển thị danh sách nào cả, giống ant-design-vue.
+Khi không có tùy chọn nào, danh sách hiển thị chuỗi `ispa.select.empty` ("No data"), văn bản `notFoundContent`, hoặc slot `notFoundContent`. `:not-found-content="null"` không hiển thị danh sách nào cả.
 
 ## Dạng giá trị
 
-`labelInValue` làm giá trị trở thành `{ value, label }`, nên một giá trị không còn nằm trong các tùy chọn vẫn hiển thị được nhãn. `change` mang theo giá trị và tùy chọn (hoặc các tùy chọn), giống ant-design-vue. Xóa một select đơn sẽ phát `undefined`.
+`labelInValue` làm giá trị trở thành `{ value, label }`, nên một giá trị không còn nằm trong các tùy chọn vẫn hiển thị được nhãn. `change` mang theo giá trị và tùy chọn (hoặc các tùy chọn). Xóa một select đơn sẽ phát `undefined`.
 
 ## Danh sách dài
 
@@ -51,11 +51,7 @@ Với trên 200 tùy chọn, chỉ những hàng gần vị trí cuộn nằm tr
 
 ## Trong biểu mẫu
 
-Nó báo thay đổi và việc mất focus cho form item thông qua tùy chọn plugin `formField`, giống `i-input`. Bên trong form item của ant-design-vue, nó rộng hết chiều ngang, như `a-select` ở đó; ở nơi khác, nó rộng vừa đủ dùng, tối thiểu 120px, trừ khi một class trên phần tử gốc đặt chiều rộng.
-
-## Thay thế ant-design-vue
-
-`a-select` cùng `a-select-option` và `a-select-opt-group`. Kích thước: `small` thành `xs`, `middle` thành `base`. `dropdownRender`, `optionLabelProp` và `open` không có thuộc tính tương đương.
+Nó báo thay đổi và việc mất focus cho form item thông qua tùy chọn plugin `formField`, giống `i-input`. Bên trong form item, nó rộng hết chiều ngang; ở nơi khác, nó rộng vừa đủ dùng, tối thiểu 120px, trừ khi một class trên phần tử gốc đặt chiều rộng.
 
 ## Expressive
 

@@ -10,11 +10,11 @@ reduced:
 ---
 # Upload
 
-Đây là `a-upload` và `a-upload-dragger` (`dragger`) của ant-design. Slot mặc định là phần tử mở hộp thoại chọn tệp: một nút với `a-upload`, hoặc nội dung của vùng kéo thả.
+Component hỗ trợ cả vùng kéo thả (`dragger`). Slot mặc định là phần tử mở hộp thoại chọn tệp: một nút, hoặc nội dung của vùng kéo thả.
 
 ## Tệp
 
-- `v-model:fileList` giữ các tệp như ant-design: `{ uid, name, size, type, status, percent, response, error, originFileObj }`.
+- `v-model:fileList` giữ các tệp: `{ uid, name, size, type, status, percent, response, error, originFileObj }`.
   `status` là `uploading`, `done` hoặc `error`; một tệp bị `beforeUpload` giữ lại thì không có status.
 - `change({ file, fileList })` được phát khi một tệp được thêm, khi tiến trình hoặc status của nó thay đổi, và khi nó bị xóa. Một tệp có status `error` mang theo `response` (phản hồi của server, được phân tích thành JSON nếu đúng là JSON) và `error`.
 - `beforeUpload(file, fileList)` trả về `false` để giữ tệp trong danh sách mà không gửi đi (trang tự gửi), hoặc trả về một promise của giá trị đó. Một promise bị reject sẽ loại tệp đó.

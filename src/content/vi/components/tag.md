@@ -7,7 +7,7 @@ reduced:
 ---
 # Tag
 
-Là `a-tag` của ant-design, dựa trên các token của element. Nó giữ khoảng cách 8px phía sau mà các trang vẫn dựa vào.
+Nhãn dựa trên các token của element. Nó giữ khoảng cách 8px phía sau mà các trang vẫn dựa vào.
 
 ## Màu sắc
 
@@ -23,7 +23,7 @@ Là `a-tag` của ant-design, dựa trên các token của element. Nó giữ kh
 Với `closable`, nút đóng phát `close` và tag biến mất. Gọi `preventDefault()` trên sự kiện để
 giữ nó lại, ví dụ trong lúc một request đang chạy.
 
-Dùng `i-badge` cho nhãn trạng thái có chấm; dùng `i-tag` ở những chỗ trang quản trị từng dùng `a-tag`.
+Dùng `i-badge` cho nhãn trạng thái có chấm; dùng `i-tag` cho các nhãn thông thường.
 
 ## Chế độ expressive
 

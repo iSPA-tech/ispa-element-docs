@@ -26,7 +26,7 @@ notification.close('update')
 notification.destroy()
 ```
 
-`open`, `success`, `error`, `warning` và `info` nhận một đối tượng, theo chữ ký của `notification` trong ant-design-vue, nên trang chỉ cần đổi phần import:
+`open`, `success`, `error`, `warning` và `info` nhận một đối tượng:
 
 | Trường | Ý nghĩa |
 |---|---|

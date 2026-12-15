@@ -3,7 +3,7 @@ summary: "Ảnh tròn hoặc vuông của một người hay một tài khoản;
 ---
 # Avatar
 
-Đây là `a-avatar` của ant-design. Khi có `src`, component vẽ ảnh; nếu ảnh không tải được hoặc không có `src`, component vẽ slot mặc định (chữ viết tắt, một đoạn văn bản ngắn) hoặc, nếu không có slot, vẽ biểu tượng người.
+Khi có `src`, component vẽ ảnh; nếu ảnh không tải được hoặc không có `src`, component vẽ slot mặc định (chữ viết tắt, một đoạn văn bản ngắn) hoặc, nếu không có slot, vẽ biểu tượng người.
 
 - `size`: `small` 24px, `default` 32px, `large` 40px, hoặc một số pixel (`72`). Chữ trong slot co giãn theo kích thước này.
 - `shape`: `circle` hoặc `square` (hình vuông có góc bo nhẹ).

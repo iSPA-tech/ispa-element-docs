@@ -28,8 +28,7 @@ close()
 
 `message` có `success`, `error`, `warning`, `info` và `loading`, mỗi hàm có dạng `(content, duration = 3, onClose?)` với
 thời lượng tính bằng giây, và mỗi hàm trả về một hàm đóng thông báo đó. `onClose` được gọi khi thông báo
-rời đi; nó cũng có thể là đối số thứ hai, hoặc `onClose` trong dạng đối tượng. Đây là chữ ký `message` của ant-design-vue, nên một trang
-chỉ cần đổi phần import. Dạng đối tượng cũng dùng được:
+rời đi; nó cũng có thể là đối số thứ hai, hoặc `onClose` trong dạng đối tượng. Dạng đối tượng cũng dùng được:
 
 ```ts
 message.loading({ content: 'Publishing', key: 'publish', duration: 0 })

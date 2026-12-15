@@ -10,7 +10,7 @@ keyboard:
 
 - `options`: các giá trị, hoặc `{ label, value, disabled }`. Một giá trị đơn lẻ tự làm nhãn của chính nó.
 - Hoặc đặt các phần tử `i-checkbox` có `value` vào slot để tự bố trí giao diện.
-- `change` trả về mảng mới, giống nhóm checkbox của ant-design-vue.
+- `change` trả về mảng mới.
 - `disabled` vô hiệu hóa mọi ô.
 
 Hãy đặt tên cho nhóm bằng `aria-label` hoặc `aria-labelledby`.

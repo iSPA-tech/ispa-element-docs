@@ -14,7 +14,7 @@ Với mỗi cặp, hãy đặt một `i-descriptions-item` vào slot.
 
 ## Cột
 
-`column` là một số, hoặc một object cho biết số cột ứng với từng độ rộng màn hình: `{ xs: 1, sm: 2, md: 3 }`. Các độ rộng theo ant-design: `xs` dưới 576px, `sm` từ 576px, `md` 768px, `lg` 992px, `xl` 1200px và `xxl` 1600px. Độ rộng lớn nhất khớp và có khai báo sẽ được áp dụng; độ rộng không có khai báo sẽ dùng giá trị dự phòng là 3. Khi không có `column`, object mặc định ở trên được dùng, giống ant-design: ba cột, hai cột dưới 768px và một cột dưới 576px.
+`column` là một số, hoặc một object cho biết số cột ứng với từng độ rộng màn hình: `{ xs: 1, sm: 2, md: 3 }`. Các độ rộng: `xs` dưới 576px, `sm` từ 576px, `md` 768px, `lg` 992px, `xl` 1200px và `xxl` 1600px. Độ rộng lớn nhất khớp và có khai báo sẽ được áp dụng; độ rộng không có khai báo sẽ dùng giá trị dự phòng là 3. Khi không có `column`, object mặc định ở trên được dùng: ba cột, hai cột dưới 768px và một cột dưới 576px.
 
 Một item chiếm `span` cột (mặc định là 1). Item không vừa với phần còn lại của hàng sẽ bắt đầu một hàng mới, và item cuối của một hàng được kéo dãn để lấp đầy hàng đó.
 
@@ -24,7 +24,7 @@ Danh sách là một `<table>` thật. Ở dạng có viền, mỗi cặp gồm 
 
 ## Kích thước
 
-`default`, `middle` và `small` là tên gọi gốc của ant-design.
+`default`, `middle` và `small` là các kích thước được hỗ trợ.
 
 ## Không hỗ trợ
 

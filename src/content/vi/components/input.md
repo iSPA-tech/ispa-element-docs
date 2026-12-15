@@ -13,7 +13,7 @@ reduced:
 ## Giá trị và event
 
 - `update:modelValue` mang theo nội dung văn bản.
-- `change` và `input` mang theo event gốc của trình duyệt, ở mỗi lần gõ phím, giống input của ant-design-vue: trang đọc `$event.target.value` vẫn hoạt động bình thường.
+- `change` và `input` mang theo event gốc của trình duyệt, ở mỗi lần gõ phím: trang đọc `$event.target.value` vẫn hoạt động bình thường.
 - Khi bộ gõ đang soạn thảo (Telex tiếng Việt, pinyin), không có event nào được phát cho đến khi việc soạn thảo kết thúc.
 - `pressEnter` mang theo keyboard event. Với `type="search"`, phím Enter, nút tìm kiếm và nút xóa cũng phát `search` kèm nội dung văn bản.
 - `defaultValue` là nội dung ban đầu khi không có giá trị nào được ràng buộc.
@@ -30,7 +30,7 @@ Ba nút này không phải điểm dừng của Tab: Tab đi từ ô này sang �
 
 ## Trong biểu mẫu
 
-Ô nhập báo cho form item bao quanh về mọi thay đổi và mọi lần mất focus, thông qua tùy chọn plugin `formField`. Với biểu mẫu ant-design-vue, hãy truyền `Form.useInjectFormItemContext`; khi đó các quy tắc của form item chạy giống như với input của ant-design, và trạng thái lỗi của nó tô màu cho ô. `status` (`error` hoặc `warning`) đặt trạng thái thủ công và được ưu tiên hơn form item.
+Ô nhập báo cho form item bao quanh về mọi thay đổi và mọi lần mất focus, thông qua tùy chọn plugin `formField`. Với biểu mẫu của thư viện khác, hãy truyền `Form.useInjectFormItemContext`; khi đó các quy tắc của form item chạy, và trạng thái lỗi của nó tô màu cho ô. `status` (`error` hoặc `warning`) đặt trạng thái thủ công và được ưu tiên hơn form item.
 
 ## Thuộc tính
 
@@ -39,10 +39,6 @@ Ba nút này không phải điểm dừng của Tab: Tab đi từ ô này sang �
 ## Kích thước
 
 Một thang kích thước chung cho mọi điều khiển: `xs` 24px, `sm` 28px, `base` 32px (mặc định), `md` 36px, `lg` 40px. Input `base` cao bằng button `base`. Kích thước không hợp lệ sẽ được hiển thị như `base`.
-
-## Thay thế ant-design-vue
-
-`a-input`, `a-input-password` (trở thành `type="password"`) và `a-input-search` (trở thành `type="search"`). Kích thước: `small` thành `xs`, `middle` thành `base`, `large` giữ nguyên là `lg`. `enterButton` và `loading` trên input tìm kiếm không có thuộc tính tương đương.
 
 ## Expressive
 

@@ -26,6 +26,6 @@ trạng thái của item (viền đỏ cho `error`, `aria-invalid`).
 
 ## Bố cục
 
-Khớp với ant-design-vue 4.2.6 trong trang quản trị: nhãn 14px với dấu `*` đỏ phía trước, dấu hai chấm phía sau trong
+Kích thước trong trang quản trị: nhãn 14px với dấu `*` đỏ phía trước, dấu hai chấm phía sau trong
 bố cục ngang và inline; hàng control cao tối thiểu 32px; thông báo cỡ 12px/16px trong một dòng 24px
 thay thế margin dưới 24px của item, nên các trường bên dưới không bị dịch chuyển; dòng bổ sung cỡ 14px màu xám.

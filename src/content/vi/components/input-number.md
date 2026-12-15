@@ -15,7 +15,7 @@ reduced:
 ## Gõ
 
 - Văn bản được giữ nguyên như đã gõ. Mọi văn bản là một số nằm trong `min` và `max` đều được báo ngay
-  (`update:modelValue`, rồi `change`, cả hai đều kèm số đó), giống ant-design-vue.
+  (`update:modelValue`, rồi `change`, cả hai đều kèm số đó).
 - Rời khỏi ô, hoặc nhấn Enter, sẽ chốt giá trị: số được giới hạn trong `min` và `max` và làm tròn theo `precision`,
   còn văn bản không phải số sẽ quay về giá trị trước đó.
 - Dấu thập phân là dấu chấm.
@@ -40,10 +40,6 @@ Component báo thay đổi và blur cho form item thông qua tùy chọn plugin 
 
 Thang kích thước của control: `xs` 24px, `sm` 28px, `base` 32px (mặc định), `md` 36px, `lg` 40px. Chiều rộng là 90px trừ khi một
 class trên phần tử gốc đặt giá trị khác (`class="w-full"`).
-
-## Thay thế ant-design-vue
-
-`a-input-number`. Kích thước: `small` trở thành `xs`, `middle` trở thành `base`. `stringMode` không có tương đương.
 
 ## Chế độ expressive
 

@@ -19,7 +19,7 @@ Khi mount, giá trị không phải một trong hai sẽ được chuẩn hóa: 
 
 Khi bật tắt, công tắc phát `update:modelValue` với giá trị mới, rồi `change` với event và giá trị mới, rồi `toggle` với giá trị mới và event.
 
-Hãy chạy tác dụng phụ (lưu, gửi request) từ `toggle`, không phải từ `update:modelValue`: việc chuẩn hóa khi mount cũng phát `update:modelValue`, và một listener ở đó sẽ chạy ngay khi trang mở. Listener `@change` của ant-design-vue trở thành `@toggle`: cùng thời điểm, cùng thứ tự đối số.
+Hãy chạy tác dụng phụ (lưu, gửi request) từ `toggle`, không phải từ `update:modelValue`: việc chuẩn hóa khi mount cũng phát `update:modelValue`, và một listener ở đó sẽ chạy ngay khi trang mở. Hãy dùng `@toggle` thay cho `@change`: cùng thời điểm, cùng thứ tự đối số.
 
 ## Văn bản
 
@@ -52,13 +52,6 @@ Công tắc được đặt tên bởi `title` và văn bản trạng thái. `de
 ## Loading
 
 `loading` hiển thị một vòng nhỏ trên núm, đặt `aria-busy`, và không thể bật tắt công tắc cho đến khi loading kết thúc.
-
-## Chuyển từ ant-design
-
-Các trang dùng `a-switch` giữ nguyên prop: `checked` là `modelValue`, `checkedValue` và `unCheckedValue` là `valueOn` và `valueOff`. Có hai điểm khác cần kiểm tra lại sau khi viết lại:
-
-- `checkedChildren` và `unCheckedChildren` trở thành `textOn` và `textOff`. Ant-design vẽ văn bản này bên trong track; ở đây nó là nhãn đứng sau công tắc, nên control rộng hơn.
-- `change` của ant-design đưa giá trị mới lên đầu. Nó trở thành `update:modelValue`, cho kết quả tương tự. Event `change` của chính element thì đưa event click lên đầu, rồi đến giá trị.
 
 ## Expressive
 

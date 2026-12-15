@@ -22,7 +22,7 @@ Padding là 12px, bo góc 8px, tiêu đề cỡ 14px đậm vừa với khoảng
 ## Hành vi
 
 - `hover` (mặc định) mở bảng sau 0.1 giây kể từ khi con trỏ đi vào và đóng sau 0.1 giây kể từ khi con trỏ rời đi; con trỏ được phép dừng trên bảng. `click` bật tắt bảng và đóng khi click ra ngoài hoặc nhấn Escape. `focus` mở bảng khi nhận focus.
-- `overlayClassName` được thêm vào bảng. `overlayStyle` và `overlayInnerStyle` là các đối tượng thuộc tính CSS được đặt lên bảng với `important`; lớp ngoài và lớp trong của ant-design ở đây là một bảng duy nhất, và style của lớp trong được ưu tiên. `zIndex` không được hỗ trợ: bảng nằm ở top layer hoặc bên trong hộp thoại.
+- `overlayClassName` được thêm vào bảng. `overlayStyle` và `overlayInnerStyle` là các đối tượng thuộc tính CSS được đặt lên bảng với `important`; lớp ngoài và lớp trong ở đây là một bảng duy nhất, và style của lớp trong được ưu tiên. `zIndex` không được hỗ trợ: bảng nằm ở top layer hoặc bên trong hộp thoại.
 - Bên trong một hộp thoại đang mở, bảng được đặt bên trong hộp thoại đó.
 
 ## Hiệu ứng expressive

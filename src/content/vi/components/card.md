@@ -17,7 +17,7 @@ Tiêu đề là văn bản thuần, không phải heading, vì chỉ trang mới
 
 ## Kích thước
 
-`default` và `small` là tên gốc của ant-design. Chúng quy định chiều cao thanh, padding và cỡ chữ tiêu đề đã nêu trong footprint.
+`default` và `small` là hai kích thước của card. Chúng quy định chiều cao thanh, padding và cỡ chữ tiêu đề đã nêu trong footprint.
 
 ## Loading
 

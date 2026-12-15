@@ -18,7 +18,7 @@ Hãy bọc phần tử khởi động một hành động nhỏ, có thể hoàn
 </i-popconfirm>
 ```
 
-Các prop giống của ant-design. `okButtonProps` nhận `{ danger, disabled }`. Với `disabled`, nhấp vào phần tử kích hoạt sẽ không mở gì. Hãy dùng `confirm()` (hộp thoại modal) khi câu hỏi cần nhiều hơn một câu.
+`okButtonProps` nhận `{ danger, disabled }`. Với `disabled`, nhấp vào phần tử kích hoạt sẽ không mở gì. Hãy dùng `confirm()` (hộp thoại modal) khi câu hỏi cần nhiều hơn một câu.
 
 ## Hành vi
 

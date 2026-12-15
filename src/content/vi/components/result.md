@@ -3,7 +3,7 @@ summary: "Kết quả của một hành động hoặc trạng thái của trang
 ---
 # Result
 
-Là `a-result` của ant-design: điều gì đã xảy ra, nhìn qua là hiểu, và việc cần làm tiếp theo.
+Hiển thị kết quả của một thao tác: điều gì đã xảy ra, nhìn qua là hiểu, và việc cần làm tiếp theo.
 
 - `status` chọn biểu tượng và màu của nó: `success`, `error`, `info`, `warning`. `404` và `403` dùng biểu tượng cảnh báo, `500` dùng biểu tượng lỗi; không có hình minh họa.
 - `title` là kết quả, `subTitle` là một dòng giải thích. Cả hai đều có slot cùng tên.

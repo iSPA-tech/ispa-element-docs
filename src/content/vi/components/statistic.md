@@ -5,14 +5,14 @@ reduced:
 ---
 # Statistic
 
-Là `a-statistic` của ant-design. Với một chỉ số trên dashboard có xu hướng, đồng hồ đo hoặc liên kết, hãy dùng `i-stat-tile`.
+Hiển thị một chỉ số. Với một chỉ số trên dashboard có xu hướng, đồng hồ đo hoặc liên kết, hãy dùng `i-stat-tile`.
 
 - Một `value` dạng số được định dạng theo locale của plugin; `precision` cố định số chữ số thập phân. Giá trị
   không phải số được hiển thị nguyên trạng.
 - Khi giá trị thay đổi, nó đếm đến giá trị mới (`i-count`), không bao giờ ở lần render đầu tiên, và không đếm khi giảm
   chuyển động.
 - `prefix` và `suffix` là văn bản đặt cạnh giá trị; mỗi cái có một slot cho biểu tượng hoặc markup.
-- `valueStyle` là một đối tượng style cho giá trị, giống ant-design.
+- `valueStyle` là một đối tượng style cho giá trị.
 
 ## Chế độ expressive
 

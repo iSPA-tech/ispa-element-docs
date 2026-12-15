@@ -26,10 +26,6 @@ reduced:
 
 Slot `icon`, hoặc prop `icon` với một VNode hay một component (`:icon="h(SaveOutlined)"`), nằm trước nhãn. Khi `loading`, vòng xoay thay thế vị trí của biểu tượng.
 
-## Thay thế ant-design-vue
-
-`a-button`: `type` đổi thành `variant`, giữ nguyên tên; một type mà ant-design không biết sẽ thành `default`, giống cách ant-design hiển thị. `htmlType` đổi thành `native-type`. Kích thước: `small` đổi thành `xs` (24px), `large` đổi thành `lg`, và nút không có kích thước sẽ được gán `size="base"` (32px, tương ứng "middle" của ant-design), vì giá trị mặc định của `i-button` là `sm`.
-
 ## Phần tử được hiển thị
 
 | Điều kiện | Phần tử |

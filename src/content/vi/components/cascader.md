@@ -16,7 +16,7 @@ reduced:
 ---
 # Cascader
 
-Là `a-cascader` của ant-design. `v-model` giữ một đường dẫn gồm các giá trị (`[2, 22]`); với `multiple`, giữ một mảng các đường dẫn.
+`v-model` giữ một đường dẫn gồm các giá trị (`[2, 22]`); với `multiple`, giữ một mảng các đường dẫn.
 
 ## Tùy chọn
 
@@ -30,7 +30,7 @@ Là `a-cascader` của ant-design. `v-model` giữ một đường dẫn gồm c
 - `changeOnSelect` biến nhánh thành một lựa chọn: nhấp vào nhánh sẽ chọn nó và mở cột của nó, menu vẫn mở cho đến khi một nút lá được chọn.
 - Tùy chọn bị disabled không thể được chọn hay mở.
 - `multiple`: mỗi dòng có một checkbox. Đánh dấu một nhánh sẽ đánh dấu mọi nút lá khả dụng bên dưới nó. Một nhánh có tất cả nút lá
-  đã được đánh dấu sẽ được báo là chính nhánh đó (`[2]`), giống ant-design; bỏ đánh dấu một nút lá của nhánh thì các nút lá còn lại được báo. Các
+  đã được đánh dấu sẽ được báo là chính nhánh đó (`[2]`); bỏ đánh dấu một nút lá của nhánh thì các nút lá còn lại được báo. Các
   đường dẫn đã chọn hiển thị dưới dạng tag.
 - Xóa sẽ làm rỗng giá trị (`undefined`, hoặc `[]` với `multiple`) và phát `change` mà không kèm tùy chọn nào.
 

@@ -27,7 +27,7 @@ confirm({
 })
 ```
 
-Các option giống với `Modal.confirm` của ant-design-vue, nên trang chỉ cần đổi phần import (package cũng export `Modal` cùng `confirm`):
+Các option như sau (package cũng export `Modal` cùng `confirm`):
 
 | Option | Ý nghĩa |
 |---|---|

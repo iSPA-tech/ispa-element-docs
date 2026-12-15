@@ -24,7 +24,3 @@ Skeleton là một vùng status được đánh dấu `aria-busy`, với văn b�
 ## Giảm chuyển động
 
 Hiệu ứng lướt sáng bị tắt và dải gradient bị gỡ, nên các dòng là những khối đơn giản, đứng yên.
-
-## Chuyển từ ant-design
-
-Các trang dùng `a-skeleton` giữ nguyên các props. `paragraph` là đối tượng của ant-design: `{ rows: 4 }` cho bốn dòng cộng thêm dòng tiêu đề, tổng cộng năm, đúng như ant-design vẽ; đặt `title` là false sẽ bỏ dòng tiêu đề. `rows` là số dòng không tính dòng tiêu đề. `active` được chấp nhận nhưng không thay đổi gì: hiệu ứng lướt luôn chạy, trừ khi giảm chuyển động. `lines` được dùng khi không có cái nào trong ba cái trên được đặt.

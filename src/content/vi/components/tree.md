@@ -13,7 +13,7 @@ reduced:
 ---
 # Tree
 
-`a-tree` của ant-design, theo dạng treeview WAI-ARIA: một điểm dừng Tab, các phím mũi tên di chuyển giữa các nút, và các hàng mang `aria-level`, `aria-setsize` và `aria-posinset`.
+Cây theo dạng treeview WAI-ARIA: một điểm dừng Tab, các phím mũi tên di chuyển giữa các nút, và các hàng mang `aria-level`, `aria-setsize` và `aria-posinset`.
 
 ## Dữ liệu
 
@@ -24,10 +24,10 @@ reduced:
 ## Trạng thái
 
 - `expandedKeys`, `selectedKeys` và `checkedKeys` đều có thể được bind bằng `v-model:expandedKeys` và tương tự, hoặc để nguyên: khi đó cây tự giữ trạng thái của nó.
-- `select(selectedKeys, { selected, node, selectedNodes, event })`: bấm vào một nút đang được chọn thì không chọn gì cả, giống ant-design.
+- `select(selectedKeys, { selected, node, selectedNodes, event })`: bấm vào một nút đang được chọn thì không chọn gì cả.
 - `check(checkedKeys, { checked, node, checkedNodes })`: chọn một nút cha sẽ chọn mọi nút bên dưới nó; nút cha được chọn khi tất cả nút con của nó được chọn, và ở trạng thái chọn một nửa khi chỉ một số nút con được chọn.
 - `expand(expandedKeys, { expanded, node })`.
-- `node` là data node được bọc theo cách ant-design làm: các trường của nó, `key`, `title` và `dataRef` (chính data node, mà trang có thể thay đổi).
+- `node` là data node được bọc: các trường của nó, `key`, `title` và `dataRef` (chính data node, mà trang có thể thay đổi).
 
 ## Tải dữ liệu
 

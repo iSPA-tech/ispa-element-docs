@@ -9,7 +9,7 @@ reduced:
 ---
 # Rate
 
-Đây là `a-rate` của ant-design. Các ngôi sao có kích thước bằng chữ xung quanh (`class="text-base"` đặt kích thước, giống ant-design), cách nhau 8px.
+Các ngôi sao có kích thước bằng chữ xung quanh (`class="text-base"` đặt kích thước), cách nhau 8px.
 
 - `v-model` giữ điểm số. Với `allowHalf`, một ngôi sao có thể được chọn nửa (con trỏ ở nửa trái của sao, hoặc dùng phím mũi tên).
 - Chọn lại đúng điểm số đang có sẽ xóa nó về 0 khi `allowClear` là true.

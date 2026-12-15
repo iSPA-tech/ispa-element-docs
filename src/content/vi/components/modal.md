@@ -17,7 +17,7 @@ Hộp thoại nằm trên trang và chặn trang cho đến khi người dùng t
 </i-modal>
 ```
 
-Component không bao giờ tự đóng: OK, Cancel, nút đóng, một cú nhấp vào vùng tối và phím Escape phát `ok` hoặc `cancel` (cùng `update:modelValue` với giá trị `false` cho bốn cách hủy); trang là nơi đặt `modelValue`. Đây là cách modal của ant-design hoạt động.
+Component không bao giờ tự đóng: OK, Cancel, nút đóng, một cú nhấp vào vùng tối và phím Escape phát `ok` hoặc `cancel` (cùng `update:modelValue` với giá trị `false` cho bốn cách hủy); trang là nơi đặt `modelValue`.
 
 ## Hành vi
 
@@ -27,7 +27,7 @@ Component không bao giờ tự đóng: OK, Cancel, nút đóng, một cú nhấ
 - Trang không cuộn phía sau hộp thoại. Các modal lồng nhau khóa trang một lần và chỉ nhả khóa khi modal cuối cùng đóng.
 - `afterClose` được phát khi hộp thoại đã đóng xong.
 - `footer`: nếu bỏ qua, phần chân gồm Cancel (button mặc định) và OK (primary, xoay khi `confirmLoading`), cách nhau 8px, căn phải. `null` hoặc `false` ẩn nó; slot `footer` thay thế nó.
-- `okType="danger"` là button mặc định màu đỏ của ant-design; muốn nút OK tô đặc màu đỏ, hãy dùng `:ok-button-props="{ danger: true }"`.
+- `okType="danger"` là button mặc định màu đỏ; muốn nút OK tô đặc màu đỏ, hãy dùng `:ok-button-props="{ danger: true }"`.
 - `width` là số theo pixel hoặc bất kỳ độ dài CSS nào, kể cả `100%`. Nó không bao giờ vượt quá chiều rộng viewport trừ 32px.
 - `wrapClassName` được thêm vào `<dialog>` gốc; `class` và `style` trên component được chuyển đến panel.
 - `fullscreen` làm panel lấp đầy viewport: không có chiều rộng, khoảng cách phía trên, margin hay bo góc, là một cột flex mà phần thân chiếm phần chiều cao còn lại và cuộn được, còn phần đầu và phần chân giữ nguyên vị trí.

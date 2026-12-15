@@ -12,7 +12,7 @@ reduced:
 ---
 # Tabs
 
-Đặt một `i-tab-panel` vào slot cho mỗi tab. Tabs đọc các panel của mình, nên `v-for` và `v-if` hoạt động như trên bất kỳ phần tử nào. `key` của một panel là id của nó: `<i-tab-panel key="profile" tab="Profile">`, giống `a-tab-pane`, nên codemod không đổi tên nó. Panel không có `key` sẽ lấy vị trí của nó làm key.
+Đặt một `i-tab-panel` vào slot cho mỗi tab. Tabs đọc các panel của mình, nên `v-for` và `v-if` hoạt động như trên bất kỳ phần tử nào. `key` của một panel là id của nó: `<i-tab-panel key="profile" tab="Profile">`, Panel không có `key` sẽ lấy vị trí của nó làm key.
 
 ```vue
 <i-tabs v-model="tab" @change="load">
@@ -27,15 +27,15 @@ reduced:
 
 ## Panel
 
-Chỉ panel đang chọn được hiển thị. Một panel được dựng ở lần đầu tiên nó được chọn rồi được giữ lại ở trạng thái ẩn, nên biểu mẫu hay biểu đồ bên trong nó giữ nguyên trạng thái khi người dùng chuyển sang tab khác. Đây là mặc định của ant-design. `destroyInactiveTabPane` không có chỗ dùng trong trang quản trị và không được hỗ trợ.
+Chỉ panel đang chọn được hiển thị. Một panel được dựng ở lần đầu tiên nó được chọn rồi được giữ lại ở trạng thái ẩn, nên biểu mẫu hay biểu đồ bên trong nó giữ nguyên trạng thái khi người dùng chuyển sang tab khác. Đây là hành vi mặc định. `destroyInactiveTabPane` không có chỗ dùng trong trang quản trị và không được hỗ trợ.
 
 ## Kích thước và kiểu
 
-`size` theo thang kích thước của control: `small`, `middle` và `large` của ant-design tương ứng với `xs`, `base` và `lg`; codemod sẽ ghi các giá trị này. `type="card"` vẽ các tab thành những ô trên một thanh có nền nhạt. `editable-card` (các nút thêm và xóa) không được hỗ trợ.
+`size` theo thang kích thước của control: `xs`, `base` và `lg`. `type="card"` vẽ các tab thành những ô trên một thanh có nền nhạt. `editable-card` (các nút thêm và xóa) không được hỗ trợ.
 
 ## Bàn phím
 
-ant-design 4.2.6 đưa mọi tab vào thứ tự Tab và kích hoạt một tab bằng Enter hoặc Space; phím mũi tên của nó chỉ hoạt động trong menu tràn. Các tab này giữ Enter và Space, đồng thời thêm mẫu thiết kế trong hướng dẫn WAI-ARIA authoring: thanh tab là một điểm dừng Tab duy nhất (ở tab đang chọn), phím mũi tên di chuyển focus và quay vòng, còn Home và End đi đến hai đầu. Phím mũi tên chỉ di chuyển focus; Enter hoặc Space mới chọn (kích hoạt thủ công), nên việc đi dọc thanh tab không tải mọi panel trên đường đi. Các tab disabled bị bỏ qua. Thanh tab tự cuộn ngang bên trong nó khi các tab không vừa; không có menu tràn.
+Enter hoặc Space kích hoạt một tab, đồng thời các tab theo mẫu thiết kế trong hướng dẫn WAI-ARIA authoring: thanh tab là một điểm dừng Tab duy nhất (ở tab đang chọn), phím mũi tên di chuyển focus và quay vòng, còn Home và End đi đến hai đầu. Phím mũi tên chỉ di chuyển focus; Enter hoặc Space mới chọn (kích hoạt thủ công), nên việc đi dọc thanh tab không tải mọi panel trên đường đi. Các tab disabled bị bỏ qua. Thanh tab tự cuộn ngang bên trong nó khi các tab không vừa; không có menu tràn.
 
 ## Đặt tên
 

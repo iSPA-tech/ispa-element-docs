@@ -16,7 +16,7 @@ Bao quanh một phần tử. Tooltip không thêm phần tử nào của riêng 
 </i-tooltip>
 ```
 
-`title` là văn bản; slot `title` nhận markup. Nếu không có cái nào, tooltip không mở. `placement` dùng các tên của ant-design; tooltip lật sang phía đối diện khi không đủ chỗ và luôn nằm trong viewport. `mouseEnterDelay` tính bằng giây. `open` (`v-model:open`) điều khiển nó từ bên ngoài.
+`title` là văn bản; slot `title` nhận markup. Nếu không có cái nào, tooltip không mở. `placement` đặt vị trí; tooltip lật sang phía đối diện khi không đủ chỗ và luôn nằm trong viewport. `mouseEnterDelay` tính bằng giây. `open` (`v-model:open`) điều khiển nó từ bên ngoài.
 
 ## Hành vi
 
