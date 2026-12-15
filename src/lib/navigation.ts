@@ -1,0 +1,118 @@
+import {
+    type SiteLocale,
+    defaultSiteLocale,
+    localizeNavigationTitle,
+    withLocale,
+} from '@/lib/site-locale'
+
+export type Navigation = {
+    title: string
+    href?: string | null
+    links?: Navigation[] | null
+}
+
+// One entry per component, computed on the server from the contracts (see getComponentNav).
+export type ComponentNavItem = {
+    id: string
+    title: string
+    group: string
+    status: string
+}
+
+const groupOrder = ['General', 'Layout', 'Navigation', 'Data entry', 'Data display', 'Feedback', 'Other']
+
+const staticSections: Navigation[] = [
+    {
+        title: 'Introduction',
+        links: [
+            { title: 'Overview', href: '/' },
+            { title: 'Getting started: Vue', href: '/getting-started/vue' },
+            { title: 'Getting started: Blade + Alpine', href: '/getting-started/blade' },
+            { title: 'Getting started: tokens only', href: '/getting-started/tokens' },
+        ],
+    },
+    {
+        title: 'Guides',
+        links: [
+            { title: 'Theming', href: '/guides/theming' },
+            { title: 'Expressive layer', href: '/guides/expressive' },
+            { title: 'Accessibility and motion', href: '/guides/accessibility' },
+            { title: 'Migrating from Ant Design Vue', href: '/guides/migrating-from-antd' },
+        ],
+    },
+]
+
+function buildSections(components: ComponentNavItem[]): Navigation[] {
+    const groups = groupOrder.flatMap((group) => {
+        const items = components.filter((component) => component.group === group)
+        return items.length
+            ? [
+                  {
+                      title: `Components · ${group}`,
+                      links: items.map((item) => ({ title: item.title, href: `/components/${item.id}` })),
+                  },
+              ]
+            : []
+    })
+
+    return [
+        ...staticSections,
+        { title: 'Components · Overview', links: [{ title: 'All components', href: '/components' }] },
+        ...groups,
+    ]
+}
+
+function mapNavigationLinks(items: Navigation[], locale: SiteLocale): Navigation[] {
+    return items.map((item) => ({
+        ...item,
+        title: localizeNavigationTitle(item.title, locale),
+        href: item.href ? withLocale(item.href, locale) : item.href,
+        links: item.links ? mapNavigationLinks(item.links, locale) : item.links,
+    }))
+}
+
+export function getNavigation(
+    components: ComponentNavItem[],
+    locale: SiteLocale = defaultSiteLocale
+): Navigation[] {
+    return mapNavigationLinks(buildSections(components), locale)
+}
+
+export function flattenNavigationLinks(items: Navigation[]) {
+    const links: Navigation[] = []
+
+    function visit(entries: Navigation[]) {
+        entries.forEach((entry) => {
+            if (entry.href) {
+                links.push(entry)
+            }
+
+            if (entry.links) {
+                visit(entry.links)
+            }
+        })
+    }
+
+    visit(items)
+
+    return links
+}
+
+export function findClosestNavigationLink(navigation: Navigation[], pathname: string) {
+    const links = flattenNavigationLinks(navigation.flatMap((section) => section.links ?? []))
+    const currentPath = pathname.split(/[?#]/)[0].replace(/(.)\/$/, '$1')
+
+    return links.find((link) => link.href === currentPath) ?? null
+}
+
+export function findSectionTitleForPath(navigation: Navigation[], pathname: string) {
+    const normalizedPathname = pathname.split(/[?#]/)[0]
+
+    return (
+        navigation.find((section) =>
+            flattenNavigationLinks(section.links ?? []).some(
+                (link) => link.href === normalizedPathname
+            )
+        )?.title ?? null
+    )
+}

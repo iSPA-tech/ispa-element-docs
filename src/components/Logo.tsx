@@ -1,0 +1,14 @@
+// Text logo: a square mark and the product name. Colours follow the theme through currentColor.
+export function Logo({ className }: { className?: string }) {
+    return (
+        <span className={className ?? 'flex items-center gap-2.5 text-slate-900 dark:text-white'}>
+            <svg aria-hidden="true" viewBox="0 0 32 32" className="h-8 w-8 flex-none">
+                <rect width="32" height="32" rx="8" className="fill-sky-500" />
+                <path d="M9 10h14M9 16h10M9 22h14" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+            <span className="font-display text-lg tracking-tight">
+                iSPA <span className="text-sky-500">Element</span>
+            </span>
+        </span>
+    )
+}

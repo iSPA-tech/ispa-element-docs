@@ -1,0 +1,86 @@
+@import 'tailwindcss/base';
+@import './prism.css';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+    [inert] ::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+html.dark .is_dark {
+    @apply block;
+}
+
+html.dark .is_light {
+    @apply hidden;
+}
+
+html.light .is_dark {
+    @apply hidden;
+}
+
+html.light .is_light {
+    @apply block;
+}
+
+.tab-link {
+    @apply transition-colors duration-200 ease-in-out border-opacity-30;
+}
+
+.tab-link.active {
+    @apply bg-white/10 font-bold border-opacity-70  border-b-2;
+}
+
+.tab-link:hover {
+    @apply bg-white/10;
+}
+
+.tab-content {
+    @apply transition-opacity duration-200 ease-in-out;
+}
+
+.tab-content > .prism-code {
+    @apply m-0 rounded-none max-h-80 overflow-auto;
+}
+
+.is_success > .prism-code {
+    @apply border-green-500/80 !important;
+}
+
+.is_failed > .prism-code {
+    @apply border-yellow-500/80 !important;
+}
+
+.is_error > .prism-code {
+    @apply border-rose-500/60 !important;
+}
+
+.callout .is_note strong, .callout .is_note b {
+    @apply text-sky-800 dark:text-sky-400/90;
+}
+
+.callout .is_warning strong, .callout .is_warning b {
+    @apply text-yellow-800 dark:text-yellow-400/90;
+}
+
+.main-content {
+    @apply transition-opacity duration-200 ease-in-out;
+}
+
+.main-content figure {
+    @apply w-full bg-gray-50 dark:bg-slate-800 p-2 rounded;
+}
+
+.main-content figure > div {
+    @apply p-0 w-full rounded max-h-[400px] flex contain-content justify-center;
+}
+
+.main-content figure > div > img {
+    @apply m-0 object-contain;
+}
+
+.main-content figure figcaption {
+    @apply text-sm text-slate-700 dark:text-slate-300 italic text-center m-0 pt-0.5;
+}

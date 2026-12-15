@@ -1,0 +1,30 @@
+// Sidebar groups for the component pages. A contract that is not listed here lands in "Other", so a new
+// component never disappears from the site; add it here to place it.
+export const groupOrder = ['General', 'Layout', 'Navigation', 'Data entry', 'Data display', 'Feedback', 'Other']
+
+const groups = {
+  General: ['button', 'copy-button', 'icon', 'text-effect'],
+  Layout: ['box', 'card', 'collapse', 'collapse-panel', 'divider'],
+  Navigation: ['breadcrumb', 'dropdown', 'menu', 'menu-divider', 'menu-item', 'pagination', 'steps', 'tab-panel', 'tabs'],
+  'Data entry': [
+    'auto-complete', 'cascader', 'checkbox', 'checkbox-group', 'date-picker', 'form', 'form-item', 'input',
+    'input-number', 'pricing-toggle', 'radio', 'radio-button', 'radio-group', 'range-picker', 'rate', 'segmented',
+    'select', 'select-opt-group', 'select-option', 'slider', 'switch', 'textarea', 'time-picker',
+    'time-range-picker', 'upload',
+  ],
+  'Data display': [
+    'avatar', 'badge', 'badge-count', 'chart', 'count', 'descriptions', 'descriptions-item', 'empty', 'image',
+    'list', 'list-item', 'list-item-meta', 'popover', 'stat-strip', 'stat-tile', 'statistic', 'table', 'tag',
+    'timeline', 'timeline-item', 'tooltip', 'tree',
+  ],
+  Feedback: [
+    'alert', 'attention-strip', 'confirm', 'drawer', 'modal', 'notification', 'popconfirm', 'progress', 'result',
+    'skeleton', 'spin', 'toast',
+  ],
+}
+
+const byId = new Map(Object.entries(groups).flatMap(([group, ids]) => ids.map((id) => [id, group])))
+
+export function groupOf(id) {
+  return byId.get(id) ?? 'Other'
+}

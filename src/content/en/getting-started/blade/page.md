@@ -1,0 +1,104 @@
+---
+title: Getting started with Blade and Alpine
+description: Use the components as anonymous Blade components in a Laravel application, with Alpine.js for behavior.
+---
+
+The Blade adapter turns the components into anonymous Blade components (`<x-ispa::button>`) with the same props, markup and classes as the Vue components (`<i-button>`). Behavior comes from Alpine.js, through `@ispa-tech/element-alpine`.
+
+You need PHP 8.3 with `ext-intl`, Laravel 12 or 13, Tailwind CSS 4 with `@ispa-tech/element-tokens`, and Alpine.js 3.
+
+## Install
+
+```bash
+composer require ispa-tech/element-blade
+npm install alpinejs @ispa-tech/element-alpine @ispa-tech/element-tokens
+```
+
+The service provider is discovered automatically.
+
+## Set up Tailwind
+
+In the CSS entry, add the tokens and let Tailwind read the package views (the path is relative to that CSS file):
+
+```css
+@import "tailwindcss";
+@import "@ispa-tech/element-tokens";
+@source "../vendor/ispa-tech/element-blade/resources/views";
+```
+
+## Set up Alpine
+
+In the JavaScript entry:
+
+```js
+import Alpine from 'alpinejs'
+import IspaAlpine from '@ispa-tech/element-alpine'
+
+Alpine.plugin(IspaAlpine)
+Alpine.start()
+```
+
+If you load Alpine as a static script instead, load the IIFE file of the plugin first. It registers itself when Alpine starts:
+
+```html
+<script defer src="/vendor/element-alpine.iife.js"></script>
+<script defer src="/vendor/alpine.min.js"></script>
+```
+
+Put `<x-ispa::strings />` once in the layout. It writes the texts that JavaScript-built interface needs (the OK and Cancel of `$ispaConfirm`, the dismiss button of `$ispaNotify`) in the application language. Without it those texts are English.
+
+## Use a component
+
+```html
+<x-ispa::alert variant="success" title="Saved" dismissible>Your changes are saved.</x-ispa::alert>
+
+<x-ispa::segmented model-value="week" :options="$periods" aria-label="Period" x-model="period" />
+
+<x-ispa::button variant="primary" href="{{ route('posts.create') }}">Write a post</x-ispa::button>
+```
+
+- Props are the contract props of each component, written in kebab case: `native-type`, `model-value`.
+- Extra attributes (`class`, `wire:*`, `x-*`, `data-*`) merge onto the root element.
+- Every component renders its final state on the server. A page is readable and usable before Alpine starts.
+- `segmented`, `switch` and a dismissible `alert` bind their value with `x-model` on the tag and dispatch `change` (or `close`).
+- Put one `<x-ispa::toast />` in the layout, then raise a message with `$ispaToast.success('Saved')`.
+- There is no router: `to` (a string) and `href` on `button` and `stat-tile` make a plain link.
+
+{% callout title="Name clashes with x-model" type="warning" %}
+With `x-model` on a component, do not give the page variable the same name as the component's own property on the same element: `open` on dropdown, popover, popconfirm and tooltip, `value` on the form controls. The expression would bind the component to itself. Use names such as `isOpen` or `selected`.
+{% /callout %}
+
+## Functions that take a callback in Vue
+
+Props that take a function in Vue have a Blade form: `cells` closures on `table`, `load-url` on `tree`, `disabled-dates` on the date pickers. The header comment of each Blade view says which. The `chart` component and the small chart of the stat tile are not available in Blade.
+
+## Language, numbers and icons
+
+Strings follow the application language (`en` and `vi` are included). To change the wording, publish them:
+
+```bash
+php artisan vendor:publish --tag=ispa-element-lang
+```
+
+`count` and `stat-tile` format numbers on the server for the application locale, with the same result as `Intl.NumberFormat` in the browser.
+
+Icons are a map from name to an SVG path (24 by 24). The package ships the icons its own components draw. Add more in `config/ispa-element.php`:
+
+```bash
+php artisan vendor:publish --tag=ispa-element-config
+```
+
+## Alpine extras for site pages
+
+The Alpine plugin also registers directives that are useful outside the components:
+
+| Name | Purpose |
+| --- | --- |
+| `x-ispa-reveal` | Marks an element below the fold as pending, then as revealed when it scrolls into view. Style the waiting state with `not-print:data-[reveal=pending]:` utilities so a printed page never has a hidden section. |
+| `x-ispa-count` | Formats a number for the page language and counts up when it first scrolls into view. The `.odometer` modifier rolls digit columns. |
+
+If you use the plugin without the Blade package, add its class list as a Tailwind source:
+
+```css
+@source "../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
+```
