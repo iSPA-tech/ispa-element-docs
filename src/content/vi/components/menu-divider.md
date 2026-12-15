@@ -1,6 +1,6 @@
 ---
-summary: "Đường kẻ mảnh giữa các nhóm mục menu."
+summary: "Đường kẻ mảnh ngăn các nhóm mục trong menu."
 ---
 # Menu divider
 
-Một dải phân cách giữa các mục. Bàn phím bỏ qua nó.
+Dải phân cách giữa các mục. Bàn phím bỏ qua nó.

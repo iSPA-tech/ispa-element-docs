@@ -1,14 +1,14 @@
 ---
-summary: "Bảng có tiêu đề và nội dung, mở ra bên cạnh một phần tử khi hover, click hoặc focus."
+summary: "Bảng có tiêu đề và nội dung, mở ra bên cạnh một phần tử khi rê chuột, nhấp hoặc focus."
 keyboard:
-  - "đóng bảng và trả focus về phần tử kích hoạt"
-  - "với trigger focus, việc focus vào phần tử kích hoạt sẽ mở bảng và việc rời đi sẽ đóng bảng"
+  - "Escape: đóng bảng và trả focus về phần tử kích hoạt."
+  - "Khi trigger là focus: đưa focus vào phần tử kích hoạt sẽ mở bảng, còn rời khỏi phần tử đó sẽ đóng bảng."
 reduced:
   - "xuất hiện ngay lập tức"
 ---
 # Popover
 
-Bọc quanh một phần tử. `title` (hoặc slot `title`) là tiêu đề; slot `content` là phần nội dung.
+Bọc quanh một phần tử. `title` (hoặc slot `title`) là tiêu đề. Slot `content` là phần nội dung.
 
 ```vue
 <i-popover v-model="open" trigger="click" placement="bottomRight" title="Columns">
@@ -17,14 +17,16 @@ Bọc quanh một phần tử. `title` (hoặc slot `title`) là tiêu đề; sl
 </i-popover>
 ```
 
-Padding là 12px, bo góc 8px, tiêu đề cỡ 14px đậm vừa với khoảng cách 8px bên dưới, và bảng không có mũi tên. `v-model` (`v-model:open`) giữ trạng thái mở.
+Padding là 12px và bo góc 8px. Tiêu đề có cỡ chữ 14px, đậm, và cách phần nội dung 8px. Bảng không có mũi tên. `v-model` (`v-model:open`) giữ trạng thái mở.
 
 ## Hành vi
 
-- `hover` (mặc định) mở bảng sau 0.1 giây kể từ khi con trỏ đi vào và đóng sau 0.1 giây kể từ khi con trỏ rời đi; con trỏ được phép dừng trên bảng. `click` bật tắt bảng và đóng khi click ra ngoài hoặc nhấn Escape. `focus` mở bảng khi nhận focus.
-- `overlayClassName` được thêm vào bảng. `overlayStyle` và `overlayInnerStyle` là các đối tượng thuộc tính CSS được đặt lên bảng với `important`; lớp ngoài và lớp trong ở đây là một bảng duy nhất, và style của lớp trong được ưu tiên. `zIndex` không được hỗ trợ: bảng nằm ở top layer hoặc bên trong hộp thoại.
-- Bên trong một hộp thoại đang mở, bảng được đặt bên trong hộp thoại đó.
+- `hover` là kiểu mặc định. Bảng mở sau 0.1 giây kể từ khi con trỏ đi vào, và đóng sau 0.1 giây kể từ khi con trỏ rời đi. Con trỏ có thể nằm trên bảng.
+- `click` bật hoặc tắt bảng. Bảng đóng khi nhấp ra ngoài hoặc nhấn Escape.
+- `focus` mở bảng khi phần tử kích hoạt nhận focus.
+- `overlayClassName` được thêm vào bảng. `overlayStyle` và `overlayInnerStyle` là các object CSS, được đặt lên bảng với `important`. Lớp ngoài và lớp trong thực ra là cùng một bảng, và style của lớp trong được ưu tiên. `zIndex` không được hỗ trợ, vì bảng nằm ở top layer hoặc bên trong dialog.
+- Khi bảng nằm trong một dialog đang mở, bảng được đặt bên trong dialog đó.
 
-## Hiệu ứng expressive
+## Chế độ expressive
 
-Với `data-motion="expressive"`, bảng mờ dần hiện ra và phóng to từ điểm neo của nó (`animate-pop-in`, 160ms), với gốc co giãn đi theo `data-placement`, nên một bảng bị lật lên phía trên điểm neo sẽ lớn dần từ phía dưới. Với `data-look="expressive"`, bảng là một bề mặt mờ kiểu kính (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Bảng không có hiệu ứng thoát: khi đóng, nó bị gỡ ngay lập tức, nên không để lại một bảng mờ dở.
+Khi `data-motion="expressive"`, bảng mờ dần hiện ra và phóng to từ điểm neo (`animate-pop-in`, 160ms). Gốc phóng to theo `data-placement`, nên bảng bị lật lên phía trên điểm neo sẽ lớn dần từ phía dưới. Khi `data-look="expressive"`, bảng có nền mờ kiểu kính (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Bảng không có hiệu ứng khi đóng: nó bị gỡ ngay, nên không để lại bảng mờ dở dang nào.

@@ -1,19 +1,17 @@
 ---
-summary: "Một con số kèm tiêu đề, được định dạng theo locale, có thể thêm tiền tố và hậu tố."
+summary: "Một con số kèm tiêu đề, định dạng theo locale. Có thể thêm tiền tố và hậu tố."
 reduced:
   - "hiển thị ngay giá trị cuối cùng"
 ---
 # Statistic
 
-Hiển thị một chỉ số. Với một chỉ số trên dashboard có xu hướng, đồng hồ đo hoặc liên kết, hãy dùng `i-stat-tile`.
+Hiển thị một chỉ số. Nếu chỉ số đó nằm trên dashboard và cần thêm xu hướng, đồng hồ đo hoặc liên kết, hãy dùng `i-stat-tile`.
 
-- Một `value` dạng số được định dạng theo locale của plugin; `precision` cố định số chữ số thập phân. Giá trị
-  không phải số được hiển thị nguyên trạng.
-- Khi giá trị thay đổi, nó đếm đến giá trị mới (`i-count`), không bao giờ ở lần render đầu tiên, và không đếm khi giảm
-  chuyển động.
-- `prefix` và `suffix` là văn bản đặt cạnh giá trị; mỗi cái có một slot cho biểu tượng hoặc markup.
-- `valueStyle` là một đối tượng style cho giá trị.
+- `value` là số thì được định dạng theo locale của plugin. `precision` cố định số chữ số thập phân. Giá trị không phải số được hiện nguyên văn.
+- Khi giá trị thay đổi, con số đếm đến giá trị mới (`i-count`). Lần render đầu tiên không đếm, và khi giảm chuyển động cũng không đếm.
+- `prefix` và `suffix` là văn bản đặt cạnh giá trị. Mỗi cái có một slot để đặt biểu tượng hoặc markup.
+- `valueStyle` là object style áp lên giá trị.
 
 ## Chế độ expressive
 
-Với `data-motion="expressive"`, con số đứng ở không và đếm lên một lần, trong 600ms, khi lần đầu cuộn vào vùng nhìn thấy (IntersectionObserver). Nó không bao giờ đếm lại ở những lần thấy sau, và không bao giờ đếm khi giảm chuyển động hoặc khi không bật công tắc. Trong lúc đếm, các chữ số trên màn hình bị ẩn khỏi công nghệ hỗ trợ và giá trị cuối cùng được đọc từ một bản sao ẩn về mặt hình ảnh.
+Khi có `data-motion="expressive"`, con số bắt đầu từ 0 và đếm lên một lần trong 600ms, lúc nó lần đầu cuộn vào vùng nhìn thấy (IntersectionObserver). Những lần thấy sau nó không đếm lại. Nó cũng không bao giờ đếm khi giảm chuyển động hoặc khi không bật công tắc. Trong lúc đếm, các chữ số trên màn hình bị ẩn với trình đọc màn hình, còn giá trị cuối cùng được đọc từ một bản sao ẩn về mặt hình ảnh.

@@ -91,65 +91,69 @@ export function componentPageMarkdown(contract, examples, locale = 'en', overrid
     out.push(`## ${L.guide}`, '', demote(body), '')
   }
 
-  out.push(`## ${L.api}`, '')
+  // A section with nothing in it is left out: the page lists only what the component has.
+  const api = []
   const props = Object.entries(data.api.props ?? {})
-  out.push(`### ${L.props}`, '')
-  out.push(
-    props.length
-      ? table(
-          [L.prop, L.type, L.default, L.values],
-          props.map(([name, p]) => [
-            code(name) + (p.deprecated_alias ? ` (${L.alias} ${code(p.deprecated_alias)})` : ''),
-            code(p.type),
-            formatDefault(p.default),
-            p.values ? list(p.values) : '',
-          ]),
-        )
-      : L.noProps,
-    '',
-  )
-  out.push(`### ${L.slots}`, '', data.api.slots?.length ? list(data.api.slots) : L.noSlots, '')
-  out.push(`### ${L.events}`, '', data.api.events?.length ? list(data.api.events) : L.noEvents, '')
-  if (data.anatomy?.length) out.push(`### ${L.anatomy}`, '', L.anatomyIntro(list(data.anatomy)), '')
-  if (data.states?.length) out.push(`### ${L.states}`, '', list(data.states), '')
+  if (props.length) {
+    api.push(
+      `### ${L.props}`,
+      '',
+      table(
+        [L.prop, L.type, L.default, L.values],
+        props.map(([name, p]) => [
+          code(name) + (p.deprecated_alias ? ` (${L.alias} ${code(p.deprecated_alias)})` : ''),
+          code(p.type),
+          formatDefault(p.default),
+          p.values ? list(p.values) : '',
+        ]),
+      ),
+      '',
+    )
+  }
+  if (data.api.slots?.length) api.push(`### ${L.slots}`, '', list(data.api.slots), '')
+  if (data.api.events?.length) api.push(`### ${L.events}`, '', list(data.api.events), '')
+  if (data.anatomy?.length) api.push(`### ${L.anatomy}`, '', L.anatomyIntro(list(data.anatomy)), '')
+  if (data.states?.length) api.push(`### ${L.states}`, '', list(data.states), '')
+  if (api.length) out.push(`## ${L.api}`, '', ...api)
 
-  out.push(`## ${L.keyboard}`, '')
-  out.push(
-    data.keyboard?.length
-      ? table(
-          [L.keys, L.action],
-          data.keyboard.map((row, index) => [
-            row.keys.map(code).join(', '),
-            (override?.keyboard?.[index] ?? row.action) + (row.wraps ? L.wraps : ''),
-          ]),
-        )
-      : L.noKeyboard,
-    '',
-  )
+  if (data.keyboard?.length) {
+    out.push(
+      `## ${L.keyboard}`,
+      '',
+      table(
+        [L.keys, L.action],
+        data.keyboard.map((row, index) => [
+          row.keys.map(code).join(', '),
+          (override?.keyboard?.[index] ?? row.action) + (row.wraps ? L.wraps : ''),
+        ]),
+      ),
+      '',
+    )
+  }
 
-  out.push(`## ${L.accessibility}`, '')
   const aria = []
   if (data.aria?.role) aria.push(`- ${L.role}: ${code(data.aria.role)}`)
   if (data.aria?.item_role) aria.push(`- ${L.itemRole}: ${code(data.aria.item_role)}`)
   if (data.aria?.attributes?.length) aria.push(`- ${L.attributes}: ${list(data.aria.attributes)}`)
-  out.push(aria.length ? aria.join('\n') : L.noAria, '')
+  if (aria.length) out.push(`## ${L.accessibility}`, '', aria.join('\n'), '')
 
-  out.push(`## ${L.motion}`, '')
-  out.push(
-    data.motion?.length
-      ? table(
-          [L.part, L.property, L.duration, L.curve, L.reduced],
-          data.motion.map((m, index) => [
-            code(m.part),
-            list(m.property),
-            code(m.duration),
-            code(m.curve),
-            override?.reduced?.[index] ?? m.reduced,
-          ]),
-        )
-      : L.noMotion,
-    '',
-  )
+  if (data.motion?.length) {
+    out.push(
+      `## ${L.motion}`,
+      '',
+      table(
+        [L.part, L.property, L.duration, L.curve, L.reduced],
+        data.motion.map((m, index) => [
+          code(m.part),
+          list(m.property),
+          code(m.duration),
+          code(m.curve),
+          override?.reduced?.[index] ?? m.reduced,
+        ]),
+      ),
+      '',
+    )
+  }
 
   const strings = Object.entries(data.strings ?? {})
   if (strings.length) {

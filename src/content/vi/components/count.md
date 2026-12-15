@@ -1,42 +1,42 @@
 ---
-summary: "Số đã định dạng, tự chạy đến giá trị mới bằng cách đếm lên hoặc cuộn các chữ số như đồng hồ odometer."
+summary: "Số đã được định dạng. Khi giá trị đổi, số chạy đến giá trị mới bằng cách đếm lên, hoặc cuộn từng chữ số như đồng hồ odometer."
 reduced:
   - "Hiển thị giá trị cuối cùng ngay lập tức."
   - "Hiển thị các chữ số cuối cùng ngay lập tức."
 ---
 # Count
 
-Hiển thị `value` đã được định dạng bằng `Intl.NumberFormat`, dùng locale của plugin (`locale()`) và các option trong `format`. Khi `value` là `null`, component hiển thị `placeholder`.
+Component hiển thị `value` đã được định dạng bằng `Intl.NumberFormat`. Nó dùng locale của plugin (`locale()`) và các option trong `format`. Khi `value` là `null`, component hiển thị `placeholder`.
 
 ## Khi nào có hoạt ảnh
 
-- Không bao giờ ở lần render đầu. Giá trị đầu tiên hiển thị nguyên như vậy.
-- Khi `value` đổi từ một số sang một số khác. Thay đổi đến trong lúc đang chạy sẽ đổi đích của hoạt ảnh, tính từ số đang hiển thị; hoạt ảnh không bắt đầu lại từ giá trị cũ và không bao giờ vượt quá đích mới.
-- Thay đổi sang hoặc từ `null` diễn ra ngay lập tức.
+- Không bao giờ có hoạt ảnh ở lần render đầu tiên. Giá trị đầu tiên hiện ra đúng như vậy.
+- Khi `value` đổi từ một số sang một số khác. Nếu có thay đổi mới đến trong lúc hoạt ảnh đang chạy, đích của hoạt ảnh được đổi. Hoạt ảnh tiếp tục từ số đang hiển thị trên màn hình. Nó không bắt đầu lại từ giá trị cũ, và không bao giờ vượt qua đích mới.
+- Thay đổi từ hoặc sang `null` diễn ra ngay lập tức.
 
 ## Các chế độ
 
-- `countup`: số chạy qua các giá trị ở giữa. Các bước giữ nguyên số chữ số thập phân của giá trị cũ và mới, nên số nguyên không bao giờ hiện phần thập phân trong lúc chạy.
-- `odometer`: mỗi chữ số là một cột từ 0 đến 9 trượt đến chữ số của nó. Dấu phân tách và dấu số không di chuyển. Các cột được ghép từ bên phải, nên chữ số hàng đơn vị luôn là hàng đơn vị khi số dài ra.
+- `countup`: số chạy qua các giá trị ở giữa. Mỗi bước giữ đúng số chữ số thập phân của giá trị cũ và giá trị mới. Vì vậy, số nguyên không bao giờ hiện phần thập phân trong lúc chạy.
+- `odometer`: mỗi chữ số là một cột gồm các số từ 0 đến 9, và cột trượt đến chữ số cần hiển thị. Dấu phân tách và dấu âm, dương không di chuyển. Các cột được ghép từ bên phải. Nhờ vậy, khi số dài thêm, chữ số hàng đơn vị vẫn là hàng đơn vị.
 
 ## Thời lượng
 
-`duration` là tên một token: `base` đọc `--transition-duration-base`. Preset calm của trang quản trị cho 200ms; `[data-motion="expressive"]` cho 320ms.
+`duration` là tên một token. Ví dụ `base` sẽ đọc `--transition-duration-base`. Preset calm của trang quản trị đặt 200ms. Với `[data-motion="expressive"]`, thời lượng là 320ms.
 
 ## Khả năng truy cập
 
-Công nghệ hỗ trợ luôn nhận được giá trị cuối cùng đã định dạng, không bao giờ nhận các số trung gian hay các cột chữ số. Khi đang đếm lên, và luôn luôn ở chế độ `odometer`, văn bản hiển thị có `aria-hidden` và một phần tử ẩn về mặt hình ảnh giữ giá trị cuối cùng. Một count ở chế độ đếm lên khi đang nghỉ là văn bản thuần, không có bản sao ẩn, nên giá trị chỉ được đọc và sao chép một lần.
+Công nghệ hỗ trợ luôn nhận được giá trị cuối cùng đã định dạng. Công nghệ này không bao giờ nhận các số trung gian hay các cột chữ số. Khi đang đếm lên, và luôn luôn ở chế độ `odometer`, văn bản hiển thị có `aria-hidden`. Một phần tử ẩn về mặt hình ảnh sẽ giữ giá trị cuối cùng. Một count ở chế độ đếm lên khi đang nghỉ là văn bản thuần, không có bản sao ẩn. Nhờ vậy, giá trị chỉ được đọc và sao chép một lần.
 
-Component không phải là một live region. Hãy đặt nó bên trong một live region khi cần thông báo sự thay đổi.
+Component này không phải là một live region. Nếu cần thông báo khi giá trị thay đổi, hãy đặt nó bên trong một live region.
 
 ## Giảm chuyển động
 
-Giá trị cuối cùng hiển thị ngay lập tức ở cả hai chế độ.
+Ở cả hai chế độ, giá trị cuối cùng hiển thị ngay lập tức.
 
 ## Trên các trang site (Alpine và Blade)
 
-Component Blade render số cuối cùng ở phía server, còn directive `x-ispa-count` làm số chạy. Có một quy tắc khác với component Vue: số nằm dưới màn hình khi trang bắt đầu sẽ đếm lên từ không khi cuộn vào vùng nhìn thấy. Số đã nằm trên màn hình ngay từ đầu thì không đếm, vì làm vậy sẽ thay giá trị khách đang đọc bằng số không. Khi giảm chuyển động, không có gì được đếm.
+Component Blade render số cuối cùng ở phía server. Directive `x-ispa-count` thực hiện hoạt ảnh. Có một quy tắc khác với component Vue. Nếu một số nằm dưới màn hình khi trang bắt đầu tải, số đó sẽ đếm lên từ 0 khi người dùng cuộn tới nó. Số đã nằm trên màn hình ngay từ đầu thì không đếm. Lý do là nếu đếm lại, người truy cập đang đọc một số sẽ bị thay bằng số 0. Khi bật giảm chuyển động, không có số nào được đếm.
 
-## Expressive
+## Hiệu ứng expressive
 
-Khi có `data-motion="expressive"`, số đứng ở không và đếm lên một lần, trong 600ms, khi lần đầu cuộn vào vùng nhìn thấy (IntersectionObserver). Số không bao giờ đếm lại ở những lần thấy sau, và không bao giờ đếm khi giảm chuyển động hoặc khi không có công tắc. Trong lúc đếm, các chữ số trên màn hình bị ẩn khỏi công nghệ hỗ trợ và giá trị cuối cùng được đọc từ một bản sao ẩn về mặt hình ảnh.
+Với `data-motion="expressive"`, số bắt đầu từ 0 và đếm lên một lần duy nhất, trong 600ms, khi lần đầu nó cuộn vào vùng nhìn thấy (IntersectionObserver). Những lần thấy sau đó, số không đếm lại. Số cũng không đếm khi bật giảm chuyển động, hoặc khi không bật công tắc. Trong lúc đếm, các chữ số trên màn hình bị ẩn với trình đọc màn hình. Giá trị cuối cùng được đọc từ một bản sao ẩn về mặt hình ảnh.

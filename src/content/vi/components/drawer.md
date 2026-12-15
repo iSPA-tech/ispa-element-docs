@@ -1,15 +1,15 @@
 ---
-summary: "Panel trượt vào từ một cạnh màn hình, phủ lên trang, có tiêu đề, phần thân và phần chân (tùy chọn), dựng trên phần tử dialog modal gốc của trình duyệt."
+summary: "Panel trượt vào từ một cạnh của màn hình, phủ lên trang. Panel có tiêu đề, phần thân và phần chân (tùy chọn). Component dựa trên phần tử dialog modal gốc của trình duyệt."
 keyboard:
-  - "phát event close và yêu cầu đóng, trừ khi keyboard là false"
-  - "di chuyển giữa các điều khiển của drawer; trang phía sau bị vô hiệu hóa (inert)"
-  - "nhấn button đang được focus, kể cả nút đóng"
+  - "Nhấn Escape để phát event close và yêu cầu đóng. Trường hợp này không áp dụng khi keyboard là false."
+  - "Nhấn Tab hoặc Shift+Tab để di chuyển giữa các điều khiển của drawer. Trang phía sau bị vô hiệu hóa (inert)."
+  - "Nhấn Enter hoặc Space để bấm nút đang được focus, kể cả nút đóng."
 reduced:
-  - "hiện ra ngay lập tức"
+  - "Drawer hiện ra ngay lập tức."
 ---
 # Drawer
 
-Panel trượt vào từ cạnh phải theo mặc định, dùng cho một form hoặc một màn hình chi tiết mà không nên rời khỏi trang. Đây là một `<dialog>` gốc được mở bằng `showModal()`, nên nó nằm trong top layer, trang phía sau bị vô hiệu hóa (inert), và phím Escape đến dưới dạng event `cancel` do component kiểm soát.
+Mặc định, panel trượt vào từ cạnh phải. Dùng drawer cho một form hoặc một màn hình chi tiết, khi người dùng không nên rời khỏi trang. Đây là một `<dialog>` gốc, được mở bằng `showModal()`. Vì vậy, drawer nằm trong top layer, trang phía sau bị vô hiệu hóa (inert). Phím Escape được gửi đến dưới dạng event `cancel`, và component là bên kiểm soát event này.
 
 ```vue
 <i-drawer v-model="open" title="Edit post" :width="480" @close="reset">
@@ -18,17 +18,17 @@ Panel trượt vào từ cạnh phải theo mặc định, dùng cho một form 
 </i-drawer>
 ```
 
-Component không bao giờ tự đóng: nút đóng, thao tác bấm vào vùng tối và phím Escape đều phát `close` và `update:modelValue` với giá trị `false`; trang tự đặt `modelValue`.
+Component không bao giờ tự đóng. Nút đóng, thao tác bấm vào vùng tối và phím Escape đều phát `close` và `update:modelValue` với giá trị `false`. Trang sẽ tự đặt `modelValue`.
 
 ## Hành vi
 
-- Placement `right` (mặc định) và `left` dùng `width` (378px) và chiều cao đầy đủ; `top` và `bottom` dùng `height` (378px) và chiều rộng đầy đủ. Một số được hiểu là pixel; một chuỗi là độ dài CSS bất kỳ. Không bao giờ rộng hơn viewport.
-- Phần đầu có padding 16px và 24px cùng đường viền dưới: nút đóng ở đầu tiên, rồi đến tiêu đề, rồi slot `extra` ở tận cùng bên kia. Phần thân có padding 24px và có thể cuộn. Phần chân có padding 8px và 16px cùng đường viền trên. Khi `closable` là false, nút đóng không được vẽ; khi không có tiêu đề và không có extra, phần đầu không được vẽ, trừ khi có nút đóng.
-- Phần thân được dựng lần đầu tiên drawer mở ra và được giữ lại sau đó; với `destroyOnClose`, nó bị gỡ bỏ khi đóng.
-- `afterOpenChange` được phát với `true` sau khi drawer đã mở xong và với `false` sau khi đã đóng xong.
-- Khi đóng, focus quay lại phần tử đã giữ focus trước đó. Trang phía sau không cuộn; các drawer và modal lồng nhau chỉ khóa trang một lần.
-- `bodyStyle` là một object các thuộc tính CSS được đặt lên phần tử thân. `headerStyle`, `maskStyle` (vùng tối) và `contentWrapperStyle` (panel) hoạt động tương tự trên các phần của chúng, tất cả đều dùng `important`; `headerStyle` là `{ display: 'none' }` sẽ ẩn phần đầu. `rootClassName` được thêm vào `<dialog>` gốc.
+- Với placement `right` (mặc định) và `left`, drawer dùng `width` (378px) và chiều cao đầy đủ. Với `top` và `bottom`, drawer dùng `height` (378px) và chiều rộng đầy đủ. Nếu truyền một số, giá trị được hiểu là pixel. Nếu truyền một chuỗi, đó là độ dài CSS bất kỳ. Drawer không bao giờ rộng hơn viewport.
+- Phần đầu có padding 16px và 24px, cùng đường viền dưới. Nút đóng nằm đầu tiên, rồi đến tiêu đề, rồi đến slot `extra` ở cuối bên kia. Phần thân có padding 24px và có thể cuộn. Phần chân có padding 8px và 16px, cùng đường viền trên. Khi `closable` là false, nút đóng không được vẽ. Khi không có tiêu đề và không có extra, phần đầu không được vẽ, trừ khi vẫn còn nút đóng.
+- Phần thân được dựng ở lần đầu drawer mở, và được giữ lại sau đó. Nếu bật `destroyOnClose`, phần thân bị gỡ khi drawer đóng.
+- `afterOpenChange` được phát với giá trị `true` sau khi drawer mở xong. Khi drawer đóng xong, event này được phát với giá trị `false`.
+- Khi đóng, focus quay về phần tử đã giữ focus trước đó. Trang phía sau không cuộn. Nếu có các drawer hoặc modal lồng nhau, trang chỉ bị khóa một lần.
+- `bodyStyle` là một object các thuộc tính CSS, được đặt lên phần tử thân. `headerStyle`, `maskStyle` (vùng tối) và `contentWrapperStyle` (panel) hoạt động tương tự trên các phần tương ứng. Tất cả đều dùng `important`. Truyền `headerStyle` là `{ display: 'none' }` sẽ ẩn phần đầu. `rootClassName` được thêm vào `<dialog>` gốc.
 
-## Expressive
+## Hiệu ứng expressive
 
-Với `data-motion="expressive"`, panel trượt vào từ cạnh của nó (`animate-drawer-in`, 280ms, `ease-smooth`; hiệu ứng lò xo sẽ vọt quá mép màn hình) và vùng tối mờ dần hiện ra trong 200ms. Không có hiệu ứng khi đóng.
+Với `data-motion="expressive"`, panel trượt vào từ cạnh của nó (`animate-drawer-in`, 280ms, `ease-smooth`). Không dùng hiệu ứng lò xo, vì nó sẽ vọt quá mép màn hình. Vùng tối mờ dần hiện ra trong 200ms. Khi đóng, drawer không có hoạt ảnh.

@@ -1,21 +1,21 @@
 ---
-summary: "Nút sao chép một giá trị hoặc văn bản của phần tử khác vào clipboard, sau đó thông báo trong giây lát bằng dấu tích và một xác nhận bằng giọng đọc."
+summary: "Nút sao chép một giá trị, hoặc văn bản của phần tử khác, vào clipboard. Sau đó nút báo kết quả trong giây lát bằng dấu tích và một thông báo đọc được bằng giọng nói."
 keyboard:
-  - "Sao chép."
+  - "Nhấn Enter hoặc Space để sao chép."
 reduced:
-  - "Đổi biểu tượng ngay lập tức."
+  - "Biểu tượng đổi ngay lập tức."
 ---
 # Copy button
 
-Dùng cho khóa API, liên kết chia sẻ, lệnh cài đặt và khối mã: một lần nhấn là đưa văn bản vào clipboard.
+Nút này dùng cho khóa API, liên kết chia sẻ, lệnh cài đặt và khối mã. Người dùng chỉ cần nhấn một lần là văn bản được đưa vào clipboard.
 
-- `value`: văn bản cần sao chép. Hoặc `target`: một CSS selector; nội dung văn bản của phần tử khớp đầu tiên sẽ được sao chép (dùng cho khối mã đã có sẵn trên trang). Khi có cả hai, `value` được ưu tiên.
-- Nhãn và biểu tượng hiển thị chuyển sang `copiedLabel` ("Copied") và dấu tích trong `timeout` ms (mặc định 2000), rồi trở lại như cũ. Nhấn lần nữa trong thời gian đó sẽ đặt lại bộ đếm. Thay đổi này được thông báo qua một vùng `aria-live="polite"`, nên không chỉ có hiệu ứng trực quan.
-- `variant` và `size` (mặc định `sm`) giống với `button`; chiều cao cũng vậy. Slot mặc định thay thế nhãn hiển thị (nút chỉ có biểu tượng vẫn phải truyền `label`, giá trị này trở thành tên truy cập của nút).
-- Event: `copy` kèm chuỗi đã sao chép; `error` khi trình duyệt từ chối.
+- `value` là văn bản cần sao chép. Hoặc bạn có thể dùng `target`, là một CSS selector. Khi đó, nội dung văn bản của phần tử khớp đầu tiên sẽ được sao chép. Cách này dùng cho khối mã đã có sẵn trên trang. Nếu truyền cả hai, `value` được ưu tiên.
+- Sau khi sao chép, nhãn và biểu tượng hiển thị đổi thành `copiedLabel` ("Copied") và một dấu tích. Trạng thái này kéo dài trong `timeout` ms (mặc định là 2000), rồi nút trở lại như cũ. Nếu nhấn lần nữa trong khoảng thời gian đó, bộ đếm được đặt lại. Thay đổi này được thông báo qua một vùng `aria-live="polite"`, nên không chỉ có hiệu ứng trực quan.
+- `variant` và `size` (mặc định là `sm`) giống với `button`, và chiều cao cũng vậy. Slot mặc định thay thế nhãn hiển thị. Nút chỉ có biểu tượng vẫn phải truyền `label`, và giá trị này là tên của nút mà trình đọc màn hình đọc lên.
+- Event: `copy` kèm chuỗi đã sao chép. `error` khi trình duyệt từ chối.
 
-Truy cập clipboard cần secure context (HTTPS hoặc localhost). Khi `navigator.clipboard` không có hoặc bị từ chối, nút thử cách cũ là `execCommand('copy')`. Khi cả hai đều thất bại, nút hiển thị `failedLabel` ("Copy failed, select the text") và, nếu có `target`, chọn sẵn văn bản của phần tử đó để người dùng tự sao chép.
+Truy cập clipboard cần một secure context (HTTPS hoặc localhost). Nếu `navigator.clipboard` không có sẵn hoặc bị từ chối, nút sẽ thử cách cũ là `execCommand('copy')`. Khi cả hai cách đều thất bại, nút hiển thị `failedLabel` ("Copy failed, select the text"). Nếu có `target`, nút sẽ chọn sẵn văn bản của phần tử đó, để người truy cập tự sao chép bằng tay.
 
-## Expressive
+## Hiệu ứng expressive
 
-Khi có `data-motion="expressive"`, biểu tượng được đổi bằng hiệu ứng thu phóng và mờ dần nhẹ (150ms).
+Với `data-motion="expressive"`, biểu tượng đổi kèm hiệu ứng thu phóng và mờ dần nhẹ (150ms).

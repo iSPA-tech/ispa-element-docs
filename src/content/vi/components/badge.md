@@ -1,8 +1,8 @@
 ---
-summary: "Nhãn nhỏ dạng viên thuốc mang màu trạng thái, có thể có chấm ở đầu và nút xóa."
+summary: "Nhãn nhỏ dạng viên thuốc, mang màu trạng thái. Có thể có một chấm ở đầu và một nút xóa."
 keyboard:
-  - "chuyển focus đến nút xóa"
-  - "xóa"
+  - "Nhấn Tab để chuyển focus đến nút xóa."
+  - "Nhấn Enter hoặc Space để xóa."
 ---
 # Badge
 
@@ -10,18 +10,18 @@ keyboard:
 
 - `default`: nền bề mặt có viền.
 - `secondary`: nền bề mặt chìm.
-- `primary`: nền dịu theo màu thương hiệu.
-- `success`, `warning`, `danger`, `info`: nền trạng thái dịu với chữ màu mực.
+- `primary`: nền màu thương hiệu nhạt.
+- `success`, `warning`, `danger`, `info`: nền màu trạng thái nhạt, với chữ màu tối.
 
-Nếu variant không hợp lệ, component hiển thị như `default`. Các trang truyền vào giá trị lấy từ dữ liệu, nên trường hợp này không bao giờ được gây lỗi.
+Nếu bạn truyền một variant không hợp lệ, badge sẽ hiển thị như `default`. Các trang thường lấy giá trị từ dữ liệu, nên trường hợp này không được làm component bị lỗi.
 
 ## Nút xóa
 
-Với `dismissible`, badge kết thúc bằng một nút nhỏ. Khi kích hoạt nút này, component phát `dismiss`, đồng thời phát `click` kèm event: bản 0.x phát `click` từ nút này và các trang đang lắng nghe nó. Badge không tự xóa mình; việc xóa do trang thực hiện trong handler của nó.
+Khi bật `dismissible`, cuối badge có một nút nhỏ. Khi người dùng bấm nút này, component phát `dismiss`, đồng thời phát `click` kèm sự kiện. Bản 0.x cũng phát `click` từ nút này, và nhiều trang vẫn đang lắng nghe sự kiện đó. Badge không tự xóa chính nó. Trang sẽ xóa badge trong handler của mình.
 
-Tên của nút là chuỗi `ispa.badge.remove` ("Remove"). Khi nhiều badge đứng cạnh nhau, trình đọc màn hình sẽ đọc nhãn rồi đến "Remove" cho từng badge. Vùng chạm của nút là 24px, lớn hơn hình vẽ 16px.
+Tên của nút là chuỗi `ispa.badge.remove` ("Remove"). Khi có nhiều badge đứng cạnh nhau, trình đọc màn hình sẽ đọc nhãn, rồi đọc "Remove" cho từng badge. Vùng bấm của nút rộng 24px, lớn hơn hình vẽ 16px.
 
-Listener `click` trên badge không có `dismissible` không bao giờ được gọi, giống bản 0.x. Badge là một nhãn, không phải một nút.
+Listener `click` gắn trên badge không có `dismissible` sẽ không bao giờ được gọi, giống như ở bản 0.x. Badge là một nhãn, không phải một nút.
 
 ## Kích thước
 
@@ -39,4 +39,4 @@ Listener `click` trên badge không có `dismissible` không bao giờ được 
 | `dismiss` | `dismissible` (`dismiss` vẫn dùng được) |
 | `dotClass` | đã bỏ; không có trang nào dùng. Chấm lấy theo màu chữ |
 
-Khi truyền cả prop mới lẫn alias của nó, prop mới được ưu tiên. Màu sắc nay lấy từ các token trạng thái nên đi theo theme; bản 0.x dùng các màu cố định của Tailwind 2.
+Khi bạn truyền cả prop mới lẫn alias của nó, prop mới sẽ được ưu tiên. Màu sắc giờ lấy từ các token trạng thái, nên đi theo theme. Bản 0.x dùng các màu cố định của Tailwind 2.

@@ -1,8 +1,8 @@
 ---
-summary: "Chọn tệp bằng một nút hoặc vùng kéo thả, gửi tệp lên server kèm tiến trình, và liệt kê các tệp cùng trạng thái của chúng."
+summary: "Chọn tệp bằng một nút hoặc vùng kéo thả. Gửi tệp lên server kèm tiến trình, và liệt kê các tệp cùng trạng thái của chúng."
 keyboard:
   - "trên vùng kéo thả: mở hộp thoại chọn tệp"
-  - "trên nút trong slot mặc định: click của chính nút đó mở hộp thoại chọn tệp"
+  - "trên nút trong slot mặc định: click của chính nút đó sẽ mở hộp thoại chọn tệp"
   - "vùng kéo thả, rồi đến nút xóa của từng tệp"
 reduced:
   - "đổi ngay lập tức"
@@ -10,31 +10,30 @@ reduced:
 ---
 # Upload
 
-Component hỗ trợ cả vùng kéo thả (`dragger`). Slot mặc định là phần tử mở hộp thoại chọn tệp: một nút, hoặc nội dung của vùng kéo thả.
+Slot mặc định là phần tử mở hộp thoại chọn tệp. Đó có thể là một nút, hoặc khi dùng `dragger`, là nội dung của vùng kéo thả.
 
 ## Tệp
 
-- `v-model:fileList` giữ các tệp: `{ uid, name, size, type, status, percent, response, error, originFileObj }`.
-  `status` là `uploading`, `done` hoặc `error`; một tệp bị `beforeUpload` giữ lại thì không có status.
-- `change({ file, fileList })` được phát khi một tệp được thêm, khi tiến trình hoặc status của nó thay đổi, và khi nó bị xóa. Một tệp có status `error` mang theo `response` (phản hồi của server, được phân tích thành JSON nếu đúng là JSON) và `error`.
-- `beforeUpload(file, fileList)` trả về `false` để giữ tệp trong danh sách mà không gửi đi (trang tự gửi), hoặc trả về một promise của giá trị đó. Một promise bị reject sẽ loại tệp đó.
-- `maxCount` bằng 1 thì thay thế tệp trong danh sách; số lớn hơn thì nhận tệp cho đến khi đầy.
-- `accept` lọc cả các tệp được kéo thả lẫn các tệp chọn từ hộp thoại.
-- `data` là một đối tượng, hoặc một hàm nhận tệp và trả về đối tượng. Tệp được gửi dưới dạng multipart form data với tên `name`, kèm `headers`, và `withCredentials` cho cookie.
-- `remove` được phát trước khi một tệp rời khỏi danh sách. Tệp đang tải lên sẽ bị hủy.
+- `v-model:fileList` giữ danh sách tệp. Mỗi tệp có dạng `{ uid, name, size, type, status, percent, response, error, originFileObj }`. `status` là `uploading`, `done` hoặc `error`. Tệp bị `beforeUpload` giữ lại sẽ không có status.
+- `change({ file, fileList })` được phát khi thêm tệp, khi tiến trình hoặc status của tệp thay đổi, và khi tệp bị xóa. Tệp có status `error` mang theo `response` (phản hồi của server, được phân tích thành JSON nếu đó là JSON) và `error`.
+- `beforeUpload(file, fileList)` trả về `false` để giữ tệp trong danh sách mà không gửi đi. Khi đó trang tự gửi tệp. Hàm cũng có thể trả về một promise của giá trị này. Nếu promise bị reject, tệp sẽ bị loại bỏ.
+- `maxCount` bằng 1 thì tệp mới thay thế tệp cũ trong danh sách. Số lớn hơn 1 thì nhận thêm tệp cho đến khi đầy.
+- `accept` lọc cả tệp kéo thả lẫn tệp chọn từ hộp thoại.
+- `data` là một object, hoặc một hàm nhận tệp và trả về object đó. Tệp được gửi dưới dạng multipart form data với tên `name`, kèm `headers`. Dùng `withCredentials` để gửi cookie.
+- `remove` được phát trước khi một tệp rời khỏi danh sách. Nếu tệp đang tải lên, quá trình tải sẽ bị hủy.
 
 ## Danh sách
 
-`showUploadList` hiển thị từng tệp với tên, thanh tiến trình khi đang tải lên, dấu tích khi hoàn tất, lý do khi thất bại, và một nút xóa. `listType="picture"` thêm ảnh thu nhỏ của hình ảnh, được tạo từ chính tệp.
+`showUploadList` hiện từng tệp với tên, thanh tiến trình khi đang tải lên, dấu tích khi xong, lý do khi thất bại, và một nút xóa. `listType="picture"` thêm ảnh thu nhỏ cho tệp hình ảnh, được tạo từ chính tệp đó.
 
 ## Vùng kéo thả
 
-Với `dragger`, toàn bộ vùng là một nút duy nhất: Enter và Space mở hộp thoại chọn tệp, thao tác thả sẽ thêm các tệp, và vùng tự đánh dấu khi có tệp đang nằm trên nó. Bàn phím làm được mọi thứ mà con trỏ làm được.
+Với `dragger`, toàn bộ vùng là một nút duy nhất. Enter và Space mở hộp thoại chọn tệp. Thao tác thả sẽ thêm các tệp. Vùng tự đánh dấu khi có tệp đang nằm trên nó. Mọi thao tác bằng con trỏ đều làm được bằng bàn phím.
 
 ## Thông báo
 
-Một vùng live (live region) thông báo từng tệp khi bắt đầu, theo mỗi bước 25%, khi hoàn tất và khi thất bại, bằng nội dung của `strings`. Lỗi được thông báo ngay lập tức (`role="alert"`) kèm lý do. Thanh tiến trình của mỗi tệp là một `progressbar` có kèm giá trị.
+Một vùng live thông báo cho từng tệp khi bắt đầu tải, mỗi khi tiến độ tăng 25%, khi xong, và khi thất bại. Nội dung thông báo lấy theo `strings`. Lỗi được thông báo ngay lập tức (`role="alert"`), kèm lý do. Thanh tiến trình của mỗi tệp là một `progressbar` có giá trị.
 
-## Hiệu ứng expressive
+## Chế độ expressive
 
 Không có hiệu ứng expressive riêng.

@@ -1,15 +1,15 @@
 ---
-summary: "Số đếm hoặc chấm ở góc của một phần tử, hoặc một chấm trạng thái kèm văn bản."
+summary: "Số đếm hoặc chấm nhỏ ở góc của một phần tử. Cũng có thể là một chấm trạng thái kèm văn bản."
 ---
 # Badge count
 
-Component này là con số ở góc. (`i-badge` là nhãn trạng thái dạng viên thuốc.)
+Component này là con số nằm ở góc của một phần tử. (`i-badge` là nhãn trạng thái dạng viên thuốc.)
 
-- Khi bao quanh một phần tử (slot mặc định): số đếm nằm ở góc trên bên phải của phần tử đó. `offset` là `[x, y]` tính bằng pixel.
-- Khi không có slot: chỉ hiển thị số đếm, nằm trong dòng.
-- `count` lớn hơn `overflowCount` sẽ hiển thị là `99+`. Giá trị 0 bị ẩn trừ khi đặt `showZero`.
+- Khi bao quanh một phần tử (slot mặc định), số đếm nằm ở góc trên bên phải của phần tử đó. `offset` là `[x, y]`, tính bằng pixel.
+- Khi không có slot, component chỉ hiển thị số đếm, nằm trong dòng chữ.
+- Nếu `count` lớn hơn `overflowCount`, component hiển thị `99+`. Giá trị 0 bị ẩn, trừ khi bạn đặt `showZero`.
 - `dot` hiển thị một chấm nhỏ thay cho con số.
-- `status` cùng với `text` là một chấm màu kèm nhãn, nằm trong dòng; khi đó không có gì nằm ở góc.
+- `status` cùng với `text` tạo ra một chấm màu kèm nhãn, nằm trong dòng chữ. Trong trường hợp này, không có gì nằm ở góc.
 - `numberStyle` là một đối tượng style áp dụng cho số đếm.
 
-Số đếm là một phần văn bản của trang, nên trình đọc màn hình sẽ đọc nó sau phần tử mà nó gắn vào. Hãy đặt cho phần tử một tên để con số có ý nghĩa ("Inbox", rồi "12").
+Số đếm là một phần của văn bản trang, nên trình đọc màn hình sẽ đọc nó ngay sau phần tử mà nó gắn vào. Hãy đặt tên cho phần tử sao cho con số có ý nghĩa, ví dụ "Inbox" rồi "12".

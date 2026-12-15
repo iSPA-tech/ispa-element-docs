@@ -13,7 +13,7 @@ npm install @ispa-tech/element-vue @ispa-tech/element-tokens
 
 ## Thiết lập Tailwind
 
-Các component mang phần styling dưới dạng class tiện ích của Tailwind, nên Tailwind phải quét package này. Trong file CSS chính của bạn:
+Các component mang phần định dạng dưới dạng class tiện ích của Tailwind. Vì vậy Tailwind cần quét được package này. Trong file CSS chính của bạn, thêm:
 
 ```css
 @import "tailwindcss";
@@ -21,9 +21,9 @@ Các component mang phần styling dưới dạng class tiện ích của Tailwi
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
 
-Hãy chỉnh đường dẫn tương đối của dòng `@source` cho khớp vị trí file CSS của bạn. Dòng này bao gồm `dist/index.js` và `dist/classes.txt`. File thứ hai liệt kê mọi class Tailwind có trong mã nguồn component, được trích bằng chính bộ quét của Tailwind, nên các class được tạo từ binding và class map sẽ không bị bỏ sót.
+Hãy sửa đường dẫn tương đối của dòng `@source` cho đúng với vị trí file CSS của bạn. Dòng này trỏ tới `dist/index.js` và `dist/classes.txt`. File thứ hai liệt kê mọi class Tailwind có trong mã nguồn component. Danh sách này do chính bộ quét của Tailwind tạo ra, nên các class được tạo từ binding và class map cũng không bị sót.
 
-Package không chèn CSS nào vào lúc chạy.
+Package không chèn CSS nào khi chạy.
 
 ## Đăng ký plugin
 
@@ -44,9 +44,9 @@ Plugin đăng ký mọi component với tiền tố `i-`: `<i-button>`, `<i-inpu
 | Tùy chọn | Mục đích |
 | --- | --- |
 | `locale` | Hàm trả về mã locale hiện tại. Dùng để định dạng số và ngày trong `count`, `stat-tile` và `chart`. |
-| `t` | Hàm `(key, fallback) => string` cho các chuỗi mặc định của component. Hãy nối nó với hệ thống i18n của bạn. |
-| `icons` | Bảng ánh xạ từ tên icon sang đường dẫn SVG. Package không kèm bảng icon; hãy đăng ký các icon mà ứng dụng của bạn dùng. |
-| `router` | Đặt là `true` để render `RouterLink` cho prop `to` của `button` khi đã cài vue-router. |
+| `t` | Hàm `(key, fallback) => string` trả về chuỗi mặc định của component. Hãy nối nó với hệ thống i18n của bạn. |
+| `icons` | Bảng ánh xạ từ tên icon sang đường dẫn SVG. Package không kèm sẵn bảng icon, nên bạn cần đăng ký các icon mà ứng dụng dùng. |
+| `router` | Đặt là `true` để `button` render `RouterLink` cho prop `to`, khi bạn đã cài vue-router. |
 
 ```ts
 import { mdiCheck, mdiHome } from '@mdi/js'
@@ -70,11 +70,11 @@ const saving = ref(false)
 </template>
 ```
 
-Props, slot và event của từng component nằm trên trang của component đó, trong mục [Component](/components). Các ví dụ trực tiếp ở đó chính là những file mà cổng kiểm tra chất lượng chạy.
+Props, slot và event của từng component nằm trên trang riêng của component, trong mục [Component](/components). Các ví dụ chạy trực tiếp trên trang đó chính là những file mà cổng kiểm tra chất lượng chạy.
 
 ## Tự động import
 
-Để import component theo nhu cầu thay vì đăng ký toàn bộ, hãy dùng resolver với `unplugin-vue-components`:
+Để import component theo nhu cầu thay vì đăng ký tất cả, hãy dùng resolver với `unplugin-vue-components`:
 
 ```ts
 import Components from 'unplugin-vue-components/vite'
@@ -86,11 +86,11 @@ Components({ resolvers: [IspaElementResolver()] }) // <i-button> and <IButton>
 
 ## Dark mode
 
-Các token ghi giá trị dark mode dưới `.dark` và `[data-theme="dark"]`. Chỉ cần thêm class hoặc thuộc tính này vào `<html>` là mọi component sẽ theo. Để theo thiết lập của hệ điều hành, hãy import `@ispa-tech/element-tokens/system-dark.css`. Xem [Theming](/guides/theming).
+Các token ghi giá trị dark mode dưới `.dark` và `[data-theme="dark"]`. Chỉ cần thêm class hoặc thuộc tính đó vào `<html>`, mọi component sẽ đổi theo. Muốn theo cài đặt của hệ điều hành, hãy import `@ispa-tech/element-tokens/system-dark.css`. Xem [Theming](/guides/theming).
 
 ## Unit test với Vitest
 
-Cho Vite xử lý package và component icon mà nó dùng, để các bài test dùng chung một bản Vue:
+Hãy để Vite xử lý package và component icon mà nó dùng. Nhờ vậy các bài test dùng chung một bản Vue:
 
 ```ts
 test: { server: { deps: { inline: [/@ispa-tech\/element-/, '@jamescoyle/vue-icon'] } } }
@@ -99,4 +99,4 @@ test: { server: { deps: { inline: [/@ispa-tech\/element-/, '@jamescoyle/vue-icon
 ## Bước tiếp theo
 
 - [Theming](/guides/theming): ánh xạ bảng màu của bạn vào các token.
-- [Lớp expressive](/guides/expressive): bật chuyển động và chiều sâu phong phú hơn.
+- [Lớp expressive](/guides/expressive): bật chuyển động và chiều sâu nhiều hơn.

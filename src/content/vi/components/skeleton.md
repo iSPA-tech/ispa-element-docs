@@ -1,11 +1,11 @@
 ---
-summary: "Các dòng màu xám thay chỗ cho văn bản khi đang tải, được thay bằng nội dung thật khi sẵn sàng."
+summary: "Các dòng xám thay cho chữ khi nội dung đang tải. Khi xong, nội dung thật sẽ thay thế chỗ này."
 reduced:
-  - "khối tĩnh, không có hiệu ứng lướt sáng"
+  - "khối đứng yên, không có hiệu ứng lướt sáng"
 ---
 # Skeleton
 
-Khi `loading` là true, nó hiển thị `lines` dòng màu xám (dòng cuối ngắn hơn), kèm một khối avatar tròn phía trước khi đặt `avatar`. Khi `loading` chuyển sang false, nó render slot mặc định thay vào đó, nên một thẻ bao được cả hai trạng thái:
+Khi `loading` là true, component hiển thị `lines` dòng xám (dòng cuối ngắn hơn). Nếu đặt `avatar`, trước các dòng sẽ có thêm một khối tròn làm chỗ cho ảnh đại diện. Khi `loading` chuyển sang false, component hiển thị slot mặc định thay thế. Vì vậy, một thẻ bao duy nhất dùng được cho cả hai trạng thái:
 
 ```html
 <i-skeleton :loading="pending" :lines="4">
@@ -13,14 +13,14 @@ Khi `loading` là true, nó hiển thị `lines` dòng màu xám (dòng cuối n
 </i-skeleton>
 ```
 
-Các thuộc tính truyền vào component được áp cho skeleton, không áp cho nội dung trong slot.
+Các thuộc tính bạn truyền vào component sẽ áp dụng cho skeleton, không áp dụng cho nội dung trong slot.
 
-Dùng cho nội dung mất hơn một khoảnh khắc để tải và đã biết trước hình dạng. Hãy đặt `lines` khớp với văn bản mà nó thay thế, để trang không bị nhảy khi nội dung đến. Một button đang xử lý có spinner riêng của nó.
+Dùng skeleton cho nội dung tải lâu hơn một khoảnh khắc và bạn đã biết trước hình dạng của nó. Hãy đặt `lines` khớp với đoạn chữ mà nó thay thế, để trang không bị nhảy khi nội dung đến. Một button đang xử lý sẽ có spinner riêng.
 
 ## Khả năng truy cập
 
-Skeleton là một vùng status được đánh dấu `aria-busy`, với văn bản ẩn `ispa.skeleton.loading` ("Loading"). Các khối chỉ để trang trí.
+Skeleton là một vùng status có `aria-busy`, kèm chữ ẩn `ispa.skeleton.loading` ("Loading"). Các khối xám chỉ để trang trí.
 
 ## Giảm chuyển động
 
-Hiệu ứng lướt sáng bị tắt và dải gradient bị gỡ, nên các dòng là những khối đơn giản, đứng yên.
+Tắt hiệu ứng lướt sáng và gỡ dải gradient. Khi đó, các dòng chỉ là những khối đơn giản, đứng yên.

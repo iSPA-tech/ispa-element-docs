@@ -1,33 +1,33 @@
 ---
-summary: "Thông báo nằm trong dòng nội dung, mang màu trạng thái, có biểu tượng, tiêu đề tùy chọn và nút đóng tùy chọn."
+summary: "Thông báo nằm trong nội dung trang, có màu theo trạng thái, biểu tượng, tiêu đề (tùy chọn) và nút đóng (tùy chọn)."
 keyboard:
-  - "chuyển focus đến nút đóng"
-  - "đóng thông báo"
+  - "Nhấn Tab để chuyển focus đến nút đóng."
+  - "Nhấn Enter hoặc Space để đóng thông báo."
 ---
 # Alert
 
 ## Các biến thể
 
-`default` là biến thể trung tính (nền chìm). `info`, `success`, `warning` và `danger` dùng nền trạng thái dịu với chữ màu mực. Nếu variant không hợp lệ, component hiển thị như `default`. `accent` thêm viền trái theo màu của variant.
+`default` là biến thể trung tính, dùng nền chìm. `info`, `success`, `warning` và `danger` dùng nền màu nhạt theo trạng thái, với chữ màu tối. Nếu bạn truyền một variant không có trong danh sách, thông báo sẽ hiển thị như `default`. `accent` thêm một viền bên trái, có màu theo variant.
 
 ## Vai trò
 
-`danger` và `warning` dùng `role="alert"` để công nghệ hỗ trợ đọc ngay lập tức. Các variant còn lại dùng `role="status"`. Chỉ dùng `danger` và `warning` cho những nội dung người dùng cần xử lý, không dùng để trang trí.
+`danger` và `warning` dùng `role="alert"`, nên trình đọc màn hình sẽ đọc ngay. Các variant còn lại dùng `role="status"`. Chỉ dùng `danger` và `warning` cho những việc người dùng cần xử lý. Đừng dùng chúng để trang trí.
 
 ## Hiển thị
 
-`modelValue` bật hoặc tắt hiển thị của thông báo (`v-model`). Nút đóng sẽ ẩn thông báo, sau đó phát `update:modelValue` với giá trị `false` và phát `close` kèm event click. Thông báo cũng tự ẩn khi không có `v-model` nào được gắn.
+`modelValue` bật hoặc tắt thông báo (dùng với `v-model`). Khi bấm nút đóng, thông báo sẽ ẩn đi. Sau đó nó phát `update:modelValue` với giá trị `false`, và phát `close` kèm sự kiện click. Thông báo cũng tự ẩn nếu bạn không gắn `v-model`.
 
 ## Nội dung
 
-- `title` (hoặc slot `title`) là tiêu đề ngắn. Nội dung này được hiển thị dưới dạng văn bản; bản 0.x hiển thị nó dưới dạng HTML.
-- Slot mặc định là phần nội dung thông báo.
-- Biểu tượng đi theo variant và chỉ mang tính trang trí. Đặt `showIcon` thành false để bỏ biểu tượng.
-- Slot `action` nằm ở cuối thông báo, trước nút đóng: có thể là một liên kết hoặc một nút nhỏ.
+- `title` (hoặc slot `title`) là tiêu đề ngắn. Nội dung này được hiển thị như chữ thường. Bản 0.x từng hiển thị nó như HTML.
+- Slot mặc định là nội dung thông báo.
+- Biểu tượng theo variant và chỉ dùng để trang trí. Đặt `showIcon` thành false để ẩn biểu tượng.
+- Slot `action` nằm ở cuối thông báo, trước nút đóng. Đây có thể là một liên kết hoặc một nút nhỏ.
 
 ## Khoảng cách
 
-Alert giữ lề dưới (`mb-2`) của bản 0.x, vì các trang hiện có đang phụ thuộc vào đó.
+Alert giữ lề dưới (`mb-2`) của bản 0.x, vì các trang hiện có đang phụ thuộc vào lề này.
 
 ## Thay thế bản 0.x
 
@@ -36,6 +36,6 @@ Alert giữ lề dưới (`mb-2`) của bản 0.x, vì các trang hiện có đa
 | `type` | `variant` (`type` vẫn dùng được) |
 | `dismiss` | `dismissible` (`dismiss` vẫn dùng được) |
 | `dismissText` | đã bỏ; tên của nút là chuỗi `ispa.alert.dismiss` |
-| `autoDismiss`, `href`, `hrefText`, `hrefTarget`, `icon`, `noIcon` | đã bỏ; không có trang nào dùng. Hãy đặt liên kết trong nội dung thông báo, và dùng toast cho các thông báo tự biến mất |
+| `autoDismiss`, `href`, `hrefText`, `hrefTarget`, `icon`, `noIcon` | đã bỏ; không trang nào dùng. Hãy đặt liên kết trong nội dung thông báo, và dùng toast cho các thông báo tự biến mất |
 
-Khi truyền cả prop mới lẫn alias của nó, prop mới được ưu tiên.
+Khi bạn truyền cả prop mới lẫn alias của nó, prop mới sẽ được ưu tiên.

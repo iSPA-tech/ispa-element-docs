@@ -1,16 +1,16 @@
 ---
-summary: "Một lựa chọn của nhóm radio, được vẽ như một đoạn trong hàng button liền nhau."
+summary: "Một lựa chọn của nhóm radio, hiển thị như một đoạn trong hàng button liền nhau."
 keyboard:
-  - "chọn đoạn đang được focus"
+  - "Space: chọn đoạn đang có focus."
 reduced:
   - "đổi trạng thái ngay lập tức"
 ---
 # Radio button
 
-Một radio được vẽ dưới dạng một đoạn. Đặt nhiều radio button trong một `i-radio-group`: chúng nối liền thành một hàng, và `size` cùng `buttonStyle` của nhóm quyết định chiều cao cũng như việc đoạn được chọn được tô đặc (`solid`) hay chỉ có viền (`outline`).
+Radio được vẽ dưới dạng một đoạn. Đặt nhiều radio button trong một `i-radio-group`. Chúng nối liền thành một hàng. `size` và `buttonStyle` của nhóm quyết định chiều cao, và đoạn đang chọn được tô đặc (`solid`) hay chỉ có viền (`outline`).
 
-Radio gốc được giữ lại cho bàn phím và công nghệ hỗ trợ; đoạn hiển thị vòng focus của nó.
+Radio gốc vẫn được giữ lại cho bàn phím và trình đọc màn hình. Đoạn hiển thị vòng focus của nó.
 
-## Expressive
+## Chế độ expressive
 
-Không có hiệu ứng expressive riêng: quá trình chuyển màu của nó theo các thời lượng ngắn hơn của preset khi dùng `data-motion="expressive"`.
+Component này không có hiệu ứng expressive riêng. Quá trình đổi màu của nó dùng các thời lượng ngắn hơn của preset khi bật `data-motion="expressive"`.

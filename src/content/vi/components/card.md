@@ -1,5 +1,5 @@
 ---
-summary: "Khung có viền, gom nhóm nội dung liên quan dưới một thanh tiêu đề tùy chọn."
+summary: "Khung có viền để gom nhóm nội dung liên quan. Khung có thể có một thanh tiêu đề ở trên."
 ---
 # Card
 
@@ -12,17 +12,18 @@ summary: "Khung có viền, gom nhóm nội dung liên quan dưới một thanh 
 
 ## Thanh tiêu đề
 
-Thanh tiêu đề hiển thị khi card có `title`, `extra` hoặc một trong hai slot. Tiêu đề chiếm phần không gian còn lại và bị cắt bằng dấu ba chấm; `extra` nằm ở cuối với độ đậm bình thường. Nếu không có cái nào trong số đó, card chỉ có phần thân.
-Tiêu đề là văn bản thuần, không phải heading, vì chỉ trang mới biết cấp heading phù hợp: hãy đặt `h2` hoặc `h3` trong slot `title` khi card là một phần của trang.
+Thanh tiêu đề hiển thị khi card có `title`, `extra` hoặc một trong hai slot. Tiêu đề chiếm phần không gian còn lại và bị cắt bằng dấu ba chấm. `extra` nằm ở cuối thanh, với chữ đậm bình thường. Nếu card không có cái nào trong số này, card chỉ có phần thân.
+
+Tiêu đề là văn bản thuần, không phải heading. Lý do là chỉ trang mới biết cấp heading nào là phù hợp. Khi card là một phần của trang, hãy đặt `h2` hoặc `h3` vào slot `title`.
 
 ## Kích thước
 
-`default` và `small` là hai kích thước của card. Chúng quy định chiều cao thanh, padding và cỡ chữ tiêu đề đã nêu trong footprint.
+`default` và `small` là hai kích thước của card. Hai kích thước này quy định chiều cao thanh, padding và cỡ chữ tiêu đề, như đã nêu trong footprint.
 
 ## Loading
 
-Với `loading`, phần thân hiển thị bốn dòng skeleton và card được đánh dấu `aria-busy`. Nội dung không được render cho đến khi loading kết thúc. `bodyStyle` không được hỗ trợ: hãy gán class riêng cho nội dung.
+Khi có `loading`, phần thân hiển thị bốn dòng skeleton, và card được đánh dấu `aria-busy`. Nội dung chỉ được render sau khi loading kết thúc. `bodyStyle` không được hỗ trợ. Hãy gán class riêng cho phần nội dung.
 
-## Expressive
+## Hiệu ứng expressive
 
-Khi có `data-motion="expressive"`, card nhấc lên 2px lúc hover (`translate`, 100ms). Khi có `data-look="expressive"`, card có bóng đổ nhẹ và bo góc 12px (`--radius-card-x`). Hiệu ứng nào chỉ áp dụng khi có công tắc tương ứng.
+Với `data-motion="expressive"`, card nhấc lên 2px khi rê chuột (`translate`, 100ms). Với `data-look="expressive"`, card có bóng đổ nhẹ và bo góc 12px (`--radius-card-x`). Mỗi hiệu ứng chỉ áp dụng khi bật đúng công tắc của nó.

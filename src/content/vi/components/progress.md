@@ -1,16 +1,16 @@
 ---
-summary: "Cho biết một tác vụ đã tiến được bao xa, dạng đường hoặc vòng tròn, kèm phần trăm bên cạnh."
+summary: "Cho biết một tác vụ đã đi được bao xa. Có dạng thanh hoặc vòng tròn, kèm phần trăm bên cạnh."
 reduced:
-  - "Nhảy ngay đến giá trị mới."
+  - "nhảy ngay đến giá trị mới"
 ---
 # Progress
 
-Dạng đường hoặc vòng tròn.
+Hiển thị dưới dạng thanh ngang hoặc vòng tròn.
 
-- `percent` được giới hạn trong khoảng 0..100. Ở mức 100, thanh chuyển sang màu thành công.
-- `status`: `exception` dùng màu nguy hiểm; `success` dùng màu thành công; `active` và `normal` dùng màu chính.
-- `strokeColor` chỉ nhận tên token (`primary`, `success`, `warning`, `danger`, `info`): màu đến từ các token. Mã màu hex không được hỗ trợ.
-- `showInfo` hiển thị phần trăm: sau đường, hoặc ở giữa vòng tròn.
-- Phần tô của đường rộng bằng track và trượt lùi lại theo phần chưa hoàn thành (`--gap`), nên giá trị mới chạy hoạt ảnh `translate`, không bao giờ là `width`; track cắt phần thừa. Với chiều từ phải sang trái, nó trượt theo hướng ngược lại.
+- `percent` được giới hạn trong khoảng 0 đến 100. Khi đạt 100, thanh chuyển sang màu thành công.
+- `status`: `exception` dùng màu nguy hiểm, `success` dùng màu thành công, còn `active` và `normal` dùng màu chính.
+- `strokeColor` chỉ nhận tên token (`primary`, `success`, `warning`, `danger`, `info`). Màu lấy từ các token của hệ thống. Mã màu hex không được chấp nhận.
+- `showInfo` hiện phần trăm: bên phải thanh, hoặc ở giữa vòng tròn.
+- Phần tô của thanh có chiều rộng bằng track, và trượt lùi lại theo phần chưa hoàn thành (`--gap`). Nhờ vậy khi có giá trị mới, hoạt ảnh chạy bằng `translate`, không bao giờ dùng `width`. Track sẽ cắt phần thừa. Với chiều từ phải sang trái, thanh trượt theo hướng ngược lại.
 
-Hãy đặt tên cho nó bằng `aria-label` ("Upload", "Storage used"). Nếu không có, tên được lấy từ chuỗi `ispa.progress.label`.
+Hãy đặt tên cho component bằng `aria-label` (ví dụ "Upload" hoặc "Storage used"). Nếu không đặt, tên sẽ lấy từ chuỗi `ispa.progress.label`.

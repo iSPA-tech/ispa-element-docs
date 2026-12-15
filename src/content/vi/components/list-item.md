@@ -1,10 +1,10 @@
 ---
-summary: "Một bản ghi của danh sách, gồm nội dung và một khối hành động hoặc nội dung bổ sung tùy chọn ở cuối."
+summary: "Một bản ghi trong danh sách, gồm nội dung và, tùy chọn, một hàng hành động hoặc khối nội dung bổ sung ở cuối."
 ---
 # List item
 
-Slot mặc định là nội dung. Slot `actions` là một hàng các hành động nhỏ nằm dưới nội dung, còn `extra` là một khối ở cuối (một hình ảnh).
+Slot mặc định là nội dung của mục. Slot `actions` là một hàng các hành động nhỏ, nằm dưới nội dung. Slot `extra` là một khối ở cuối mục, thường là một hình ảnh.
 
 ## Hiệu ứng expressive
 
-Không có hiệu ứng expressive riêng.
+Component này không có hiệu ứng expressive riêng.

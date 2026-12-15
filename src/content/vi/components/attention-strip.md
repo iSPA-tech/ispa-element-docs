@@ -1,12 +1,12 @@
 ---
-summary: "Panel liệt kê những việc cần người vận hành xử lý, mỗi mục một hàng gồm số lượng, nhãn và liên kết đến nơi xử lý."
+summary: "Panel liệt kê những việc cần người vận hành xử lý. Mỗi mục là một hàng, gồm số lượng, nhãn và liên kết đến nơi xử lý."
 keyboard:
-  - "chuyển đến liên kết hành động của hàng kế tiếp"
-  - "mở liên kết hành động"
+  - "Nhấn Tab để chuyển đến liên kết hành động của hàng tiếp theo."
+  - "Nhấn Enter để mở liên kết hành động."
 ---
 # Attention strip
 
-Đây là thành phần đầu tiên trên trang tổng quan. Nếu không có hàng nào cần người vận hành xử lý thì nó không hiển thị gì.
+Đây là thành phần nằm đầu tiên trên trang tổng quan. Khi không có hàng nào cần người vận hành xử lý, thành phần này không hiển thị gì.
 
 ## Mục (item)
 
@@ -24,28 +24,28 @@ keyboard:
 }
 ```
 
-## Những hàng được hiển thị
+## Các hàng được hiển thị
 
-- Hàng có số lượng bằng 0 (hoặc `false`) bị bỏ qua.
-- Hàng danger đứng trước, sau đó đến hàng có số lượng cao hơn; các hàng cùng mức ưu tiên giữ nguyên thứ tự. Một cờ (flag) tính là một.
+- Hàng có số lượng bằng 0 (hoặc `false`) sẽ bị bỏ qua.
+- Hàng danger hiện trước. Sau đó đến các hàng có số lượng lớn hơn. Các hàng cùng mức ưu tiên giữ nguyên thứ tự ban đầu. Một cờ (flag) được tính là 1.
 - Tối đa `max` hàng được hiển thị. Con số ở phần đầu panel là số hàng đang hiển thị.
 
 ## Chuỗi văn bản
 
-Các chuỗi văn bản đi qua `t(key, fallback)` của plugin.
+Các chuỗi văn bản đi qua hàm `t(key, fallback)` của plugin.
 
 | Key | Giá trị dự phòng tiếng Anh |
 |---|---|
 | `text.dashboard.attention.title` | Needs attention |
 | `text.dashboard.attention.open` | Handle |
-| `text.dashboard.attention.<item.key>` | khóa của mục viết thành lời, ví dụ `posts_pending` cho ra "Posts pending" |
+| `text.dashboard.attention.<item.key>` | khóa của mục, viết thành chữ. Ví dụ `posts_pending` hiển thị là "Posts pending" |
 
-`label` và `action` riêng của mục được ưu tiên hơn `t`. Nhãn của hàng thuộc về module báo cáo hàng đó, nên ứng dụng cung cấp chúng, dưới dạng `label` hoặc bản dịch.
+`label` và `action` của mục được ưu tiên hơn `t`. Nhãn của mỗi hàng do module báo cáo hàng đó quản lý, nên ứng dụng cần cung cấp nhãn, dưới dạng `label` hoặc bản dịch.
 
 ## Liên kết
 
-Quy tắc giống như button. Khi bật tùy chọn plugin `router: true` và đã cài vue-router, hành động là một `RouterLink` trỏ đến `{ name: route, query }`, hoặc đến đối tượng route với query đã được gộp. Nếu không, đó là một thẻ anchor thông thường, có `href` là `route` khi `route` là chuỗi.
+Quy tắc giống với button. Khi bật tùy chọn plugin `router: true` và đã cài vue-router, hành động sẽ là một `RouterLink`. Link này trỏ tới `{ name: route, query }`, hoặc tới đối tượng route với query đã được gộp. Nếu không, hành động là một thẻ anchor thường, và `href` là `route` khi `route` là chuỗi.
 
 ## Khả năng truy cập
 
-Panel là một `section` được đặt tên bằng tiêu đề của nó. Các hàng tạo thành một danh sách. Chip số lượng được đọc trước nhãn, nên một hàng được đọc là "4, Posts awaiting review, Handle".
+Panel là một `section` được đặt tên theo tiêu đề. Các hàng tạo thành một danh sách. Chip số lượng được đọc trước nhãn, nên một hàng đọc lên như: "4, Posts awaiting review, Handle".

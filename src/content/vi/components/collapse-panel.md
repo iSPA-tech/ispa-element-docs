@@ -1,14 +1,10 @@
 ---
-summary: "Một phần của collapse, gồm phần đầu và nội dung."
+summary: "Một phần của collapse, gồm phần tiêu đề và nội dung."
 ---
 # Collapse panel
 
-Là dữ liệu cho `i-collapse` bao quanh nó: collapse đọc `key`, `header` và các slot, rồi tự vẽ phần đó.
-Bản thân phần tử không render gì.
+Đây là dữ liệu cho `i-collapse` bao quanh nó. Collapse đọc `key`, `header` và các slot, rồi tự vẽ phần đó. Bản thân phần tử này không render gì.
 
-`header` là tiêu đề dạng văn bản; slot `header` nhận markup. Slot `extra` nằm ở cuối phần đầu và
-hiển thị dù panel đang mở hay đóng. Nhấp vào slot này cũng mở hoặc đóng panel; không nên đặt
-nút vào đó, hoặc hãy chặn sự kiện nhấp của chúng.
+`header` là tiêu đề dạng văn bản. Slot `header` nhận markup. Slot `extra` nằm ở cuối phần tiêu đề, và hiển thị trạng thái đang mở hay đang đóng của panel. Nhấp vào slot này cũng sẽ mở hoặc đóng panel. Không nên đặt nút vào đó. Nếu cần đặt nút, hãy chặn sự kiện nhấp của nút.
 
-`forceRender` dựng nội dung trước khi panel được mở lần đầu, ở trạng thái ẩn, để các form item bên trong panel đang đóng
-được đăng ký. Nếu không có nó, nội dung được dựng vào lần đầu panel mở.
+`forceRender` dựng nội dung trước khi panel được mở lần đầu, ở trạng thái ẩn. Nhờ vậy, các form item bên trong một panel đang đóng vẫn được đăng ký. Nếu không bật `forceRender`, nội dung chỉ được dựng khi panel mở lần đầu.

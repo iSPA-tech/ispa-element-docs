@@ -1,14 +1,14 @@
 ---
-summary: "Gợi ý ngắn xuất hiện bên cạnh một phần tử khi hover và khi focus bằng bàn phím."
+summary: "Gợi ý ngắn hiện bên cạnh một phần tử khi di chuột vào hoặc khi focus bằng bàn phím."
 keyboard:
   - "focus vào phần tử kích hoạt, việc này mở tooltip"
   - "đóng tooltip"
 reduced:
-  - "xuất hiện ngay lập tức"
+  - "hiện ngay lập tức"
 ---
 # Tooltip
 
-Bao quanh một phần tử. Tooltip không thêm phần tử nào của riêng nó quanh phần tử đó, nên bố cục không thay đổi.
+Component bao quanh một phần tử. Nó không thêm phần tử nào của riêng nó quanh phần tử đó, nên bố cục trang không đổi.
 
 ```vue
 <i-tooltip title="Copy the link">
@@ -16,23 +16,23 @@ Bao quanh một phần tử. Tooltip không thêm phần tử nào của riêng 
 </i-tooltip>
 ```
 
-`title` là văn bản; slot `title` nhận markup. Nếu không có cái nào, tooltip không mở. `placement` đặt vị trí; tooltip lật sang phía đối diện khi không đủ chỗ và luôn nằm trong viewport. `mouseEnterDelay` tính bằng giây. `open` (`v-model:open`) điều khiển nó từ bên ngoài.
+`title` là nội dung văn bản, còn slot `title` nhận markup. Nếu không có cả hai, tooltip không mở. `placement` đặt vị trí theo tên các phía thông thường. Khi không đủ chỗ, tooltip lật sang phía đối diện, và luôn nằm trong viewport. `mouseEnterDelay` tính bằng giây. `open` (`v-model:open`) cho phép điều khiển tooltip từ bên ngoài.
 
 ## Hành vi
 
-- Mở sau khoảng trễ khi con trỏ đi vào phần tử kích hoạt, và mở ngay lập tức khi focus bằng bàn phím.
-- Giữ mở khi con trỏ nằm trên chính tooltip, để có thể chọn văn bản của nó.
-- Đóng khi con trỏ rời đi, khi mất focus và khi nhấn Escape.
-- Tooltip là một gợi ý, không phải tên: button chỉ có biểu tượng vẫn cần `aria-label`.
+- Tooltip mở sau khoảng trễ khi con trỏ đi vào phần tử kích hoạt. Khi dùng bàn phím, tooltip mở ngay khi focus.
+- Tooltip vẫn mở khi con trỏ nằm trên chính nó, để người dùng có thể chọn văn bản trong đó.
+- Tooltip đóng khi con trỏ rời đi, khi mất focus, và khi nhấn Escape.
+- Tooltip chỉ là gợi ý, không phải tên của phần tử. Nút chỉ có biểu tượng vẫn cần `aria-label`.
 
 ## Phần tử kích hoạt bị disabled
 
-Button bị disabled không nhận event của con trỏ hay focus. Khi phần tử được bao bị disabled (hoặc là button đang loading), tooltip đặt nó trong một `span` có thể focus, để có thể đọc lý do nó bị disabled khi hover và bằng bàn phím.
+Nút bị disabled không nhận sự kiện của con trỏ hay focus. Khi phần tử được bao bọc bị disabled (hoặc là nút đang loading), tooltip đặt nó vào một `span` nhận được focus. Nhờ vậy, người dùng vẫn đọc được lý do nút bị disabled khi di chuột hoặc khi dùng bàn phím.
 
 ## Khả năng truy cập
 
 Khi đang mở, phần tử kích hoạt trỏ đến tooltip bằng `aria-describedby`.
 
-## Expressive
+## Chế độ expressive
 
-Với `data-motion="expressive"`, tooltip hiện dần và phóng to từ điểm neo của nó (`animate-pop-in`, 160ms), với gốc phóng to theo `data-placement`. Nó giữ bề mặt đảo màu của mình: không dùng kính. Nó không có hiệu ứng khi đóng.
+Khi có `data-motion="expressive"`, tooltip hiện dần và phóng to từ điểm neo (`animate-pop-in`, 160ms). Gốc phóng to theo `data-placement`. Tooltip giữ bề mặt đảo màu của nó, không dùng kính. Khi đóng, tooltip không có hiệu ứng.

@@ -1,23 +1,23 @@
 ---
-summary: "Khung dùng chung cho dải thông báo, thông báo cookie hoặc đồng ý, và cửa sổ nhỏ ở góc; được cố định theo cửa sổ và ghi nhớ sau khi đóng; component không chứa nội dung pháp lý."
+summary: "Khung dùng chung cho ba loại thông báo: dải ngang trên đầu trang, thông báo đồng ý cookie và cửa sổ nhỏ ở góc. Banner được cố định trên màn hình và ghi nhớ lựa chọn khi người dùng đóng. Component không chứa nội dung pháp lý."
 keyboard:
-  - "đóng thông báo dạng announcement hoặc popup (không áp dụng cho consent)"
-  - "nhấn nút đang được focus"
+  - "Nhấn Escape để đóng thông báo dạng announcement hoặc popup. Không áp dụng cho consent."
+  - "Nhấn Enter hoặc Space để bấm nút đang được focus."
 reduced:
-  - "xuất hiện ngay lập tức"
+  - "Banner hiện ra ngay lập tức."
 ---
 # Banner
 
-Một khung dùng chung cho ba loại thông báo. Nội dung chữ do website cung cấp: component **không kèm nội dung pháp lý**, nên một thông báo đồng ý chỉ tuân thủ quy định ở mức mà nội dung chữ và các nút bạn đặt vào đạt được.
+Đây là một khung dùng chung cho ba loại thông báo. Nội dung chữ do website cung cấp. Component **không có sẵn nội dung pháp lý**. Vì vậy, một thông báo đồng ý chỉ đáp ứng yêu cầu ở mức độ mà phần chữ và các nút bạn đặt vào có đạt được.
 
-- `variant`: `announcement` (dải ngang ở phía trên), `consent` (thẻ ngang ở phía dưới, có các nút riêng trong slot `actions`) hoặc `popup` (thẻ nhỏ ở góc dưới bên phải). `placement` ghi đè vị trí mặc định: `top`, `bottom`, `bottom-start` hoặc `bottom-end`.
-- Banner luôn là `position: fixed`, nên không đẩy nội dung trang và không gây xê dịch bố cục. Hãy thêm padding dưới cho trang nếu banner không được che các dòng cuối.
-- HTML từ server mang banner ở trạng thái ẩn. Script của trang chỉ hiển thị nó sau khi đọc storage của trình duyệt, nên trang được cache vẫn cache được và người truy cập đã đóng banner sẽ không thấy nó nhấp nháy.
-- `storageKey` ghi nhớ lựa chọn trong `localStorage`; để trống nghĩa là không lưu gì. `dismissFor` là số ngày không hiển thị lại (0 là ghi nhớ trong một năm). Nếu storage bị chặn hoặc đầy thì component bỏ qua, và banner chỉ đơn giản hiển thị lại ở lần truy cập sau.
-- `dismissible` thêm nút đóng. Slot `actions` dành cho các nút riêng của website; trong Vue, slot nhận `close()`, còn trong Blade, markup có thể gọi `close()`.
-- `announcement` là một vùng (region) có nhãn. `consent` và `popup` là các hộp thoại không modal: chúng không bao giờ giữ hay chiếm focus. Escape đóng announcement hoặc popup. Escape không đóng thông báo consent, vì người truy cập phải chọn bằng các nút.
-- `modelValue` cho biết banner đang mở hay không (`v-model`).
+- `variant`: `announcement` là dải ngang ở phía trên. `consent` là thẻ ngang ở phía dưới, có các nút riêng đặt trong slot `actions`. `popup` là thẻ nhỏ ở góc dưới bên phải. `placement` thay đổi vị trí mặc định, với các giá trị `top`, `bottom`, `bottom-start` hoặc `bottom-end`.
+- Banner luôn có `position: fixed`, nên không đẩy nội dung trang và không gây xê dịch bố cục. Nếu banner không được che các dòng cuối của trang, hãy thêm padding dưới cho trang.
+- HTML từ server có sẵn banner ở trạng thái ẩn. Script của trang chỉ hiện banner sau khi đọc storage của trình duyệt. Nhờ vậy trang vẫn có thể cache, và người đã đóng banner sẽ không thấy nó chớp lên.
+- `storageKey` ghi nhớ lựa chọn trong `localStorage`. Nếu để trống, component không lưu gì. `dismissFor` là số ngày banner không hiện lại. Nếu đặt 0, banner được ghi nhớ trong một năm. Nếu storage bị chặn hoặc đã đầy, component bỏ qua lỗi, và banner sẽ hiện lại ở lần truy cập sau.
+- `dismissible` thêm một nút đóng. Slot `actions` dành cho các nút riêng của website. Trong Vue, slot nhận hàm `close()`. Trong Blade, markup có thể gọi `close()`.
+- `announcement` là một vùng (region) có nhãn. `consent` và `popup` là hộp thoại không modal: chúng không chiếm hay giữ focus. Escape đóng `announcement` và `popup`. Escape không đóng thông báo `consent`, vì người truy cập phải tự chọn bằng các nút.
+- `modelValue` cho biết banner đang mở hay không (dùng với `v-model`).
 
 ## Hiệu ứng expressive
 
-Với `data-motion="expressive"`, banner trượt vào từ cạnh của nó và mờ dần hiện ra trong 200ms.
+Với `data-motion="expressive"`, banner trượt vào từ cạnh của nó và hiện dần trong 200ms.

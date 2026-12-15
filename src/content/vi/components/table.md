@@ -27,20 +27,26 @@ keyboard:
 
 ## Cột
 
-`title`, `dataIndex` (một key hoặc một mảng path), `key`, `width`, `fixed` (`left`, `right`, `true`), `align`, `ellipsis`, `sorter` (`true` để sắp xếp phía server, hoặc một hàm so sánh), `sortOrder` (có kiểm soát), `defaultSortOrder`, `sortDirections`, `customRender({ text, record, index, column })`, `responsive` (các kích thước màn hình mà cột hiển thị) và `className`. Cột có `children` là một nhóm tiêu đề: nó trải rộng qua các cột con, các cột con này lại có thể là nhóm, và phần thân vẽ các cột lá (việc sắp xếp chỉ đọc các cột ở cấp trên cùng). Một ô hiển thị slot `bodyCell` khi slot có render nội dung cho cột đó, nếu không thì dùng `customRender`, nếu không nữa thì dùng giá trị tại `dataIndex`.
+Cột có các thuộc tính sau: `title`, `dataIndex` (một key hoặc một mảng đường dẫn), `key`, `width`, `fixed` (`left`, `right`, `true`), `align`, `ellipsis`, `sorter` (`true` để sắp xếp ở server, hoặc một hàm so sánh), `sortOrder` (do bạn điều khiển), `defaultSortOrder`, `sortDirections`, `customRender({ text, record, index, column })`, `responsive` (các kích thước màn hình mà cột hiện ra) và `className`.
+
+Cột có `children` là một nhóm tiêu đề. Nó trải rộng qua các cột con, và các cột con này lại có thể là nhóm. Phần thân bảng vẽ các cột lá. Việc sắp xếp chỉ đọc các cột ở cấp trên cùng.
+
+Ô hiện slot `bodyCell` khi slot đó có nội dung cho cột này. Nếu không, ô dùng `customRender`. Nếu vẫn không có, ô dùng giá trị tại `dataIndex`.
 
 ## Hành vi
 
-- **Phân trang.** Mười bản ghi mỗi trang, trừ khi `pagination` là `false`. Khi `total` lớn hơn số bản ghi (trang từ server), các bản ghi được hiển thị nguyên trạng; nếu không, trang được cắt từ các bản ghi. Phân trang bị ẩn khi không có gì để phân trang. Kích thước của nó theo bảng (`xs` cho small và middle).
-- **Event change.** `change(pagination, filters, sorter, { action, currentDataSource })` khi trang, kích thước trang hoặc cách sắp xếp thay đổi, với `sorter = { column, columnKey, field, order }`. `pagination.onChange(page, pageSize)` cũng được gọi.
-- **Sắp xếp.** Bấm hoặc nhấn Enter/Space trên tiêu đề có thể sắp xếp sẽ lần lượt chuyển qua tăng dần, giảm dần, không sắp xếp. `sorter: true` không sắp xếp các bản ghi: server làm việc đó.
-- **Chọn hàng.** `rowSelection.selectedRowKeys` giữ cả các key của những trang khác, nên lựa chọn vẫn còn khi chuyển trang; `onChange(keys, rows)` báo các hàng từ mọi trang đã xem. Ô ở tiêu đề chọn các hàng đang bật của trang.
-- **Mở rộng.** Slot `expandedRowRender` thêm một cột mở rộng 48px. Các bản ghi có `children` là hàng dạng cây, thụt vào 15px mỗi cấp, với nút mở rộng nằm ở cột đầu tiên.
-- **Cột cố định** là sticky; một bóng đổ hiện ở mép khi bảng đang được cuộn.
-- **Trống.** `i-empty` ở dạng đơn giản với lề 32px, văn bản `locale.emptyText`, hoặc slot `emptyText`.
+- **Phân trang.** Mỗi trang có mười bản ghi, trừ khi `pagination` là `false`. Khi `total` lớn hơn số bản ghi (phân trang từ server), các bản ghi hiện nguyên trạng. Nếu không, trang được cắt từ danh sách bản ghi. Phân trang bị ẩn khi không có gì để chia trang. Kích thước của nó theo bảng (`xs` cho small và middle).
+- **Event change.** `change(pagination, filters, sorter, { action, currentDataSource })` được phát khi đổi trang, đổi kích thước trang hoặc đổi cách sắp xếp.. Đối tượng `sorter = { column, columnKey, field, order }`. `pagination.onChange(page, pageSize)` cũng được gọi.
+- **Sắp xếp.** Nhấn chuột, hoặc nhấn Enter hay Space trên tiêu đề có thể sắp xếp, sẽ lần lượt chuyển qua tăng dần, giảm dần, rồi không sắp xếp. Với `sorter: true`, bảng không tự sắp xếp các bản ghi. Server làm việc đó.
+- **Chọn hàng.** `rowSelection.selectedRowKeys` giữ key của cả các trang khác, nên lựa chọn vẫn còn khi bạn chuyển trang. `onChange(keys, rows)` trả về các hàng từ mọi trang đã xem. Ô checkbox ở tiêu đề chọn các hàng đang bật của trang hiện tại.
+- **Mở rộng.** Slot `expandedRowRender` thêm một cột mở rộng rộng 48px. Bản ghi có `children` là hàng dạng cây, thụt vào 15px mỗi cấp. Nút mở rộng nằm ở cột đầu tiên.
+- **Cột cố định** dính vào mép khi cuộn. Một bóng đổ hiện ở mép khi bảng đang được cuộn.
+- **Trạng thái trống.** Hiện `i-empty` ở dạng đơn giản, với lề 32px. Nội dung lấy từ `locale.emptyText`, hoặc từ slot `emptyText`.
 
-Không hỗ trợ (không có trang quản trị nào dùng): bộ lọc cột, `bordered`, `summary`, `title` và `footer`. Cột chỉ được khai báo qua `columns`, không khai báo bằng thẻ con.
+Các tính năng sau không được hỗ trợ, vì không trang quản trị nào dùng: bộ lọc cột, `bordered`, `summary`, `title` và `footer`. Cột chỉ được khai báo qua `columns`, không khai báo bằng thẻ con trong slot.
 
 ## Expressive
 
-Với `data-motion="expressive"`, màu nền của hàng mờ dần vào và ra (`transition-colors`, 100ms; 150ms cho hàng được chọn), và dấu mũi tên của cột đang sắp xếp xoay vào (`animate-caret-turn`, 240ms, chỉ dùng `rotate`). Khi `loading`, bảng hiển thị các hàng skeleton thay cho lớp phủ spinner: một trang các hàng này, tối đa mười hàng, ẩn khỏi công nghệ hỗ trợ, với `aria-busy` trên bảng. Nếu không bật công tắc, lớp phủ spinner vẫn được giữ. Không có `backdrop-blur` nào được dùng trong bảng, nên cuộn một trang dài không buộc vẽ lại mọi hàng.
+Khi có `data-motion="expressive"`, màu nền của hàng mờ dần khi di chuột vào và ra (`transition-colors`, 100ms; 150ms với hàng được chọn). Mũi tên của cột đang sắp xếp xoay lại (`animate-caret-turn`, 240ms, chỉ dùng `rotate`).
+
+Khi `loading`, bảng hiện các hàng skeleton thay cho lớp phủ spinner. Có một trang hàng skeleton, tối đa mười hàng. Các hàng này bị ẩn với trình đọc màn hình, và bảng có `aria-busy`. Nếu không bật công tắc, lớp phủ spinner vẫn được giữ. Bảng không dùng `backdrop-blur` ở đâu cả, nên cuộn một trang dài không buộc trình duyệt vẽ lại mọi hàng.

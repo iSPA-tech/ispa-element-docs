@@ -1,27 +1,23 @@
 ---
-summary: "Ô nhập văn bản nhiều dòng, có thể tự giãn theo văn bản và hiển thị số ký tự."
+summary: "Ô nhập văn bản nhiều dòng. Có thể tự giãn theo nội dung và hiển thị số ký tự."
 keyboard:
-  - "thêm một dòng và phát pressEnter"
+  - "thêm một dòng và phát event pressEnter"
 reduced:
   - "chuyển trạng thái ngay lập tức"
 ---
 # Textarea
 
-Ô nhập văn bản cho nhiều dòng. `v-model` giữ văn bản của nó.
+Ô nhập văn bản cho nhiều dòng. `v-model` giữ nội dung của ô.
 
 - `rows` đặt chiều cao. Người dùng có thể kéo góc để đổi kích thước.
-- `autoSize` làm cho nó tự giãn theo văn bản: `true`, hoặc `{ minRows, maxRows }` để giới hạn. Vượt quá
-  `maxRows` thì cuộn. Tay nắm ở góc bị bỏ, vì chiều cao đi theo văn bản.
-- `showCount` hiển thị số ký tự dưới ô, và giới hạn nếu có `maxlength`. Ký tự được
-  đếm theo cách một người đếm.
-- `change` và `input` mang sự kiện gốc ở mỗi lần gõ phím. Không có gì được
-  phát ra trong khi trình gõ (input method) đang soạn.
+- `autoSize` làm ô tự giãn theo nội dung. Bạn có thể truyền `true`, hoặc `{ minRows, maxRows }` để giới hạn. Khi vượt quá `maxRows`, ô sẽ cuộn. Tay nắm ở góc bị bỏ, vì chiều cao lúc này đi theo nội dung.
+- `showCount` hiện số ký tự dưới ô. Nếu có `maxlength`, ô còn hiện giới hạn. Ký tự được đếm giống cách người ta đếm bằng mắt.
+- `change` và `input` mang event gốc, phát ra ở mỗi lần gõ phím. Không có gì được phát ra trong khi bộ gõ (input method) đang soạn chữ.
 
-Một dòng cao 22px và khung thêm 10px, nên một dòng cao bằng một control `base` (32px).
+Một dòng cao 22px, khung thêm 10px. Vì vậy một dòng có chiều cao bằng một control `base` (32px).
 
-Trong biểu mẫu, nó báo thay đổi và blur cho form item thông qua tùy chọn plugin `formField`, giống như `i-input`.
-`class` và `style` được chuyển cho phần tử gốc; mọi attribute khác được chuyển cho textarea gốc.
+Khi nằm trong biểu mẫu, component báo thay đổi và sự kiện blur cho form item qua tùy chọn plugin `formField`, giống `i-input`. `class` và `style` được chuyển cho phần tử gốc. Mọi attribute khác được chuyển cho thẻ textarea gốc.
 
 ## Chế độ expressive
 
-Với `data-motion="expressive"`, viền focus mở rộng dần từ 0 trong `duration-fast` (150ms) thay vì xuất hiện ngay. Không có gì thay đổi nếu không bật công tắc này.
+Khi có `data-motion="expressive"`, viền focus mở rộng dần từ 0 trong `duration-fast` (150ms), thay vì hiện ra ngay. Không bật công tắc thì không có gì thay đổi.

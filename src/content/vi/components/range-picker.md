@@ -1,30 +1,30 @@
 ---
-summary: "Cặp trường chọn ngày bắt đầu và ngày kết thúc từ cùng một lịch, hỗ trợ nhập tay, preset và giờ tùy chọn."
+summary: "Cặp trường chọn ngày bắt đầu và ngày kết thúc, dùng chung một lịch. Hỗ trợ nhập tay, preset và giờ tùy chọn."
 keyboard:
-  - "Trong trường: mở panel và di chuyển vào đó, đến ngày đã chọn hoặc ngày khả dụng đầu tiên."
+  - "Trong trường: mở panel và đưa focus vào đó, đến ngày đã chọn hoặc ngày khả dụng đầu tiên."
   - "Trong trường: xác nhận văn bản đã nhập, hoặc mở panel."
-  - "Đóng panel, giữ nguyên giá trị và quay về trường."
-  - "Đóng panel và rời khỏi trường."
-  - "Di chuyển một ngày."
-  - "Di chuyển một tuần."
-  - "Di chuyển một tháng, hoặc một năm khi giữ Shift."
-  - "Đến đầu tuần và cuối tuần."
-  - "Chọn ngày đang được focus; không thể chọn ngày bị vô hiệu hóa."
+  - "Escape: đóng panel, giữ nguyên giá trị và quay về trường."
+  - "Tab: đóng panel và rời khỏi trường."
+  - "Mũi tên trái và phải: di chuyển một ngày."
+  - "Mũi tên lên và xuống: di chuyển một tuần."
+  - "PageUp và PageDown: di chuyển một tháng. Giữ Shift để di chuyển một năm."
+  - "Home và End: đến đầu tuần và cuối tuần."
+  - "Enter hoặc Space: chọn ngày đang có focus. Không thể chọn ngày bị vô hiệu hóa."
 reduced:
   - "Hiện ra ngay lập tức."
   - "Đổi ngay lập tức."
 ---
 # Range picker
 
-Nó dùng chung lịch với date picker, với những điểm khác sau.
+Component này dùng chung lịch với date picker, nhưng có các khác biệt sau.
 
-- Giá trị là `[start, end]`, cùng các kiểu như date picker (dayjs, chuỗi kèm `valueFormat`, `Date`).
-- Chọn ngày đầu tiên sẽ đặt ngày bắt đầu và chuyển sang ngày kết thúc; chọn ngày thứ hai sẽ xác nhận. Nếu ngày thứ hai nằm trước ngày thứ nhất, hai ngày được đổi chỗ, nên ngày bắt đầu không bao giờ sau ngày kết thúc.
-- Các ngày nằm giữa ngày bắt đầu và ngày đang dưới con trỏ hoặc focus được hiển thị là khoảng đã chọn trong lúc ngày kết thúc còn đang mở.
-- Chỉ một lịch được hiển thị, không phải hai lịch cạnh nhau: vừa với điện thoại, và các nút tháng và năm đưa tới bất kỳ tháng nào. Các khoảng chọn nhanh dùng `presets`.
-- Mỗi trường đều có thể nhập tay; focus sang trường còn lại sẽ đổi đầu mà ngày tiếp theo đặt vào.
-- Với `showTime`, khoảng được xác nhận bằng **OK** khi cả hai đầu đều đã có ngày và giờ.
+- Giá trị là `[start, end]`. Kiểu dữ liệu giống date picker: dayjs, chuỗi kèm `valueFormat`, hoặc `Date`.
+- Chọn ngày đầu tiên sẽ đặt ngày bắt đầu, rồi chuyển sang chọn ngày kết thúc. Chọn ngày thứ hai thì khoảng được xác nhận. Nếu ngày thứ hai nằm trước ngày thứ nhất, hai ngày sẽ đổi chỗ cho nhau. Nhờ vậy ngày bắt đầu không bao giờ nằm sau ngày kết thúc.
+- Khi ngày kết thúc còn đang chọn, các ngày nằm giữa ngày bắt đầu và ngày đang được rê chuột hoặc focus sẽ hiện như một khoảng đã chọn.
+- Chỉ hiện một lịch, không hiện hai lịch cạnh nhau. Cách này vừa với điện thoại. Các nút tháng và năm giúp bạn đến bất kỳ tháng nào. Các khoảng chọn nhanh được đặt qua `presets`.
+- Có thể nhập tay vào từng trường. Khi focus chuyển sang trường còn lại, ngày chọn tiếp theo sẽ đặt vào đầu mút của trường đó.
+- Khi có `showTime`, khoảng chỉ được xác nhận bằng nút **OK**, và chỉ khi cả hai đầu đều đã có ngày và giờ.
 
-## Expressive
+## Chế độ expressive
 
 Giống date picker.

@@ -1,15 +1,15 @@
 ---
-summary: "Danh sách dọc các bản ghi, mỗi bản ghi được vẽ bằng một slot, có đường kẻ giữa các mục."
+summary: "Danh sách dọc các bản ghi. Mỗi bản ghi được vẽ bằng một slot, và có đường kẻ giữa các mục."
 ---
 # List
 
-Slot `renderItem` được gọi một lần cho mỗi bản ghi trong `dataSource` với `{ item, index }`, và trả về một `i-list-item`.
+Slot `renderItem` được gọi một lần cho mỗi bản ghi trong `dataSource`, với `{ item, index }`. Slot này trả về một `i-list-item`.
 
-- `split` (mặc định true) vẽ đường kẻ giữa các mục. `itemLayout="vertical"` xếp chồng nội dung và phần `extra` của mỗi mục.
-- Khi không có bản ghi, danh sách hiển thị slot `empty`, hoặc "No data".
-- Mọi thứ đặt trong slot mặc định được hiển thị sau các bản ghi, nên trang cũng có thể tự viết các phần tử `i-list-item` bằng tay.
-- Không được hỗ trợ: `header`, `footer`, `grid`, `loading`, `loadMore`, `pagination`.
+- `split` (mặc định là true) vẽ đường kẻ giữa các mục. `itemLayout="vertical"` xếp nội dung và phần `extra` của mỗi mục theo chiều dọc.
+- Khi không có bản ghi nào, danh sách hiện slot `empty`. Nếu không có slot này, danh sách hiện chữ "No data".
+- Mọi thứ đặt trong slot mặc định được hiện sau các bản ghi. Nhờ vậy trang cũng có thể tự viết các phần tử `i-list-item` bằng tay.
+- Chưa hỗ trợ: `header`, `footer`, `grid`, `loading`, `loadMore`, `pagination`.
 
-## Expressive
+## Chế độ expressive
 
-Không có hiệu ứng expressive riêng.
+Component này không có hiệu ứng expressive riêng.

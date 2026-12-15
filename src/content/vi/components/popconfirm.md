@@ -1,16 +1,16 @@
 ---
-summary: "Hộp xác nhận nhỏ mở ngay cạnh phần tử vừa được nhấp, có OK và Cancel."
+summary: "Hộp xác nhận nhỏ, mở ngay cạnh phần tử vừa được bấm, có nút OK và Cancel."
 keyboard:
-  - "Trên phần tử kích hoạt, mở hộp xác nhận."
-  - "Xác nhận; focus nằm ở OK khi hộp mở."
-  - "Đóng hộp và trả focus về phần tử kích hoạt."
-  - "Di chuyển giữa Cancel và OK; focus luôn nằm bên trong."
+  - "Enter hoặc Space trên phần tử kích hoạt: mở hộp xác nhận."
+  - "Enter: xác nhận. Khi hộp mở, focus nằm ở nút OK."
+  - "Escape: đóng hộp và trả focus về phần tử kích hoạt."
+  - "Tab: di chuyển giữa Cancel và OK. Focus luôn nằm bên trong hộp."
 reduced:
   - "Hiện ra ngay lập tức."
 ---
 # Popconfirm
 
-Hãy bọc phần tử khởi động một hành động nhỏ, có thể hoàn tác hoặc không. Nhấp vào phần tử đó sẽ mở hộp xác nhận ngay cạnh nó.
+Hãy bọc quanh phần tử khởi động một hành động nhỏ, có thể hoàn tác hoặc không. Khi người dùng bấm vào phần tử đó, hộp xác nhận sẽ mở ngay bên cạnh.
 
 ```vue
 <i-popconfirm title="Delete this tag?" ok-text="Delete" ok-type="danger" @confirm="remove(tag)">
@@ -18,16 +18,16 @@ Hãy bọc phần tử khởi động một hành động nhỏ, có thể hoàn
 </i-popconfirm>
 ```
 
-`okButtonProps` nhận `{ danger, disabled }`. Với `disabled`, nhấp vào phần tử kích hoạt sẽ không mở gì. Hãy dùng `confirm()` (hộp thoại modal) khi câu hỏi cần nhiều hơn một câu.
+`okButtonProps` nhận `{ danger, disabled }`. Khi `disabled` là true, bấm vào phần tử kích hoạt sẽ không mở gì. Hãy dùng `confirm()` (hộp thoại modal) khi câu hỏi cần nhiều hơn một câu.
 
 ## Hành vi
 
-- Phần tử kích hoạt giữ nguyên vị trí: không có phần tử nào được thêm bọc quanh nó.
-- Khi hộp mở, focus chuyển đến OK, nên Enter xác nhận. Tab di chuyển giữa Cancel và OK.
-- Escape, Cancel và nhấp ra ngoài đều đóng hộp. Cancel phát `cancel`; Escape và nhấp ra ngoài chỉ đóng hộp.
-- OK phát `confirm`. Khi listener trả về một promise, OK hiển thị spinner cho đến khi promise hoàn tất, rồi popconfirm đóng; nếu promise bị reject, lỗi được xử lý và popconfirm cũng đóng.
+- Phần tử kích hoạt giữ nguyên vị trí. Không có phần tử nào được thêm bọc quanh nó.
+- Khi hộp mở, focus chuyển đến OK, nên nhấn Enter là xác nhận. Tab di chuyển giữa Cancel và OK.
+- Escape, Cancel và bấm ra ngoài đều đóng hộp. Cancel phát `cancel`. Escape và bấm ra ngoài chỉ đóng hộp, không phát event nào khác.
+- OK phát `confirm`. Nếu listener trả về một promise, nút OK hiện vòng quay cho đến khi promise xong, rồi popconfirm đóng. Nếu promise bị reject, lỗi được xử lý và popconfirm vẫn đóng.
 - Khi đóng, focus quay về phần tử kích hoạt.
 
-## Expressive
+## Chế độ expressive
 
-Khi có `data-motion="expressive"`, panel mờ dần và phóng to từ điểm neo của nó (`animate-pop-in`, 160ms), với gốc phóng to theo `data-placement`, nên panel đã lật lên phía trên điểm neo sẽ lớn dần từ đáy. Khi có `data-look="expressive"`, panel là một bề mặt mờ kiểu kính (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Không có hoạt ảnh khi đóng: panel bị gỡ ngay lập tức, nên không còn panel mờ dở dang nào.
+Khi `data-motion="expressive"`, panel mờ dần và phóng to từ điểm neo (`animate-pop-in`, 160ms). Gốc phóng to theo `data-placement`. Vì vậy panel bị lật lên phía trên điểm neo sẽ lớn dần từ phía dưới. Khi `data-look="expressive"`, panel có nền mờ kiểu kính (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Panel không có hoạt ảnh khi đóng: nó bị gỡ ngay, nên không còn panel mờ dở dang nào.
