@@ -3,6 +3,8 @@
 //
 // Source switch (env ELEMENT_CONTRACTS_SOURCE):
 //   sibling  read ../ispa-element/packages/contracts/components  (default while the monorepo sits next to this one)
+//   snapshot read src/generated/contracts, the committed copy made by `npm run sync:contracts`
+//            (used automatically when the sibling checkout is missing, for example on Vercel)
 //   npm      read node_modules/@ispa-tech/element-contracts/components  (the published package ships components/)
 // ELEMENT_CONTRACTS_DIR overrides both with an explicit directory.
 import * as fs from 'fs'
@@ -16,11 +18,13 @@ export function contractsDir() {
 
   const sibling = path.resolve(root, '../ispa-element/packages/contracts/components')
   const npm = path.resolve(root, 'node_modules/@ispa-tech/element-contracts/components')
-  const source = process.env.ELEMENT_CONTRACTS_SOURCE ?? 'sibling'
+  const snapshot = path.resolve(root, 'src/generated/contracts')
+  const source = process.env.ELEMENT_CONTRACTS_SOURCE ?? (fs.existsSync(sibling) ? 'sibling' : 'snapshot')
 
   if (source === 'npm') return npm
   if (source === 'sibling') return sibling
-  throw new Error(`ELEMENT_CONTRACTS_SOURCE must be "sibling" or "npm", got "${source}"`)
+  if (source === 'snapshot') return snapshot
+  throw new Error(`ELEMENT_CONTRACTS_SOURCE must be "sibling", "snapshot" or "npm", got "${source}"`)
 }
 
 let cache = null
@@ -32,7 +36,7 @@ export function loadContracts() {
   const dir = contractsDir()
   if (!fs.existsSync(dir)) {
     throw new Error(
-      `Contracts directory not found: ${dir}. Set ELEMENT_CONTRACTS_SOURCE=npm (and install @ispa-tech/element-contracts) or ELEMENT_CONTRACTS_DIR.`,
+      `Contracts directory not found: ${dir}. Set ELEMENT_CONTRACTS_SOURCE=snapshot (run npm run sync:contracts), npm, or ELEMENT_CONTRACTS_DIR.`,
     )
   }
 

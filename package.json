@@ -11,7 +11,9 @@
         "build": "next build --webpack",
         "start": "next start",
         "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
-        "sync:examples": "node scripts/sync-examples.mjs"
+        "sync:examples": "node scripts/sync-examples.mjs",
+        "sync:contracts": "node scripts/sync-contracts.mjs",
+        "sync": "npm run sync:contracts && npm run sync:examples"
     },
     "browserslist": "defaults, not ie <= 11",
     "dependencies": {

@@ -20,7 +20,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - Private repo (Tailwind UI "Syntax" template, see `LICENSE.md`). Never publish it or copy the template files into a public repo.
 - Content: hand-written guides in `src/content/<locale>/**/page.md` (Markdoc). A Vietnamese page that does not exist falls back to the English page with a notice. Component pages are generated at build time from the contracts (`src/lib/content/`); do not hand-write them.
-- Contracts source: `ELEMENT_CONTRACTS_SOURCE=sibling` (default, `../ispa-element/packages/contracts/components`) or `npm` (`@ispa-tech/element-contracts`). See `.env.example`.
+- Contracts source: `ELEMENT_CONTRACTS_SOURCE=sibling` (default when the sibling checkout exists), `snapshot` (committed copy in `src/generated/contracts`, default when it does not; refresh with `npm run sync`) or `npm` (`@ispa-tech/element-contracts`). See `.env.example`.
 - Example sources are a snapshot: run `npm run sync:examples` after the harness examples change, then commit `src/generated/examples.json`.
 - Live examples are iframes to the example harness (`ispa-element/apps/docs`, static build). Its base URL is `NEXT_PUBLIC_ELEMENT_EXAMPLES_URL`. Never change the harness URL scheme (`/?example=<id>/<name>&theme=&motion=&look=`, `/blade/<id>/<name>.html`): the quality gate depends on it.
 - UI: Tailwind utilities and Tailwind UI markup only. No hand-written CSS class systems. Docs and code comments in English.

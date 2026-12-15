@@ -24,7 +24,8 @@ Node 24 is expected (`.nvmrc`).
 
 | `ELEMENT_CONTRACTS_SOURCE` | Reads |
 | --- | --- |
-| `sibling` (default) | `../ispa-element/packages/contracts/components` |
+| `sibling` (default when the checkout exists) | `../ispa-element/packages/contracts/components` |
+| `snapshot` (default when it does not) | `src/generated/contracts`, refreshed with `npm run sync` |
 | `npm` | `node_modules/@ispa-tech/element-contracts/components` (`npm install @ispa-tech/element-contracts`) |
 
 `ELEMENT_CONTRACTS_DIR` overrides both with an explicit directory.
@@ -41,4 +42,4 @@ npm run sync:examples
 
 ## Deploy
 
-Vercel, from `main`, with `NEXT_PUBLIC_ELEMENT_EXAMPLES_URL` set, and either the sibling checkout available at build time or `ELEMENT_CONTRACTS_SOURCE=npm`.
+Vercel, from `main`, with `NEXT_PUBLIC_ELEMENT_EXAMPLES_URL` set, and the committed snapshots (`npm run sync` refreshes the contracts and the example sources before a release).
