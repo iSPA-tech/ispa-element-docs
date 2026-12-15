@@ -6,6 +6,7 @@ keyboard:
 reduced:
   - "Nút đổi trạng thái ngay lập tức."
   - "Quy tắc nền của token ép vòng quay xuống 0.01ms, nên vòng xoay không còn trông như đang chuyển động."
+  - "Vòng sáng đứng yên."
 ---
 # Button
 
@@ -47,6 +48,12 @@ Nút không thêm class focus nào. Chỉ báo focus là đường viền outlin
 ## Slot
 
 Thứ tự các phần bên trong nút là: `icon` (hoặc vòng xoay), `left`, `default`, `right`. Nút chỉ có biểu tượng cần có `ariaLabel`.
+
+## Hiệu ứng glow
+
+`glow` dành cho nút kêu gọi hành động. Khi nút đang bật, một vòng sáng mỏng nằm ngay bên ngoài nút. Vòng sáng được vẽ bởi một lớp nằm sau nút và lớn hơn nút, nên nhãn và vùng bấm của nút giữ nguyên kích thước. Vòng sáng chỉ mang tính trang trí, nên được ẩn khỏi trình đọc màn hình (`aria-hidden`). Nút `link`, `text`, nút disabled và nút loading không có vòng sáng.
+
+Vòng sáng cần `data-look="expressive"`. Khi bật thêm `data-motion="expressive"`, vòng sáng xoay chậm, mỗi vòng mất 4 giây, và chỉ xoay theo thuộc tính `rotate`. Khi người dùng bật giảm chuyển động, vòng sáng đứng yên. Nếu không bật hai công tắc này, nút trông y như khi không có option `glow`. Nếu phần tử cha có `overflow: hidden`, phần cha sẽ cắt mất 3px mà vòng sáng chiếm bên ngoài nút.
 
 ## Hiệu ứng expressive
 

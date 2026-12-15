@@ -1,5 +1,7 @@
 ---
 summary: "Khung có viền để gom nhóm nội dung liên quan. Khung có thể có một thanh tiêu đề ở trên."
+reduced:
+  - "Không hiển thị."
 ---
 # Card
 
@@ -23,6 +25,12 @@ Tiêu đề là văn bản thuần, không phải heading. Lý do là chỉ tran
 ## Loading
 
 Khi có `loading`, phần thân hiển thị bốn dòng skeleton, và card được đánh dấu `aria-busy`. Nội dung chỉ được render sau khi loading kết thúc. `bodyStyle` không được hỗ trợ. Hãy gán class riêng cho phần nội dung.
+
+## Hiệu ứng spotlight
+
+Với `spotlight`, một vệt sáng mềm đi theo con trỏ chuột trên card. Vệt sáng là một vòng tròn mờ màu thương hiệu, nằm sau nội dung. Ngoài ra có một đường sáng mỏng ở mép trong của card, sáng nhất ở gần con trỏ. Vệt sáng hiện dần khi con trỏ nằm trên card. Card có spotlight sẽ cắt mọi phần vẽ thêm theo mép bo tròn của nó.
+
+Vệt sáng chỉ hiện khi bật `data-motion="expressive"`, trên thiết bị có chuột hoặc bàn di chuột (`hover: hover` và `pointer: fine`). Vệt sáng không bao giờ hiện khi người dùng bật giảm chuyển động. Trên màn hình cảm ứng, hoặc khi không bật công tắc chuyển động, card trông y như khi không có option này. Vị trí con trỏ được lưu trong `--x` và `--y` trên card.
 
 ## Hiệu ứng expressive
 

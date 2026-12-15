@@ -3,6 +3,7 @@ summary: "Nơi hiển thị các hộp thoại xác nhận được gọi từ m
 keyboard:
   - "Nhấn Escape để hủy và đóng hộp thoại."
   - "Nhấn Enter để xác nhận. Khi hộp thoại mở, focus nằm ở nút OK."
+  - "Nhấn Enter trong ô nhập có `confirmText`: chỉ xác nhận khi nội dung khớp, còn chưa khớp thì không làm gì."
   - "Nhấn Tab để di chuyển giữa Cancel và OK. Focus luôn nằm trong hộp thoại."
 reduced:
   - "Hộp thoại hiện ra ngay lập tức."
@@ -38,16 +39,34 @@ Các option được mô tả như sau. Package cũng xuất ra `Modal` cùng v�
 | `onOk` | Được gọi khi bấm OK. Nếu hàm này trả về một promise, nút OK hiển thị spinner cho đến khi promise kết thúc |
 | `onCancel` | Được gọi khi bấm Cancel hoặc nhấn Escape |
 | `okCancel` | Đặt `false` để bỏ nút Cancel |
+| `confirmText` | Chữ người dùng phải gõ trước khi nút OK bật. Xem mục Gõ để xác nhận |
 | `type` | Biểu tượng: `confirm` (mặc định), `info`, `success`, `warning` hoặc `error` |
 
 `Modal.info`, `Modal.success`, `Modal.warning` và `Modal.error` mở cùng một hộp thoại với biểu tượng tương ứng và chỉ có một nút. Dùng cách này khi người dùng cần bấm để xác nhận đã đọc thông báo. Escape vẫn đóng hộp thoại và gọi `onCancel`.
 
 `confirm()` trả về `{ destroy, update }`. `destroy()` đóng hộp thoại mà không gọi callback nào. `update(options)` thay đổi nội dung hộp thoại khi nó đang mở. Nếu hộp thoại được gọi trước khi host được mount, nó sẽ mở khi host xuất hiện. Nếu gọi thêm một hộp thoại khi đang có hộp thoại khác mở, hộp thoại mới sẽ hiện lên trên. Hộp thoại đầu tiên quay lại khi hộp thoại mới đóng.
 
+## Gõ để xác nhận
+
+Lấy cảm hứng từ Lucian UX/UI Prompt #269 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#269
+
+```ts
+confirm({
+  title: 'Delete the site "my-site"?',
+  content: 'Its pages and files are removed for good.',
+  okText: 'Delete site',
+  okType: 'danger',
+  confirmText: 'my-site',
+  onOk: () => api.deleteSite(id),
+})
+```
+
+Khi có `confirmText`, hộp thoại hiện thêm một ô nhập ngay dưới nội dung. Ô có nhãn theo chuỗi `ispa.confirm.type-to-confirm`, ví dụ "Type my-site to confirm", và tên cần gõ được in đậm. Focus bắt đầu ở ô nhập thay vì nút OK. Nút OK vẫn bị vô hiệu cho đến khi nội dung ô khớp với `confirmText`. Cả hai đều được bỏ khoảng trắng ở hai đầu trước khi so sánh. Việc so khớp chính xác, kể cả chữ hoa và chữ thường. Enter trong ô nhập chỉ xác nhận khi nội dung khớp, còn chưa khớp thì không làm gì. Nếu `confirmText` rỗng sau khi bỏ khoảng trắng, hộp thoại không yêu cầu gõ gì. Mỗi lần mở, ô nhập bắt đầu rỗng. Trong Alpine, cách dùng giống hệt: `$ispaConfirm({ ..., confirmText })`. Nên dùng kiểu `danger` cùng với tùy chọn này.
+
 ## Hành vi
 
 - Đây là một `<dialog>` gốc, được mở ở chế độ modal. Người dùng không thể thao tác với trang phía sau, và focus luôn nằm trong hộp thoại.
-- Focus bắt đầu ở OK. Enter xác nhận, còn Escape hủy. Nhấp ra ngoài hộp thoại không có tác dụng.
+- Focus bắt đầu ở OK (với `confirmText`, focus bắt đầu ở ô nhập). Enter xác nhận, còn Escape hủy. Nhấp ra ngoài hộp thoại không có tác dụng.
 - Khi promise từ `onOk` được resolve, hộp thoại đóng lại. Khi promise bị reject, hộp thoại vẫn mở, spinner dừng lại, và lỗi được xử lý ngay trong component. Không có lỗi nào bị ném ra ngoài.
 - Khi `onOk` đang chờ, Cancel và Escape không có tác dụng.
 - Khi hộp thoại đóng, focus quay về phần tử đã giữ focus trước đó.

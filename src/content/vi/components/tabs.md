@@ -6,9 +6,11 @@ keyboard:
   - "chuyển focus đến tab khả dụng đầu tiên"
   - "chuyển focus đến tab khả dụng cuối cùng"
   - "chọn tab đang được focus"
-  - "vào thanh tab ở tab đang chọn, rồi chuyển tiếp sang panel"
+  - "vào thanh tab ở tab đang chọn, rồi chuyển đến nút tạm dừng (khi có autoplay) và panel"
+  - "trên nút tạm dừng: tạm dừng hoặc tiếp tục tự động chuyển tab"
 reduced:
   - "đổi ngay lập tức"
+  - "không hiển thị"
 ---
 # Tabs
 
@@ -40,6 +42,14 @@ Enter hoặc Space kích hoạt một tab. Tabs làm theo mẫu trong hướng d
 ## Đặt tên
 
 Khi trên một trang có nhiều hơn một bộ tab, hãy đặt tên cho thanh tab bằng `aria-label` hoặc `aria-labelledby` trên phần tử gốc.
+
+## Tự động chuyển tab
+
+Lấy cảm hứng từ Lucian UX/UI Prompt #213 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#213
+
+Khi bật `autoplay`, tabs tự chọn tab kế tiếp sau mỗi `interval` mili giây (mặc định là `6000`). Đến tab cuối thì quay lại tab đầu. Ở cuối thanh tab có một nút tạm dừng. Khi tab đang chờ đến lượt, một thanh mảnh nằm dưới tab đang chọn sẽ dần đầy lên. Nút hiển thị "Pause" khi tabs đang chạy và "Play" khi đã dừng. Nút có `aria-pressed`. Thanh đầy dần là một bộ đếm thời gian, nên đây là chuyển động duy nhất trong component này kéo dài hơn 300ms.
+
+Tự động chuyển sẽ dừng hẳn ở lần nhấp chuột hoặc nhấn phím đầu tiên trên thanh tab. Lúc đó người dùng tự điều khiển, và chỉ có nút mới bật lại được. Tabs tạm chờ khi con trỏ nằm trên panel, khi focus nằm trong panel, hoặc khi trang đang chạy ở nền. Sau đó bộ đếm bắt đầu lại từ đầu với đủ `interval`. Tự động chuyển không bao giờ chạy khi người dùng bật giảm chuyển động. Lúc đó nút và thanh đều không hiện. Nếu không có `autoplay`, tabs hiển thị đúng như trước.
 
 ## Hiệu ứng expressive
 

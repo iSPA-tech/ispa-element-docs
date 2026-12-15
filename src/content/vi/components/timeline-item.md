@@ -11,3 +11,5 @@ summary: "Một sự kiện của timeline. Chấm tròn mang màu trạng thái
 ## Chế độ expressive
 
 Không có hiệu ứng expressive riêng.
+
+Trong một timeline có bật `progress`, mỗi item có thêm `data-state` (`lit` hoặc `idle`), và đường kẻ của item có phần tô màu chạy dần xuống. Xem thêm ở trang timeline.
