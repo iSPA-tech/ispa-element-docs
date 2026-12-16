@@ -4,7 +4,6 @@ import * as fs from 'fs'
 import * as path from 'path'
 import yaml from 'js-yaml'
 
-import { withoutMigrationNotes } from '../src/lib/content/component-page.mjs'
 import { loadContracts } from '../src/lib/content/contracts.mjs'
 
 const dir = path.resolve('src/content/vi/components')
@@ -24,8 +23,7 @@ const codeSpans = (text) => new Set(text.match(/`[^`\n]+`/g) ?? [])
 const headings = (text) => (text.match(/^#{1,6}\s/gm) ?? []).length
 
 for (const contract of contracts) {
-  // The site leaves out the contract's migration sections, so the translation does not carry them.
-  const c = { ...contract, body: withoutMigrationNotes(contract.body) }
+  const c = contract
   if (ids.length && !ids.includes(c.id)) continue
   const file = path.join(dir, `${c.id}.md`)
   if (!fs.existsSync(file)) continue

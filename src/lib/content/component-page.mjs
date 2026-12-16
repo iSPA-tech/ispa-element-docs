@@ -18,25 +18,6 @@ function table(head, rows) {
   return [line(head), line(head.map(() => '---')), ...rows.map(line)].join('\n')
 }
 
-// The site describes iSPA Element on its own terms: a body section about moving off another library (the contracts
-// keep it for the codemod) is left out of the page.
-export function withoutMigrationNotes(body) {
-  const lines = body.split('\n')
-  const out = []
-  let skip = 0
-  let inFence = false
-  for (const line of lines) {
-    if (/^\s*```/.test(line)) inFence = !inFence
-    const heading = !inFence && line.match(/^(#{2,6})\s+(.*)$/)
-    if (heading) {
-      if (skip && heading[1].length <= skip) skip = 0
-      if (!skip && /ant-?design|antd/i.test(heading[2])) skip = heading[1].length
-    }
-    if (!skip) out.push(line)
-  }
-  return out.join('\n')
-}
-
 // Body headings drop one level (h2 -> h3) so the generated sections stay the h2 outline of the page.
 function demote(body) {
   let inFence = false
@@ -60,7 +41,7 @@ function demote(body) {
 export function componentPageMarkdown(contract, examples, locale = 'en', override = null) {
   const L = labels[locale] ?? labels.en
   const { id, title, data } = contract
-  const body = withoutMigrationNotes(override?.body ?? contract.body)
+  const body = override?.body ?? contract.body
   const summaryText = override?.summary ?? data.summary
   const out = []
   const summary = String(summaryText).replace(/"/g, '\\"')
