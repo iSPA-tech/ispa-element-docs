@@ -3,9 +3,9 @@
 export const groupOrder = ['General', 'Layout', 'Navigation', 'Data entry', 'Data display', 'Feedback', 'Marketing', 'Other']
 
 const groups = {
-  General: ['button', 'copy-button', 'float-button', 'icon', 'share-button', 'text-effect'],
+  General: ['button', 'copy-button', 'float-button', 'icon', 'share-button', 'text-effect', 'toggle-button'],
   Layout: ['action-bar', 'backdrop', 'box', 'card', 'collapse', 'collapse-panel', 'divider', 'sticky-header'],
-  Navigation: ['announcement-pill', 'back-to-top', 'breadcrumb', 'command-palette', 'dropdown', 'menu', 'menu-divider', 'menu-item', 'pagination', 'steps', 'tab-panel', 'tabs', 'toc'],
+  Navigation: ['announcement-pill', 'back-to-top', 'breadcrumb', 'command-palette', 'dropdown', 'language-switch', 'menu', 'menu-divider', 'menu-item', 'pagination', 'steps', 'tab-panel', 'tabs', 'toc'],
   'Data entry': [
     'auto-complete', 'cascader', 'checkbox', 'checkbox-group', 'date-picker', 'editable-text', 'form', 'form-item', 'input',
     'input-number', 'otp-input', 'password-strength', 'pricing-toggle', 'radio', 'radio-button', 'radio-group', 'range-picker', 'rate', 'segmented',
@@ -13,8 +13,8 @@ const groups = {
     'time-range-picker', 'upload',
   ],
   'Data display': [
-    'avatar', 'badge', 'badge-count', 'chart', 'code-block', 'compare-slider', 'count', 'countdown', 'descriptions', 'descriptions-item', 'empty', 'image',
-    'lightbox', 'list', 'list-item', 'list-item-meta', 'popover', 'qr-code', 'read-more', 'stat-strip', 'stat-tile', 'statistic', 'table', 'tag',
+    'avatar', 'avatar-group', 'badge', 'badge-count', 'chart', 'code-block', 'compare-slider', 'count', 'countdown', 'descriptions', 'descriptions-item', 'embed', 'empty', 'image',
+    'lightbox', 'list', 'list-item', 'list-item-meta', 'popover', 'qr-code', 'read-more', 'stat-strip', 'stat-tile', 'statistic', 'table', 'tag', 'ticker',
     'timeline', 'timeline-item', 'tooltip', 'tree',
   ],
   Feedback: [

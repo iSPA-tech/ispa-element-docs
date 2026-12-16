@@ -23,6 +23,12 @@ Cho người dùng chọn từ một danh sách. `v-model` giữ giá trị đã
 - Hoặc bạn đặt các phần tử `i-select-option` trong slot, có thể bọc trong `i-select-opt-group` hoặc không. Select đọc các phần tử này và tự vẽ hàng, nên `v-for` và `v-if` vẫn hoạt động như trên bất kỳ phần tử nào khác.
 - Slot `option` vẽ một hàng từ các trường của tùy chọn. Giá trị đã chọn hiện nội dung hoặc nhãn riêng của tùy chọn đó.
 
+## Avatar và dòng mô tả
+
+Tùy chọn có `description` hoặc `avatar` được vẽ thành một hàng hai dòng, cao 48px. Hàng gồm một ảnh tròn 24px (khi `avatar` là `''`, ảnh là chữ cái đầu của hai từ đầu trong nhãn), nhãn, và dòng `description` màu nhạt bên dưới. Mọi hàng trong danh sách có cùng chiều cao, nên danh sách dài vẫn chỉ vẽ các hàng gần vị trí cuộn. Trong ô chọn, giá trị đã chọn chỉ hiện nhãn. Ở chế độ `multiple` và `tags`, tag có thêm ảnh 16px. Nếu bạn truyền slot `option`, slot đó vẽ cả hàng như trước.
+
+Hàng đang được tô sáng có tên là `label, description` (đây là `aria-label` của tùy chọn, nên `aria-activedescendant` đọc được cả hai). Ảnh chỉ mang tính trang trí. Bộ lọc mặc định cũng tìm theo nhãn và `description` của tùy chọn, nên gõ tên đăng nhập vẫn tìm được người đó. Với bộ chọn người trong admin: nhãn là tên người, còn `description` là tên đăng nhập. Blade `select` nhận các khóa này ở dạng có tìm kiếm và nhiều giá trị. Thẻ `<select>` gốc, khi không có `show-search`, `multiple` hoặc `mode="tags"`, chỉ hiện nhãn.
+
 ## Tìm kiếm
 
 `showSearch` cho phép người dùng gõ vào trường. Danh sách được lọc theo `optionFilterProp`. Mặc định đây là `value` của tùy chọn. `label` là lựa chọn thường dùng nhất, còn `children` là văn bản của một `i-select-option`. Nếu cần quy tắc lọc khác, hãy truyền `filterOption` là một hàm `(input, option)`. Truyền `false` để tắt lọc. Khi đó trang của bạn nhận event `search` và trả về các tùy chọn mới, dùng cho tìm kiếm phía server.

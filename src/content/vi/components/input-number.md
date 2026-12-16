@@ -26,6 +26,10 @@ Mũi tên lên và xuống tăng hoặc giảm theo `step`. Giữ Shift thì nh�
 
 `precision` cố định số chữ số thập phân được hiển thị. `formatter` đổi giá trị thành văn bản hiển thị khi ô không có focus, ví dụ thêm đơn vị hoặc nhóm chữ số. `parser` làm ngược lại: đổi văn bản bạn gõ thành số. Nếu có `formatter` mà không có `parser`, ô sẽ sửa số thuần. Khi rời ô, số được hiển thị lại theo `formatter`.
 
+## Kiểu stepper
+
+`look="stepper"` hiện một nút trừ, ô nhập và một nút cộng, nằm trong một hàng có viền. Hai nút luôn hiện, có hình vuông và cao bằng ô nhập. Chữ được căn giữa. Trên thiết bị có bàn phím, ô hiện bàn phím số: `inputmode="numeric"` khi `precision` là 0, còn lại là `decimal`. Nút trừ bị khóa ở `min`, nút cộng bị khóa ở `max`. Nếu bạn gõ một giá trị nằm ngoài khoảng, giá trị đó vẫn được kéo về trong khoảng khi bạn rời ô. Chiều rộng mặc định là 144px. Dùng `class="w-full"` để ô lấp đầy cột 320px ở mọi kích thước. `controls="false"` ẩn cả hai nút. Hai nút không nằm trong thứ tự Tab, nên bàn phím hoạt động như cũ (mũi tên lên và xuống trên ô).
+
 ## Trong biểu mẫu
 
 Component báo thay đổi và mất focus cho form item, qua tùy chọn plugin `formField`, giống như `i-input`.

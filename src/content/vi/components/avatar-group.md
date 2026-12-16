@@ -1,0 +1,18 @@
+---
+summary: "Hàng ảnh đại diện chồng lên nhau cho những người cùng làm một việc, một nhóm hoặc một luồng trao đổi, kèm một chip +N cho số người còn lại."
+---
+# Avatar group
+
+Lấy cảm hứng từ Lucian UX/UI Prompt #054 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#054
+
+Dùng cho những người cùng làm một việc hoặc cùng tham gia một luồng trao đổi. Vài ảnh đại diện nằm trên một hàng, thay cho một danh sách dài.
+
+- `items`: danh sách `{ name, src? }`. Item có `src` hiện ảnh. Item không có `src` hiện chữ cái đầu của `name`, giống `avatar`. `name` là tên truy cập của từng ảnh. Với Blade, bạn cũng có thể truyền các phần tử `<x-ispa::avatar>` qua slot mặc định. Các phần tử này được vẽ đúng như bạn viết, không giới hạn số lượng và không có chip "+N".
+- Các ảnh chồng lên nhau 8px. Mỗi ảnh có viền 2px cùng màu nền, nên mép ảnh vẫn rõ trên mọi nền.
+- `max` (mặc định 4) là số ảnh hiện ra. Nếu có nhiều item hơn, một chip "+N" nằm cuối hàng, với N là số item bị ẩn. Chip có tên truy cập lấy từ chuỗi `ispa.avatar-group.more`, ví dụ "3 more: Linh, Minh, An". Thuộc tính `title` của chip cũng liệt kê các tên đó, nên khi rê chuột, bạn vẫn thấy được.
+- `size` là kích thước của `avatar`, áp dụng cho cả ảnh lẫn chip.
+- Hàng là một `group`, có tên lấy từ `label`. Nếu không truyền `label`, tên là chuỗi `ispa.avatar-group.label`.
+
+## Chế độ biểu cảm
+
+Không thay đổi.

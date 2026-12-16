@@ -2,6 +2,7 @@
 summary: "Đếm ngược tới một mốc thời gian, theo ngày, giờ, phút và giây, cập nhật mỗi giây. Ngày kết thúc được ghi bên dưới để khách không bật JavaScript vẫn thấy."
 reduced:
   - "đổi ngay, không chuyển động"
+  - "đổi ngay, không chuyển động"
 ---
 # Countdown
 
@@ -19,6 +20,10 @@ Dùng cho đợt giảm giá sắp hết, sự kiện sắp bắt đầu hoặc 
 - Máy chủ hiện `--` trong mọi ô, nên các ô đã có kích thước cuối cùng. Khi script điền số vào, layout không bị nhảy. Số dùng `tabular-nums` để mọi chữ số có cùng độ rộng.
 - Các ô bị ẩn khỏi trình đọc màn hình (`aria-hidden`). Thay vào đó, một đoạn chữ chỉ dành cho trình đọc màn hình nói thời gian còn lại bằng lời, ví dụ "2 ngày, 3 giờ còn lại". Đoạn này được cập nhật mỗi phút một lần. Component không dùng live region, vì đọc thông báo mỗi giây sẽ gây ồn. Phần tử gốc là `timer` và không tự thông báo.
 
+## Kiểu flip
+
+`look="flip"` vẽ mỗi đơn vị thời gian thành một thẻ cao hơn. Trong thẻ là hai chữ số dùng `tabular-nums`, có một đường kẻ mảnh ở giữa, và tên đơn vị nằm bên dưới. Thẻ có cùng kích thước trước khi script chạy, sau khi chạy và ở trạng thái đã kết thúc. Nội dung đọc cho trình đọc màn hình không đổi: các thẻ có `aria-hidden`, còn đoạn tóm tắt cho trình đọc màn hình vẫn như cũ.
+
 ## Chế độ biểu cảm
 
-Khi đặt `data-motion="expressive"`, số thay đổi sẽ trượt lên từ phía dưới, kèm hiệu ứng mờ dần. Với preset calm và khi người dùng bật giảm chuyển động, số chỉ đổi ngay.
+Khi đặt `data-motion="expressive"`, số thay đổi sẽ trượt lên từ phía dưới, kèm hiệu ứng mờ dần. Với preset calm và khi người dùng bật giảm chuyển động, số chỉ đổi ngay. Với kiểu flip, chỉ chữ số vừa đổi được lật vào, dùng `rotateX` và perspective trong 300ms (chỉ dùng transform và opacity).
