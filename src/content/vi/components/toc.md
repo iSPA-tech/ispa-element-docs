@@ -16,6 +16,18 @@ Mục lục gồm các liên kết thật đến các heading của một trang 
 - Trên màn hình nhỏ hơn 1024px, danh sách nằm sau một nút (`aria-expanded`, `aria-controls`) và ban đầu đóng. Từ 1024px trở lên, danh sách luôn hiện. Việc làm cho mục lục dính ở một bên là việc của trang. Hãy truyền `class="sticky top-4"`.
 - Khi không có mục nào, component không vẽ gì.
 
+## Dạng chip
+
+Lấy cảm hứng từ Lucian UX/UI Prompt #242 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#242
+
+`layout="chips"` hiện các liên kết y hệt, nhưng xếp thành một hàng chip nằm ngang. Dạng này hợp với trang ngắn, hoặc với một dải liên kết đặt phía trên bài viết.
+
+- Hàng chip cuộn ngang (`overflow-x-auto`) và ẩn thanh cuộn. Người dùng vẫn đi tới các liên kết bằng Tab. Vòng focus vẽ bên trong chip sẽ không bị hàng cắt mất.
+- Chip đang đọc có `aria-current="location"` và màu thương hiệu. Chip này chỉ được cuộn vào tầm nhìn bên trong hàng, không cuộn cả trang. Việc cuộn diễn ra mượt, hoặc ngay lập tức khi giảm chuyển động, nên một hàng nằm ngoài màn hình không kéo trang đi theo.
+- Nút dành cho màn hình hẹp và dòng tiêu đề của danh sách không áp dụng cho dạng này. Hàng luôn hiện, và tên của nó là `aria-label` của navigation.
+- `sticky` giữ hàng ở đầu cửa sổ. Hãy đặt `scroll-mt-*` cho các heading để khi bấm một liên kết, heading không bị hàng che.
+- `items`, `level` và `v-model` hoạt động như ở dạng danh sách. Một `level` là 3 vẫn được vẽ như mọi chip khác.
+
 ## Chế độ expressive
 
-Khi có `data-motion="expressive"`, màu của liên kết đang hoạt động chuyển mượt trong 150ms.
+Khi có `data-motion="expressive"`, màu của liên kết đang hoạt động chuyển mượt trong 150ms, ở cả hai dạng.

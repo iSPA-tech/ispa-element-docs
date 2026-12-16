@@ -36,11 +36,28 @@ message.destroy('publish')   // or message.destroy() for all
 
 `content` là một chuỗi, hoặc một VNode khi thông báo cần một liên kết hoặc nút Undo.
 
+Một thông báo có thể kèm một nút chữ, `action`:
+
+```ts
+message.success({ content: 'Post deleted', action: { label: 'Undo', onClick: restore } })
+```
+
+`action` là `{ label, onClick?, event? }`. Nút nằm trước nút đóng. Khi người dùng bấm, component gọi `onClick`, rồi phát một `CustomEvent` tên `event` trên `window`, và cuối cùng đóng thông báo. Blade và Alpine không truyền được hàm, nên ở đó `action` có dạng `{ label, event }`, và trang sẽ lắng nghe sự kiện đó:
+
+```html
+<div x-data x-on:post-undo.window="restore()">
+  <button x-on:click="$ispaToast.success({ content: 'Post deleted', action: { label: 'Undo', event: 'post-undo' } })">Delete</button>
+</div>
+```
+
+Lấy cảm hứng từ Lucian UX/UI Prompt #470 và #071 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#470
+
 Thông báo được gọi trước khi host được mount (ví dụ một router guard lỗi sớm) sẽ chờ host. Bộ đếm giờ của chúng chỉ bắt đầu khi host xuất hiện.
 
 ## Hành vi
 
 - Hiển thị tối đa năm thông báo. Thông báo thứ sáu sẽ xóa thông báo cũ nhất.
+- Thông báo có nút `action` sẽ hiện ít nhất 10 giây. Nếu bạn đặt thời gian dài hơn thì giữ nguyên, còn `0` nghĩa là hiện đến khi người dùng đóng. Khi focus đang nằm trong thông báo, thông báo đó không bị xóa, nên nút không biến mất trong lúc người dùng đang tiến tới nó.
 - Bộ đếm giờ của một thông báo dừng khi con trỏ nằm trên nó, hoặc khi focus nằm bên trong nó. Khi đó bộ đếm tiếp tục với thời gian còn lại.
 - Mỗi thông báo có một nút đóng. Escape đóng thông báo đang giữ focus. Trên màn hình cảm ứng, vuốt sang phải cũng đóng thông báo.
 - Vị trí: từ 640px trở lên, thông báo nằm ở góc dưới bên phải. Trên điện thoại, thông báo chiếm toàn bộ chiều rộng dọc theo cạnh dưới.

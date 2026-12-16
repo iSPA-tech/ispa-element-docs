@@ -6,6 +6,7 @@ reduced:
   - "về vị trí cuối cùng"
   - "về vị trí cuối cùng"
   - "về vị trí cuối cùng"
+  - "vẽ xong ngay lập tức"
   - "từ đổi ngay lập tức"
 ---
 # Text effect
@@ -23,8 +24,12 @@ Các hiệu ứng:
 - `highlight`: văn bản được đánh dấu, và một dải `primary-soft` quét vào phía sau nó. Khi không có lớp hiệu ứng, dải này vẫn hiện sẵn.
 - `rotate`: `text` chứa câu, với token `{word}` đánh dấu chỗ đặt từ khóa. Nếu không có token, từ khóa đi theo sau văn bản. `words` chứa các từ khóa. Từ khóa đầu tiên nằm trong HTML phía máy chủ. Hiệu ứng xoay vòng **tắt theo mặc định**. Khi bật `autoplay`, từ khóa đổi sau mỗi `interval` mili giây, và luôn có một nút tạm dừng (WCAG 2.2.2). Trong lúc xoay, từ đang đổi bị ẩn với trình đọc màn hình. Thay vào đó, một danh sách ẩn về mặt hình ảnh chứa tất cả từ khóa để trình đọc màn hình đọc. Hiệu ứng xoay vòng không bao giờ chạy khi giảm chuyển động, và dừng khi trang ở chế độ nền.
 
+- `annotate`: `text` được vẽ đè bằng một nét đánh dấu vẽ tay (`mark`: `underline`, `circle`, `box` hoặc `highlight`, với màu `color`: `primary`, `warning` hoặc `danger`). Văn bản vẫn là một text node thường. Nét đánh dấu là một `svg` trang trí đặt sau văn bản, có đường nét giữ nguyên độ dày khi bị kéo giãn. `highlight` là một dải tô đặc nằm sau chữ. Nên dùng cho một cụm từ ngắn. Nếu cụm từ bị xuống dòng, nét đánh dấu sẽ bao theo tất cả các dòng.
+
+Lấy cảm hứng từ Lucian UX/UI Prompt #392 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#392
+
 Component không cung cấp hiệu ứng chữ bị xáo trộn hoặc nhiễu (glitch). Loại chữ này trình đọc màn hình và công cụ tìm kiếm không đọc được.
 
 ## Chế độ expressive
 
-Mọi chuyển động của component này thuộc lớp expressive. Khi `data-motion` tắt, markup là văn bản thuần (và với `highlight`, chỉ còn một dải tĩnh). Chỉ `translate`, `opacity` và `scale` được phép chuyển động.
+Mọi chuyển động của component này thuộc lớp expressive. Khi `data-motion` tắt, markup là văn bản thuần (và với `highlight`, chỉ còn một dải tĩnh). Chỉ `translate`, `opacity` và `scale` được phép chuyển động, với một ngoại lệ. Nét đánh dấu `annotate` được vẽ từ trái sang phải bằng cách mở một `clip-path` trong 600ms khi phần tử hiện ra. `clip-path` là thuộc tính paint, nên không có gì trong layout bị dịch chuyển. Khi không bật lớp expressive, hoặc khi giảm chuyển động, nét đánh dấu hiện ngay.

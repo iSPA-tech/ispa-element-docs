@@ -37,6 +37,10 @@ Nếu không có `v-model`, collapse tự giữ trạng thái của mình, và b
 
 Tiêu đề là một button. Enter và Space mở và đóng panel. Tab đi qua mọi tiêu đề. Không có phím mũi tên.
 
+## Hiển thị một trường
+
+Khi sự kiện `ispa:reveal` lan lên từ bên trong một panel, panel đó sẽ mở ra. Với `accordion`, các panel khác sẽ đóng lại. Phần tóm tắt lỗi của form phát sự kiện này, nên một liên kết có thể đưa bạn tới trường nằm trong panel đang đóng.
+
 ## Hiệu ứng expressive
 
 Với `data-motion="expressive"`, mũi tên xoay theo kiểu lò xo (240ms), và panel mờ dần hiện ra khi mở (160ms). Chiều cao của nội dung không có hiệu ứng. Chỉ có độ mờ (opacity) thay đổi.

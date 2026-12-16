@@ -3,6 +3,7 @@ summary: "Ô nhập văn bản một dòng. Có thể kèm nút xóa, bộ đế
 keyboard:
   - "Enter: phát pressEnter. Ô tìm kiếm còn phát thêm search kèm nội dung đã nhập."
   - "Tab: chuyển sang ô kế tiếp. Các nút xóa, hiện mật khẩu và tìm kiếm không nằm trong thứ tự Tab."
+  - "Enter hoặc Space: khi đang hiện gợi ý, nút địa chỉ đang có focus sẽ đưa gợi ý đó vào ô."
 reduced:
   - "đổi trạng thái ngay lập tức"
 ---
@@ -27,6 +28,18 @@ reduced:
 - Slot `prefix` và `suffix` nằm bên trong ô. `addonBefore` và `addonAfter` (văn bản hoặc slot) được gắn bên ngoài ô.
 
 Ba nút này không nằm trong thứ tự Tab. Tab sẽ đi từ ô này sang ô khác, đúng như người dùng mong đợi khi điền form.
+
+## Gợi ý email
+
+Lấy cảm hứng từ Lucian UX/UI Prompt #264 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#264
+
+Với `type="email"` và `suggest`, ô sẽ kiểm tra nội dung khi bạn rời khỏi ô. Nếu phần sau dấu `@` cuối cùng chỉ sai một hoặc hai ký tự so với một tên miền quen thuộc (đảo chữ, thiếu, thừa hoặc gõ sai, ví dụ `gmial.com` thay cho `gmail.com`), một dòng dưới ô sẽ hiện `ispa.input.email-suggest`. Trong dòng này, `{email}` là một nút chứa toàn bộ địa chỉ đã sửa. Bấm nút này sẽ đưa địa chỉ vào ô, rồi trả focus về ô.
+
+- Các tên miền quen thuộc là `gmail.com`, `yahoo.com`, `yahoo.com.vn`, `outlook.com`, `hotmail.com`, `icloud.com` và `live.com`. `suggestDomains` sẽ thay thế danh sách này.
+- Không có dòng gợi ý trong các trường hợp sau: địa chỉ có tên miền nằm trong danh sách, tên miền không gần với tên nào trong danh sách (ví dụ `company.vn`), ô trống, hoặc giá trị không có `@`.
+- Dòng gợi ý nằm trong một live region kiểu polite, có sẵn trên trang trước lần gợi ý đầu tiên. Khi bạn gõ tiếp, dòng này sẽ biến mất.
+- Đây chỉ là gợi ý, không phải quy tắc. Ô không chuyển sang trạng thái lỗi, không kiểm tra thêm gì, và form vẫn gửi đúng nội dung đã nhập. Hàm `suggestEmailDomain` trong gói core thực hiện việc so khớp.
+- Khi bật `suggest`, hàng chứa ô giữ nguyên chiều cao, còn dòng gợi ý xuống dòng bên dưới. Không bật thì không có gì thay đổi.
 
 ## Trong biểu mẫu
 

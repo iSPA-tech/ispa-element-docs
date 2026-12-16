@@ -51,6 +51,10 @@ Khi bật `autoplay`, tabs tự chọn tab kế tiếp sau mỗi `interval` mili
 
 Tự động chuyển sẽ dừng hẳn ở lần nhấp chuột hoặc nhấn phím đầu tiên trên thanh tab. Lúc đó người dùng tự điều khiển, và chỉ có nút mới bật lại được. Tabs tạm chờ khi con trỏ nằm trên panel, khi focus nằm trong panel, hoặc khi trang đang chạy ở nền. Sau đó bộ đếm bắt đầu lại từ đầu với đủ `interval`. Tự động chuyển không bao giờ chạy khi người dùng bật giảm chuyển động. Lúc đó nút và thanh đều không hiện. Nếu không có `autoplay`, tabs hiển thị đúng như trước.
 
+## Hiển thị một trường
+
+Khi sự kiện `ispa:reveal` lan lên từ bên trong một panel không được chọn, tab của panel đó sẽ được chọn. Tab bị disabled thì không được chọn. Nếu đang bật `autoplay`, sự kiện này cũng dừng hẳn việc tự động chuyển tab. Phần tóm tắt lỗi của form phát sự kiện này, nên một liên kết có thể đưa bạn tới trường nằm trong tab đang bị ẩn.
+
 ## Hiệu ứng expressive
 
 Khi có `data-motion="expressive"` (chỉ với kiểu line), một thanh chỉ báo dạng đường trượt bên dưới tab đang chọn (`translate-x-(--x)`, `duration-base`). Thanh này thay cho gạch chân riêng của tab. Thanh chỉ báo chỉ hiện khi công tắc đang bật và hệ điều hành không yêu cầu giảm chuyển động.

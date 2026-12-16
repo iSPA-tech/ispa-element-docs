@@ -3,6 +3,7 @@ summary: "Form kiểm tra các i-form-item theo quy tắc. Có nhiều kiểu b�
 keyboard:
   - "Enter trong ô nhập văn bản sẽ gửi form (submit gốc của form)."
   - "Khi gửi thất bại, focus chuyển đến trường lỗi đầu tiên."
+  - "Enter trên một liên kết trong tóm tắt lỗi sẽ đưa focus tới trường tương ứng, sau khi mở panel hoặc tab đang chứa trường đó."
 ---
 # Form
 
@@ -29,6 +30,20 @@ Tên trường là một chuỗi hoặc một đường dẫn, ví dụ `['addre
 ## Gửi form
 
 Form xử lý sự kiện `submit` gốc của trình duyệt. Thứ tự là: phát event `submit(event)`, kiểm tra mọi trường, rồi phát `finish(values)` nếu hợp lệ hoặc `finishFailed(info)` nếu có lỗi. Khi có lỗi, focus chuyển đến trường lỗi đầu tiên.
+
+## Tóm tắt lỗi
+
+Lấy cảm hứng từ Lucian UX/UI Prompt #244 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#244
+
+Với `errorSummary`, khi gửi form thất bại, một khung tóm tắt lỗi sẽ hiện ở đầu form. Tiêu đề của khung (`ispa.form.error-summary`, `tabindex="-1"`) nhận focus, nên trình đọc màn hình đọc tiêu đề trước. Bên dưới, mỗi trường lỗi là một liên kết gồm nhãn của item, rồi đến thông báo lỗi đầu tiên. Bấm vào liên kết sẽ đưa focus tới control của trường đó.
+
+Khung cũng mở trường đó trước. Control phát một sự kiện `ispa:reveal` lan lên trên. Một `collapse` đang đóng hoặc một tab chưa được chọn (`tabs`, ở cả Vue và Alpine) sẽ giữ panel hoặc tab đó mở, hoặc tự chọn khi nghe thấy sự kiện này. Bất kỳ container nào khác cũng có thể lắng nghe sự kiện này. Một trường phải có sẵn trong trang thì mới được liệt kê. Vì vậy, panel chứa form item cần `forceRender`, còn tab thì phải đã được hiển thị ít nhất một lần.
+
+Control không có id sẽ nhận id theo mẫu `<form name, or ispa-form>-<path of the field>` khi liên kết của nó được dùng.
+
+Khung cập nhật theo các trường khi bạn sửa lỗi. Khi không còn lỗi nào, hoặc form được gửi thành công, khung sẽ biến mất. Nếu không bật `errorSummary`, focus vẫn chuyển đến trường lỗi đầu tiên như trước.
+
+Trong Blade, `errorSummary` tạo khung ngay trên máy chủ, từ bag `$errors` của Laravel. Mỗi trường của một form item bên trong form có thông báo lỗi sẽ thành một liên kết tới `#<field name>`, theo thứ tự của các item. `ispaFormSummary` gắn id của control vào từng liên kết, focus tiêu đề khi trang tải xong, và xử lý việc mở panel hoặc tab khi người dùng bấm.
 
 ## Quy tắc
 
