@@ -3,23 +3,23 @@
 export const groupOrder = ['General', 'Layout', 'Navigation', 'Data entry', 'Data display', 'Feedback', 'Marketing', 'Other']
 
 const groups = {
-  General: ['button', 'copy-button', 'icon', 'text-effect'],
+  General: ['button', 'copy-button', 'float-button', 'icon', 'share-button', 'text-effect'],
   Layout: ['action-bar', 'backdrop', 'box', 'card', 'collapse', 'collapse-panel', 'divider', 'sticky-header'],
   Navigation: ['announcement-pill', 'back-to-top', 'breadcrumb', 'command-palette', 'dropdown', 'menu', 'menu-divider', 'menu-item', 'pagination', 'steps', 'tab-panel', 'tabs', 'toc'],
   'Data entry': [
-    'auto-complete', 'cascader', 'checkbox', 'checkbox-group', 'date-picker', 'form', 'form-item', 'input',
+    'auto-complete', 'cascader', 'checkbox', 'checkbox-group', 'date-picker', 'editable-text', 'form', 'form-item', 'input',
     'input-number', 'otp-input', 'password-strength', 'pricing-toggle', 'radio', 'radio-button', 'radio-group', 'range-picker', 'rate', 'segmented',
     'select', 'select-opt-group', 'select-option', 'slider', 'switch', 'textarea', 'theme-switch', 'time-picker',
     'time-range-picker', 'upload',
   ],
   'Data display': [
     'avatar', 'badge', 'badge-count', 'chart', 'code-block', 'compare-slider', 'count', 'countdown', 'descriptions', 'descriptions-item', 'empty', 'image',
-    'lightbox', 'list', 'list-item', 'list-item-meta', 'popover', 'qr-code', 'stat-strip', 'stat-tile', 'statistic', 'table', 'tag',
+    'lightbox', 'list', 'list-item', 'list-item-meta', 'popover', 'qr-code', 'read-more', 'stat-strip', 'stat-tile', 'statistic', 'table', 'tag',
     'timeline', 'timeline-item', 'tooltip', 'tree',
   ],
   Feedback: [
     'alert', 'attention-strip', 'confirm', 'drawer', 'modal', 'notification', 'popconfirm', 'progress', 'result',
-    'reading-progress', 'save-status', 'skeleton', 'spin', 'toast', 'usage-meter',
+    'network-status', 'reading-progress', 'save-status', 'skeleton', 'spin', 'toast', 'usage-meter',
   ],
   Marketing: ['banner', 'carousel', 'carousel-item', 'logo-marquee', 'plan-compare', 'rating-summary', 'testimonial'],
 }

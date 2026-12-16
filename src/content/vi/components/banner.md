@@ -5,6 +5,7 @@ keyboard:
   - "Nhấn Enter hoặc Space để bấm nút đang được focus."
 reduced:
   - "Banner hiện ra ngay lập tức."
+  - "Các thông báo đổi ngay lập tức."
 ---
 # Banner
 
@@ -18,6 +19,16 @@ reduced:
 - `announcement` là một vùng (region) có nhãn. `consent` và `popup` là hộp thoại không modal: chúng không chiếm hay giữ focus. Escape đóng `announcement` và `popup`. Escape không đóng thông báo `consent`, vì người truy cập phải tự chọn bằng các nút.
 - `modelValue` cho biết banner đang mở hay không (dùng với `v-model`).
 
+## Thông báo xoay vòng
+
+`messages` là danh sách chuỗi văn bản thuần. Blade nhận nó như một mảng prop. Nội dung được escape, nên không được chứa markup. Danh sách này thay cho slot mặc định. Nếu chỉ có một tin, tin đó hiện như bình thường. Nếu có hai tin trở lên, các tin đổi lần lượt sau mỗi `interval` mili giây (mặc định `5000`, tối thiểu `1000`). Lúc này banner có thêm nút trước, nút sau và nút tạm dừng.
+
+- Tất cả thông báo nằm trong cùng một ô lưới. Nhờ vậy banner cao bằng tin dài nhất và không nhảy khi tin đổi. Chỉ tin hiện tại được nhìn thấy và được đọc. Các tin khác có `visibility: hidden`.
+- Việc luân phiên tạm dừng khi con trỏ chuột nằm trên banner, khi focus nằm trong banner, và khi trang chạy ở nền. Khi các trạng thái này kết thúc, bộ đếm chạy lại đủ một khoảng `interval`. Nút tạm dừng giữ tin ở yên cho đến khi người dùng bấm lại. Nhãn nút đổi giữa Pause và Play (WCAG 2.2.2).
+- Khi bật giảm chuyển động, thông báo không tự đổi và nút tạm dừng không hiện. Nút trước và nút sau vẫn hoạt động, nên các tin trở thành một danh sách chuyển bằng tay.
+- Khi banner tự luân phiên, không có vùng live nào. Khi người dùng bấm nút trước hoặc nút sau, một vùng live lịch sự (polite) đọc tin mới đúng một lần.
+- Banner đã đóng thì không luân phiên nữa.
+
 ## Hiệu ứng expressive
 
-Với `data-motion="expressive"`, banner trượt vào từ cạnh của nó và hiện dần trong 200ms.
+Với `data-motion="expressive"`, banner trượt vào từ cạnh của nó và hiện dần trong 200ms. Thông báo xoay vòng chuyển bằng `opacity` trong 200ms. Nếu không có lớp này, tin đổi ngay lập tức.

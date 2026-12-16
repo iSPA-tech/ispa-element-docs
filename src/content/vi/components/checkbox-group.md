@@ -10,6 +10,8 @@ keyboard:
 
 - `options`: danh sách các giá trị, hoặc các object `{ label, value, disabled }`. Nếu chỉ truyền một giá trị đơn lẻ, giá trị đó tự làm nhãn của chính nó.
 - Bạn cũng có thể đặt các phần tử `i-checkbox` có `value` vào slot, nếu muốn tự bố trí giao diện.
+- `look="chip"`: mỗi lựa chọn hiện thành một viên bo tròn (chip). Viên đã chọn có nền màu chính và dấu tick. Ô checkbox gốc vẫn nằm trong trang nhưng bị ẩn khỏi mắt. Vì vậy nhãn, form và bàn phím vẫn hoạt động như với ô thường. Các ô đặt trong slot cũng nhận kiểu này.
+- `max`: số ô tối đa có thể chọn. Khi đã chọn đủ số này, các ô chưa chọn bị vô hiệu hóa. Một dòng chữ live (polite) bên dưới nhóm sẽ cho người dùng biết lý do. Dòng chữ này được giữ chỗ từ đầu, nên khi nó hiện ra thì không có gì bị xê dịch. `0` (mặc định) nghĩa là không giới hạn. `max` dùng được với cả hai kiểu `look`.
 - `change` trả về mảng mới.
 - `disabled` vô hiệu hóa mọi ô.
 

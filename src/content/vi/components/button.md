@@ -2,11 +2,12 @@
 summary: "Nút hành động, cũng có thể hiển thị như một liên kết. Có nhiều variant màu, năm kích thước và trạng thái loading."
 keyboard:
   - "Nhấn Enter hoặc Space để kích hoạt nút."
-  - "Nhấn Enter để đi theo liên kết khi nút được hiển thị dưới dạng liên kết."
+  - "Nhấn Enter để đi theo liên kết khi nút hiện thành liên kết."
 reduced:
   - "Nút đổi trạng thái ngay lập tức."
   - "Quy tắc nền của token ép vòng quay xuống 0.01ms, nên vòng xoay không còn trông như đang chuyển động."
   - "Vòng sáng đứng yên."
+  - "Dấu tích đổi ngay lập tức."
 ---
 # Button
 
@@ -25,6 +26,21 @@ reduced:
 ## Biểu tượng
 
 Slot `icon`, hoặc prop `icon` với một VNode hay một component (ví dụ `:icon="h(SaveOutlined)"`), nằm trước nhãn. Khi `loading`, vòng xoay thay vào vị trí của biểu tượng.
+
+## Hoàn thành
+
+`done` đánh dấu thao tác đã xong. Một dấu tích thay cho icon, hoặc thay cho vòng xoay. Nút nhận `data-state="done"` và đổi sang màu thành công, theo từng biến thể:
+
+- `primary` và `solid-*`: nền xanh lá đậm.
+- `default` và `dashed`: viền và chữ màu xanh lá.
+- `ghost`, `text` và `link`: chỉ chữ màu xanh lá.
+- Các biến thể còn lại: nền xanh lá nhạt, chữ tối.
+
+Nhãn vẫn giữ nguyên. Sau nhãn, component thêm chữ `Done` ẩn khỏi mắt, chỉ trình đọc màn hình nghe thấy. Nhờ vậy tên của nút cũng nói rõ trạng thái mới. Nút disabled vẫn giữ kiểu disabled.
+
+- Trang đặt `done`, rồi xóa nó đi khi cần. `doneFor` (tính bằng mili giây, mặc định `0`) khiến nút tự phát `update:done` với giá trị `false` sau khoảng thời gian đó. Vì vậy `v-model:done` cùng `done-for="2000"` tạo ra một thông báo xác nhận chỉ hiện trong vài giây.
+- Chiều rộng nút không đổi giữa các trạng thái idle, loading và done. Khi truyền `done` (kể cả `false`) hoặc `doneFor`, component giữ một ô cố định 16px. Ô này luôn có sẵn, và vòng xoay, icon của trang và dấu tích đều vẽ bên trong ô đó. Nếu không truyền cả hai prop, nút render y như trước và không giữ chỗ.
+- Dấu tích phóng to từ 60% trong 150ms khi bật hiệu ứng expressive. Nếu không, dấu tích hiện ngay.
 
 ## Phần tử được hiển thị
 

@@ -14,6 +14,8 @@ keyboard:
 - Hoặc đặt các phần tử `i-radio` hoặc `i-radio-button` vào slot.
 - `buttonStyle`: `outline` (mặc định) tô viền và chữ của đoạn đang chọn. `solid` tô đầy đoạn đó.
 - `size` là chiều cao của các đoạn nút, theo thang kích thước của control. Mặc định là `base` (32px).
+- `optionType="card"`: mỗi lựa chọn hiện thành một thẻ có viền, kèm một chấm radio. Nhãn in đậm, và `description` nằm bên dưới. Mỗi lựa chọn có thể có thêm `description` và `extra`. `extra` là một đoạn chữ ngắn căn phải, ví dụ như giá tiền. Thẻ đang chọn có viền vòng màu chính. Cả thẻ là nhãn, nên bấm vào đâu cũng chọn được. Radio bên trong là radio gốc, nên bàn phím và form hoạt động như với radio thường.
+- `cols`: số cột thẻ khi màn hình rộng từ 640px trở lên. Dưới 640px, các thẻ xếp thành một cột. Prop này chỉ có tác dụng với `card`.
 - `change` mang một event có `target.value` là giá trị đã chọn.
 
 ## Bàn phím
