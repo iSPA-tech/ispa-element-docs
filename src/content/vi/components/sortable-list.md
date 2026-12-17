@@ -1,0 +1,40 @@
+---
+summary: "Danh sách mà người dùng sắp xếp lại các mục bằng tay nắm, bằng bàn phím hoặc bằng chuột. Mỗi bước được đọc cho trình đọc màn hình."
+keyboard:
+  - { keys: [Space, Enter], action: "trên tay nắm: nhấc mục lên; khi mục đang được giữ, thả mục xuống" }
+  - { keys: [ArrowUp, ArrowDown], action: "khi đang giữ: đưa mục lên hoặc xuống một vị trí" }
+  - { keys: [Home, End], action: "khi đang giữ: đưa mục lên vị trí đầu hoặc vị trí cuối" }
+  - { keys: [Escape], action: "khi đang giữ: trả mục về vị trí cũ" }
+  - { keys: [Tab], action: "khi đang giữ: thả mục xuống, rồi chuyển focus đi tiếp" }
+reduced:
+  - "các mục khác nhảy ngay lập tức"
+---
+# Sortable list
+
+Lấy cảm hứng từ Lucian UX/UI Prompt #144 và #255 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#144
+
+Dùng cho danh sách có thứ tự mà người dùng tự sắp xếp: các dòng của một repeater, các bước của form, menu, bảng xếp hạng. Mọi thao tác đều làm được bằng bàn phím, nên kéo thả không phải là cách duy nhất.
+
+- `modelValue` là danh sách. Component không tự đổi danh sách này. Khi người dùng thả một mục, component phát ra mảng mới (`v-model`).
+- `itemKey` là tên trường xác định từng mục (mặc định `id`). `itemLabel` là tên trường chứa chữ được đọc trong thông báo và trong tên của tay nắm (mặc định `label`). Bạn cũng có thể truyền một hàm trả về chữ đó.
+- Slot `item` vẽ nội dung của từng dòng (`{ item, index }`). Nếu không có slot này, dòng chỉ hiện nhãn.
+- `disabled` bỏ tay nắm khỏi thứ tự Tab và bỏ qua thao tác chuột.
+- Phần gốc là `ul`. Mỗi `li` chứa một nút tay nắm và nội dung của dòng. Tay nắm có tên "Move {label}", trỏ đến phần hướng dẫn bằng `aria-describedby`, và có `aria-pressed="true"` khi mục đang được giữ. Tay nắm rộng và cao ít nhất 44px, đồng thời có `touch-action: none`, để kéo bằng cảm ứng không làm trang bị cuộn.
+
+## Bàn phím
+
+Nhấn Space hoặc Enter trên tay nắm để nhấc mục lên. Dùng các phím mũi tên, Home và End để di chuyển mục. Nhấn Space hoặc Enter để thả mục xuống. Nhấn Escape để trả mục về chỗ cũ. Nhấn Tab để thả mục xuống rồi chuyển focus đi tiếp. Trong suốt quá trình này, focus luôn nằm trên tay nắm của mục đang di chuyển. Một vùng thông báo (`aria-live="assertive"`) đọc từng bước cùng với vị trí mới.
+
+Khi đang giữ một mục, danh sách đã hiện thứ tự mới, nhưng `update:modelValue` và `change` chưa được phát. Hai sự kiện này chỉ phát một lần, lúc thả mục, và chỉ khi thứ tự đã thay đổi. `change` mang theo `{ from, to, item }`. Nhấn Escape, hoặc thả mục về đúng chỗ cũ, sẽ không phát sự kiện nào.
+
+## Chuột và cảm ứng
+
+Nhấn giữ tay nắm để con trỏ bắt lấy mục. Mục đi theo con trỏ, các mục khác trượt sang bên. Mục được thả khi bạn nhả chuột. Nhấn Escape khi đang kéo sẽ hủy thao tác. Danh sách không tự cuộn khi kéo sát mép. Với danh sách dài, hãy dùng bàn phím, hoặc đặt danh sách trong một vùng cuộn ngắn.
+
+## Blade
+
+`<x-ispa::sortable-list name="order">` nhận các thẻ con `<x-ispa::sortable-list.item value="…" label="…">`. Mỗi mục ghi một `<input type="hidden" name="order[]" value="…">`. Script tự di chuyển chính thẻ `li`, nên form gửi thông thường cũng gửi đúng thứ tự mới. Phần gốc phát sự kiện `ispa-sortable-list-change` với `{ from, to, order }`, trong đó `order` là danh sách các giá trị. `name` bị bỏ qua ở bản Vue, vì bản Vue không có form để gửi đi.
+
+## Chế độ biểu cảm
+
+Các mục khác trượt sang bên bằng `translate`. Mục đang được giữ hoặc đang kéo nổi lên với bóng đổ. Khi bật giảm chuyển động, các mục khác nhảy ngay lập tức, còn mục đang giữ chỉ có một viền vòng đơn giản.

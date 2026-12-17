@@ -3,13 +3,13 @@
 export const groupOrder = ['General', 'Layout', 'Navigation', 'Data entry', 'Data display', 'Feedback', 'Marketing', 'Other']
 
 const groups = {
-  General: ['button', 'copy-button', 'float-button', 'icon', 'share-button', 'text-effect', 'toggle-button'],
+  General: ['add-to-calendar', 'app-download', 'button', 'copy-button', 'float-button', 'icon', 'share-button', 'text-effect', 'toggle-button'],
   Layout: ['action-bar', 'backdrop', 'box', 'card', 'collapse', 'collapse-panel', 'divider', 'sticky-header'],
   Navigation: ['announcement-pill', 'back-to-top', 'breadcrumb', 'command-palette', 'dropdown', 'language-switch', 'menu', 'menu-divider', 'menu-item', 'pagination', 'steps', 'tab-panel', 'tabs', 'toc'],
   'Data entry': [
-    'auto-complete', 'cascader', 'checkbox', 'checkbox-group', 'date-picker', 'editable-text', 'form', 'form-item', 'input',
+    'auto-complete', 'cascader', 'checkbox', 'checkbox-group', 'chip-group', 'date-picker', 'editable-text', 'form', 'form-item', 'input',
     'input-number', 'otp-input', 'password-strength', 'pricing-toggle', 'radio', 'radio-button', 'radio-group', 'range-picker', 'rate', 'segmented',
-    'select', 'select-opt-group', 'select-option', 'slider', 'switch', 'textarea', 'theme-switch', 'time-picker',
+    'select', 'select-opt-group', 'select-option', 'slider', 'sortable-list', 'switch', 'textarea', 'theme-switch', 'time-picker',
     'time-range-picker', 'upload',
   ],
   'Data display': [
