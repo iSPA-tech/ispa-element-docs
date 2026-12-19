@@ -25,7 +25,7 @@ reduced:
 
 - Tất cả thông báo nằm trong cùng một ô lưới. Nhờ vậy banner cao bằng tin dài nhất và không nhảy khi tin đổi. Chỉ tin hiện tại được nhìn thấy và được đọc. Các tin khác có `visibility: hidden`.
 - Việc luân phiên tạm dừng khi con trỏ chuột nằm trên banner, khi focus nằm trong banner, và khi trang chạy ở nền. Khi các trạng thái này kết thúc, bộ đếm chạy lại đủ một khoảng `interval`. Nút tạm dừng giữ tin ở yên cho đến khi người dùng bấm lại. Nhãn nút đổi giữa Pause và Play (WCAG 2.2.2).
-- Khi bật giảm chuyển động, thông báo không tự đổi và nút tạm dừng không hiện. Nút trước và nút sau vẫn hoạt động, nên các tin trở thành một danh sách chuyển bằng tay.
+- Khi bật giảm chuyển động, thông báo không tự đổi và nút tạm dừng không hiện. Nút trước và nút sau vẫn hoạt động, nên các tin trở thành một danh sách chuyển bằng tay. Nếu người dùng bật giảm chuyển động khi trang đang mở, thông báo hiện tại được giữ nguyên cho đến khi họ tắt cài đặt.
 - Khi banner tự luân phiên, không có vùng live nào. Khi người dùng bấm nút trước hoặc nút sau, một vùng live lịch sự (polite) đọc tin mới đúng một lần.
 - Banner đã đóng thì không luân phiên nữa.
 

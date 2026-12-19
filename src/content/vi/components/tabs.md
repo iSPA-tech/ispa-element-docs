@@ -49,7 +49,7 @@ Lấy cảm hứng từ Lucian UX/UI Prompt #213 · MIT License (c) 2026 Seokwoo
 
 Khi bật `autoplay`, tabs tự chọn tab kế tiếp sau mỗi `interval` mili giây (mặc định là `6000`). Đến tab cuối thì quay lại tab đầu. Ở cuối thanh tab có một nút tạm dừng. Khi tab đang chờ đến lượt, một thanh mảnh nằm dưới tab đang chọn sẽ dần đầy lên. Nút hiển thị "Pause" khi tabs đang chạy và "Play" khi đã dừng. Nút có `aria-pressed`. Thanh đầy dần là một bộ đếm thời gian, nên đây là chuyển động duy nhất trong component này kéo dài hơn 300ms.
 
-Tự động chuyển sẽ dừng hẳn ở lần nhấp chuột hoặc nhấn phím đầu tiên trên thanh tab. Lúc đó người dùng tự điều khiển, và chỉ có nút mới bật lại được. Tabs tạm chờ khi con trỏ nằm trên panel, khi focus nằm trong panel, hoặc khi trang đang chạy ở nền. Sau đó bộ đếm bắt đầu lại từ đầu với đủ `interval`. Tự động chuyển không bao giờ chạy khi người dùng bật giảm chuyển động. Lúc đó nút và thanh đều không hiện. Nếu không có `autoplay`, tabs hiển thị đúng như trước.
+Tự động chuyển sẽ dừng hẳn ở lần nhấp chuột hoặc nhấn phím đầu tiên trên thanh tab. Lúc đó người dùng tự điều khiển, và chỉ có nút mới bật lại được. Tabs tạm chờ khi con trỏ nằm trên panel, khi focus nằm trong panel, hoặc khi trang đang chạy ở nền. Sau đó bộ đếm bắt đầu lại từ đầu với đủ `interval`. Tự động chuyển không bao giờ chạy khi người dùng bật giảm chuyển động. Lúc đó nút và thanh đều không hiện. Nếu người dùng bật giảm chuyển động khi trang đang mở, tab đang chọn được giữ nguyên cho đến khi họ tắt cài đặt. Nếu không có `autoplay`, tabs hiển thị đúng như trước.
 
 ## Hiển thị một trường
 
