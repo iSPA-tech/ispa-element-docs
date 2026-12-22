@@ -57,6 +57,6 @@ Khi sự kiện `ispa:reveal` lan lên từ bên trong một panel không đư�
 
 ## Hiệu ứng expressive
 
-Khi có `data-motion="expressive"` (chỉ với kiểu line), một thanh chỉ báo dạng đường trượt bên dưới tab đang chọn (`translate-x-(--x)`, `duration-base`). Thanh này thay cho gạch chân riêng của tab. Thanh chỉ báo chỉ hiện khi công tắc đang bật và hệ điều hành không yêu cầu giảm chuyển động.
+Khi có `data-motion="expressive"` (chỉ với kiểu line), một thanh chỉ báo dạng đường trượt bên dưới tab đang chọn (`translate-x-(--x)`, `duration-base`). Thanh này thay cho gạch chân riêng của tab. Đường chỉ báo có đúng chiều rộng của tab (`w-(--w)`), nên vẫn khớp với tab khi màn hình đặt tỉ lệ 125% hoặc 150%. Thanh chỉ báo chỉ hiện khi công tắc đang bật và hệ điều hành không yêu cầu giảm chuyển động.
 
 Blade render thanh chỉ báo ở trạng thái ẩn trong thanh tab, nên trang không đổi khi không bật công tắc hoặc không có JavaScript. `ispaTabs` hiện thanh chỉ báo khi đủ các điều kiện trên, và đặt `data-sliding` lên thanh tab. Thuộc tính này bỏ gạch chân riêng của các tab.
