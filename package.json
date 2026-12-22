@@ -51,7 +51,10 @@
         "eslint-plugin-prettier": "^5.2.1",
         "prettier": "^3.3.3",
         "prettier-plugin-tailwindcss": "^0.6.8",
-        "sharp": "0.33.1"
+        "sharp": "^0.35.6"
     },
-    "description": "Documentation site of iSPA Element (private, Tailwind UI Syntax template)."
+    "description": "Documentation site of iSPA Element (private, Tailwind UI Syntax template).",
+    "overrides": {
+        "postcss-selector-parser@6": "^6.1.5"
+    }
 }
