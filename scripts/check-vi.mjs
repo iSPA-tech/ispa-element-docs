@@ -1,3 +1,4 @@
+/* global process */
 // Checks the Vietnamese component overrides against the contracts: same structure, nothing lost.
 // Usage: node scripts/check-vi.mjs [id ...]   (no ids = every override that exists; --missing lists components without one)
 import * as fs from 'fs'

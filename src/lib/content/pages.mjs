@@ -15,8 +15,8 @@ export const defaultLocale = 'en'
 
 const contentRoot = path.join(process.cwd(), 'src', 'content')
 
-function readExamples() {
-  const file = path.join(process.cwd(), 'src', 'generated', 'examples.json')
+function readGenerated(name) {
+  const file = path.join(process.cwd(), 'src', 'generated', name)
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}
 }
 
@@ -113,7 +113,13 @@ export function getPage(locale, slug) {
       const contract = loadContracts().find((c) => c.id === slug[1])
       if (contract) {
         const override = readOverride(locale, contract.id)
-        markdown = componentPageMarkdown(contract, readExamples()[contract.id], override ? locale : 'en', override)
+        markdown = componentPageMarkdown(
+          contract,
+          readGenerated('examples.json')[contract.id],
+          readGenerated('platforms.json')[contract.id] ?? ['vue'],
+          override ? locale : 'en',
+          override,
+        )
         // Without a translated override the page is the English one, with the notice.
         if (locale !== defaultLocale && !override) markdown = withNotice(markdown)
       }

@@ -1,0 +1,769 @@
+{
+  "action-bar": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "add-to-calendar": [
+    "vue",
+    "blade"
+  ],
+  "alert": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "announcement-pill": [
+    "vue",
+    "blade"
+  ],
+  "app-download": [
+    "vue",
+    "blade"
+  ],
+  "attention-strip": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "auto-complete": [
+    "vue",
+    "blade"
+  ],
+  "avatar": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "avatar-group": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "back-to-top": [
+    "vue",
+    "blade"
+  ],
+  "backdrop": [
+    "vue",
+    "blade"
+  ],
+  "badge": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "badge-count": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "banner": [
+    "vue",
+    "blade"
+  ],
+  "box": [
+    "vue",
+    "blade"
+  ],
+  "breadcrumb": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "button": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "calendar": [
+    "vue",
+    "blade"
+  ],
+  "card": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "carousel": [
+    "vue",
+    "blade"
+  ],
+  "carousel-item": [
+    "vue",
+    "blade"
+  ],
+  "cascader": [
+    "vue",
+    "blade"
+  ],
+  "chart": [
+    "vue"
+  ],
+  "checkbox": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "checkbox-group": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "chip-group": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "code-block": [
+    "vue",
+    "blade"
+  ],
+  "collapse": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "collapse-panel": [
+    "vue",
+    "blade"
+  ],
+  "color-input": [
+    "vue",
+    "blade"
+  ],
+  "command-palette": [
+    "vue",
+    "blade"
+  ],
+  "compare-slider": [
+    "vue",
+    "blade"
+  ],
+  "confirm": [
+    "vue"
+  ],
+  "copy-button": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "count": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "countdown": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "date-picker": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "descriptions": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "descriptions-item": [
+    "vue",
+    "blade"
+  ],
+  "divider": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "drawer": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "dropdown": [
+    "vue",
+    "blade"
+  ],
+  "editable-text": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "embed": [
+    "vue",
+    "blade"
+  ],
+  "empty": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "float-button": [
+    "vue",
+    "blade"
+  ],
+  "form": [
+    "vue",
+    "blade",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "form-item": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "icon": [
+    "vue",
+    "blade"
+  ],
+  "image": [
+    "vue",
+    "blade"
+  ],
+  "input": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "input-number": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "language-switch": [
+    "vue",
+    "blade"
+  ],
+  "lightbox": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "list": [
+    "vue",
+    "blade"
+  ],
+  "list-item": [
+    "vue",
+    "blade"
+  ],
+  "list-item-meta": [
+    "vue",
+    "blade"
+  ],
+  "logo-marquee": [
+    "vue",
+    "blade"
+  ],
+  "menu": [
+    "vue",
+    "blade"
+  ],
+  "menu-divider": [
+    "vue",
+    "blade"
+  ],
+  "menu-item": [
+    "vue",
+    "blade"
+  ],
+  "modal": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "network-status": [
+    "vue",
+    "blade"
+  ],
+  "notification": [
+    "vue"
+  ],
+  "otp-input": [
+    "vue",
+    "blade"
+  ],
+  "pagination": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "password-strength": [
+    "vue",
+    "blade"
+  ],
+  "plan-compare": [
+    "vue",
+    "blade"
+  ],
+  "popconfirm": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "popover": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "pricing-toggle": [
+    "vue",
+    "blade"
+  ],
+  "progress": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "qr-code": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "radio": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "radio-button": [
+    "vue",
+    "blade"
+  ],
+  "radio-group": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "range-picker": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "rate": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "rating-summary": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "read-more": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "reading-progress": [
+    "vue",
+    "blade"
+  ],
+  "result": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "save-status": [
+    "vue",
+    "blade"
+  ],
+  "segmented": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "select": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "select-opt-group": [
+    "vue",
+    "blade"
+  ],
+  "select-option": [
+    "vue",
+    "blade"
+  ],
+  "share-button": [
+    "vue",
+    "blade"
+  ],
+  "skeleton": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "slider": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "sortable-list": [
+    "vue",
+    "blade"
+  ],
+  "spin": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "stat-strip": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "stat-tile": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "statistic": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "steps": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "sticky-header": [
+    "vue",
+    "blade"
+  ],
+  "switch": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "tab-panel": [
+    "vue",
+    "blade"
+  ],
+  "table": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "tabs": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "tag": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "testimonial": [
+    "vue",
+    "blade"
+  ],
+  "text-effect": [
+    "vue",
+    "blade"
+  ],
+  "textarea": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "theme-switch": [
+    "vue",
+    "blade"
+  ],
+  "ticker": [
+    "vue",
+    "blade"
+  ],
+  "time-picker": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "time-range-picker": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "timeline": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "timeline-item": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte"
+  ],
+  "toast": [
+    "vue",
+    "blade"
+  ],
+  "toc": [
+    "vue",
+    "blade"
+  ],
+  "toggle-button": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "tooltip": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "tree": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ],
+  "upload": [
+    "vue",
+    "blade"
+  ],
+  "usage-meter": [
+    "vue",
+    "blade",
+    "react",
+    "html",
+    "astro",
+    "svelte",
+    "mendix"
+  ]
+}

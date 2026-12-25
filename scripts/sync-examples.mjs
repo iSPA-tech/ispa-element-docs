@@ -1,33 +1,89 @@
-// Snapshots the example sources of the harness (ispa-element/apps/docs/src) into src/generated/examples.json,
-// so the site builds without the sibling checkout (for example on Vercel).
-// Usage: node scripts/sync-examples.mjs [path-to-apps/docs/src]
+/* global process */
+// Snapshots what the site shows of ispa-element, so it builds without the sibling checkouts (for example on Vercel):
+//   src/generated/examples.json   the example sources of every platform, by component and name
+//   src/generated/platforms.json  the platforms each component exists on
+// Usage: node scripts/sync-examples.mjs [path-to-ispa-element] [path-to-element-mendix-widget]
+// The compiled styles must be there (`pnpm --filter @ispa-tech/element-css build` in ispa-element): they say what plain HTML has.
 import * as fs from 'fs'
 import * as path from 'path'
 
-const src = path.resolve(process.argv[2] ?? '../ispa-element/apps/docs/src')
-const out = path.resolve('src/generated/examples.json')
+const element = path.resolve(process.argv[2] ?? '../ispa-element')
+const mendix = path.resolve(process.argv[3] ?? '../element-mendix-widget')
+const generated = path.resolve('src/generated')
+
+function list(dir) {
+  if (!fs.existsSync(dir)) throw new Error(`Not found: ${dir}`)
+  return fs.readdirSync(dir, { withFileTypes: true })
+}
 
 function collect(dir, ext) {
   const result = {}
-  if (!fs.existsSync(dir)) return result
-  for (const id of fs.readdirSync(dir).sort()) {
-    const idDir = path.join(dir, id)
-    if (!fs.statSync(idDir).isDirectory()) continue
-    const files = fs.readdirSync(idDir).filter((f) => f.endsWith(ext)).sort()
-    if (files.length === 0) continue
-    result[id] = {}
-    for (const file of files) {
-      result[id][file.slice(0, -ext.length)] = fs.readFileSync(path.join(idDir, file), 'utf8').trimEnd()
-    }
+  for (const entry of list(path.join(element, dir))) {
+    if (!entry.isDirectory()) continue
+    const folder = path.join(element, dir, entry.name)
+    const files = fs.readdirSync(folder).filter((file) => file.endsWith(ext)).sort()
+    if (!files.length) continue
+    result[entry.name] = Object.fromEntries(
+      files.map((file) => [file.slice(0, -ext.length), clean(fs.readFileSync(path.join(folder, file), 'utf8'))]),
+    )
   }
   return result
 }
 
-const vue = collect(path.join(src, 'examples'), '.vue')
-const blade = collect(path.join(src, 'blade'), '.blade.php')
-const ids = [...new Set([...Object.keys(vue), ...Object.keys(blade)])].sort()
-const data = Object.fromEntries(ids.map((id) => [id, { vue: vue[id] ?? {}, blade: blade[id] ?? {} }]))
+// The mark that the browser checks look for, and the path inside the repository, are not part of an example.
+const clean = (source) =>
+  source
+    .replace(/ data-gate-target(?:="")?/g, '')
+    .replaceAll("'../../src/index.ts'", "'@ispa-tech/element-astro'")
+    .trimEnd()
 
-fs.mkdirSync(path.dirname(out), { recursive: true })
-fs.writeFileSync(out, JSON.stringify(data, null, 2) + '\n')
-console.log(`examples: ${ids.length} components, ${Object.values(vue).reduce((n, o) => n + Object.keys(o).length, 0)} vue, ${Object.values(blade).reduce((n, o) => n + Object.keys(o).length, 0)} blade -> ${out}`)
+const sources = {
+  vue: collect('apps/docs/src/examples', '.vue'),
+  blade: collect('apps/docs/src/blade', '.blade.php'),
+  react: collect('apps/docs/src/react', '.tsx'),
+  html: collect('apps/docs/src/html', '.html'),
+  astro: collect('packages/astro/examples', '.astro'),
+  svelte: collect('apps/docs/src/svelte', '.svelte'),
+}
+const ids = [...new Set(Object.values(sources).flatMap((source) => Object.keys(source)))].sort()
+const examples = Object.fromEntries(
+  ids.map((id) => [id, Object.fromEntries(Object.entries(sources).flatMap(([platform, source]) => (source[id] ? [[platform, source[id]]] : [])))]),
+)
+
+const read = (file) => fs.readFileSync(path.join(element, file), 'utf8')
+const files = (dir, ext) => new Set(list(path.join(element, dir)).flatMap(({ name }) => (name.endsWith(ext) ? [name.slice(0, -ext.length)] : [])))
+/** The components among the exports of a package. The types beside them have names of their own. */
+const exported = (file) => new Set(read(file).replace(/\btype (?:\{[^}]*\}|\w+)/g, '').match(/\bI[A-Z]\w*/g))
+const pascal = (id) => id.split('-').map((part) => part[0].toUpperCase() + part.slice(1)).join('')
+
+const vue = files('packages/vue/src/components', '.vue')
+const blade = files('packages/blade/resources/views/components', '.blade.php')
+const react = exported('packages/react/src/index.ts')
+const astro = exported('packages/astro/src/index.ts')
+const svelte = exported('packages/svelte/src/index.ts')
+const styles = files('packages/css/dist', '.css')
+const tags = read('packages/html/src/index.ts')
+const widgets = new Set(list(path.join(mendix, 'packages')).map(({ name }) => name))
+
+const has = {
+  vue: (id) => vue.has(`i-${id}`),
+  blade: (id) => blade.has(id),
+  react: (id) => react.has(`I${pascal(id)}`),
+  // A class, or a tag alone.
+  html: (id) => styles.has(id) || tags.includes(`'ispa-${id}'`),
+  astro: (id) => astro.has(`I${pascal(id)}`),
+  svelte: (id) => svelte.has(`I${pascal(id)}`),
+  mendix: (id) => widgets.has(id.replaceAll('-', '')),
+}
+const components = [...files('packages/contracts/components', '.md')].sort()
+const platforms = Object.fromEntries(components.map((id) => [id, Object.keys(has).filter((platform) => has[platform](id))]))
+
+fs.mkdirSync(generated, { recursive: true })
+fs.writeFileSync(path.join(generated, 'examples.json'), JSON.stringify(examples, null, 2) + '\n')
+fs.writeFileSync(path.join(generated, 'platforms.json'), JSON.stringify(platforms, null, 2) + '\n')
+
+const count = (platform) => Object.values(sources[platform] ?? {}).reduce((sum, names) => sum + Object.keys(names).length, 0)
+for (const platform of Object.keys(has)) {
+  const total = Object.values(platforms).filter((names) => names.includes(platform)).length
+  console.log(`${platform}: ${total} of ${components.length} components, ${count(platform)} examples`)
+}

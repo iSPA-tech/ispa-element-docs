@@ -61,7 +61,9 @@ element. The `key` of a panel is its id: `<i-tab-panel key="profile" tab="Profil
 `v-model` holds the `key` of the chosen panel, in the type the page gave the key. Choosing a tab emits
 `update:modelValue`, then `change`, both with the key. Choosing the tab that is already chosen emits nothing.
 Keys are compared as text, so key `1` and model `'1'` match. Without `v-model` the tabs keep their own choice and
-start on the first enabled tab.
+start on the first enabled tab. A key that matches no panel (the panel was removed, or the key came from an old link) shows
+the first enabled tab, and nothing is emitted. In Blade with `query`, a key in the address that names a disabled tab is
+ignored in the same way.
 
 ## Panels
 
@@ -98,7 +100,8 @@ carries `aria-pressed`. The bar is a timer, so it is the one motion here that la
 Autoplay stops for good on the first click or key press on the tab bar; the person is then in charge, and only the
 button starts it again. It waits while the pointer is over the panel or the focus is inside it, and while the page is in
 the background, and starts counting again from a full `interval` afterwards. It never starts under reduced motion:
-there the button and the bar are not shown. Without `autoplay` the tabs render exactly as before.
+there the button and the bar are not shown. When reduced motion is turned on after the page loaded, the chosen tab
+stays until the setting is turned off. Without `autoplay` the tabs render exactly as before.
 
 ## Showing a field
 
@@ -106,4 +109,4 @@ A bubbling `ispa:reveal` event from inside an inactive panel chooses that tab (a
 
 ## Expressive
 
-Under `data-motion="expressive"` (line type only) a line indicator slides under the chosen tab (`translate-x-(--x)`, `duration-base`) and replaces the tab's own underline. The indicator is rendered only while the switch is on and the OS does not ask for reduced motion. Blade renders the indicator hidden in the bar (so the page is unchanged without the switch or without JavaScript); `ispaTabs` shows it under the same conditions and sets `data-sliding` on the bar, which drops the tabs' own underline.
+Under `data-motion="expressive"` (line type only) a line indicator slides under the chosen tab (`translate-x-(--x)`, `duration-base`) and replaces the tab's own underline. The line has the tab's real width (`w-(--w)`) and rests at scale 1, so it matches the tab at a fractional display scale (125%, 150%). The indicator is rendered only while the switch is on and the OS does not ask for reduced motion. Blade renders the indicator hidden in the bar (so the page is unchanged without the switch or without JavaScript); `ispaTabs` shows it under the same conditions and sets `data-sliding` on the bar, which drops the tabs' own underline.

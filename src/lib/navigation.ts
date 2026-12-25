@@ -26,9 +26,22 @@ const staticSections: Navigation[] = [
         title: 'Introduction',
         links: [
             { title: 'Overview', href: '/' },
-            { title: 'Getting started: Vue', href: '/getting-started/vue' },
-            { title: 'Getting started: Blade + Alpine', href: '/getting-started/blade' },
-            { title: 'Getting started: tokens only', href: '/getting-started/tokens' },
+            { title: 'Choose a package', href: '/getting-started/packages' },
+        ],
+    },
+    {
+        title: 'Getting started',
+        links: [
+            { title: 'Vue', href: '/getting-started/vue' },
+            { title: 'Blade + Alpine', href: '/getting-started/blade' },
+            { title: 'React and Next.js', href: '/getting-started/react' },
+            { title: 'Plain HTML', href: '/getting-started/html' },
+            { title: 'Astro', href: '/getting-started/astro' },
+            { title: 'Svelte and SvelteKit', href: '/getting-started/svelte' },
+            { title: 'Shopify', href: '/getting-started/shopify' },
+            { title: 'Mendix', href: '/getting-started/mendix' },
+            { title: 'Compiled CSS', href: '/getting-started/css' },
+            { title: 'Tokens only', href: '/getting-started/tokens' },
         ],
     },
     {

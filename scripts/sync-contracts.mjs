@@ -1,3 +1,4 @@
+/* global process */
 // Snapshots the behavior contracts of ispa-element (packages/contracts/components) into src/generated/contracts,
 // so the site builds without the sibling checkout (for example on Vercel).
 // Usage: node scripts/sync-contracts.mjs [path-to-contracts/components]

@@ -62,7 +62,7 @@ export function Hero({ locale }: { locale: SiteLocale }) {
                 {messages.heroDescription}
               </p>
               <div className="mt-8 flex gap-4 md:justify-center lg:justify-start">
-                <Button href={withLocale('/getting-started/vue', locale)}>{messages.heroPrimaryActionLabel}</Button>
+                <Button href={withLocale('/getting-started/packages', locale)}>{messages.heroPrimaryActionLabel}</Button>
                 <Button
                   href="https://github.com/iSPA-tech/ispa-element"
                   variant="secondary"

@@ -1,6 +1,7 @@
 // Turns one contract into the Markdoc source of its component page.
 import { groupOf } from './groups.mjs'
 import { labels } from './labels.mjs'
+import { platforms } from './platforms.mjs'
 
 const esc = (value) => String(value).replace(/\|/g, '\\|').replace(/\n/g, ' ')
 const code = (value) => '`' + String(value).replace(/`/g, "'") + '`'
@@ -31,14 +32,13 @@ function demote(body) {
     .join('\n')
 }
 
-
-
 /** @param {{ id: string, title: string, data: any, body: string }} contract
- *  @param {{ vue: Record<string,string>, blade: Record<string,string> } | undefined} examples
+ *  @param {Record<string, Record<string, string>> | undefined} examples the sources by platform and name
+ *  @param {string[]} on the platforms that have the component
  *  @param {'en'|'vi'} locale
  *  @param {{ summary?: string, body?: string, keyboard?: string[], reduced?: string[] } | null} override
  *         translated prose of one component (src/content/vi/components/<id>.md); everything else stays as in the contract */
-export function componentPageMarkdown(contract, examples, locale = 'en', override = null) {
+export function componentPageMarkdown(contract, examples, on, locale = 'en', override = null) {
   const L = labels[locale] ?? labels.en
   const { id, title, data } = contract
   const body = override?.body ?? contract.body
@@ -57,13 +57,16 @@ export function componentPageMarkdown(contract, examples, locale = 'en', overrid
     '',
     `{% status value="${data.status}" group="${group}" /%}`,
     '',
+    `**${L.availableFor}:** ${on.map((key) => `[${platforms[key].label}](${platforms[key].href})`).join(', ')}`,
+    '',
   )
 
-  const names = [...new Set([...Object.keys(examples?.vue ?? {}), ...Object.keys(examples?.blade ?? {})])].sort(
+  const names = [...new Set(Object.values(examples ?? {}).flatMap((sources) => Object.keys(sources)))].sort(
     (a, b) => (a === 'basic' ? -1 : b === 'basic' ? 1 : a.localeCompare(b)),
   )
   if (names.length) {
     out.push(`## ${L.examples}`, '')
+    if (Object.keys(examples).length > 1) out.push(`{% platform-switch id="${id}" /%}`, '')
     for (const name of names) out.push(`{% example id="${id}" name="${name}" /%}`, '')
   }
 
@@ -95,7 +98,11 @@ export function componentPageMarkdown(contract, examples, locale = 'en', overrid
   if (data.api.events?.length) api.push(`### ${L.events}`, '', list(data.api.events), '')
   if (data.anatomy?.length) api.push(`### ${L.anatomy}`, '', L.anatomyIntro(list(data.anatomy)), '')
   if (data.states?.length) api.push(`### ${L.states}`, '', list(data.states), '')
-  if (api.length) out.push(`## ${L.api}`, '', ...api)
+  if (api.length) {
+    // The names in the tables are those of the contract. The compiled packages follow the habits of their platform.
+    const others = on.some((key) => key !== 'vue' && key !== 'blade')
+    out.push(`## ${L.api}`, '', ...(others ? [L.apiIntro, ''] : []), ...api)
+  }
 
   if (data.keyboard?.length) {
     out.push(

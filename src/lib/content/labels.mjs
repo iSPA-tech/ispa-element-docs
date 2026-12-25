@@ -1,9 +1,12 @@
 // Fixed texts of the generated component pages and the components index, per locale.
 export const labels = {
   en: {
+    availableFor: 'Available for',
     examples: 'Examples',
     guide: 'Guide',
     api: 'API',
+    apiIntro:
+      'These names are those of the contract, and of the Vue and Blade components. React, Astro and Svelte take some of them under another name, and their types list the exact props. Plain HTML sets the same choices with classes and attributes. [Choose a package](/getting-started/packages) shows the differences.',
     props: 'Props',
     slots: 'Slots',
     events: 'Events',
@@ -25,7 +28,7 @@ export const labels = {
     curve: 'Curve',
     reduced: 'Reduced motion',
     strings: 'Strings',
-    stringsIntro: 'Translation keys the component reads. Override them through the locale option of the adapter.',
+    stringsIntro: 'Translation keys the component reads. The getting started page of each platform shows how to give them other words.',
     key: 'Key',
     defaultEnglish: 'Default (English)',
     reference: 'Reference',
@@ -39,14 +42,17 @@ export const labels = {
     groups: {},
     componentsTitle: 'Components',
     componentsDescription: (n) =>
-      `${n} components with Vue and Blade + Alpine adapters, each with a behavior contract.`,
+      `${n} components for Vue, Blade, React, plain HTML, Astro and Svelte, each with a behavior contract.`,
     componentsIntro: (n) =>
-      `${n} components, each with a Vue adapter and, where marked, a Blade + Alpine adapter. Every page is generated from the component's behavior contract, so the props, keyboard map, ARIA attributes and motion on the page are the ones the quality gate checks.`,
+      `${n} components. All of them exist for Vue, and each page names the other platforms that have the component. The pages are generated from the behavior contracts, so the props, keyboard map, ARIA attributes and motion on a page are the ones the quality gate checks.`,
   },
   vi: {
+    availableFor: 'Có cho',
     examples: 'Ví dụ',
     guide: 'Hướng dẫn',
     api: 'API',
+    apiIntro:
+      'Các tên dưới đây lấy từ contract, và component Vue, Blade dùng đúng những tên này. Với React, Astro và Svelte, một số prop có tên khác; kiểu TypeScript của package liệt kê đầy đủ. Với HTML thuần, bạn đặt các lựa chọn đó bằng class và thuộc tính. Trang [Chọn package](/getting-started/packages) trình bày các điểm khác nhau.',
     props: 'Props',
     slots: 'Slots',
     events: 'Events',
@@ -69,7 +75,7 @@ export const labels = {
     reduced: 'Khi giảm chuyển động',
     strings: 'Chuỗi văn bản',
     stringsIntro:
-      'Các khóa bản dịch mà component đọc. Bạn có thể thay các chuỗi này bằng tùy chọn locale của adapter.',
+      'Các khóa bản dịch mà component đọc. Trang bắt đầu của từng nền tảng hướng dẫn cách thay các chuỗi này.',
     key: 'Khóa',
     defaultEnglish: 'Mặc định (tiếng Anh)',
     reference: 'Tham chiếu',
@@ -92,8 +98,8 @@ export const labels = {
     },
     componentsTitle: 'Component',
     componentsDescription: (n) =>
-      `${n} component với adapter Vue và Blade + Alpine, mỗi component có một contract mô tả hành vi.`,
+      `${n} component cho Vue, Blade, React, HTML thuần, Astro và Svelte. Mỗi component có một contract mô tả hành vi.`,
     componentsIntro: (n) =>
-      `${n} component. Mỗi component có adapter Vue. Những component được đánh dấu còn có adapter Blade + Alpine. Mỗi trang được sinh từ contract mô tả hành vi của component. Vì vậy props, bảng phím, thuộc tính ARIA và chuyển động trên trang chính là những gì quality gate kiểm tra.`,
+      `${n} component. Component nào cũng có bản cho Vue. Trang của từng component ghi rõ các nền tảng khác có component đó. Mỗi trang được sinh từ contract mô tả hành vi, nên props, bảng phím, thuộc tính ARIA và chuyển động trên trang chính là những gì quality gate kiểm tra.`,
   },
 }

@@ -61,7 +61,8 @@ Effects:
   follows the text) and `words` holds the keywords. The first keyword is in the server HTML. Rotation is **off by
   default**; with `autoplay` the keyword changes every `interval` ms and a pause button is always shown (WCAG 2.2.2).
   While it rotates, the changing word is hidden from assistive technology and a visually hidden list of all keywords is
-  read instead. Rotation never runs under reduced motion and stops while the page is in the background.
+  read instead. Rotation never runs under reduced motion (also when it is turned on after the page loaded: the word
+  stays until the setting is turned off) and stops while the page is in the background.
 
 - `annotate`: `text` is drawn over with a hand-made mark (`mark`: `underline`, `circle`, `box` or `highlight`, in the
   colour `color`: `primary`, `warning` or `danger`). The text stays a plain text node; the mark is a decorative `svg`
@@ -89,3 +90,6 @@ All motion on this component belongs to the expressive layer: with `data-motion`
 `highlight`, a static band). Only `translate`, `opacity`, `scale` and (the `circle` ring) `rotate` move, with one exception: the `annotate` marks are drawn left to right by opening a
 `clip-path` over 600ms when the element is revealed (a paint property, so nothing in the layout moves). Without the
 layer, and under reduced motion, the mark is drawn at once.
+
+`as` takes `span`, `p`, `div`, `strong`, `em` or `h1` to `h6`; anything else gives a `span`. With fewer than two words
+`rotate` shows the word with no pause button. `interval` is 500ms at least.
