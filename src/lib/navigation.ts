@@ -34,6 +34,7 @@ const staticSections: Navigation[] = [
         links: [
             { title: 'Vue', href: '/getting-started/vue' },
             { title: 'Blade + Alpine', href: '/getting-started/blade' },
+            { title: 'Laravel Rust', href: '/getting-started/laravel-rust' },
             { title: 'React and Next.js', href: '/getting-started/react' },
             { title: 'Plain HTML', href: '/getting-started/html' },
             { title: 'Astro', href: '/getting-started/astro' },

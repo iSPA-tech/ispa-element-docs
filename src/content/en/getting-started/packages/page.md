@@ -11,6 +11,7 @@ The packages come from one set of tokens, behavior contracts and style recipes. 
 | --- | --- | --- | --- |
 | [Vue](/getting-started/vue) | `@ispa-tech/element-vue` | Vue 3.5, Tailwind CSS 4.2 | {% component-count platform="vue" /%} |
 | [Laravel Blade](/getting-started/blade) | `ispa-tech/element-blade` and `@ispa-tech/element-alpine` | PHP 8.3 with `ext-intl`, Laravel 12 or 13, Alpine.js 3.13, Tailwind CSS 4.2 | {% component-count platform="blade" /%} |
+| [Laravel Rust](/getting-started/laravel-rust) | The React, Svelte or Vue package | Laravel for Rust, tried with starter 0.5.0 | As in the package you choose |
 | [React, Next.js](/getting-started/react) | `@ispa-tech/element-react` and `@ispa-tech/element-css` | React 18 | {% component-count platform="react" /%} |
 | [A page without a framework](/getting-started/html) | `@ispa-tech/element-html` | Nothing | {% component-count platform="html" /%} |
 | [Astro](/getting-started/astro) | `@ispa-tech/element-astro` | Astro 5 | {% component-count platform="astro" /%} |

@@ -11,6 +11,7 @@ Các package dùng chung một bộ token, contract mô tả hành vi và công 
 | --- | --- | --- | --- |
 | [Vue](/getting-started/vue) | `@ispa-tech/element-vue` | Vue 3.5, Tailwind CSS 4.2 | {% component-count platform="vue" /%} |
 | [Laravel Blade](/getting-started/blade) | `ispa-tech/element-blade` và `@ispa-tech/element-alpine` | PHP 8.3 có `ext-intl`, Laravel 12 hoặc 13, Alpine.js 3.13, Tailwind CSS 4.2 | {% component-count platform="blade" /%} |
+| [Laravel Rust](/getting-started/laravel-rust) | Package React, Svelte hoặc Vue | Laravel for Rust, đã dùng thử với starter 0.5.0 | Theo package bạn chọn |
 | [React, Next.js](/getting-started/react) | `@ispa-tech/element-react` và `@ispa-tech/element-css` | React 18 | {% component-count platform="react" /%} |
 | [Trang không dùng framework](/getting-started/html) | `@ispa-tech/element-html` | Không cần gì thêm | {% component-count platform="html" /%} |
 | [Astro](/getting-started/astro) | `@ispa-tech/element-astro` | Astro 5 | {% component-count platform="astro" /%} |
