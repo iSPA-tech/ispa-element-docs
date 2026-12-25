@@ -13,6 +13,6 @@ Thẻ dành cho một lời nhận xét của khách hàng. Đây là một `fig
 
 Bố cục xếp chồng và bố cục tường là các công thức ở cấp trang. Bạn có thể đặt nhiều testimonial vào một lưới, hoặc đặt bên trong một `carousel`.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Không có hiệu ứng expressive riêng.

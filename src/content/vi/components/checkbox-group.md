@@ -15,4 +15,10 @@ keyboard:
 - `change` trả về mảng mới.
 - `disabled` vô hiệu hóa mọi ô.
 
-Hãy đặt tên cho nhóm bằng `aria-label` hoặc `aria-labelledby`.
+Hãy đặt tên cho nhóm bằng `aria-label` hoặc `aria-labelledby`. Khi nhóm nằm trong một form item, nhãn của item là tên của nhóm.
+
+Trong Blade, các ô đặt trong slot nhận `name` của nhóm dưới dạng `name[]`, cùng với kiểu `look` và `modelValue` của nhóm. Điều này đúng cả khi nhóm không có `modelValue`: khi đó mỗi ô hiện giá trị của riêng nó.
+
+## Dữ liệu cũ (old input) trong Blade
+
+Ô không được tích thì không gửi gì lên. Vì vậy sau một request thất bại, nếu chỉ thấy thiếu tên trường thì chưa biết người dùng đã bỏ chọn hết hay đã gửi một form khác trên trang. Khi có `name` và không bị vô hiệu hóa, control để lại một comment HTML (một comment cho cả nhóm). Một `x-ispa::form` dùng phương thức POST sẽ biến comment này thành một input ẩn `_ispa_fields[]` chứa tên dạng dấu chấm. Khi `old()` không có key của control, control chỉ được coi là trống nếu `old('_ispa_fields')` chứa tên dạng dấu chấm của nó. Nếu không, control giữ giá trị mà trang đã truyền. Máy chủ có thể bỏ qua trường này. Form GET và thẻ `<form>` do trang tự viết không gửi thêm gì. Sau khi một form như vậy thất bại, hễ có dữ liệu cũ thì control được coi là đã nằm trong form đó.

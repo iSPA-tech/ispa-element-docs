@@ -19,6 +19,6 @@ Dùng ở đầu trang hoặc chân trang của site có nhiều ngôn ngữ. M�
 - `look="list"` (mặc định): các ngôn ngữ nằm thành một hàng, cách nhau bằng vạch mảnh. Trên màn hình hẹp, hàng tự xuống dòng. Kiểu này không cần JavaScript.
 - `look="menu"`: một nút hiện mã của ngôn ngữ hiện tại, ví dụ `VI`. Tên truy cập của nút gồm nhãn, dấu hai chấm, tên ngôn ngữ hiện tại và mã, ví dụ "VI, Language: Tiếng Việt". Nhờ vậy, mã hiện trên màn hình cũng nằm trong tên. Khi bấm, nút mở một bảng `dropdown` có các ngôn ngữ. Bàn phím dùng cách của `menu`: phím mũi tên di chuyển giữa các liên kết, Escape đóng bảng và đưa focus về nút.
 
-## Chế độ biểu cảm
+## Lớp expressive
 
-Bảng của kiểu menu dùng chuyển động và kiểu hiển thị biểu cảm của `dropdown`. Kiểu list không có hiệu ứng nào.
+Bảng của kiểu menu dùng chuyển động và kiểu hiển thị expressive của `dropdown`. Kiểu list không có hiệu ứng nào.

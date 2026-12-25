@@ -16,6 +16,7 @@ reduced:
 
 - Văn bản được giữ nguyên như bạn đã gõ. Khi văn bản là một số nằm trong `min` và `max`, component báo ngay cho trang (`update:modelValue`, rồi `change`). Cả hai event đều mang theo số đó.
 - Khi rời khỏi ô, hoặc nhấn Enter, giá trị được chốt. Số sẽ được kéo vào khoảng từ `min` đến `max`, rồi làm tròn theo `precision`. Nếu văn bản không phải là số, ô quay về giá trị trước đó.
+- Nếu trang đặt giá trị mới trong lúc ô đang có focus (ví dụ khi reset), giá trị đó thay thế văn bản đã gõ, trừ khi văn bản đang biểu diễn đúng số đó.
 - Dấu thập phân là dấu chấm.
 
 ## Bước nhảy
@@ -32,12 +33,12 @@ Mũi tên lên và xuống tăng hoặc giảm theo `step`. Giữ Shift thì nh�
 
 ## Trong biểu mẫu
 
-Component báo thay đổi và mất focus cho form item, qua tùy chọn plugin `formField`, giống như `i-input`.
+Component báo thay đổi và mất focus cho form item, qua tùy chọn plugin `formField`, giống như `i-input`. Thông báo mà form item hiển thị được gắn làm mô tả cho input gốc (`aria-describedby`).
 
 ## Kích thước
 
 Các kích thước của control: `xs` 24px, `sm` 28px, `base` 32px (mặc định), `md` 36px, `lg` 40px. Chiều rộng là 90px, trừ khi một class trên phần tử gốc đặt giá trị khác, ví dụ `class="w-full"`.
 
-## Chế độ expressive
+## Lớp expressive
 
 Khi `data-motion="expressive"`, viền focus mở rộng dần từ 0 trong `duration-fast` (150ms), thay vì hiện ra ngay. Nếu không bật chế độ này thì không có gì thay đổi.

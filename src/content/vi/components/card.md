@@ -32,6 +32,6 @@ Với `spotlight`, một vệt sáng mềm đi theo con trỏ chuột trên card
 
 Vệt sáng chỉ hiện khi bật `data-motion="expressive"`, trên thiết bị có chuột hoặc bàn di chuột (`hover: hover` và `pointer: fine`). Vệt sáng không bao giờ hiện khi người dùng bật giảm chuyển động. Trên màn hình cảm ứng, hoặc khi không bật công tắc chuyển động, card trông y như khi không có option này. Vị trí con trỏ được lưu trong `--x` và `--y` trên card.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Với `data-motion="expressive"`, card nhấc lên 2px khi rê chuột (`translate`, 100ms). Với `data-look="expressive"`, card có bóng đổ nhẹ và bo góc 12px (`--radius-card-x`). Mỗi hiệu ứng chỉ áp dụng khi bật đúng công tắc của nó.

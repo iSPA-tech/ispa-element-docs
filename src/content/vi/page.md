@@ -1,21 +1,33 @@
 ---
 title: Bắt đầu với iSPA Element
-description: Thư viện component mã nguồn mở cho giao diện quản trị. Có adapter cho Vue và Blade + Alpine, cả hai chạy theo cùng một bộ contract (bản mô tả hành vi).
+description: Thư viện component mã nguồn mở cho giao diện quản trị và website, dùng được với Vue, Laravel, React, Astro, Svelte, Shopify, Mendix và HTML thuần.
 ---
 
-iSPA Element là thư viện component mã nguồn mở (MIT) dành cho giao diện quản trị. Mã nguồn được đăng tại [github.com/iSPA-tech/ispa-element](https://github.com/iSPA-tech/ispa-element). Thư viện có một bộ design token, các contract (bản mô tả hành vi) và quy tắc chuyển động dùng chung. Bộ này điều khiển hai adapter: adapter Vue 3 (`<i-button>`) và adapter Blade + Alpine cho Laravel (`<x-ispa::button>`). Hai adapter render ra cùng markup và cùng class Tailwind.
+iSPA Element là thư viện component mã nguồn mở (MIT) dành cho giao diện quản trị và website. Mã nguồn được đăng tại [github.com/iSPA-tech/ispa-element](https://github.com/iSPA-tech/ispa-element). Mọi package dùng chung một bộ design token, contract (bản mô tả hành vi) và công thức kiểu dáng. Nhờ vậy, một component trông và hoạt động giống nhau trong ứng dụng Vue, trong view Laravel và trên trang không dùng framework nào.
 
 ## Bắt đầu từ đâu
 
 {% quick-links %}
 
-{% quick-link title="Vue" icon="installation" href="/getting-started/vue" description="Cài adapter Vue 3, các token và dòng source của Tailwind." /%}
-
-{% quick-link title="Blade + Alpine" icon="presets" href="/getting-started/blade" description="Dùng component trong view Laravel. Alpine lo phần hành vi." /%}
-
-{% quick-link title="Chỉ dùng token" icon="theming" href="/getting-started/tokens" description="Lấy design token mà không cần component nào." /%}
+{% quick-link title="Chọn package" icon="lightbulb" href="/getting-started/packages" description="Mỗi package cần gì, có bao nhiêu component và khác nhau ở đâu." /%}
 
 {% quick-link title="Component" icon="plugins" href="/components" description="Toàn bộ component, kèm ví dụ chạy trực tiếp, props, bảng phím và ARIA." /%}
+
+{% quick-link title="Vue" icon="installation" href="/getting-started/vue" description="Đủ mọi component, dùng chung bản build Tailwind của ứng dụng." /%}
+
+{% quick-link title="Blade + Alpine" icon="presets" href="/getting-started/blade" description="Component cho view Laravel. Alpine lo phần hành vi." /%}
+
+{% quick-link title="React và Next.js" icon="installation" href="/getting-started/react" description="Component có CSS dựng sẵn, dùng được trong client và server component." /%}
+
+{% quick-link title="HTML thuần" icon="presets" href="/getting-started/html" description="Một file CSS và một file script, không cần bước build." /%}
+
+{% quick-link title="Astro" icon="installation" href="/getting-started/astro" description="HTML thuần tạo từ server, chỉ kèm phần CSS mà trang cần." /%}
+
+{% quick-link title="Svelte và SvelteKit" icon="installation" href="/getting-started/svelte" description="Component cho Svelte 5, có binding và form action." /%}
+
+{% quick-link title="Shopify" icon="presets" href="/getting-started/shopify" description="26 block cho trình chỉnh sửa giao diện, đặt trong app của bạn." /%}
+
+{% quick-link title="Mendix" icon="presets" href="/getting-started/mendix" description="Pluggable widget cho Studio Pro." /%}
 
 {% /quick-links %}
 
@@ -23,21 +35,29 @@ iSPA Element là thư viện component mã nguồn mở (MIT) dành cho giao di�
 
 | Package | Mục đích |
 | --- | --- |
-| `@ispa-tech/element-tokens` | Design token `@theme` cho Tailwind CSS 4: màu có giá trị sáng và tối, màu trạng thái, màu biểu đồ, chuyển động. Chỉ có CSS. |
-| `@ispa-tech/element-contracts` | Các contract (trạng thái, bàn phím, ARIA, chuyển động), được kiểm tra theo JSON Schema. Các trang này được sinh ra từ chúng. |
-| `@ispa-tech/element-core` | Logic TypeScript không phụ thuộc framework, dùng chung cho các adapter. |
 | `@ispa-tech/element-vue` | Plugin Vue 3, resolver tự động import và các component. |
+| `ispa-tech/element-blade` | Package Composer chứa các component Blade cho Laravel. |
 | `@ispa-tech/element-alpine` | Plugin Alpine.js 3: hành vi của các component Blade, cùng các directive reveal và count. |
-| `ispa-tech/element-blade` | Package Composer chứa các component Blade. |
+| `@ispa-tech/element-react` | Component cho React và cho App Router của Next.js. |
+| `@ispa-tech/element-html` | Một file CSS và một file script cho trang không dùng framework. |
+| `@ispa-tech/element-astro` | Component cho Astro. |
+| `@ispa-tech/element-svelte` | Component cho Svelte 5 và SvelteKit. |
+| `@ispa-tech/element-css` | Kiểu dáng dưới dạng CSS dựng sẵn, cho trang không có Tailwind. |
+| `@ispa-tech/element-tokens` | Design token `@theme` cho Tailwind CSS 4: màu có giá trị sáng và tối, màu trạng thái, màu biểu đồ, chuyển động. Chỉ có CSS. |
+| `@ispa-tech/element-contracts` | Các contract (trạng thái, bàn phím, ARIA, chuyển động), được kiểm tra theo JSON Schema. Trang của từng component được sinh ra từ các contract này. |
+| `@ispa-tech/element-core` | Logic TypeScript không phụ thuộc framework, dùng chung cho các package. |
+| `@ispa-tech/element-codemod` | Tìm các component Ant Design Vue trong dự án và viết lại thành iSPA Element. |
+| [Theme app extension](/getting-started/shopify) | 26 block cho theme Shopify. |
+| [Widget Mendix](/getting-started/mendix) | Pluggable widget cho web app Mendix. |
 
 ## Nguyên tắc
 
-- **Contract đi trước.** Mỗi component có một contract. Contract liệt kê props, slot, event, bảng phím, thuộc tính ARIA và chuyển động. Một bài test và một cổng kiểm tra trên trình duyệt đối chiếu component với contract đó. Vì vậy các bảng trên trang component khớp với những gì code thực sự làm.
-- **Token, không phải theme.** Màu, đường cong và thời lượng là các biến `@theme` của Tailwind. Mỗi site tự đặt bảng màu riêng bằng cách gán giá trị cho một vài tên ngữ nghĩa.
-- **Đọc được trước khi có JavaScript.** Component Blade render trạng thái cuối ngay trên server. Trang dùng được ngay cả trước khi Alpine khởi động.
+- **Contract đi trước.** Mỗi component có một contract liệt kê props, slot, event, bảng phím, thuộc tính ARIA và chuyển động. Một bài test và một cổng kiểm tra trên trình duyệt đối chiếu component với contract đó. Vì vậy các bảng trên trang component khớp với những gì code thực sự làm.
+- **Token thay cho theme.** Màu, đường cong và thời lượng là các biến CSS. Mỗi site dùng bảng màu riêng bằng cách gán giá trị cho một vài tên ngữ nghĩa. Xem [Theming](/guides/theming).
+- **Đọc được trước khi có JavaScript.** Khi server tạo ra trang, như với Blade, Next.js, Astro và SvelteKit, nội dung đã có trong HTML trước khi script chạy.
 - **Mặc định tĩnh.** Lớp expressive, với chuyển động và chiều sâu phong phú hơn, là tùy chọn bạn tự bật. Xem [Lớp expressive](/guides/expressive).
 - **Mặc định hỗ trợ truy cập.** Mọi component được kiểm tra ở chế độ sáng và tối, ở 375px, chỉ bằng bàn phím, khi giảm chuyển động và bằng axe. Xem [Khả năng truy cập và chuyển động](/guides/accessibility).
 
 {% callout title="Phiên bản" %}
-Các bản phát hành dùng số phiên bản theo lịch (`YYYY.M.N`, ví dụ `2026.12.0`). Khi chưa có bản ổn định, hãy cài bản prerelease từ dist-tag `next`.
+Số phiên bản đi theo lịch, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.12`. Các package của một bản phát hành có cùng số. Hãy cập nhật chúng cùng lúc.
 {% /callout %}

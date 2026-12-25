@@ -17,6 +17,6 @@ Lấy cảm hứng từ Lucian UX/UI Prompt #414 và #252 · MIT License (c) 202
 - Chữ luôn nằm trên một dòng. Khi khung chứa hẹp (320px), chữ bị cắt và có dấu ba chấm. Chỉ khi bị cắt, toàn bộ chữ mới được đặt trong `title`.
 - Khi rê chuột hoặc focus bằng bàn phím, mũi tên dịch về phía trước 2px. Trên trang viết từ phải sang trái, mũi tên chỉ ngược lại và dịch theo hướng ngược lại.
 
-## Biểu cảm
+## Lớp expressive
 
 Với `data-motion="expressive"`, một vệt sáng chạy qua nút hai lần (mỗi lần 1.2 giây) khi nút xuất hiện lần đầu, rồi dừng hẳn. Vệt sáng không lặp lại nên không cần nút tạm dừng. Ở chế độ calm và khi người dùng bật giảm chuyển động, không có vệt sáng.

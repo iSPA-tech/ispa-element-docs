@@ -33,6 +33,8 @@ Lấy cảm hứng từ Lucian UX/UI Prompt #392 · MIT License (c) 2026 Seokwoo
 
 Component không cung cấp hiệu ứng chữ bị xáo trộn hoặc nhiễu (glitch). Loại chữ này trình đọc màn hình và công cụ tìm kiếm không đọc được.
 
-## Chế độ expressive
+## Lớp expressive
 
 Mọi chuyển động của component này thuộc lớp expressive. Khi `data-motion` tắt, markup là văn bản thuần (và với `highlight`, chỉ còn một dải tĩnh). Chỉ `translate`, `opacity`, `scale` và (với vòng `circle`) `rotate` được phép chuyển động, với một ngoại lệ. Nét đánh dấu `annotate` được vẽ từ trái sang phải bằng cách mở một `clip-path` trong 600ms khi phần tử hiện ra. `clip-path` là thuộc tính paint, nên không có gì trong layout bị dịch chuyển. Khi không bật lớp expressive, hoặc khi giảm chuyển động, nét đánh dấu hiện ngay.
+
+`as` nhận `span`, `p`, `div`, `strong`, `em` hoặc `h1` đến `h6`; giá trị khác sẽ cho ra `span`. Khi có ít hơn hai từ, `rotate` hiện từ đó và không có nút tạm dừng. `interval` tối thiểu là 500ms.

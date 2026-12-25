@@ -3,7 +3,7 @@ title: Theming
 description: Map a site palette to the iSPA Element semantic tokens, and switch between light and dark.
 ---
 
-Components never use raw colours. They read semantic names such as `--color-surface`, `--color-ink` and `--color-primary`, which `@ispa-tech/element-tokens` defines inside a Tailwind 4 `@theme static` block. To theme a site, you set those names after the import.
+Components never use raw colours. They read CSS variables with semantic names, such as `--color-surface`, `--color-ink` and `--color-primary`. To theme a site, you set those names. The names and the values are the same in every package. Where you set them depends on whether the project uses Tailwind CSS.
 
 ## Three layers
 
@@ -13,7 +13,9 @@ Components never use raw colours. They read semantic names such as `--color-surf
 
 The primitives can stay as they are. Components read the semantic names.
 
-## Map a site palette
+## Map a site palette with Tailwind CSS
+
+This is for the Vue and Blade packages, and for a project that takes the tokens alone. `@ispa-tech/element-tokens` defines the names inside a Tailwind 4 `@theme static` block. Set yours after the import:
 
 ```css
 @import "tailwindcss";
@@ -26,7 +28,7 @@ The primitives can stay as they are. Components read the semantic names.
 }
 ```
 
-Set the dark values under `.dark, [data-theme="dark"]`:
+Set the dark values below that, under `.dark, [data-theme="dark"]`:
 
 ```css
 .dark,
@@ -40,6 +42,42 @@ Set the dark values under `.dark, [data-theme="dark"]`:
 {% callout title="Check the contrast" type="warning" %}
 The package defaults were checked at 4.5:1 for text and 3:1 for large text and non-text elements, in both themes. After you change a pair of tokens, check the new pair again. The faint text colour is already at the floor of 4.5:1 on the default surface.
 {% /callout %}
+
+## Map a site palette without Tailwind CSS
+
+This is for the React, HTML, Astro and Svelte packages, for the compiled CSS, and for the Mendix widgets. Set the names in your own stylesheet:
+
+```css
+:root {
+  --color-primary: #1e3a8a;
+  --color-primary-hover: #172554;
+  --color-primary-ink: #1e3a8a;
+}
+
+.dark,
+[data-theme="dark"] {
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-primary-ink: #93c5fd;
+}
+```
+
+- Your values win whether your stylesheet comes before or after that of the package.
+- Keep the dark block below the first one. A colour that you set on `:root` alone stays the same in dark mode.
+- `--color-primary` is the fill of a button, with `--color-on-primary` for its text. `--color-primary-ink` is the text in the brand colour, such as a link.
+
+To change the colours of one part of a page, set the names on a class or an attribute of the element around it. The panels of the React package keep the colours of the page, for the reason given under [Dark mode](#dark-mode).
+
+The stylesheets do not colour the page itself. Take the same names for it, so that it changes with the components:
+
+```css
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+```
+
+A Shopify block does not read these names from the theme. The merchant chooses its scheme and its accent colour in the settings of the block.
 
 ## Roles
 
@@ -55,14 +93,32 @@ The package defaults were checked at 4.5:1 for text and 3:1 for large text and n
 | Focus ring | `--color-focus` |
 | Status | `--color-success`, `--color-warning`, `--color-danger`, `--color-info`, each with `-soft` and `-ink` |
 
-Use them as Tailwind utilities: `bg-surface`, `text-ink-muted`, `border-border`, `bg-primary text-on-primary`.
+With Tailwind CSS, use them as utilities: `bg-surface`, `text-ink-muted`, `border-border`, `bg-primary text-on-primary`.
 
 ## Dark mode
 
-Dark values are written with plain selectors: `.dark` and `[data-theme="dark"]`. Dark values override the semantic variables only, so components carry no `dark:` prefixes.
+Put `class="dark"` or `data-theme="dark"` on `<html>`, or on an element around the components. The dark values override the semantic variables only, so components carry no `dark:` prefixes.
 
-- **Class or attribute.** Put `class="dark"` or `data-theme="dark"` on `<html>`. This is the default, because an application that applies its own theme must not turn dark because of the operating system.
-- **Follow the system.** Import `@ispa-tech/element-tokens/system-dark.css` to get the dark values under `prefers-color-scheme: dark`, unless the page chooses light with `.light` or `data-theme="light"`.
+On an element around the components, think of what opens over the page. The Vue and React packages draw a modal, a drawer, a popover, a tooltip, a popconfirm and a calendar at the end of `<body>`, outside that element. In Vue the list of a select and a dropdown stand there too. They all keep the theme of the page, so a whole page that is dark needs the class on `<html>`.
+
+The components do not turn dark because the operating system is dark, since an application may have a theme of its own. To follow the system, run this script in the `<head>`, before the content of the page:
+
+```html
+<script>
+  const system = matchMedia('(prefers-color-scheme: dark)')
+  const follow = () => {
+    document.documentElement.dataset.theme = system.matches ? 'dark' : 'light'
+  }
+  follow()
+  system.addEventListener('change', follow)
+</script>
+```
+
+In Astro, write `<script is:inline>`, so that the script stays where it is. In SvelteKit, put it in `src/app.html`. In Next.js, put its text in `<script dangerouslySetInnerHTML>` in the root layout, and add `suppressHydrationWarning` to `<html>`, because the script changes that element before React starts.
+
+With Tailwind CSS there are two more files:
+
+- **Without a script.** Import `@ispa-tech/element-tokens/system-dark.css` to get the dark values under `prefers-color-scheme: dark`, unless the page chooses light with `.light` or `data-theme="light"`.
 - **The `dark:` variant.** The package does not declare a `dark:` variant, so it never changes the meaning of `dark:` in your project. If your project has none, import `@ispa-tech/element-tokens/dark-variant.css`.
 
 ## Tailwind names
@@ -71,4 +127,4 @@ Dark values are written with plain selectors: `.dark` and `[data-theme="dark"]`.
 
 ## Motion
 
-Durations and curves are tokens too: `duration-fast`, `duration-base`, `duration-slow`, `ease-standard`, `ease-smooth`, `ease-spring`. A preset chooses the values with `data-motion`. See [Expressive layer](/guides/expressive).
+Durations and curves are tokens too: `--transition-duration-fast`, `--transition-duration-base`, `--transition-duration-slow`, `--ease-standard`, `--ease-smooth` and `--ease-spring`. With Tailwind CSS they are also utilities, such as `duration-fast` and `ease-smooth`. A preset chooses the values with `data-motion`. See [Expressive layer](/guides/expressive).

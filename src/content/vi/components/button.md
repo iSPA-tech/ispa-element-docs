@@ -1,7 +1,7 @@
 ---
 summary: "Nút hành động, cũng có thể hiển thị như một liên kết. Có nhiều variant màu, năm kích thước và trạng thái loading."
 keyboard:
-  - "Nhấn Enter hoặc Space để kích hoạt nút."
+  - "Nhấn Enter hoặc Space để kích hoạt nút. Khi đang loading, phím không làm gì."
   - "Nhấn Enter để đi theo liên kết khi nút hiện thành liên kết."
 reduced:
   - "Nút đổi trạng thái ngay lập tức."
@@ -18,6 +18,7 @@ reduced:
 - `ghost`, `muted`, `secondary`: trong suốt, chỉ hiện nền khi rê chuột vào.
 - `success`, `warning`, `danger`, `info` (cũng có `tone-*`): nền màu trạng thái nhạt, với chữ màu tối.
 - `gray`, `red`, `yellow`, `green`, `blue`, `indigo`, `purple`, `pink`: các màu thô của bảng màu. Được giữ lại cho những nơi đang dùng sẵn.
+- `solid-green`, `solid-cyan`, `solid-yellow`, `solid-indigo` (có nền) và `outline-green`, `outline-cyan` (viền màu, có nền khi rê chuột): được giữ lại cho những nơi đang dùng sẵn.
 - `link`: chữ theo màu thương hiệu, không có nền. `text`: chữ có màu đầy đủ, không có viền, nền nhạt hiện ra khi rê chuột. `dashed`: nút trung tính có viền nét đứt.
 - Nếu variant không hợp lệ, component hiển thị như `gray`.
 
@@ -46,8 +47,8 @@ Nhãn vẫn giữ nguyên. Sau nhãn, component thêm chữ `Done` ẩn khỏi m
 
 | Điều kiện | Phần tử |
 |---|---|
-| không có `to`, `as="button"` | `<button type="nativeType">` |
-| `as="a"` | `<a href>` |
+| không có `to` và `href`, `as="button"` | `<button type="nativeType">` |
+| `as="a"`, hoặc có `href` mà không có `to` | `<a href>` |
 | có `to`, hoặc `as="router-link"`, với tùy chọn plugin `router: true` và vue-router đã được cài trong ứng dụng | `RouterLink` |
 | có `to`, hoặc `as="router-link"`, trong các trường hợp còn lại | `<a>`; `href` là `to` khi `to` là chuỗi |
 
@@ -55,7 +56,12 @@ Package không bao giờ import vue-router. Nó dùng component `RouterLink` mà
 
 ## Disabled và loading
 
-`loading` tự động kéo theo trạng thái disabled. Nút disabled đặt `aria-disabled="true"`, bỏ qua thao tác chuột và không phát `click`. Nút HTML gốc còn nhận thêm thuộc tính `disabled`. Liên kết nhận `tabindex="-1"`. Khi loading, nút đặt `aria-busy="true"`, và một vòng xoay thay thế slot `icon`.
+Nút disabled và nút đang loading đều đặt `aria-disabled="true"`, không phát `click`, không đi theo liên kết và không submit form, kể cả khi người dùng nhấn Enter trong một field của form. Hai trạng thái khác nhau ở focus:
+
+- `disabled`: nút bỏ qua con trỏ. Nút HTML gốc còn nhận thuộc tính `disabled`, còn liên kết nhận `tabindex="-1"`, nên cả hai đều không nhận focus.
+- `loading`: không có `disabled` và không có `tabindex`. Người vừa bấm nút vẫn giữ focus trong khi thao tác đang chạy, trình đọc màn hình có thể báo là nút đang bận, và tooltip trên nút vẫn mở được. Nút đặt `aria-busy="true"`, và một vòng xoay thay thế slot `icon`.
+
+Khi có cả hai, `disabled` quyết định focus. Adapter phải tự chặn cú click, trước mọi listener khác trên nút. Trong Blade, plugin Alpine làm việc này cho cả trang.
 
 ## Focus
 
@@ -71,6 +77,6 @@ Thứ tự các phần bên trong nút là: `icon` (hoặc vòng xoay), `left`, 
 
 Vòng sáng cần `data-look="expressive"`. Khi bật thêm `data-motion="expressive"`, vòng sáng xoay chậm, mỗi vòng mất 4 giây, và chỉ xoay theo thuộc tính `rotate`. Khi người dùng bật giảm chuyển động, vòng sáng đứng yên. Nếu không bật hai công tắc này, nút trông y như khi không có option `glow`. Nếu phần tử cha có `overflow: hidden`, phần cha sẽ cắt mất 3px mà vòng sáng chiếm bên ngoài nút.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Với `data-motion="expressive"`, nút đang bật (trừ `link` và `text`) co lại còn `scale-[.97]` trong 120ms khi nhấn, và nhấc lên 1px khi rê chuột. Với `data-look="expressive"`, các nút `primary` và `solid-*` có `shadow-soft`, và có `shadow-lift` khi rê chuột. Nút disabled và nút loading không có hiệu ứng nào. Nếu không bật các công tắc này, mọi thứ giữ nguyên.

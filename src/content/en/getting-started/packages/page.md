@@ -1,0 +1,106 @@
+---
+title: Choose a package
+description: Which iSPA Element package fits your project, what it needs, and what it has.
+---
+
+The packages come from one set of tokens, behavior contracts and style recipes. A button has the same look, keyboard behavior and ARIA attributes on every platform. What differs is how you install a package, and how many components it has.
+
+## By project
+
+| Your project | Package | Needs | Components |
+| --- | --- | --- | --- |
+| [Vue](/getting-started/vue) | `@ispa-tech/element-vue` | Vue 3.5, Tailwind CSS 4.2 | {% component-count platform="vue" /%} |
+| [Laravel Blade](/getting-started/blade) | `ispa-tech/element-blade` and `@ispa-tech/element-alpine` | PHP 8.3 with `ext-intl`, Laravel 12 or 13, Alpine.js 3.13, Tailwind CSS 4.2 | {% component-count platform="blade" /%} |
+| [React, Next.js](/getting-started/react) | `@ispa-tech/element-react` and `@ispa-tech/element-css` | React 18 | {% component-count platform="react" /%} |
+| [A page without a framework](/getting-started/html) | `@ispa-tech/element-html` | Nothing | {% component-count platform="html" /%} |
+| [Astro](/getting-started/astro) | `@ispa-tech/element-astro` | Astro 5 | {% component-count platform="astro" /%} |
+| [Svelte, SvelteKit](/getting-started/svelte) | `@ispa-tech/element-svelte` | Svelte 5.57 | {% component-count platform="svelte" /%} |
+| [A Shopify theme](/getting-started/shopify) | A theme app extension, from the releases on GitHub | A Shopify app, an Online Store 2.0 theme | 26 blocks |
+| [A Mendix app](/getting-started/mendix) | Widgets, from a repository of their own | Studio Pro, tried in 11.11 | {% component-count platform="mendix" /%} widgets |
+| [Your own markup, without Tailwind](/getting-started/css) | `@ispa-tech/element-css` | Nothing | Styles only |
+| [Your own components, with Tailwind](/getting-started/tokens) | `@ispa-tech/element-tokens` | Tailwind CSS 4.2 | Tokens only |
+
+The versions are the lowest ones. The packages install `@ispa-tech/element-core`, the logic they share, by themselves.
+
+## Look for your components first
+
+Only Vue has every component. The packages without Tailwind have the ones that most pages use: buttons, forms, date pickers, tables, dialogs, tabs, status and progress. They have no menu, dropdown, toast, upload or chart, for example.
+
+Each page under [Components](/components) names the platforms of the component below its title, and shows the examples of the platform you choose.
+
+## With or without Tailwind CSS
+
+The Vue and Blade components carry Tailwind utility classes, and your own build makes the CSS. The other packages bring compiled CSS, with class names that start with `ispa-`. Their pages need no Tailwind and no CSS reset, and the styles change nothing outside the components.
+
+A project with Tailwind can use the compiled packages too, with one difference. Tailwind 4 puts its utilities in a cascade layer, and a rule outside any layer wins over them. A utility therefore cannot change what the component sets itself, such as the radius of a button. Mark that utility as important:
+
+```tsx
+<IButton className="mt-4">The margin works, because the button sets none</IButton>
+<IButton className="rounded-full!">The radius needs the exclamation mark</IButton>
+```
+
+For the colours, set the [tokens](/guides/theming) instead of single classes.
+
+## One button on each platform
+
+**Vue**
+
+```html
+<i-button variant="primary" @click="save">Save</i-button>
+```
+
+**Blade**
+
+```html
+<x-ispa::button variant="primary" @click="save">Save</x-ispa::button>
+```
+
+**React**
+
+```tsx
+<IButton variant="primary" onClick={save}>Save</IButton>
+```
+
+**Astro**
+
+```html
+<IButton variant="primary" id="save">Save</IButton>
+```
+
+**Svelte**
+
+```html
+<IButton variant="primary" onclick={save}>Save</IButton>
+```
+
+**Plain HTML**
+
+```html
+<button type="button" class="ispa-button ispa-button--primary ispa-button--base" id="save">Save</button>
+```
+
+## Values, events and content
+
+The tables on the component pages use the names of the contract. This is how each platform writes them:
+
+| | Vue | Blade | React | Svelte | Astro and plain HTML |
+| --- | --- | --- | --- | --- | --- |
+| Value | `v-model` | `model-value`, `x-model` | `value` and `onChange` | `bind:value` | The value of the native field |
+| Opening a modal | `v-model` | `$dispatch('ispa-dialog-open', { id })` | `open` and `onClose` | `bind:open` | A button with `commandfor`, or `showModal()` |
+| Event | `@change` | `@change` | `onChange` | `onchange` | `addEventListener` |
+| Content with markup | Slot | Slot | A prop, such as `title` or `footer` | Snippet | Slot in Astro, your own markup in HTML |
+| Other texts | `t` of the plugin | Language files of Laravel | `IspaProvider` | `setTexts` | `data-ispa-texts` |
+
+## Versions
+
+All npm packages and the Blade package have the same version number: the year, the month and the count of releases in that month, such as `2026.12.12`. Update them together. `@ispa-tech/element-react` asks for exactly its own version of `@ispa-tech/element-css`, and npm stops with `ERESOLVE` when the versions in your project disagree. Name both in one command:
+
+```bash
+npm install @ispa-tech/element-react@latest @ispa-tech/element-css@latest
+```
+
+The Shopify extension carries the number of the release it belongs to. The Mendix widgets have a version number of their own.
+
+## Browsers
+
+The compiled packages work in Chrome 114, Firefox 128 and Safari 17, or later. The Vue and Blade packages need at least the [browsers of Tailwind CSS 4](https://tailwindcss.com/docs/compatibility). The checks of a release run in Chromium. Try the pages that matter to you in Safari and Firefox before you publish them.

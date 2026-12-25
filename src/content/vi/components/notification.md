@@ -43,14 +43,15 @@ notification.destroy()
 ## Hành vi
 
 - Tối đa tám thông báo được hiển thị cùng lúc. Thông báo thứ chín sẽ thay thế thông báo cũ nhất.
-- Bộ đếm thời gian dừng khi con trỏ nằm trên thông báo, hoặc khi focus nằm bên trong thông báo.
+- Bộ đếm thời gian dừng khi con trỏ nằm trên thông báo, hoặc khi focus nằm bên trong thông báo; mỗi điều kiện có tác dụng độc lập.
+- Khi một modal dialog đang mở, host nằm bên trong dialog trên cùng (dưới dạng popover thủ công, nên khung của dialog không làm nó bị lệch hay bị cắt), và quay về chỗ cũ khi dialog đóng. Mọi thứ bên ngoài modal dialog đang mở đều bị che và inert, nên nhờ cách này, thông báo phát ra khi lưu thất bại vẫn đọc được và các nút của nó vẫn bấm được. Nhấn Escape trên một thông báo không đóng dialog.
 - Escape bỏ qua thông báo đang có focus. Focus sẽ chuyển sang thông báo kế tiếp, hoặc quay về vị trí trước đó.
 - Trên điện thoại, mọi vị trí đều rộng hết chiều ngang, ở phía trên hoặc phía dưới màn hình.
 
 ## Khả năng truy cập
 
-Có hai vùng live ẩn, mỗi vùng đọc mỗi thông báo một lần. Thông báo `error` được đọc ở mức khẩn (assertive). Các loại còn lại được đọc ở mức lịch sự (polite). Nội dung được đọc là tiêu đề, rồi đến phần mô tả.
+Có hai vùng live ẩn, mỗi vùng đọc mỗi thông báo một lần. Thông báo `error` được đọc ngay (`assertive`). Các loại còn lại được đọc khi trình đọc màn hình rảnh (`polite`). Nội dung được đọc là tiêu đề, rồi đến phần mô tả. Nhiều thông báo phát ra cùng lúc được đọc lần lượt.
 
-## Expressive
+## Lớp expressive
 
 Khi `data-motion="expressive"`, thông báo trượt vào trong 280ms. Khi `data-look="expressive"`, thẻ thông báo có nền mờ kiểu kính.

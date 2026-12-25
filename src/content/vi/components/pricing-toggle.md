@@ -31,6 +31,7 @@ reduced:
 
 ## Hành vi
 
+- Bạn có thể bind `plan` và `cycle` (`v-model:plan`, `v-model:cycle`) hoặc để nguyên: khi đó component tự giữ lựa chọn.
 - Công tắc thanh toán là một `segmented`. Các gói là radio button gốc, nên phím mũi tên và form vẫn hoạt động mà không cần script.
 - Thẻ gói hiện lựa chọn bằng một vòng viền ngay lập tức. Một vùng tô sáng mềm trượt đến thẻ đang chọn. Vùng này lấy ngay chiều cao của thẻ mới, rồi chạy hiệu ứng chuyển bằng `scale` từ cạnh trên. Vì vậy chỉ `translate` và `scale` được chuyển động.
 - Ở chế độ odometer, giá là `count`. Khi đổi chu kỳ, chỉ những chữ số thay đổi mới cuộn.

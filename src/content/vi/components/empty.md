@@ -14,6 +14,6 @@ Icon chỉ để trang trí. Tiêu đề là một đoạn văn, không phải h
 
 Với màn hình dùng lần đầu, hãy gọi đúng tên đối tượng ("No posts yet") và mời người dùng tạo mới. Với kết quả tìm kiếm trống, hãy nói rõ là không có gì khớp ("No posts match these filters") và mời xóa bộ lọc. Dùng "Nothing here yet" trong trường hợp này là không đúng.
 
-## Expressive
+## Lớp expressive
 
 Khi `data-motion="expressive"`, trạng thái trống hiện dần và phóng to ra từ vị trí của nó (`animate-pop-in`, 240ms). Bản Blade cũng làm như vậy.

@@ -36,6 +36,6 @@ Bọc quanh phần tử sẽ mở panel. Slot `overlay` chứa một `i-menu`. M
 - Khi dropdown nằm trong một dialog đang mở, panel cũng được đặt bên trong dialog đó. Nhờ vậy panel không bị dialog che khuất.
 - Không có mũi tên chỉ hướng, giống như tooltip và popconfirm.
 
-## Chế độ expressive
+## Lớp expressive
 
 Khi `data-motion="expressive"`, dropdown mờ dần và phóng to từ điểm neo (`animate-pop-in`, 160ms). Gốc phóng to theo `data-placement`, nên panel bị lật lên phía trên điểm neo sẽ phóng ra từ cạnh dưới. Khi `data-look="expressive"`, menu có nền mờ kiểu kính (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Dropdown không có hiệu ứng khi đóng: panel bị gỡ ngay, nên không còn panel mờ dở dang nào.

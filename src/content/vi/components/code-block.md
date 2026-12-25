@@ -30,6 +30,6 @@ Tab được chọn đầu tiên là tab đầu tiên, kể cả trong HTML từ
 
 Các khối có cùng `group` dùng chung lựa chọn tab, cả trên trang lẫn giữa các tab trình duyệt. Lựa chọn được lưu trong `localStorage` dưới khóa `ispa.code-block.<group>`, với giá trị là nhãn của tab. Sau khi trang tải xong, khối chọn nhãn đã lưu nếu một trong các tab của nó có nhãn đó. Khi một tab hoặc cửa sổ khác đổi khóa này, khối cũng đổi theo. Khi người dùng đổi tab, trình duyệt phát sự kiện cửa sổ `ispa-code-block-group` với `{ group, label }`. Các khối khác trong cùng nhóm sẽ chọn tab có cùng nhãn. Nếu trình duyệt chặn lưu trữ, component bỏ qua việc lưu. Khi đó lựa chọn chỉ có tác dụng với các khối trên trang, và sẽ mất sau khi tải lại.
 
-## Biểu cảm
+## Lớp expressive
 
 Không có chuyển động. Khi đổi tab, nội dung hiện ngay.

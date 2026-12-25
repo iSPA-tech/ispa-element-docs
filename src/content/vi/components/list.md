@@ -10,6 +10,6 @@ Slot `renderItem` được gọi một lần cho mỗi bản ghi trong `dataSour
 - Mọi thứ đặt trong slot mặc định được hiện sau các bản ghi. Nhờ vậy trang cũng có thể tự viết các phần tử `i-list-item` bằng tay.
 - Chưa hỗ trợ: `header`, `footer`, `grid`, `loading`, `loadMore`, `pagination`.
 
-## Chế độ expressive
+## Lớp expressive
 
 Component này không có hiệu ứng expressive riêng.

@@ -11,6 +11,6 @@ Radio được vẽ dưới dạng một đoạn. Đặt nhiều radio button tr
 
 Radio gốc vẫn được giữ lại cho bàn phím và trình đọc màn hình. Đoạn hiển thị vòng focus của nó.
 
-## Chế độ expressive
+## Lớp expressive
 
 Component này không có hiệu ứng expressive riêng. Quá trình đổi màu của nó dùng các thời lượng ngắn hơn của preset khi bật `data-motion="expressive"`.

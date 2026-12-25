@@ -6,6 +6,7 @@ keyboard:
   - { keys: [Home, End], action: "khi có selectable, ở một ngày: chuyển focus tới ngày đầu hoặc ngày cuối của tuần" }
   - { keys: [PageUp, PageDown], action: "khi có selectable, ở một ngày: hiển thị tháng trước hoặc tháng sau và giữ focus ở cùng ngày trong tháng" }
   - { keys: [Enter, Space], action: "khi có selectable, ở một ngày: chọn ngày đó" }
+  - { keys: [Enter, Space], action: "ở \"+N nữa\": hiện hoặc ẩn các sự kiện còn lại của ngày đó" }
 reduced: []
 ---
 # Calendar
@@ -21,7 +22,7 @@ Dùng để hiển thị lịch sinh hoạt của một giáo xứ, một trư�
   - `color` là mã màu hex của chấm tròn. Giá trị khác hex sẽ dùng màu chính. Tiêu đề luôn dùng màu chữ `text-ink`, nên độ tương phản không phụ thuộc vào màu của sự kiện.
 - `weekStart` là ngày đầu tuần, từ 0 (Chủ nhật) đến 6. Mặc định là 1, tức thứ Hai, theo thói quen ở Việt Nam.
 - `today` cố định giá trị "hôm nay" khi render trên server và khi chạy test. Mặc định là ngày thực.
-- `maxEvents` là số tiêu đề tối đa hiển thị trong một ô trước khi xuất hiện "+N nữa" (mặc định 3).
+- `maxEvents` là số tiêu đề tối đa hiển thị trong một ô trước khi xuất hiện "+N nữa" (mặc định 3). "+N nữa" là một nút có `aria-expanded` (trong Blade là thẻ `<details>` gốc nên không cần script): nút này hiện các sự kiện còn lại của ngày ở bên dưới. Chỉ ngày đang mở mới làm hàng của nó cao thêm; khi sang tháng khác, mọi ngày đều ở trạng thái đóng.
 - `selectable` biến các ngày thành nút bấm. `selected` là ngày được chọn (`YYYY-MM-DD`). Trong Vue có thể dùng `v-model:selected`.
 - `monthParam` chỉ có trong Blade. Đây là tên tham số query mà các liên kết tháng trước, tháng sau và hôm nay sẽ đặt. Bản Vue không có URL nên không dùng tham số này.
 
@@ -39,17 +40,17 @@ Từ breakpoint `md` trở lên, mỗi ô cao tối thiểu `min-h-36` và hiể
 - Tiêu đề cột là `<th scope="col">` với tên ngày viết tắt, tên đầy đủ nằm trong `abbr`.
 - Khi có `selectable`, bảng có `role="grid"`, các ngày là nút bấm và lưới chỉ có một điểm dừng Tab: ngày đang chọn, nếu không có thì hôm nay, nếu không có nữa thì ngày đầu tiên của tháng.
 - Hôm nay có `aria-current="date"`. Ngày đang chọn có `aria-pressed="true"`.
-- Tiêu đề sự kiện là liên kết khi có `href`. Nếu không có `href` mà trang lắng nghe `event-click`, tiêu đề là nút bấm. Còn lại là văn bản thường.
+- Tiêu đề sự kiện là liên kết khi có `href` an toàn (`safeHref`: địa chỉ chạy mã, ví dụ `javascript:`, sẽ bị bỏ). Nếu không có liên kết mà trang lắng nghe `event-click`, tiêu đề là nút bấm. Còn lại là văn bản thường.
 - Slot `day` của Vue (có phạm vi `{ date, events, inMonth, isToday }`) thay thế phần sự kiện bên trong ô. Slot `header-extra` nằm ở phần đầu lịch, phù hợp để đặt nút "Sự kiện mới". Blade không có slot `day`, còn slot `header-extra` hoạt động như bản Vue.
 
 ## Blade
 
-`<x-ispa::calendar>` render toàn bộ tháng ngay trên server. Các liên kết tháng trước, tháng sau và hôm nay giữ nguyên các tham số query khác và đặt `?month=YYYY-MM` (tên tham số là `monthParam`), nên lịch hoạt động khi không có script.
+`<x-ispa::calendar>` render toàn bộ tháng ngay trên server. `events` có thể là một Collection, với các phần tử là mảng, object hoặc model. Một đối tượng ngày được đọc theo ngày và giờ của nó; nếu đúng nửa đêm thì đó là ngày không kèm giờ (sự kiện cả ngày). Các liên kết tháng trước, tháng sau và hôm nay giữ nguyên các tham số query khác và đặt `?month=YYYY-MM` (tên tham số là `monthParam`), nên lịch hoạt động khi không có script.
 
 Alpine data `ispaCalendar` bổ sung thao tác bàn phím khi có `selectable` và phát các DOM event `calendar-select` (`detail.date`) và `calendar-month` (`detail.month`). Có thể hủy `calendar-month` để trang tự xử lý việc đổi tháng. Khi người dùng dùng bàn phím để sang một tháng chưa nằm trong lưới, trang tải tháng đó qua cùng liên kết nói trên.
 
 Các hàm xử lý tháng dùng chung với Vue: lớp PHP `IspaTech\Element\Blade\CalendarMonth` và module core đọc cùng một bộ trường hợp (`packages/contracts/fixtures/calendar.json`), nên cho ra cùng một lưới và cùng các sự kiện ở từng ngày.
 
-## Chế độ biểu cảm
+## Lớp expressive
 
 Không có hiệu ứng nào. Tháng đổi ngay lập tức, ngày được chọn chỉ đổi màu.

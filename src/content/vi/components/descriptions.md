@@ -20,7 +20,7 @@ Một item chiếm `span` cột (mặc định là 1). Nếu item không vừa v
 
 ## Markup
 
-Danh sách là một `<table>` thật. Ở dạng có viền, mỗi cặp gồm một tiêu đề hàng (`<th scope="row">`, chứa nhãn) và một ô (chứa giá trị). Nhờ vậy, trình đọc màn hình đọc nhãn và giá trị cùng nhau. Ở dạng không viền, mỗi cặp là một ô gồm nhãn, dấu hai chấm và giá trị. Khi bảng có viền rộng hơn khung chứa, bảng cuộn ngang ngay bên trong nó.
+Danh sách là một `<table>` thật. (Trong Blade, khi `column` là object theo độ rộng màn hình, component vẽ một `<dl>` trong CSS grid, vì server không biết độ rộng. Khi `column` là một số, component vẽ bảng.) Ở dạng có viền, mỗi cặp gồm một tiêu đề hàng (`<th scope="row">`, chứa nhãn) và một ô (chứa giá trị). Nhờ vậy, trình đọc màn hình đọc nhãn và giá trị cùng nhau. Ở dạng không viền, mỗi cặp là một ô gồm nhãn, dấu hai chấm và giá trị. Khi bảng có viền rộng hơn khung chứa, bảng cuộn ngang ngay bên trong nó.
 
 ## Kích thước
 

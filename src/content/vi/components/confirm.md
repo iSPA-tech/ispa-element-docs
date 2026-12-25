@@ -68,9 +68,9 @@ Khi có `confirmText`, hộp thoại hiện thêm một ô nhập ngay dưới n
 - Đây là một `<dialog>` gốc, được mở ở chế độ modal. Người dùng không thể thao tác với trang phía sau, và focus luôn nằm trong hộp thoại.
 - Focus bắt đầu ở OK (với `confirmText`, focus bắt đầu ở ô nhập). Enter xác nhận, còn Escape hủy. Nhấp ra ngoài hộp thoại không có tác dụng.
 - Khi promise từ `onOk` được resolve, hộp thoại đóng lại. Khi promise bị reject, hộp thoại vẫn mở, spinner dừng lại, và lỗi được xử lý ngay trong component. Không có lỗi nào bị ném ra ngoài.
-- Khi `onOk` đang chờ, Cancel và Escape không có tác dụng.
+- Khi `onOk` đang chờ, Cancel và Escape không có tác dụng, dù Escape được nhấn bao nhiêu lần. Mỗi hộp thoại có trạng thái chờ riêng: hộp thoại đang đợi dưới một hộp thoại thứ hai vẫn ở trạng thái bận khi quay lại.
 - Khi hộp thoại đóng, focus quay về phần tử đã giữ focus trước đó.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Với `data-motion="expressive"`, hộp thoại bật ra (`animate-pop-in`, 220ms, kiểu lò xo). Với `data-look="expressive"`, hộp thoại có bề mặt kính mờ. Khi đóng, hộp thoại không có hoạt ảnh.

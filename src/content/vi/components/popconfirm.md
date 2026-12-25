@@ -26,8 +26,10 @@ Hãy bọc quanh phần tử khởi động một hành động nhỏ, có thể
 - Khi hộp mở, focus chuyển đến OK, nên nhấn Enter là xác nhận. Tab di chuyển giữa Cancel và OK.
 - Escape, Cancel và bấm ra ngoài đều đóng hộp. Cancel phát `cancel`. Escape và bấm ra ngoài chỉ đóng hộp, không phát event nào khác.
 - OK phát `confirm`. Nếu listener trả về một promise, nút OK hiện vòng quay cho đến khi promise xong, rồi popconfirm đóng. Nếu promise bị reject, lỗi được xử lý và popconfirm vẫn đóng.
-- Khi đóng, focus quay về phần tử kích hoạt.
+- Khi đóng, focus quay về phần tử kích hoạt, trừ khi hộp bị đóng do bấm ra ngoài trong lúc promise còn đang chờ: người dùng đã chuyển sang việc khác, và focus ở nguyên chỗ của nó.
+- Bên trong một dialog, Escape chỉ đóng popconfirm, không đóng dialog.
+- Khi nút OK bị disabled, chính panel nhận focus, nên Escape và Tab vẫn hoạt động.
 
-## Chế độ expressive
+## Lớp expressive
 
 Khi `data-motion="expressive"`, panel mờ dần và phóng to từ điểm neo (`animate-pop-in`, 160ms). Gốc phóng to theo `data-placement`. Vì vậy panel bị lật lên phía trên điểm neo sẽ lớn dần từ phía dưới. Khi `data-look="expressive"`, panel có nền mờ kiểu kính (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Panel không có hoạt ảnh khi đóng: nó bị gỡ ngay, nên không còn panel mờ dở dang nào.

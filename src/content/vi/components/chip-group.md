@@ -24,6 +24,10 @@ Dùng cho thanh lọc hoặc danh sách chọn ngắn: danh mục, thẻ, loại
 - Vue phát `update:modelValue`, rồi phát `change`, kèm giá trị mới. Blade phát sự kiện `change` gốc từ các input, và sự kiện này nổi bọt lên tới nhóm.
 - Blade nhận `value`: một giá trị, hoặc một danh sách khi ở chế độ `multiple`. Sau khi gửi form bị lỗi, Blade điền lại các giá trị từ `old()`.
 
-## Chế độ biểu cảm
+## Dữ liệu cũ (old input) trong Blade
 
-Không có lớp biểu cảm. Chỉ có preset calm. Việc đổi màu của chip là toàn bộ chuyển động.
+Ô checkbox không được chọn thì không gửi gì, nên sau một request bị lỗi, việc thiếu tên trường chưa đủ để biết người dùng đã bỏ chọn hết hay đã gửi một form khác trên trang. Khi có `name` và không bị disabled, control để lại một HTML comment (một comment cho cả nhóm), và `x-ispa::form` dùng phương thức POST sẽ đổi comment đó thành một input ẩn `_ispa_fields[]` chứa tên dạng dấu chấm. Khi `old()` không có key của control, control chỉ rỗng nếu `old('_ispa_fields')` có tên dạng dấu chấm của nó. Nếu không, control giữ giá trị mà trang đã truyền. Server có thể bỏ qua field này. Form GET và `<form>` do trang tự viết không gửi thêm gì. Sau khi một form như vậy bị lỗi, hễ có dữ liệu cũ thì control được coi là đã nằm trong form đó.
+
+## Lớp expressive
+
+Không có lớp expressive. Chỉ có preset calm. Việc đổi màu của chip là toàn bộ chuyển động.

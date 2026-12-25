@@ -1,12 +1,13 @@
 # iSPA Element documentation
 
-Documentation site of [iSPA Element](https://github.com/iSPA-tech/ispa-element), live at https://element.ispa.tech. Private repository: it is built on the Tailwind UI "Syntax" template (see `LICENSE.md`), derived from the iSPA CMS docs site.
+Documentation site of [iSPA Element](https://github.com/iSPA-tech/ispa-element), live at https://element.ispa.tech. The site is built on the Tailwind UI "Syntax" template and derived from the iSPA CMS docs site. The license of the template (`LICENSE.md`) allows this public site, but not taking the template out of it or using this repository as a starter kit.
 
 ## What is generated and what is written
 
-- **Component pages** (`/components/<id>`) are generated at build time from the behavior contracts (`components/*.md` of `@ispa-tech/element-contracts`): summary, status, props, slots, events, keyboard, ARIA, motion, states, the ant-design-vue `replaces` mapping and the prose of the contract.
+- **Component pages** (`/components/<id>`) are generated at build time from the behavior contracts (`components/*.md` of `@ispa-tech/element-contracts`): summary, status, props, slots, events, keyboard, ARIA, motion, states, the ant-design-vue `replaces` mapping and the prose of the contract. Vietnamese prose is in `src/content/vi/components/<id>.md`; `node scripts/check-vi.mjs` compares it with the contract.
 - **Guides** are Markdoc files in `src/content/en/**/page.md`. Vietnamese pages go in `src/content/vi/**/page.md`; a page without one shows the English text with a "translation in progress" notice.
-- **Live examples** are iframes to the example harness (`ispa-element/apps/docs`, built as a static site). The source of each example (Vue and Blade) is shown in a Code tab, read from `src/generated/examples.json`.
+- **Live examples** are iframes to the example harness (`ispa-element/apps/docs`, built as a static site). The source of each example is shown in a Code tab, read from `src/generated/examples.json`, for Vue, Blade, React, HTML, Astro and Svelte.
+- **Platforms.** `src/generated/platforms.json` says which package has which component. The component pages, the switch above the examples and the counts in the guides (`{% component-count platform="react" /%}`) read it. The names and links of the platforms are in `src/lib/content/platforms.mjs`.
 
 ## Develop
 
@@ -34,7 +35,7 @@ Node 24 is expected (`.nvmrc`).
 
 Serve the harness anywhere and point `NEXT_PUBLIC_ELEMENT_EXAMPLES_URL` at it (no trailing path). In `ispa-element`: `pnpm --filter @ispa-tech/element-docs dev` serves it with Vite, which also serves the Blade pages (`/blade/<id>/<name>.html`, rendered by `packages/blade/bin/render-examples.php`). A plain `vite build` output does not make the Blade pages work: they load `/src/blade-page.ts`.
 
-After examples change, refresh the source snapshot and commit it:
+After the examples change, or a package gets or loses a component, refresh `examples.json` and `platforms.json` and commit them. The script reads the sibling checkouts `../ispa-element` and `../element-mendix-widget`:
 
 ```bash
 npm run sync:examples

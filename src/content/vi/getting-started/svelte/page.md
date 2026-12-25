@@ -1,0 +1,117 @@
+---
+title: Bắt đầu với Svelte và SvelteKit
+description: Dùng component trong Svelte 5 với binding, snippet và form action.
+---
+
+Package Svelte có {% component-count platform="svelte" /%} component cho Svelte 5.57 trở lên, có hoặc không có SvelteKit. Component render được trên server. Dự án không cần Tailwind CSS hay CSS reset.
+
+## Cài đặt
+
+```bash
+npm install @ispa-tech/element-svelte
+```
+
+Bạn không phải thiết lập gì thêm. Mỗi component mang theo file CSS của nó, và Vite chỉ đưa vào trang phần CSS của những component có trên trang. Phần script nặng 48 kB sau khi nén gzip. Script này được tải sau khi trang đã hiện, và chỉ khi trang có component cần tới.
+
+## Dùng component
+
+```html
+<script lang="ts">
+  import { IButton, IModal, ISelect } from '@ispa-tech/element-svelte'
+
+  let city = $state<string>()
+  let open = $state(false)
+  const cities = [
+    { value: 'hue', label: 'Hue' },
+    { value: 'hanoi', label: 'Hanoi' },
+  ]
+</script>
+
+<ISelect bind:value={city} aria-label="City" showSearch options={cities} />
+<IButton onclick={() => (open = true)}>Order</IButton>
+<IModal bind:open title="Place this order?" onok={() => console.log(city)}>It goes to {city}.</IModal>
+```
+
+- **Binding.** Bạn bind được mọi thứ mà người dùng có thể thay đổi: `value`, `checked`, `open`, tab `active`, trang `current` và các hàng `selected`. Khi không bind, component tự giữ giá trị.
+- **Event** là các hàm đặt tên theo kiểu Svelte: `onchange`, `onselect`, `onok`, `ondismiss`.
+- **Thuộc tính** như `name`, `required` và `aria-label` được đưa vào ô nhập gốc, còn `class` và `style` nằm trên phần tử bao ngoài.
+- **Modal biết chờ.** Khi `onok` trả về `false`, hoặc trả về một promise cho kết quả `false`, modal vẫn mở. Trong lúc chờ promise, button ở trạng thái đang xử lý.
+
+## Form
+
+Mỗi ô nhập gửi giá trị theo `name`, nên form action của SvelteKit đọc được từ `request.formData()`. `IForm` kiểm tra các ô nhập theo quy tắc của trình duyệt và hiện thông báo ngay dưới ô. Server vẫn phải tự kiểm tra dữ liệu nhận được.
+
+```html
+<IForm method="post">
+  <IFormItem for="mail" label="Email" required help="">
+    <IInput id="mail" name="email" type="email" required data-value-missing="Enter your email" />
+  </IFormItem>
+  <IButton type="submit" variant="primary">Send</IButton>
+</IForm>
+```
+
+## Nội dung có markup
+
+Prop có tên giống package React. Prop nào nhận nội dung React trong package React thì ở đây nhận một chuỗi hoặc một snippet. Với table, một snippet viết nội dung của các ô:
+
+```html
+<script lang="ts">
+  import { ITable, ITag, type ITableColumn } from '@ispa-tech/element-svelte'
+
+  const orders = [
+    { id: 1041, paid: true },
+    { id: 1042, paid: false },
+  ]
+  const columns = [
+    { title: 'Order', dataIndex: 'id' },
+    { title: 'State', dataIndex: 'paid' },
+  ]
+</script>
+
+{#snippet cell(order: (typeof orders)[number], column: ITableColumn, value: unknown)}
+  {#if column.dataIndex === 'paid'}
+    <ITag color={order.paid ? 'success' : 'warning'}>{order.paid ? 'Paid' : 'Open'}</ITag>
+  {:else}
+    {value}
+  {/if}
+{/snippet}
+
+<ITable rowKey="id" dataSource={orders} {columns} {cell} />
+```
+
+Snippet này viết mọi ô trong table. Hãy giữ nhánh `{value}`, nếu không các cột còn lại sẽ trống.
+
+## Chữ hiển thị và ngôn ngữ
+
+Component có sẵn chữ tiếng Anh. Bạn thay các chữ này trong layout của website. Tên các khóa nằm trong bảng Chuỗi văn bản trên từng trang component:
+
+```html
+<!-- src/routes/+layout.svelte -->
+<script lang="ts">
+  import { setTexts } from '@ispa-tech/element-svelte'
+
+  let { children } = $props()
+  setTexts({ 'ispa.modal.close': 'Đóng', 'ispa.datepicker.today': 'Hôm nay' })
+</script>
+
+{@render children()}
+```
+
+Những phần mở ra trên trình duyệt, như lịch chọn ngày, đọc cùng bộ chữ này dưới dạng JSON từ `data-ispa-texts` trên `<html>`, trong file `src/app.html`:
+
+```html
+<html lang="vi" data-ispa-texts='{"ispa.modal.close": "Đóng", "ispa.datepicker.today": "Hôm nay"}'>
+```
+
+Số và ngày theo prop `locale` của component. Nếu không có, chúng theo `lang` của trang. Server không biết giá trị `lang` này, nên khi trang không dùng tiếng Anh, hãy truyền `locale` cho các component hiện số. Nếu không, cách viết số sẽ đổi khi script khởi động.
+
+## Chế độ tối và màu của bạn
+
+Đặt `data-theme="dark"` trên `<html>`. Trang [Theming](/guides/theming) hướng dẫn cách đổi theo hệ điều hành và cách đặt màu riêng.
+
+## Khác với package React
+
+- `IStatStrip` nhận các ô số liệu qua `items`.
+- `rootId` là id của phần tử bao ngoài ô chọn ngày giờ, còn `id` nằm trên ô nhập.
+
+Repository có [một ứng dụng SvelteKit nhỏ](https://github.com/iSPA-tech/ispa-element/tree/main/examples/sveltekit) với form, table và drawer để tham khảo.

@@ -3,7 +3,7 @@ title: Getting started with Vue
 description: Install the Vue 3 adapter, the design tokens and the Tailwind source line.
 ---
 
-The Vue adapter needs Vue 3.5 or later and Tailwind CSS 4.2 or later.
+The Vue package has every component: {% component-count platform="vue" /%}. It needs Vue 3.5 or later and Tailwind CSS 4.2 or later. The components are made for an application that runs in the browser. Rendering them on a server, as Nuxt does, is not part of the checks.
 
 ## Install
 

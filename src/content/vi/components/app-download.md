@@ -17,6 +17,6 @@ Dùng cho site có ứng dụng di động: một chỗ chứa hai liên kết t
 - `qr` là địa chỉ được mã hóa trong mã QR. Khi có giá trị, một mã QR (120px, lấy từ `qr-code`) cùng chú thích `ispa.app-download.scan` hiện từ breakpoint `md` trở lên. Dưới mức đó, khối này bị ẩn chỉ bằng CSS, nên điện thoại không bao giờ vẽ một mã để quét chính nó.
 - `size`: `sm` (liên kết cao 44px), `base` (cao 48px, mặc định) hoặc `lg` (cao 56px). Trên màn hình hẹp, các liên kết xếp chồng lên nhau.
 
-## Chế độ biểu cảm
+## Lớp expressive
 
-Không có lớp biểu cảm. Chỉ có preset calm.
+Không có lớp expressive. Chỉ có preset calm.

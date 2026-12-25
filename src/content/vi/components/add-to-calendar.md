@@ -41,6 +41,8 @@ File được viết theo RFC 5545. Mỗi dòng kết thúc bằng CRLF. Dòng d
 
 `<x-ispa::add-to-calendar>` render mọi liên kết ngay trên server, nên các liên kết vẫn chạy khi không có script. Chỉ menu là cần Alpine. Cùng một đầu vào cho ra cùng các liên kết và một file .ics giống hệt từng byte với bản chạy script. Lý do là helper PHP `IspaTech\Element\Blade\Calendar` và gói core (`packages/core`) đọc cùng một bộ trường hợp, nằm trong `packages/contracts/fixtures/add-to-calendar.json`.
 
-## Chế độ biểu cảm
+## Lớp expressive
 
 Menu hiện dần. Khi bật giảm chuyển động, menu hiện ngay lập tức.
+
+Sự kiện lặp có `start` mang độ lệch múi giờ hoặc `Z` được ghi theo UTC, nên ở vùng có giờ mùa hè, sự kiện lệch đi một giờ khi đồng hồ đổi giờ. Với sự kiện lặp theo giờ địa phương, hãy truyền giờ không kèm độ lệch.

@@ -44,7 +44,7 @@ Các chuỗi văn bản đi qua hàm `t(key, fallback)` của plugin.
 
 ## Liên kết
 
-Quy tắc giống với button. Khi bật tùy chọn plugin `router: true` và đã cài vue-router, hành động sẽ là một `RouterLink`. Link này trỏ tới `{ name: route, query }`, hoặc tới đối tượng route với query đã được gộp. Nếu không, hành động là một thẻ anchor thường, và `href` là `route` khi `route` là chuỗi.
+Quy tắc giống với button. Khi bật tùy chọn plugin `router: true` và đã cài vue-router, hành động sẽ là một `RouterLink`. Link này trỏ tới `{ name: route, query }`, hoặc tới đối tượng route với query đã được gộp. Nếu không, hành động là một thẻ anchor thường, và `href` là `route` khi `route` là một chuỗi không chạy mã (`javascript:`).
 
 ## Khả năng truy cập
 

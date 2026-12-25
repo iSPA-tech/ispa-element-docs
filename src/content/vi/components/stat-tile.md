@@ -17,7 +17,7 @@ Mặc định, ô có màu trung tính. Màu chỉ xuất hiện khi con số c�
 | Điều kiện | Phần tử |
 |---|---|
 | có `to`, tùy chọn plugin `router: true`, và vue-router đã được cài | `RouterLink` |
-| có `to` trong các trường hợp còn lại | `<a>`; `href` là `to` khi `to` là chuỗi |
+| có `to` trong các trường hợp còn lại | `<a>`; `href` là `to` khi `to` là một chuỗi không chạy mã (`javascript:`) |
 | `as="button"`, hoặc có gắn listener click | `<button type="button">` |
 | các trường hợp còn lại | `<div>` |
 
@@ -36,7 +36,7 @@ Khi giá trị thay đổi, con số đếm đến giá trị mới (thời lư�
 
 ## Xu hướng
 
-`delta` là mức thay đổi tính theo phần trăm. Nếu không có `delta`, mức thay đổi được tính từ `previous`, miễn là `previous` lớn hơn 0. `reverse` đánh dấu việc tăng là điều xấu, nhưng mũi tên vẫn chỉ đúng hướng thực tế. Nhãn xu hướng dùng biểu tượng `arrow-up` và `arrow-down`. Ứng dụng của bạn phải đăng ký hai biểu tượng này.
+`delta` là mức thay đổi tính theo phần trăm. Nếu không có `delta`, mức thay đổi được tính từ `previous`, miễn là `previous` lớn hơn 0 và có giá trị. Mức thay đổi được làm tròn đến một chữ số thập phân trước, nên thay đổi hiển thị là 0% được coi là trung tính. `reverse` đánh dấu việc tăng là điều xấu, nhưng mũi tên vẫn chỉ đúng hướng thực tế. Nhãn xu hướng dùng biểu tượng `arrow-up` và `arrow-down`. Ứng dụng của bạn phải đăng ký hai biểu tượng này.
 
 ## Biểu đồ nhỏ
 
@@ -46,6 +46,6 @@ Khi giá trị thay đổi, con số đếm đến giá trị mới (thời lư�
 
 Khi nằm trong `i-stat-strip`, tile bỏ viền và bo góc riêng, rồi vẽ các đường kẻ mảnh ở cạnh phải và cạnh dưới.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Khi có `data-motion="expressive"`, con số đếm một lần từ 0 lên, trong 600ms, lúc tile lần đầu cuộn vào vùng nhìn thấy. Trong lúc đếm, trình đọc màn hình vẫn đọc được giá trị cuối cùng. Các lần đổi giá trị sau đó đếm như bình thường.

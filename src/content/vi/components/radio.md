@@ -13,6 +13,6 @@ Khi đặt ngoài nhóm, `checked` quyết định trạng thái, còn `change` 
 
 `class` và `style` được chuyển cho nhãn. Mọi attribute khác được chuyển cho radio gốc.
 
-## Chế độ expressive
+## Lớp expressive
 
 Khi `data-motion="expressive"`, chấm lớn dần với `ease-spring` trong `duration-base` (240ms). Nếu không bật công tắc này thì không có gì thay đổi.

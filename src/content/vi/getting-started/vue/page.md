@@ -3,7 +3,7 @@ title: Bắt đầu với Vue
 description: Cài adapter Vue 3, các design token và dòng source của Tailwind.
 ---
 
-Adapter Vue cần Vue 3.5 trở lên và Tailwind CSS 4.2 trở lên.
+Package Vue có đủ mọi component: {% component-count platform="vue" /%}. Package cần Vue 3.5 trở lên và Tailwind CSS 4.2 trở lên. Component được làm cho ứng dụng chạy trên trình duyệt. Việc render trên server, như với Nuxt, không nằm trong phần kiểm tra.
 
 ## Cài đặt
 

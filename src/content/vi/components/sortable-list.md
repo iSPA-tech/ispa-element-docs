@@ -27,6 +27,12 @@ Nhấn Space hoặc Enter trên tay nắm để nhấc mục lên. Dùng các ph
 
 Khi đang giữ một mục, danh sách đã hiện thứ tự mới, nhưng `update:modelValue` và `change` chưa được phát. Hai sự kiện này chỉ phát một lần, lúc thả mục, và chỉ khi thứ tự đã thay đổi. `change` mang theo `{ from, to, item }`. Nhấn Escape, hoặc thả mục về đúng chỗ cũ, sẽ không phát sự kiện nào.
 
+## Nhấn một lần
+
+Khi tay nắm được kích hoạt mà không di chuyển (chạm, nhấp chuột, chạm hai lần của trình đọc màn hình, điều khiển bằng giọng nói, công tắc trợ năng), mục được nhấc lên. Khi đang giữ một mục, nhấn một tay nắm khác sẽ đưa mục đến vị trí của tay nắm đó rồi thả xuống; nhấn tay nắm của chính nó sẽ thả mục ngay tại chỗ. Vì vậy, việc sắp xếp lại không bắt buộc phải dùng bàn phím hay kéo thả.
+
+Khi đang giữ một mục, thao tác nhấn bằng con trỏ không bắt đầu kéo, nên lượt di chuyển đang dở không bao giờ bị bỏ mất.
+
 ## Chuột và cảm ứng
 
 Nhấn giữ tay nắm để con trỏ bắt lấy mục. Mục đi theo con trỏ, các mục khác trượt sang bên. Mục được thả khi bạn nhả chuột. Nhấn Escape khi đang kéo sẽ hủy thao tác. Danh sách không tự cuộn khi kéo sát mép. Với danh sách dài, hãy dùng bàn phím, hoặc đặt danh sách trong một vùng cuộn ngắn.
@@ -35,6 +41,6 @@ Nhấn giữ tay nắm để con trỏ bắt lấy mục. Mục đi theo con tr�
 
 `<x-ispa::sortable-list name="order">` nhận các thẻ con `<x-ispa::sortable-list.item value="…" label="…">`. Mỗi mục ghi một `<input type="hidden" name="order[]" value="…">`. Script tự di chuyển chính thẻ `li`, nên form gửi thông thường cũng gửi đúng thứ tự mới. Phần gốc phát sự kiện `ispa-sortable-list-change` với `{ from, to, order }`, trong đó `order` là danh sách các giá trị. `name` bị bỏ qua ở bản Vue, vì bản Vue không có form để gửi đi.
 
-## Chế độ biểu cảm
+## Lớp expressive
 
 Các mục khác trượt sang bên bằng `translate`. Mục đang được giữ hoặc đang kéo nổi lên với bóng đổ. Khi bật giảm chuyển động, các mục khác nhảy ngay lập tức, còn mục đang giữ chỉ có một viền vòng đơn giản.

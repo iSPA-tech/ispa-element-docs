@@ -19,6 +19,6 @@ Dùng cho nút thích, lưu hoặc yêu thích. Bấm một lần để bật, b
 - Khi `loading` bật, mọi lần bấm đều bị bỏ qua và nút có `aria-busy="true"`. Nút vẫn giữ focus vì không bị `disabled`.
 - Với Blade, trang có thể đổi trạng thái của nút bằng sự kiện `ispa-toggle-button-set` gửi đến nút, với `detail: { pressed?, count?, loading? }`.
 
-## Chế độ biểu cảm
+## Lớp expressive
 
 Khi có `data-motion="expressive"`, bấm nút sẽ phóng icon từ 1 lên 1.25 rồi về lại trong 300ms. Đồng thời, sáu chấm nhỏ bay ra từ icon trong 400ms. Khi bỏ chọn thì không có hiệu ứng này, và chế độ giảm chuyển động cũng không có.

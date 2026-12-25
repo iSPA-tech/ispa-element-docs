@@ -21,7 +21,7 @@ Với mỗi mục, hãy đặt một `i-collapse-panel` vào slot. `key` của p
 
 `v-model` giữ các key của những panel đang mở, dưới dạng một mảng. Nếu bạn truyền một chuỗi hoặc một số, component hiểu là một panel đang mở. Các key được so sánh dưới dạng văn bản, và các key được phát ra cũng là văn bản.
 
-Với `accordion`, tối đa một panel được mở tại một thời điểm. Khi đó, giá trị là một key duy nhất. Nếu tất cả đều đóng, giá trị là `undefined`. Mở một panel sẽ đóng panel đang mở trước đó. Chọn chính panel đang mở sẽ đóng nó lại.
+Với `accordion`, tối đa một panel được mở tại một thời điểm. Khi đó, giá trị là một key duy nhất. Nếu tất cả đều đóng, giá trị là `undefined`. Mở một panel sẽ đóng panel đang mở trước đó. Nếu trang sửa trực tiếp trên mảng, collapse cũng cập nhật theo. Chọn chính panel đang mở sẽ đóng nó lại.
 
 Nếu không có `v-model`, collapse tự giữ trạng thái của mình, và ban đầu ở trạng thái đóng. `update:modelValue` và `change` mang giá trị mới. Nội dung được dựng ở lần đầu tiên panel mở, và sau đó được giữ lại ở dạng ẩn. Nhờ vậy, form bên trong vẫn giữ nguyên trạng thái.
 
@@ -41,6 +41,6 @@ Tiêu đề là một button. Enter và Space mở và đóng panel. Tab đi qua
 
 Khi sự kiện `ispa:reveal` lan lên từ bên trong một panel, panel đó sẽ mở ra. Với `accordion`, các panel khác sẽ đóng lại. Phần tóm tắt lỗi của form phát sự kiện này, nên một liên kết có thể đưa bạn tới trường nằm trong panel đang đóng.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Với `data-motion="expressive"`, mũi tên xoay theo kiểu lò xo (240ms), và panel mờ dần hiện ra khi mở (160ms). Chiều cao của nội dung không có hiệu ứng. Chỉ có độ mờ (opacity) thay đổi.

@@ -7,6 +7,6 @@ summary: "Một slide của carousel. Mỗi slide là một nhóm, được đ�
 
 Carousel cấp cho mỗi slide chiều rộng, vị trí bám (snap) và tên của nó, ví dụ "Slide 2 of 5". Bản thân item không vẽ khung nào.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Carousel item không có hiệu ứng expressive riêng.

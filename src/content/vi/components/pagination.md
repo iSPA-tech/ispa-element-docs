@@ -27,8 +27,9 @@ Khi có tối đa bảy trang, tất cả đều được hiện (tối đa năm
 
 - Khi đổi kích thước trang, trang hiện tại được giữ nguyên, nhưng không vượt quá trang cuối của kích thước mới. Component phát `update:pageSize`. Nếu trang thay đổi, nó phát tiếp `update:modelValue`. Sau đó phát `showSizeChange`, rồi `change`.
 - Bấm vào trang hiện tại không phát event nào. Trang hiện tại có `aria-current="page"`.
-- Chế độ `simple` hiện nút trước, một ô nhập số trang, "/ total" và nút sau. Nhấn Enter trong ô nhập để đến trang đã nhập.
+- Chế độ `simple` hiện nút trước, một ô nhập số trang, "/ total" và nút sau. Nhấn Enter trong ô nhập để đến trang đã nhập; số trang không tồn tại sẽ đưa đến trang gần nhất, còn văn bản không phải là số thì bị bỏ.
+- Trang vượt quá trang cuối sẽ hiển thị trang cuối. Component không phát event nào cho việc này: giá trị do trang giữ không đổi cho đến khi người đọc chuyển trang.
 
-## Chế độ expressive
+## Lớp expressive
 
 Khi có `data-motion="expressive"`, một vòng tròn trượt đến trang hiện tại (`translate`, `duration-base`) và thay cho vòng riêng của từng trang. Chỉ báo này chỉ hiện khi công tắc đang bật và hệ điều hành không yêu cầu giảm chuyển động. Nó không dùng ở chế độ `simple`.

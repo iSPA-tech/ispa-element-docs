@@ -13,7 +13,17 @@ keyboard:
 </i-form-item>
 ```
 
-Khi input của Element bên trong báo có thay đổi hoặc mất focus (blur), item chạy các quy tắc `change` và `blur` của nó. Sau đó item hiện trạng thái của mình. Với `error`, viền chuyển sang màu đỏ và control có thêm `aria-invalid`.
+Khi input của Element bên trong báo có thay đổi hoặc mất focus (blur), item chạy các quy tắc `change` và `blur` của nó. Sau đó item hiện trạng thái của mình. Với `error`, viền chuyển sang màu đỏ và control có thêm `aria-invalid`. Switch, slider, rate, chip group và upload cũng báo: change khi giá trị thay đổi, blur khi focus rời khỏi toàn bộ control. Switch không báo giá trị mà nó chuẩn hóa lúc mount.
+
+## Tên và thông báo của control
+
+- Nhãn và thông báo đều có id. Khi thông báo đang hiện, control trỏ tới nó bằng `aria-describedby`, đặt sau `aria-describedby` của trang và dòng trợ giúp của chính control. Một nhóm (radio, checkbox, chip) đặt thuộc tính này ở phần tử gốc.
+- Control dạng văn bản lấy tên từ `for` của nhãn. Control mà `<label>` không đặt tên được thì nhận nhãn qua `aria-labelledby`: radio group, checkbox group, slider, rate, checkbox có slot rỗng, switch không có `title`, vùng thả của upload (nhãn, rồi đến chữ trong vùng) và phần tử gốc của upload dùng nút (`role="group"`). `aria-label` hoặc `aria-labelledby` của trang được ưu tiên. Chip group luôn lấy tên từ `legend` của chính nó.
+- Nhấp vào nhãn sẽ chuyển focus vào control, kể cả khi control là một nút.
+- `aria-invalid` nằm trên chính control: radio group đặt ở phần tử gốc, checkbox group và chip ở chế độ `multiple` đặt trên từng ô.
+- Trong Blade, item không thể truyền nhãn của nó cho một control đã render. Khi slot không có field nào có id, nhãn là một `<span>` và cột control là `role="group"` với `aria-labelledby`; nhấp vào nhãn đó không có tác dụng. Switch không có tên riêng thì có một `<label for>` thật. Phần tử gốc mang `data-field` chứa tên dạng dấu chấm, dùng cho phần tóm tắt lỗi.
+
+## Tùy chọn
 
 - `required` hiện dấu sao. Nếu có `name` nhưng chưa có quy tắc bắt buộc nào, item sẽ tự thêm một quy tắc.
 - `help` thay thế các thông báo. `validateStatus` thay thế trạng thái mà các quy tắc tính ra.

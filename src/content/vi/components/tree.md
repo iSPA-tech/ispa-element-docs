@@ -25,18 +25,22 @@ Cây theo kiểu treeview của WAI-ARIA. Cả cây chỉ có một điểm dừ
 
 - `expandedKeys`, `selectedKeys` và `checkedKeys` đều có thể được gắn bằng `v-model:expandedKeys` và tương tự. Nếu không gắn, cây tự giữ trạng thái của nó.
 - `select(selectedKeys, { selected, node, selectedNodes, event })`. Nhấn vào một nút đang được chọn sẽ bỏ chọn nó.
-- `check(checkedKeys, { checked, node, checkedNodes })`. Chọn một nút cha sẽ chọn mọi nút bên dưới nó. Nút cha được chọn khi tất cả nút con được chọn. Khi chỉ một số nút con được chọn, nút cha ở trạng thái chọn một nửa.
+- `check(checkedKeys, { checked, node, checkedNodes })`. Chọn một nút cha sẽ chọn mọi nút bên dưới nó. Nút cha được chọn khi tất cả nút con được chọn. Khi chỉ một số nút con được chọn, nút cha ở trạng thái chọn một nửa. Nút bị disabled, cùng mọi nút bên dưới nó, giữ nguyên trạng thái khi bạn nhấn vào nút cha; nút cha đó ở trạng thái chọn một nửa cho đến khi nút bị disabled cũng được chọn, và lần nhấn thứ hai bỏ chọn các nút mà lần nhấn đầu đã chọn.
 - `expand(expandedKeys, { expanded, node })`.
 - `node` là data node được bọc lại. Nó gồm các trường của node, `key`, `title` và `dataRef`. `dataRef` chính là data node gốc, và trang có thể thay đổi nó.
 
 ## Tải dữ liệu
 
-Với `loadData(node)`, một nút không có nút con, và không có `isLeaf: true`, vẫn có thể được mở. Khi đó nút hiện spinner và đặt `aria-busy`. `loadData` được gọi một lần cho nút đó. Khi đã có nút con, trang đưa chúng vào `treeData`. Nút đã có nút con thì không được tải lại. Nếu promise bị reject, nút sẽ đóng lại.
+Với `loadData(node)`, một nút không có nút con, và không có `isLeaf: true`, vẫn có thể được mở. Khi đó nút hiện spinner và đặt `aria-busy`. `loadData` được gọi một lần cho nút đó. Khi đã có nút con, trang đưa chúng vào `treeData`. Nút đã có nút con thì không được tải lại. Nếu promise bị reject, nút sẽ đóng lại. Nút bị mất các nút con khi dữ liệu được làm mới sẽ được tải lại.
+
+## Bàn phím
+
+Cây chỉ đọc phím khi chính một nút đang giữ focus. Trường nhập hoặc button trong slot `title` giữ các phím của riêng nó.
 
 ## Đường nối và nút dạng khối
 
 `showLine` vẽ một đường kẻ dọc ở bên trái của mỗi cấp. `blockNode` làm cho mỗi hàng rộng bằng cả cây.
 
-## Chế độ expressive
+## Lớp expressive
 
 Không có hiệu ứng expressive riêng. Khi có `data-motion="expressive"`, công tắc (switcher) dùng thời lượng ngắn hơn của preset.

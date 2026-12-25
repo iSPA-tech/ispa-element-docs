@@ -25,7 +25,7 @@ Có từ hai đến năm lựa chọn. Bản development sẽ cảnh báo nếu 
 
 ## Giá trị
 
-`v-model` giữ `value` của lựa chọn đang được chọn. Khi người dùng chọn, component phát `update:modelValue` rồi đến `change`, cả hai đều kèm giá trị. Chọn lại lựa chọn đang được chọn thì không phát gì. Nếu giá trị không khớp với lựa chọn nào, chỉ báo không hiện, và lựa chọn bật đầu tiên sẽ nhận điểm dừng Tab.
+`v-model` giữ `value` của lựa chọn đang được chọn. Khi người dùng chọn, component phát `update:modelValue` rồi đến `change`, cả hai đều kèm giá trị. Các giá trị được so sánh dưới dạng văn bản, nên option `2` và model `'2'` khớp nhau (giá trị lấy từ thanh địa chỉ hoặc từ markup là văn bản), còn event mang giá trị của chính option. Chọn lại lựa chọn đang được chọn thì không phát gì. Nếu giá trị không khớp với lựa chọn nào, chỉ báo không hiện, và lựa chọn bật đầu tiên sẽ nhận điểm dừng Tab.
 
 ## Bàn phím
 
@@ -43,6 +43,6 @@ Khi chuyển lựa chọn, chỉ `translate` và `scale` có hiệu ứng. Chỉ
 
 Đặt tên cho nhóm bằng `ariaLabel`. Nếu trên trang đã có tiêu đề hiển thị mô tả nhóm, hãy dùng `aria-labelledby` để trỏ tới tiêu đề đó.
 
-## Expressive
+## Lớp expressive
 
 Không thay đổi gì. Chỉ báo vốn đã trượt, và `ease-selection` thành `ease-spring` khi có `data-motion="expressive"`.

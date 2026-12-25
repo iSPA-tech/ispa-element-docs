@@ -16,6 +16,6 @@ Dùng cho hạn mức của gói dịch vụ, như dung lượng, số tài kho�
 - Trạng thái được tính từ tổng. `normal` là bình thường. `warning` xuất hiện khi tổng đạt `warnAt`. `warnAt` là một tỉ lệ của `max`, từ 0 đến 1, mặc định là 0.8. `danger` xuất hiện khi chạm giới hạn. Khi ở trạng thái warning hoặc danger, thanh thêm một dòng có biểu tượng và chữ: "Almost at the limit" (Sắp chạm giới hạn) hoặc "Limit reached" (Đã chạm giới hạn). Nhờ vậy trạng thái không chỉ dựa vào màu.
 - Thanh là một `role="meter"` có tên lấy từ label. Giá trị của nó là lượng đã dùng, tối đa bằng `max`. Văn bản giá trị gồm dòng "đã dùng" và chữ trạng thái. Chú giải nằm ngoài meter để trình đọc màn hình vẫn đọc được.
 
-## Chế độ biểu cảm
+## Lớp expressive
 
 Khi đặt `data-motion="expressive"`, các đoạn sẽ dài ra từ cạnh bắt đầu trong 500ms, ngay khi thanh xuất hiện lần đầu.

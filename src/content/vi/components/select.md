@@ -2,12 +2,13 @@
 summary: "Trường để chọn một hoặc nhiều tùy chọn từ danh sách. Hỗ trợ tìm kiếm, tag, nhóm tùy chọn và danh sách dài."
 keyboard:
   - "mở danh sách; chuyển đến tùy chọn khả dụng kế tiếp hoặc trước đó"
-  - "mở danh sách; chọn tùy chọn đang hoạt động"
+  - "mở danh sách; chọn tùy chọn đang hoạt động. Enter không bao giờ submit form bao quanh trường"
   - "mở danh sách, khi không thể gõ vào trường"
   - "đóng danh sách và giữ nguyên giá trị"
   - "đóng danh sách và chuyển focus sang phần tử kế tiếp"
   - "nhảy nhanh trong danh sách"
   - "chế độ multiple và tags: xóa giá trị được chọn gần nhất khi chưa gõ chữ nào"
+  - "chế độ một giá trị có allowClear: xóa giá trị khi danh sách đang đóng"
   - "khi không có tìm kiếm: nhảy đến tùy chọn bắt đầu bằng các chữ cái đã gõ"
 reduced:
   - "danh sách xuất hiện ngay lập tức"
@@ -21,6 +22,8 @@ Cho người dùng chọn từ một danh sách. `v-model` giữ giá trị đã
 
 - `options`: danh sách giá trị dạng `{ label, value, disabled }`, hoặc danh sách nhóm dạng `{ label, options: [...] }`. `fieldNames` đổi tên các trường đó, ví dụ `{ label: 'name', value: 'id', options: 'children', groupLabel: 'title' }`.
 - Hoặc bạn đặt các phần tử `i-select-option` trong slot, có thể bọc trong `i-select-opt-group` hoặc không. Select đọc các phần tử này và tự vẽ hàng, nên `v-for` và `v-if` vẫn hoạt động như trên bất kỳ phần tử nào khác.
+- Các giá trị phải là duy nhất: select tìm tùy chọn theo giá trị của nó.
+- Khi trang truyền danh sách mới trong lúc select đang mở, tùy chọn đang hoạt động vẫn giữ trạng thái đó nếu còn trong danh sách. Sau khi người dùng gõ nội dung mới, kết quả khớp đầu tiên trở thành tùy chọn hoạt động.
 - Slot `option` vẽ một hàng từ các trường của tùy chọn. Giá trị đã chọn hiện nội dung hoặc nhãn riêng của tùy chọn đó.
 
 ## Avatar và dòng mô tả
@@ -31,7 +34,7 @@ Hàng đang được tô sáng có tên là `label, description` (đây là `ari
 
 ## Tìm kiếm
 
-`showSearch` cho phép người dùng gõ vào trường. Danh sách được lọc theo `optionFilterProp`. Mặc định đây là `value` của tùy chọn. `label` là lựa chọn thường dùng nhất, còn `children` là văn bản của một `i-select-option`. Nếu cần quy tắc lọc khác, hãy truyền `filterOption` là một hàm `(input, option)`. Truyền `false` để tắt lọc. Khi đó trang của bạn nhận event `search` và trả về các tùy chọn mới, dùng cho tìm kiếm phía server.
+`showSearch` cho phép người dùng gõ vào trường. Danh sách được lọc theo `optionFilterProp`. Mặc định đây là `value` của tùy chọn. `label` là lựa chọn thường dùng nhất, còn `children` là văn bản của một `i-select-option`. Nếu cần quy tắc lọc khác, hãy truyền `filterOption` là một hàm `(input, option)`. Truyền `false` để tắt lọc. Khi đó trang của bạn nhận event `search` và trả về các tùy chọn mới, dùng cho tìm kiếm phía server. Việc chọn một tùy chọn hoặc đóng danh sách sẽ xóa nội dung đã gõ mà không phát event `search`, nên khi cần lại danh sách đầy đủ, trang phải đặt lại các tùy chọn ở `dropdownVisibleChange`.
 
 Khi không có `showSearch`, người dùng không gõ được vào trường. Nhấn một chữ cái sẽ nhảy đến tùy chọn bắt đầu bằng chữ đó.
 
@@ -41,9 +44,11 @@ Khi không có `showSearch`, người dùng không gõ được vào trường. 
 
 ## Không có gì để chọn
 
-Khi không có tùy chọn nào, danh sách hiện chuỗi `ispa.select.empty` ("No data"), hoặc nội dung của `notFoundContent`, hoặc slot `notFoundContent`. Đặt `:not-found-content="null"` nếu bạn không muốn hiện gì cả.
+Khi không có tùy chọn nào, danh sách hiện chuỗi `ispa.select.empty` ("No data"), hoặc nội dung của `notFoundContent`, hoặc slot `notFoundContent`. Đặt `:not-found-content="null"` nếu bạn không muốn hiện danh sách; khi có tùy chọn được nạp về trong lúc select đang mở, danh sách sẽ xuất hiện cạnh trường.
 
 ## Dạng giá trị
+
+`undefined` và `null` nghĩa là chưa chọn gì. Chuỗi rỗng cũng vậy, trừ khi có một tùy chọn mang giá trị `''` ("Tất cả"): khi đó tùy chọn này được chọn.
 
 `labelInValue` làm cho giá trị có dạng `{ value, label }`. Nhờ vậy, một giá trị đã không còn trong danh sách tùy chọn vẫn hiện được nhãn. Event `change` mang theo giá trị và tùy chọn (hoặc các tùy chọn). Khi xóa một select đơn, component phát `undefined`.
 
@@ -53,12 +58,14 @@ Khi có trên 200 tùy chọn, chỉ những hàng gần vị trí cuộn đư�
 
 ## Bàn phím và trình đọc màn hình
 
-Ô nhập là combobox. `aria-expanded`, `aria-controls` và `aria-activedescendant` trỏ đến danh sách và tùy chọn đang hoạt động. Focus không bao giờ rời khỏi trường. Nút xóa và các nút trên tag không nằm trong thứ tự Tab.
+Ô nhập là combobox. `aria-expanded`, `aria-controls` và `aria-activedescendant` trỏ đến danh sách và tùy chọn đang hoạt động. Focus không bao giờ rời khỏi trường. Bản thân ô nhập luôn để trống, nên một đoạn chữ ẩn (`value-text`) chứa nhãn của mọi tùy chọn đã chọn sẽ mô tả ô nhập (`aria-describedby`, đặt sau id mà trang truyền vào). Nút xóa và các nút trên tag không nằm trong thứ tự Tab: với bàn phím, bạn xóa bằng Backspace hoặc Delete. Nút xóa chiếm chỗ của mũi tên khi con trỏ nằm trên trường, và luôn hiện như vậy trên màn hình không có hover.
 
 ## Trong biểu mẫu
 
-Component báo thay đổi và sự kiện mất focus cho form item qua tùy chọn plugin `formField`, giống `i-input`. Khi nằm trong form item, select rộng hết chiều ngang. Ở nơi khác, select chỉ rộng vừa đủ dùng, tối thiểu 120px. Ngoại lệ là khi một class trên phần tử gốc đặt chiều rộng.
+Component báo thay đổi và sự kiện mất focus cho form item qua tùy chọn plugin `formField`, giống `i-input`. Thông báo mà form item hiện ra sẽ mô tả ô nhập, sau các nhãn đã chọn. Trong biểu mẫu bị disabled, select trông và hoạt động như bị disabled. Khi nằm trong form item, select rộng hết chiều ngang. Ở nơi khác, select chỉ rộng vừa đủ dùng, tối thiểu 120px. Ngoại lệ là khi một class trên phần tử gốc đặt chiều rộng.
 
-## Expressive
+Select của Blade ở chế độ `multiple` hoặc `mode="tags"` không gửi gì khi rỗng, nên `x-ispa::form` dùng phương thức POST còn gửi thêm field ẩn `_ispa_fields[]` chứa tên của select. Sau một request bị lỗi, việc thiếu giá trị chỉ có nghĩa là "đã bỏ chọn hết" khi tên đó có trong dữ liệu cũ; nếu người dùng đã gửi một form khác trên trang, select giữ giá trị mà trang truyền vào. Select bị disabled không có dấu này. Form GET và `<form>` do trang tự viết không gửi thêm gì, và khi đó việc thiếu giá trị sẽ giữ nguyên giá trị của trang. Code server lưu `$request->all()` nên bỏ `_ispa_fields` ra.
+
+## Lớp expressive
 
 Khi có `data-motion="expressive"`, panel hiện dần và phóng to từ điểm neo (`animate-pop-in`, 160ms). Gốc phóng to theo `data-placement`, nên panel đã lật lên phía trên điểm neo sẽ mở rộng từ phía dưới. Khi có `data-look="expressive"`, panel là một bề mặt kính mờ (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Khi đóng không có hiệu ứng: panel được gỡ ngay lập tức, nên không còn panel mờ dở nào sót lại. Tám tùy chọn đầu tiên cũng hiện dần, cách nhau 15ms.

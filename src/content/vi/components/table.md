@@ -39,13 +39,15 @@ Cột có `children` là một nhóm tiêu đề. Nó trải rộng qua các c�
 - **Event change.** `change(pagination, filters, sorter, { action, currentDataSource })` được phát khi đổi trang, đổi kích thước trang hoặc đổi cách sắp xếp.. Đối tượng `sorter = { column, columnKey, field, order }`. `pagination.onChange(page, pageSize)` cũng được gọi.
 - **Sắp xếp.** Nhấn chuột, hoặc nhấn Enter hay Space trên tiêu đề có thể sắp xếp, sẽ lần lượt chuyển qua tăng dần, giảm dần, rồi không sắp xếp. Với `sorter: true`, bảng không tự sắp xếp các bản ghi. Server làm việc đó.
 - **Chọn hàng.** `rowSelection.selectedRowKeys` giữ key của cả các trang khác, nên lựa chọn vẫn còn khi bạn chuyển trang. `onChange(keys, rows)` trả về các hàng từ mọi trang đã xem. Ô checkbox ở tiêu đề chọn các hàng đang bật của trang hiện tại.
+- **Key của hàng.** `rowKey` chỉ ra trường (hoặc trong Vue có thể là một hàm) dùng để định danh một bản ghi. Hãy đặt nó mỗi khi hàng có thể được chọn, mở rộng, sắp xếp hoặc phân trang: nếu không, vị trí tính trên tất cả các trang được dùng làm key (`0-1` cho một hàng con trong cây), và sau khi sắp xếp hoặc tải lại, vị trí đó thuộc về bản ghi khác.
+- **Phím trên tiêu đề.** Enter và Space chỉ sắp xếp khi chính tiêu đề đang có focus; một ô nhập trong slot `headerCell` vẫn nhận các phím của nó.
 - **Mở rộng.** Slot `expandedRowRender` thêm một cột mở rộng rộng 48px. Bản ghi có `children` là hàng dạng cây, thụt vào 15px mỗi cấp. Nút mở rộng nằm ở cột đầu tiên.
 - **Cột cố định** dính vào mép khi cuộn. Một bóng đổ hiện ở mép khi bảng đang được cuộn.
 - **Trạng thái trống.** Hiện `i-empty` ở dạng đơn giản, với lề 32px. Nội dung lấy từ `locale.emptyText`, hoặc từ slot `emptyText`.
 
 Các tính năng sau không được hỗ trợ, vì không trang quản trị nào dùng: bộ lọc cột, `bordered`, `summary`, `title` và `footer`. Cột chỉ được khai báo qua `columns`, không khai báo bằng thẻ con trong slot.
 
-## Expressive
+## Lớp expressive
 
 Khi có `data-motion="expressive"`, màu nền của hàng mờ dần khi di chuột vào và ra (`transition-colors`, 100ms; 150ms với hàng được chọn). Mũi tên của cột đang sắp xếp xoay lại (`animate-caret-turn`, 240ms, chỉ dùng `rotate`).
 

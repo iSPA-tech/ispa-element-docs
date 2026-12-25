@@ -11,6 +11,6 @@ Các bước xếp theo chiều ngang. Dữ liệu nằm trong `items`, với c�
 - Khi các bước hẹp hơn 28rem (trên điện thoại, hoặc khi cỡ chữ lớn), chúng xếp chồng lên nhau: mỗi bước một hàng, đường nối chạy xuống từ biểu tượng.
 - Các bước không phải là nút bấm. `onChange` và bước có thể nhấp không được hỗ trợ.
 
-## Chế độ expressive
+## Lớp expressive
 
 Component không có hiệu ứng expressive riêng.

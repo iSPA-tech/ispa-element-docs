@@ -1,0 +1,135 @@
+---
+title: Bắt đầu với React và Next.js
+description: Cài component React cùng CSS dựng sẵn, rồi dùng trong ứng dụng Vite hoặc App Router của Next.js.
+---
+
+Package React có {% component-count platform="react" /%} component cho React 18 trở lên. Phần kiểu dáng là CSS dựng sẵn, nên dự án không cần Tailwind CSS hay CSS reset. Package có sẵn kiểu TypeScript.
+
+## Cài đặt
+
+```bash
+npm install @ispa-tech/element-react @ispa-tech/element-css
+```
+
+## Nạp CSS
+
+Import file CSS một lần, ở nơi ứng dụng khởi động. File này chứa các token và mọi component, khoảng 30 kB sau khi nén gzip:
+
+```ts
+import '@ispa-tech/element-css/all.css'
+```
+
+Khi chưa nạp CSS, component vẫn hoạt động nhưng không có kiểu dáng.
+
+{% callout title="Chỉ lấy phần CSS cần dùng" %}
+Để trang nhẹ hơn, hãy import `tokens.css` một lần, rồi import file của những component bạn dùng, như `button.css`. Một số component cần nhiều hơn một file, ví dụ modal cần thêm `button.css`. [README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) liệt kê các file mà từng component cần.
+{% /callout %}
+
+## Dùng component
+
+```tsx
+import { useState } from 'react'
+import { IButton, IFormItem, IInput, IModal, ISwitch } from '@ispa-tech/element-react'
+
+export function Profile() {
+  const [name, setName] = useState('')
+  const [news, setNews] = useState(true)
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <IFormItem label="Name" required error={name ? '' : 'Enter a name'}>
+        <IInput name="name" value={name} onChange={(event) => setName(event.target.value)} />
+      </IFormItem>
+      <ISwitch value={news} onChange={setNews} title="Send me the news" />
+      <IButton variant="primary" disabled={!name} onClick={() => setOpen(true)}>
+        Save
+      </IButton>
+      <IModal open={open} title="Save the profile?" onClose={() => setOpen(false)} onOk={() => setOpen(false)}>
+        {name} {news ? 'gets' : 'does not get'} the news.
+      </IModal>
+    </>
+  )
+}
+```
+
+- `IInput`, `ITextarea` và `ICheckbox` trả về event của trình duyệt, giống ô nhập thông thường. Các component nhập liệu khác trả thẳng giá trị mới, nên bạn viết được `onChange={setNews}`.
+- Switch, slider, đánh giá sao, segmented control, chip và các ô chọn ngày giờ chỉ hiện đúng `value` được truyền vào. Nếu thiếu `value` và `onChange`, bấm vào sẽ không có gì thay đổi. Ô nhập chữ, select, checkbox và radio vẫn dùng được khi không có hai prop này. Khi đó, đặt giá trị ban đầu bằng `defaultValue` hoặc `defaultChecked`.
+- Thuộc tính viết theo tên của React. Ví dụ, `ariaLabel` trong bảng trên trang component là `aria-label` ở đây.
+- Modal và drawer không tự đóng. Hãy đổi `open` trong `onClose`.
+- Khi dữ liệu của tree và table thay đổi, hãy truyền vào một mảng mới. Tree không nhận ra thay đổi nằm bên trong mảng cũ.
+- Package không có component form để kiểm tra dữ liệu. `IFormItem` hiện nhãn, gợi ý và `error` bạn truyền vào, nên dùng được với mọi thư viện form.
+
+## Next.js
+
+Package chạy được ngay trong App Router. Import file CSS trong layout gốc:
+
+```tsx
+// app/layout.tsx
+import '@ispa-tech/element-css/all.css'
+import type { ReactNode } from 'react'
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+Component đặt được trong server component. HTML của nó có trên trang trước khi script chạy:
+
+```tsx
+// app/page.tsx
+import { ICard, IStatistic } from '@ispa-tech/element-react'
+
+export default function Page() {
+  return (
+    <ICard title="Today">
+      <IStatistic title="Orders" value={1284} />
+    </ICard>
+  )
+}
+```
+
+- **Hàm cần client component.** Next.js không gửi được một hàm như `onChange`, `onClick` hay `render` từ server component xuống trình duyệt. Hãy đặt component có các hàm này trong file bắt đầu bằng `'use client'`.
+- **Form và server action.** Các ô nhập gửi giá trị theo `name`, nên server action đọc được từ `FormData`. Switch gửi `on` khi bật và không gửi gì khi tắt. Ô số và các ô chọn ngày giờ gửi đúng phần chữ đang hiện trong ô.
+- **Hộp thoại.** Modal và drawer được dựng trên trình duyệt, nên nội dung bên trong không có trong HTML do server trả về.
+- **Ngày.** Server không biết múi giờ của người đọc. Hãy truyền cho ô chọn ngày một `Date` tạo từ ngày, như `new Date(2027, 0, 15)`. Tránh dùng `Date` tạo từ một thời điểm, như `new Date('2027-01-15T00:00:00Z')`.
+
+Repository có [một ứng dụng nhỏ](https://github.com/iSPA-tech/ispa-element/tree/main/examples/next) với form, table và drawer để tham khảo.
+
+## Chữ hiển thị và ngôn ngữ
+
+Component có sẵn chữ tiếng Anh, như "Close" và "Today". `IspaProvider` thay các chữ này cho mọi thứ nằm bên trong nó. Tên các khóa nằm trong bảng Chuỗi văn bản trên từng trang component:
+
+```tsx
+'use client'
+
+import { IspaProvider } from '@ispa-tech/element-react'
+import type { ReactNode } from 'react'
+
+const texts: Record<string, string> = {
+  'ispa.modal.close': 'Đóng',
+  'ispa.datepicker.today': 'Hôm nay',
+}
+
+export function Texts({ children }: { children: ReactNode }) {
+  return <IspaProvider t={(key, fallback) => texts[key] ?? fallback}>{children}</IspaProvider>
+}
+```
+
+`t` là một hàm, nên trong Next.js, provider phải nằm trong client component như ví dụ trên. Các component hiện số nhận prop `locale`, mặc định là `en-US`.
+
+## Chế độ tối và màu của bạn
+
+Đặt `class="dark"` hoặc `data-theme="dark"` trên `<html>`, hoặc trên phần tử bao quanh các component. Component không tự đổi theo cài đặt của hệ điều hành. Trang [Theming](/guides/theming) có đoạn script làm việc này và hướng dẫn cách đặt màu riêng.
+
+## Khác với package Vue
+
+- Slot của Vue trở thành một prop nhận nội dung React: `title`, `extra`, `footer`, `action`, `content`, `icon`. Các panel của `ICollapse` nằm trong `items`.
+- `value` và `onChange` thay cho `v-model`.
+- `ISlider` có thêm `onChangeEnd`, chạy một lần khi thả tay khỏi slider. Hãy dùng prop này để lưu dữ liệu.
+- `ICard` không có `spotlight`.
+- Không có plugin. Bạn import từng component ở nơi cần dùng, và bundler bỏ qua những component không được import.

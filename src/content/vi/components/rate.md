@@ -16,6 +16,6 @@ Các ngôi sao có kích thước bằng chữ xung quanh (`class="text-base"` �
 - Con trỏ xem trước điểm số ngay dưới nó, và phát `hoverChange`. Giá trị của event là điểm số đang xem trước, hoặc `undefined` khi con trỏ rời đi.
 - Với bàn phím và trình đọc màn hình, component hoạt động như một slider. Phím mũi tên đổi điểm theo từng bước. Khi `disabled`, component chỉ hiện điểm số. Lúc này nó là một hình ảnh có nhãn "3.5 of 5 stars" và không nhận focus.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Khi bật công tắc expressive, các ngôi sao phóng to nhẹ dưới con trỏ. Nếu không bật thì không có gì thay đổi.

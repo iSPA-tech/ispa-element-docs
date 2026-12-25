@@ -5,6 +5,6 @@ summary: "Một bản ghi trong danh sách, gồm nội dung và, tùy chọn, m
 
 Slot mặc định là nội dung của mục. Slot `actions` là một hàng các hành động nhỏ, nằm dưới nội dung. Slot `extra` là một khối ở cuối mục, thường là một hình ảnh.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Component này không có hiệu ứng expressive riêng.

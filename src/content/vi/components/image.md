@@ -17,10 +17,11 @@ Dùng cho mọi ảnh trong nội dung. Nhiệm vụ duy nhất của nó là kh
   - `none` không hiện gì.
 
   Bản thân ảnh không bao giờ bị ẩn đi, nên ảnh hiện ngay khi được vẽ, dù trang có chạy JavaScript hay không. Với ảnh có vùng trong suốt, hãy dùng `placeholder="none"`.
-- **Lỗi.** Khi tệp không tải được, slot `fallback` (hoặc chữ `fallback`, mặc định là `ispa.image.error`) sẽ thay thế ảnh, với cùng kích thước.
+- **Lỗi.** Khi tệp không tải được, slot `fallback` (hoặc chữ `fallback`, mặc định là `ispa.image.error`) sẽ thay thế ảnh, với cùng kích thước. Phần thay thế này là một hình ảnh có tên lấy từ `alt`. Khi `alt=""`, nó được ẩn khỏi công nghệ hỗ trợ và không có chữ mặc định. Ảnh nằm bên dưới được làm cho vô hình chứ không bao giờ bị gỡ khỏi bố cục, và khi có `src` hoặc `srcset` mới, component bắt đầu lại từ trạng thái `loading`.
+- `ratio` chỉ nhận dạng số (`16/9` hoặc `1.5`), còn `blur` chỉ nhận URI `data:image/` không chứa dấu nháy.
 
 Ảnh đã tải xong trước khi script khởi chạy (trang render ở phía máy chủ) vẫn được nhận biết là đã tải.
 
-## Expressive
+## Lớp expressive
 
 Khi `data-motion="expressive"`, placeholder mờ dần trong 200ms sau khi ảnh đã tải xong. Không bao giờ áp dụng cho ảnh có `priority`.

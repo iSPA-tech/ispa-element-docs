@@ -9,7 +9,8 @@ reduced:
 
 Dùng để nhúng video YouTube hoặc Vimeo, bản đồ Google Maps, hoặc bất kỳ trang nào khác. Khung là phần duy nhất kết nối đến bên thứ ba. Khi có facade, khung chỉ được tạo sau khi khách bấm nút.
 
-- `src`: địa chỉ cần nhúng. Địa chỉ YouTube ở bất kỳ dạng nào (`watch?v=`, `youtu.be/`, `/live/`, `/shorts/`, `/embed/`) sẽ được đổi thành địa chỉ embed không dùng cookie. Địa chỉ trang Vimeo được đổi thành địa chỉ trình phát của Vimeo. Địa chỉ `google.com/maps/embed` được giữ nguyên. Mọi địa chỉ `https:` khác cũng được giữ nguyên. Địa chỉ dùng giao thức khác, hoặc chuỗi không phải là địa chỉ, sẽ không hiện gì cả.
+- `src`: địa chỉ cần nhúng. Địa chỉ YouTube ở bất kỳ dạng nào (`watch?v=`, `youtu.be/`, `/live/`, `/shorts/`, `/embed/`) sẽ được đổi thành địa chỉ embed không dùng cookie. Địa chỉ trang Vimeo được đổi thành địa chỉ trình phát của Vimeo. Địa chỉ `google.com/maps/embed` được giữ nguyên. Mọi địa chỉ `https:` khác cũng được giữ nguyên. Địa chỉ dùng giao thức khác, hoặc chuỗi không phải là địa chỉ, sẽ không hiện gì cả. Blade còn từ chối địa chỉ có ký tự điều khiển, có khoảng trắng trong host hoặc có dấu gạch chéo ngược trước phần query, vì PHP đọc những địa chỉ này khác với trình duyệt.
+- Khi `src` thay đổi, khung quay lại facade: không có gì từ địa chỉ mới được tải cho đến khi khách bấm. Mọi khung video, cả YouTube lẫn Vimeo, đều được phép tự phát.
 - `title`: tên của khung. Mỗi khung đều có tên. Nếu trang không truyền `title`, tên mặc định là chuỗi `ispa.embed.video` với video, `ispa.embed.map` với bản đồ, và `ispa.embed.content` với các trang khác. Vue sẽ báo cảnh báo trong môi trường phát triển.
 - `ratio`: `16/9` (mặc định), `4/3`, `1/1`, hoặc `auto`. Với `auto`, chiều cao lấy theo `height`, tính bằng pixel (mặc định 360). Cách này hợp với bản đồ.
 - `facade` (mặc định bật cho video và bản đồ, tắt cho các trang khác): khung đầu tiên chỉ hiện ảnh `poster` và một nút. Tên nút lấy từ `ispa.embed.play`, `ispa.embed.show-map` hoặc `ispa.embed.show`, kèm tên khung. Khi khách bấm, khung thật thay vào đúng chỗ đó, focus chuyển vào khung, và với video thì trình phát tự chạy. Nút này là liên kết đến địa chỉ gốc, nên khi không có JavaScript, khách vẫn mở được nội dung.
@@ -18,6 +19,6 @@ Dùng để nhúng video YouTube hoặc Vimeo, bản đồ Google Maps, hoặc b
 - Khung luôn có `title`, `allowfullscreen` và `referrerpolicy="strict-origin-when-cross-origin"`.
 - Với bản đồ có tham số `q` trong địa chỉ, component hiện thêm liên kết `ispa.embed.open-map` ngay dưới khung.
 
-## Chế độ biểu cảm
+## Lớp expressive
 
 Biểu tượng play phóng to nhẹ khi con trỏ nằm trên facade. Khi khách bật giảm chuyển động, biểu tượng không di chuyển.

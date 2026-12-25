@@ -1,7 +1,7 @@
 ---
 summary: "Khung dùng chung cho ba loại thông báo: dải ngang trên đầu trang, thông báo đồng ý cookie và cửa sổ nhỏ ở góc. Banner được cố định trên màn hình và ghi nhớ lựa chọn khi người dùng đóng. Component không chứa nội dung pháp lý."
 keyboard:
-  - "Nhấn Escape để đóng thông báo dạng announcement hoặc popup. Không áp dụng cho consent."
+  - "Khi focus nằm trong banner, nhấn Escape để đóng thông báo dạng announcement hoặc popup. Không áp dụng cho consent."
   - "Nhấn Enter hoặc Space để bấm nút đang được focus."
 reduced:
   - "Banner hiện ra ngay lập tức."
@@ -16,8 +16,8 @@ reduced:
 - HTML từ server có sẵn banner ở trạng thái ẩn. Script của trang chỉ hiện banner sau khi đọc storage của trình duyệt. Nhờ vậy trang vẫn có thể cache, và người đã đóng banner sẽ không thấy nó chớp lên.
 - `storageKey` ghi nhớ lựa chọn trong `localStorage`. Nếu để trống, component không lưu gì. `dismissFor` là số ngày banner không hiện lại. Nếu đặt 0, banner được ghi nhớ trong một năm. Nếu storage bị chặn hoặc đã đầy, component bỏ qua lỗi, và banner sẽ hiện lại ở lần truy cập sau.
 - `dismissible` thêm một nút đóng. Slot `actions` dành cho các nút riêng của website. Trong Vue, slot nhận hàm `close()`. Trong Blade, markup có thể gọi `close()`.
-- `announcement` là một vùng (region) có nhãn. `consent` và `popup` là hộp thoại không modal: chúng không chiếm hay giữ focus. Escape đóng `announcement` và `popup`. Escape không đóng thông báo `consent`, vì người truy cập phải tự chọn bằng các nút.
-- `modelValue` cho biết banner đang mở hay không (dùng với `v-model`).
+- `announcement` là một vùng (region) có nhãn. `consent` và `popup` là hộp thoại không modal: chúng không chiếm hay giữ focus. Escape đóng `announcement` và `popup` khi focus nằm trong banner. Khi focus ở nơi khác trên trang, phím này dành cho việc khác (một dialog, một danh sách) và không được lưu trạng thái đã đóng. Escape không đóng thông báo `consent`, vì người truy cập phải tự chọn bằng các nút.
+- `modelValue` cho biết banner đang mở hay không (dùng với `v-model`). Trong Blade, `:model-value="false"` giữ banner ở trạng thái đóng.
 
 ## Thông báo xoay vòng
 
@@ -29,6 +29,6 @@ reduced:
 - Khi banner tự luân phiên, không có vùng live nào. Khi người dùng bấm nút trước hoặc nút sau, một vùng live lịch sự (polite) đọc tin mới đúng một lần.
 - Banner đã đóng thì không luân phiên nữa.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Với `data-motion="expressive"`, banner trượt vào từ cạnh của nó và hiện dần trong 200ms. Thông báo xoay vòng chuyển bằng `opacity` trong 200ms. Nếu không có lớp này, tin đổi ngay lập tức.

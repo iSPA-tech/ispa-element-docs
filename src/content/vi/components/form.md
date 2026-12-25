@@ -29,7 +29,7 @@ Tên trường là một chuỗi hoặc một đường dẫn, ví dụ `['addre
 
 ## Gửi form
 
-Form xử lý sự kiện `submit` gốc của trình duyệt. Thứ tự là: phát event `submit(event)`, kiểm tra mọi trường, rồi phát `finish(values)` nếu hợp lệ hoặc `finishFailed(info)` nếu có lỗi. Khi có lỗi, focus chuyển đến trường lỗi đầu tiên.
+Form xử lý sự kiện `submit` gốc của trình duyệt. Thứ tự là: phát event `submit(event)`, kiểm tra mọi trường, rồi phát `finish(values)` nếu hợp lệ hoặc `finishFailed(info)` nếu có lỗi. Khi có lỗi, focus chuyển đến trường lỗi đầu tiên. Focus đến control mang id của trường. Nếu không có, focus đến ô văn bản, checkbox hoặc slider đầu tiên của item, rồi mới đến button đầu tiên: switch và button của upload nhận focus giống như một input.
 
 ## Tóm tắt lỗi
 
@@ -43,14 +43,18 @@ Control không có id sẽ nhận id theo mẫu `<form name, or ispa-form>-<path
 
 Khung cập nhật theo các trường khi bạn sửa lỗi. Khi không còn lỗi nào, hoặc form được gửi thành công, khung sẽ biến mất. Nếu không bật `errorSummary`, focus vẫn chuyển đến trường lỗi đầu tiên như trước.
 
-Trong Blade, `errorSummary` tạo khung ngay trên máy chủ, từ bag `$errors` của Laravel. Mỗi trường của một form item bên trong form có thông báo lỗi sẽ thành một liên kết tới `#<field name>`, theo thứ tự của các item. `ispaFormSummary` gắn id của control vào từng liên kết, focus tiêu đề khi trang tải xong, và xử lý việc mở panel hoặc tab khi người dùng bấm.
+Trong Blade, `errorSummary` tạo khung ngay trên máy chủ, từ bag `$errors` của Laravel. Mỗi trường của một form item bên trong form có thông báo lỗi sẽ thành một liên kết tới `#<field name>`, theo thứ tự của các item. `ispaFormSummary` gắn id của control vào từng liên kết, focus tiêu đề khi trang tải xong, và xử lý việc mở panel hoặc tab khi người dùng bấm. Control được chọn là trường đang hiển thị mang tên đó. Nếu không có, đó là phần nhận được focus của phần tử có `data-field="<field name>"`: form item ghi thuộc tính này lên phần tử gốc của nó (switch, upload), còn select có ô tìm kiếm thì ghi lên input của select.
 
 ## Quy tắc
 
-Quy tắc theo async-validator. Các khóa dùng được gồm `required`, `message`, `type`, `min`, `max`, `len`, `pattern`, `whitespace`, `enum`, `transform`, `warningOnly` và `trigger` (`change` hoặc `blur`). Hàm `validator(rule, value, callback)` có thể trả về một promise. Quy tắc không khai báo `trigger` sẽ chạy theo `validateTrigger` của form, mặc định là `change`. Trong thông báo, `${label}` được thay bằng nhãn của item. Quy tắc `required` không có thông báo sẽ dùng `ispa.form.required` ("Please enter ${label}").
+Quy tắc theo async-validator. Các khóa dùng được gồm `required`, `message`, `type`, `min`, `max`, `len`, `pattern`, `whitespace`, `enum`, `transform`, `validator(rule, value, callback)`, `warningOnly` và `trigger` (`change` hoặc `blur`). Quy tắc không khai báo `trigger` sẽ chạy theo `validateTrigger` của form, mặc định là `change`. Trong thông báo, `${label}` được thay bằng nhãn của item. Quy tắc `required` không có thông báo sẽ dùng `ispa.form.required` ("Please enter ${label}").
+
+Một `validator` trả lời theo một trong ba cách: gọi callback (không truyền gì, hoặc truyền một chuỗi hay một Error), trả về một promise (lý do reject là thông báo lỗi), hoặc trả về ngay: `true` là đạt; `false`, một Error hoặc một danh sách lỗi là không đạt. `false` mà không có `message` sẽ hiện `ispa.form.invalid`. Validator không trả về gì thì phải gọi callback, nếu không việc kiểm tra sẽ không bao giờ kết thúc.
+
+Các quy tắc có sẵn khác cũng gọi trường bằng nhãn của item ("Phone must be at least 3 characters"), hoặc bằng `name` nếu item không có nhãn. Nội dung thông báo là các chuỗi `ispa.form.*`, mỗi quy tắc một chuỗi (`string-min`, `number-range`, `email`), nên trang dịch chúng như mọi chuỗi khác. Các chỗ `${label}`, `${min}`, `${max}`, `${len}`, `${values}`, `${value}` và `${pattern}` được điền giá trị. Ngoài form item, `validateValue` của core lấy nội dung thông báo từ `messages`, và gọi trường là "field" khi không được truyền nhãn.
 
 `labelSpacing` đặt khoảng cách dưới nhãn ở bố cục dọc: `default` là 8px, `tight` là 4px (class `.cms-form` của trang quản trị), `none` là không cách. Nếu item có `labelSpacing` riêng thì giá trị của item được dùng.
 
-`disabled` vô hiệu hóa mọi control gốc bên trong, qua một `<fieldset>` có `display: contents`.
+`disabled` vô hiệu hóa mọi control gốc bên trong, qua một `<fieldset>` có `display: contents`. Slider, rate và vùng thả tệp của upload không phải control gốc: chúng đọc trạng thái này từ form.
 
 `Form.useForm(model, rules)` dành cho các trang giữ một object trạng thái nằm ngoài form. Gọi `resetFields()` sẽ đưa các giá trị của object về giá trị lúc hàm được gọi.

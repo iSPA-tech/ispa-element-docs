@@ -24,6 +24,6 @@ Dùng backdrop làm nền cho hero hoặc một khu vực trên trang. Backdrop 
 
 Ở trạng thái yên tĩnh, backdrop chỉ là hoạ tiết đứng yên. Hoạ tiết chỉ được vẽ bằng CSS, không có script, canvas hay ảnh.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Khi bật `data-motion="expressive"`, hai tia sáng chạy dọc theo các đường lưới trong 6 giây và lặp lại mãi (chỉ với `grid`). Các đốm aurora trôi, phình to rồi thu lại trong 18 giây, cứ thế lặp lại. Cả hai vòng lặp này chỉ là hiệu ứng nền. Chúng không bao giờ bắt đầu khi người dùng bật giảm chuyển động.

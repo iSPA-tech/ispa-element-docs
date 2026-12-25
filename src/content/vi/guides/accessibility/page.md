@@ -7,7 +7,7 @@ Khả năng truy cập là một phần của contract (bản mô tả hành vi)
 
 ## Cổng kiểm tra làm gì
 
-Mọi ví dụ component đều được mở trong trình duyệt và kiểm tra các mục sau:
+Các ví dụ của package Vue, Blade, React, HTML và Svelte được mở trên Chromium và kiểm tra các mục sau:
 
 | Kiểm tra | Ý nghĩa |
 | --- | --- |
@@ -19,6 +19,8 @@ Mọi ví dụ component đều được mở trong trình duyệt và kiểm tr
 | `no-console-errors` | Ví dụ không ghi lỗi nào ra console. |
 
 Danh sách trên mỗi trang component, trong mục Tham chiếu, cho biết những mục kiểm tra nào áp dụng cho component đó.
+
+Với Vue, Blade và React, các bài kiểm tra chạy mỗi khi code thay đổi. Với HTML, Svelte và các block Shopify, chúng được chạy thủ công trước khi phát hành. Component Astro không có lượt kiểm tra riêng: một bài test so sánh những gì chúng ghi ra với các ví dụ HTML.
 
 ## Bàn phím
 
@@ -42,6 +44,17 @@ Token có một quy tắc nền. Với `prefers-reduced-motion: reduce`, mọi a
 
 Lớp expressive cũng tuân theo quy tắc này. Lớp này không thêm chuyển động nào nằm ngoài phạm vi giới hạn đó.
 
+## Trình duyệt và trình đọc màn hình
+
+Các mục kiểm tra trên chỉ chạy trên Chromium. Chúng không thay thế việc dùng thử với trình đọc màn hình, hoặc trên Safari và Firefox. Với những trang quan trọng, bạn nên thử thêm ở những nơi đó.
+
 ## Trang không có JavaScript
 
-Component Blade render trạng thái cuối ngay trên server. Một phần tử đã hiện trên màn hình sẽ không bao giờ bị directive reveal ẩn đi. Khi bật giảm chuyển động, không có gì di chuyển. Trang đọc và dùng được trước khi Alpine khởi động.
+Khi server tạo ra trang, component đã ở trạng thái cuối ngay trong HTML, và người dùng đọc được trang trước khi script chạy. Những gì hoạt động được ngoài việc đọc thì khác nhau theo package:
+
+| Package | Trước khi script chạy, hoặc khi không có script |
+| --- | --- |
+| Blade | Trang đọc được và form gửi được giá trị. Directive reveal không bao giờ ẩn một phần tử đã hiện trên màn hình. |
+| HTML, Astro, Svelte | Ô nhập, select và ô ngày là phần tử có sẵn của trình duyệt và vẫn gửi giá trị. [Trang HTML](/getting-started/html) liệt kê những gì còn thiếu ở từng loại component. |
+| React trong Next.js | Trang đọc được. Ô nhập phản hồi sau khi React khởi động. Modal và drawer không có trong HTML. |
+| Vue | Ứng dụng dựng trang trên trình duyệt, nên chưa có gì hiện ra trước khi script chạy. Việc render trên server, như với Nuxt, không nằm trong phần kiểm tra. |

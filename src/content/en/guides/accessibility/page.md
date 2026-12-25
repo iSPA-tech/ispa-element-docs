@@ -7,7 +7,7 @@ Accessibility is part of each component contract, not an afterthought. A contrac
 
 ## What the gate checks
 
-Every component example is opened in a browser and checked for:
+The examples of the Vue, Blade, React, HTML and Svelte packages are opened in Chromium and checked for:
 
 | Check | What it means |
 | --- | --- |
@@ -19,6 +19,8 @@ Every component example is opened in a browser and checked for:
 | `no-console-errors` | The example logs no errors. |
 
 The list on each component page, under Reference, shows which checks apply to it.
+
+For Vue, Blade and React the checks run on every change to the code. For HTML, Svelte and the Shopify blocks they are started by hand before a release. The Astro components have no run of their own: a test compares what they write with the HTML examples.
 
 ## Keyboard
 
@@ -42,6 +44,17 @@ The tokens carry one base rule: under `prefers-reduced-motion: reduce`, every an
 
 Under the [expressive layer](/guides/expressive) the same rule applies. The layer never adds motion that the clamp does not cover.
 
+## Browsers and screen readers
+
+The checks run in Chromium only. They do not replace a test with a screen reader, or in Safari and Firefox. Try the pages that matter to you there as well.
+
 ## Pages without JavaScript
 
-The Blade components render their final state on the server. An element that is already on screen is never hidden by the reveal directive, and under reduced motion nothing moves. The page is readable and usable before Alpine starts.
+Where a server writes the page, the components are in the HTML in their final state, and the page can be read before any script runs. What works beyond that differs:
+
+| Package | Before the script runs, or without it |
+| --- | --- |
+| Blade | The page can be read and its forms send their values. An element that is already on screen is never hidden by the reveal directive. |
+| HTML, Astro, Svelte | Fields, selects and date fields are those of the browser, and send their value. The [HTML page](/getting-started/html) lists what is missing for each kind of component. |
+| React in Next.js | The page can be read. Fields react when React has started. Modals and drawers are not in the HTML. |
+| Vue | The application draws the page in the browser, so nothing is there before the script runs. Rendering on a server, as Nuxt does, is not part of the checks. |

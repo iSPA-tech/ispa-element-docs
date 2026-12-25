@@ -1,0 +1,135 @@
+---
+title: Getting started with React and Next.js
+description: Install the React components and their compiled styles, and use them in a Vite app or in the App Router of Next.js.
+---
+
+The React package has {% component-count platform="react" /%} components for React 18 and later. Their styles come compiled, so the project needs no Tailwind CSS and no CSS reset. TypeScript types are part of the package.
+
+## Install
+
+```bash
+npm install @ispa-tech/element-react @ispa-tech/element-css
+```
+
+## Load the styles
+
+Import the stylesheet once, where your application starts. It holds the tokens and every component, about 30 kB with gzip:
+
+```ts
+import '@ispa-tech/element-css/all.css'
+```
+
+Without a stylesheet the components work, but they have no look.
+
+{% callout title="Only the styles you use" %}
+For a smaller page, import `tokens.css` once, and the files of the components you use, such as `button.css`. Some components need more than one file: a modal, for example, also needs `button.css`. The [readme of the package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) lists the files of each component.
+{% /callout %}
+
+## Use a component
+
+```tsx
+import { useState } from 'react'
+import { IButton, IFormItem, IInput, IModal, ISwitch } from '@ispa-tech/element-react'
+
+export function Profile() {
+  const [name, setName] = useState('')
+  const [news, setNews] = useState(true)
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <IFormItem label="Name" required error={name ? '' : 'Enter a name'}>
+        <IInput name="name" value={name} onChange={(event) => setName(event.target.value)} />
+      </IFormItem>
+      <ISwitch value={news} onChange={setNews} title="Send me the news" />
+      <IButton variant="primary" disabled={!name} onClick={() => setOpen(true)}>
+        Save
+      </IButton>
+      <IModal open={open} title="Save the profile?" onClose={() => setOpen(false)} onOk={() => setOpen(false)}>
+        {name} {news ? 'gets' : 'does not get'} the news.
+      </IModal>
+    </>
+  )
+}
+```
+
+- `IInput`, `ITextarea` and `ICheckbox` send the event of the browser, as native fields do. The other fields give the new value itself: `onChange={setNews}`.
+- The switch, slider, rating, segmented control, chips and pickers show the `value` they get, and nothing else. Without `value` and `onChange` a press changes nothing. The text fields, the select, the checkbox and the radio also work without the two, with `defaultValue` or `defaultChecked` for the start.
+- Attributes have their React names: `ariaLabel` in the tables of the component pages is `aria-label` here.
+- A modal and a drawer do not close by themselves. Change `open` in `onClose`.
+- Give the tree and the table a new array when their data changes. The tree does not see a change inside the old one.
+- There is no form component that checks the fields. `IFormItem` shows the label, the hint and the `error` you give it, so any form library works with it.
+
+## Next.js
+
+The package works in the App Router as it is. Import the stylesheet in the root layout:
+
+```tsx
+// app/layout.tsx
+import '@ispa-tech/element-css/all.css'
+import type { ReactNode } from 'react'
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+A component can stand in a server component, and its HTML is on the page before the script runs:
+
+```tsx
+// app/page.tsx
+import { ICard, IStatistic } from '@ispa-tech/element-react'
+
+export default function Page() {
+  return (
+    <ICard title="Today">
+      <IStatistic title="Orders" value={1284} />
+    </ICard>
+  )
+}
+```
+
+- **Functions need a client component.** Next.js cannot send a function such as `onChange`, `onClick` or `render` from a server component to the browser. Put the component that has it in a file that starts with `'use client'`.
+- **Forms and server actions.** The fields send their value by `name`, so a server action reads them from `FormData`. A switch sends `on`, or nothing when it is off. The number field and the date pickers send the text they show.
+- **Dialogs.** A modal and a drawer are drawn in the browser, so what they contain is not in the HTML of the server.
+- **Dates.** The server does not know the time zone of the reader. Give a date picker a `Date` made of a day, `new Date(2027, 0, 15)`, not one made of a moment such as `new Date('2027-01-15T00:00:00Z')`.
+
+The repository has [a small application](https://github.com/iSPA-tech/ispa-element/tree/main/examples/next) with a form, a table and a drawer.
+
+## Texts and language
+
+The components bring English texts, such as "Close" and "Today". `IspaProvider` replaces them for everything inside it. The keys are in the Strings table of each component page:
+
+```tsx
+'use client'
+
+import { IspaProvider } from '@ispa-tech/element-react'
+import type { ReactNode } from 'react'
+
+const texts: Record<string, string> = {
+  'ispa.modal.close': 'Đóng',
+  'ispa.datepicker.today': 'Hôm nay',
+}
+
+export function Texts({ children }: { children: ReactNode }) {
+  return <IspaProvider t={(key, fallback) => texts[key] ?? fallback}>{children}</IspaProvider>
+}
+```
+
+`t` is a function, so in Next.js the provider stands in a client component, as above. The components that write numbers take a `locale`, which is `en-US` when you leave it out.
+
+## Dark mode and your colours
+
+Put `class="dark"` or `data-theme="dark"` on `<html>`, or on an element around the components. The components do not follow the setting of the operating system by themselves. See [Theming](/guides/theming) for a script that does, and for your own colours.
+
+## Differences from the Vue package
+
+- A Vue slot is a prop that takes React content: `title`, `extra`, `footer`, `action`, `content`, `icon`. The panels of `ICollapse` are its `items`.
+- `value` and `onChange` take the place of `v-model`.
+- `ISlider` also has `onChangeEnd`, which runs once when the slider is released. Use it to save.
+- `ICard` has no `spotlight`.
+- There is no plugin. Import each component where you use it. A bundler leaves out the ones you do not import.

@@ -27,11 +27,11 @@ Dùng ở phần đầu hoặc chân trang của một trang công khai.
 
 ## Hiển thị lần đầu
 
-Component chỉ đổi giao diện khi người dùng nhấn. Để áp dụng giao diện đã lưu trước lần vẽ đầu tiên, và tránh việc khách đã chọn chế độ tối lại thấy màn hình nháy sáng, hãy làm như sau:
+Component chỉ đổi giao diện khi người dùng nhấn; nhấn vào lựa chọn đã được đánh dấu sẽ áp dụng lựa chọn đó nếu trang chưa có. Để áp dụng giao diện đã lưu trước lần vẽ đầu tiên, và tránh việc khách đã chọn chế độ tối lại thấy màn hình nháy sáng, hãy làm như sau:
 
 - Blade: đặt `<x-ispa::theme-head />` trong `<head>`, trước stylesheet. Thẻ này in ra một script nội tuyến (dưới 400 byte), chỉ đặt `data-theme`. Nếu dùng Content-Security-Policy, hãy truyền nonce: `<x-ispa::theme-head nonce="{{ $nonce }}" />`.
 - Vue: gọi `applyTheme(readTheme())` (cả hai từ `@ispa-tech/element-core`) trong file entry của ứng dụng, trước `mount`.
 
-## Biểu cảm
+## Lớp expressive
 
 Với `data-motion="expressive"`, khi trình duyệt có `document.startViewTransition` và hệ điều hành không yêu cầu giảm chuyển động, giao diện mới sẽ lan ra từ tâm nút vừa nhấn, dạng một vòng tròn (400ms). Nếu không, giao diện đổi ngay.

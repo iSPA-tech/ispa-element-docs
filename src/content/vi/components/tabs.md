@@ -25,7 +25,7 @@ reduced:
 
 ## Giá trị
 
-`v-model` giữ `key` của panel đang chọn, theo đúng kiểu dữ liệu mà trang đã đặt cho key. Khi chọn một tab, component phát `update:modelValue`, rồi `change`. Cả hai đều kèm key. Chọn lại tab đang được chọn thì không phát gì. Các key được so sánh dưới dạng văn bản, nên key `1` và model `'1'` khớp nhau. Khi không có `v-model`, tabs tự giữ lựa chọn và bắt đầu ở tab khả dụng đầu tiên.
+`v-model` giữ `key` của panel đang chọn, theo đúng kiểu dữ liệu mà trang đã đặt cho key. Khi chọn một tab, component phát `update:modelValue`, rồi `change`. Cả hai đều kèm key. Chọn lại tab đang được chọn thì không phát gì. Các key được so sánh dưới dạng văn bản, nên key `1` và model `'1'` khớp nhau. Khi không có `v-model`, tabs tự giữ lựa chọn và bắt đầu ở tab khả dụng đầu tiên. Key không khớp với panel nào (panel đã bị gỡ, hoặc key đến từ một liên kết cũ) sẽ hiện tab khả dụng đầu tiên, và không có event nào được phát. Trong Blade với `query`, key trên địa chỉ trỏ tới một tab bị disabled cũng bị bỏ qua theo cách đó.
 
 ## Panel
 
@@ -55,7 +55,7 @@ Tự động chuyển sẽ dừng hẳn ở lần nhấp chuột hoặc nhấn p
 
 Khi sự kiện `ispa:reveal` lan lên từ bên trong một panel không được chọn, tab của panel đó sẽ được chọn. Tab bị disabled thì không được chọn. Nếu đang bật `autoplay`, sự kiện này cũng dừng hẳn việc tự động chuyển tab. Phần tóm tắt lỗi của form phát sự kiện này, nên một liên kết có thể đưa bạn tới trường nằm trong tab đang bị ẩn.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Khi có `data-motion="expressive"` (chỉ với kiểu line), một thanh chỉ báo dạng đường trượt bên dưới tab đang chọn (`translate-x-(--x)`, `duration-base`). Thanh này thay cho gạch chân riêng của tab. Đường chỉ báo có đúng chiều rộng của tab (`w-(--w)`), nên vẫn khớp với tab khi màn hình đặt tỉ lệ 125% hoặc 150%. Thanh chỉ báo chỉ hiện khi công tắc đang bật và hệ điều hành không yêu cầu giảm chuyển động.
 

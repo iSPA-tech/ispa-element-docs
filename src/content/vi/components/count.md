@@ -6,7 +6,7 @@ reduced:
 ---
 # Count
 
-Component hiển thị `value` đã được định dạng bằng `Intl.NumberFormat`. Nó dùng locale của plugin (`locale()`) và các option trong `format`. Khi `value` là `null`, component hiển thị `placeholder`.
+Component hiển thị `value` đã được định dạng bằng `Intl.NumberFormat`. Nó dùng locale của plugin (`locale()`) và các option trong `format`. Khi giá trị không phải là một số hữu hạn (`null`, `NaN`), component hiển thị `placeholder`.
 
 ## Khi nào có hoạt ảnh
 
@@ -37,6 +37,6 @@ Component này không phải là một live region. Nếu cần thông báo khi 
 
 Component Blade render số cuối cùng ở phía server. Directive `x-ispa-count` thực hiện hoạt ảnh. Có một quy tắc khác với component Vue. Nếu một số nằm dưới màn hình khi trang bắt đầu tải, số đó sẽ đếm lên từ 0 khi người dùng cuộn tới nó. Số đã nằm trên màn hình ngay từ đầu thì không đếm. Lý do là nếu đếm lại, người truy cập đang đọc một số sẽ bị thay bằng số 0. Khi bật giảm chuyển động, không có số nào được đếm.
 
-## Hiệu ứng expressive
+## Lớp expressive
 
 Với `data-motion="expressive"`, số bắt đầu từ 0 và đếm lên một lần duy nhất, trong 600ms, khi lần đầu nó cuộn vào vùng nhìn thấy (IntersectionObserver). Những lần thấy sau đó, số không đếm lại. Số cũng không đếm khi bật giảm chuyển động, hoặc khi không bật công tắc. Trong lúc đếm, các chữ số trên màn hình bị ẩn với trình đọc màn hình. Giá trị cuối cùng được đọc từ một bản sao ẩn về mặt hình ảnh.

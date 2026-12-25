@@ -18,13 +18,19 @@ Slot mặc định là phần tử mở hộp thoại chọn tệp. Đó có th�
 - `change({ file, fileList })` được phát khi thêm tệp, khi tiến trình hoặc status của tệp thay đổi, và khi tệp bị xóa. Tệp có status `error` mang theo `response` (phản hồi của server, được phân tích thành JSON nếu đó là JSON) và `error`.
 - `beforeUpload(file, fileList)` trả về `false` để giữ tệp trong danh sách mà không gửi đi. Khi đó trang tự gửi tệp. Hàm cũng có thể trả về một promise của giá trị này. Nếu promise bị reject, tệp sẽ bị loại bỏ.
 - `maxCount` bằng 1 thì tệp mới thay thế tệp cũ trong danh sách. Số lớn hơn 1 thì nhận thêm tệp cho đến khi đầy.
-- `accept` lọc cả tệp kéo thả lẫn tệp chọn từ hộp thoại.
+- Thao tác thả tuân theo cùng quy tắc với hộp thoại: chỉ tệp đầu tiên được nhận, trừ khi có `multiple` hoặc `maxCount` lớn hơn 1.
+- `beforeUpload` có thể resolve ra một Blob để gửi thay cho tệp; Blob được gửi dưới tên của tệp đã chọn.
+- `accept` lọc cả tệp kéo thả lẫn tệp chọn từ hộp thoại. `*` nhận mọi tệp. Tệp bị loại không bao giờ xuất hiện trong danh sách: `reject(files)` giao các tệp này cho trang, và trang cho người dùng biết lý do.
 - `data` là một object, hoặc một hàm nhận tệp và trả về object đó. Tệp được gửi dưới dạng multipart form data với tên `name`, kèm `headers`. Dùng `withCredentials` để gửi cookie.
 - `remove` được phát trước khi một tệp rời khỏi danh sách. Nếu tệp đang tải lên, quá trình tải sẽ bị hủy.
 
+## Khi không có action trong Blade
+
+Các tệp nằm trong input gốc và được gửi cùng form. Input luôn chứa đúng những gì danh sách hiển thị: tệp được thả vào sẽ được thêm vào input, tệp bị xóa sẽ rời khỏi input, và tệp bị `accept` hoặc `maxCount` loại ra sẽ không được gửi. Hộp thoại thay thế các tệp của input, giống như input tệp gốc; thao tác thả thì thêm vào các tệp đó, hoặc thay thế tệp duy nhất khi không có `multiple`.
+
 ## Danh sách
 
-`showUploadList` hiện từng tệp với tên, thanh tiến trình khi đang tải lên, dấu tích khi xong, lý do khi thất bại, và một nút xóa. `listType="picture"` thêm ảnh thu nhỏ cho tệp hình ảnh, được tạo từ chính tệp đó.
+`showUploadList` hiện từng tệp với tên, thanh tiến trình khi đang tải lên, dấu tích khi xong, lý do khi thất bại, và một nút xóa. Tên tệp là một liên kết khi tệp có `url` an toàn để mở (`safeHref`: không phải `javascript:`, `vbscript:` hoặc `data:`). `listType="picture"` thêm ảnh thu nhỏ cho tệp hình ảnh, được tạo từ chính tệp đó.
 
 ## Vùng kéo thả
 
@@ -34,6 +40,6 @@ Với `dragger`, toàn bộ vùng là một nút duy nhất. Enter và Space m�
 
 Một vùng live thông báo cho từng tệp khi bắt đầu tải, mỗi khi tiến độ tăng 25%, khi xong, và khi thất bại. Nội dung thông báo lấy theo `strings`. Lỗi được thông báo ngay lập tức (`role="alert"`), kèm lý do. Thanh tiến trình của mỗi tệp là một `progressbar` có giá trị.
 
-## Chế độ expressive
+## Lớp expressive
 
 Không có hiệu ứng expressive riêng.

@@ -24,6 +24,8 @@ Dùng cho đợt giảm giá sắp hết, sự kiện sắp bắt đầu hoặc 
 
 `look="flip"` vẽ mỗi đơn vị thời gian thành một thẻ cao hơn. Trong thẻ là hai chữ số dùng `tabular-nums`, có một đường kẻ mảnh ở giữa, và tên đơn vị nằm bên dưới. Thẻ có cùng kích thước trước khi script chạy, sau khi chạy và ở trạng thái đã kết thúc. Nội dung đọc cho trình đọc màn hình không đổi: các thẻ có `aria-hidden`, còn đoạn tóm tắt cho trình đọc màn hình vẫn như cũ.
 
-## Chế độ biểu cảm
+## Lớp expressive
 
 Khi đặt `data-motion="expressive"`, số thay đổi sẽ trượt lên từ phía dưới, kèm hiệu ứng mờ dần. Với preset calm và khi người dùng bật giảm chuyển động, số chỉ đổi ngay. Với kiểu flip, chỉ chữ số vừa đổi được lật vào, dùng `rotateX` và perspective trong 300ms (chỉ dùng transform và opacity).
+
+Chuỗi phải là một ngày theo ISO 8601 hoặc một chuỗi chữ số (mili giây tính từ epoch). Nếu ngày có kèm giờ, hãy luôn ghi độ lệch múi giờ hoặc `Z`. Nếu thiếu, view Blade đọc nó theo múi giờ của ứng dụng, còn trình duyệt đọc theo múi giờ của từng khách, nên hai bên có thể lệch nhau.

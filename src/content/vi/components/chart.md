@@ -31,6 +31,8 @@ Biểu đồ đọc lại màu khi thuộc tính `class` hoặc `data-theme` c�
 
 `options` được gộp lên trên các option đã dựng sẵn. Object thường được gộp sâu. Mảng và các giá trị khác sẽ thay thế hoàn toàn. Số trên trục giá trị và trong tooltip được định dạng theo locale của plugin (`locale()`).
 
+Trục giá trị bắt đầu từ 0. Với giá trị âm, hãy đặt `options.yaxis.min` (một số, hoặc một hàm nhận giá trị nhỏ nhất), nếu không các giá trị đó sẽ bị cắt mất.
+
 ## Cập nhật
 
 Khi `series` thay đổi, biểu đồ được cập nhật tại chỗ. Khi options thay đổi, biểu đồ được giữ lại nếu kiểu ApexCharts không đổi. Nếu kiểu đổi, biểu đồ được dựng lại.

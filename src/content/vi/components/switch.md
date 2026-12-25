@@ -21,6 +21,12 @@ Khi bật hoặc tắt, công tắc phát `update:modelValue` kèm giá trị m�
 
 Hãy chạy tác vụ phụ (lưu dữ liệu, gửi request) từ `toggle`, không phải từ `update:modelValue`. Lý do: bước chuẩn hóa khi mount cũng phát `update:modelValue`, nên listener đặt ở đó sẽ chạy ngay khi trang mở. Hãy dùng `@toggle` thay cho `@change`.
 
+## Trong form
+
+Khi nằm trong form item, thao tác bật tắt được báo là một thay đổi và việc rời khỏi công tắc được báo là blur, nên form item chạy các quy tắc của nó. Bước chuẩn hóa khi mount không báo gì.
+
+Trong Blade, `name` biến công tắc thành một trường của form: một input ẩn gửi `valueOn` hoặc `valueOff` ở cả hai trạng thái (`true` và `false` được gửi thành `1` và `0`), Alpine giữ input này đồng bộ, `old()` điền lại giá trị, và button mang `aria-invalid` cùng id của thông báo. Trường này luôn được gửi nên không cần marker `_ispa_fields[]`; công tắc bị disabled không gửi gì. Khi có `name`, giá trị được so sánh với `valueOn` dưới dạng chuỗi, nên `1` từ một cột trong cơ sở dữ liệu là bật. Khi không có `name`, công tắc không gửi gì và so sánh cả kiểu dữ liệu, giống như trong Vue.
+
 ## Văn bản
 
 - `textOn` và `textOff` hiện trạng thái đặt sau công tắc. Nếu chỉ có `textOn`, chữ đó hiện ở cả hai trạng thái. Nhấn vào chữ này cũng bật tắt được công tắc.
@@ -28,7 +34,7 @@ Hãy chạy tác vụ phụ (lưu dữ liệu, gửi request) từ `toggle`, kh�
 
 ## Tên
 
-Công tắc được đặt tên bởi `title` và chữ trạng thái. `desc` mô tả thêm. Nếu không có cái nào trong số này, hãy truyền `aria-label`. Các thuộc tính `aria-*` sẽ chuyển cho button, còn các thuộc tính khác chuyển cho phần tử gốc.
+Công tắc được đặt tên bởi `title` và chữ trạng thái; khi không có `title`, tên gồm nhãn của form item chứa nó và chữ trạng thái. `desc` mô tả thêm. Nếu không có cái nào trong số này, hãy truyền `aria-label`. Các thuộc tính `aria-*` sẽ chuyển cho button, còn các thuộc tính khác chuyển cho phần tử gốc.
 
 ## Màu sắc
 
@@ -53,6 +59,6 @@ Công tắc được đặt tên bởi `title` và chữ trạng thái. `desc` m
 
 `loading` hiện một vòng nhỏ trên núm và đặt `aria-busy`. Khi đang loading, công tắc không bật tắt được cho đến khi loading kết thúc.
 
-## Expressive
+## Lớp expressive
 
 Không thay đổi. Núm vốn đã nảy theo `ease-selection`. Khi có `data-motion="expressive"`, token này đổi thành `ease-spring`.

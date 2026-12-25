@@ -58,14 +58,15 @@ Thông báo được gọi trước khi host được mount (ví dụ một rout
 
 - Hiển thị tối đa năm thông báo. Thông báo thứ sáu sẽ xóa thông báo cũ nhất.
 - Thông báo có nút `action` sẽ hiện ít nhất 10 giây. Nếu bạn đặt thời gian dài hơn thì giữ nguyên, còn `0` nghĩa là hiện đến khi người dùng đóng. Khi focus đang nằm trong thông báo, thông báo đó không bị xóa, nên nút không biến mất trong lúc người dùng đang tiến tới nó.
-- Bộ đếm giờ của một thông báo dừng khi con trỏ nằm trên nó, hoặc khi focus nằm bên trong nó. Khi đó bộ đếm tiếp tục với thời gian còn lại.
+- Bộ đếm giờ của một thông báo dừng khi con trỏ nằm trên nó, hoặc khi focus nằm bên trong nó, rồi chạy tiếp với thời gian còn lại. Hai điều kiện này độc lập với nhau (con trỏ rời đi không làm bộ đếm chạy lại khi focus còn ở bên trong), và thông báo được thay thế theo key vẫn giữ nguyên chúng.
 - Mỗi thông báo có một nút đóng. Escape đóng thông báo đang giữ focus. Trên màn hình cảm ứng, vuốt sang phải cũng đóng thông báo.
+- Khi một dialog modal đang mở, host nằm bên trong dialog trên cùng (dưới dạng popover thủ công, nên khung của dialog không làm nó xê dịch hay bị cắt) và quay về chỗ cũ khi dialog đóng. Mọi thứ bên ngoài một dialog modal đang mở đều bị che và bị vô hiệu hóa, nên đây là cách để thông báo do một lần lưu thất bại phát ra vẫn đọc được và các nút của nó vẫn bấm được. Nhấn Escape trên một thông báo không đóng dialog.
 - Vị trí: từ 640px trở lên, thông báo nằm ở góc dưới bên phải. Trên điện thoại, thông báo chiếm toàn bộ chiều rộng dọc theo cạnh dưới.
 - Focus không bao giờ bị mất. Khi thông báo đang giữ focus bị đóng, focus chuyển đến nút đóng của thông báo kế tiếp, hoặc của thông báo trước đó. Khi không còn thông báo nào, focus quay về phần tử đã giữ focus trước khi các thông báo xuất hiện.
 
 ## Khả năng truy cập
 
-Host giữ hai vùng live ẩn. Thông báo mới được sao chép vào vùng polite. Nếu là lỗi, nó được sao chép vào vùng assertive. Nhờ vậy, trình đọc màn hình đọc lỗi ngay lập tức, còn các thông báo khác được đọc khi rảnh. Bản thân các thông báo hiển thị không phải vùng live. Chúng vẫn truy cập được để đọc và để dùng các nút của chúng.
+Host giữ hai vùng live ẩn. Thông báo mới được sao chép vào vùng polite. Nếu là lỗi, nó được sao chép vào vùng assertive. Nhờ vậy, trình đọc màn hình đọc lỗi ngay lập tức, còn các thông báo khác được đọc khi rảnh. Nhiều thông báo được gọi cùng lúc sẽ được ghi lần lượt, cách nhau khoảng 150ms, để thông báo nào cũng được đọc. Bản thân các thông báo hiển thị không phải vùng live. Chúng vẫn truy cập được để đọc và để dùng các nút của chúng.
 
 Đừng đặt cách duy nhất để thực hiện một việc vào toast, vì toast sẽ biến mất. Nút Undo thì được, miễn là trang cũng có một cách khác để làm việc đó.
 
@@ -73,6 +74,6 @@ Host giữ hai vùng live ẩn. Thông báo mới được sao chép vào vùng 
 
 Thông báo xuất hiện và biến mất mà không có chuyển động. Vòng loading đứng yên.
 
-## Chế độ expressive
+## Lớp expressive
 
 Khi có `data-motion="expressive"`, toast trượt vào trong 280ms. Khi một toast rời đi, các toast còn lại dịch chuyển bằng transition `transform` (`duration-base`). Khi có `data-look="expressive"`, thẻ toast là một bề mặt kính mờ.
