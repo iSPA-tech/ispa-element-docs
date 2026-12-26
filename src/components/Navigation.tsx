@@ -19,6 +19,28 @@ function isLinkActive(item: NavigationItem, activeHref: string | null): boolean 
     return (item.links ?? []).some((link) => isLinkActive(link, activeHref))
 }
 
+// `scrollIntoView` also scrolls the page itself, which would hide the top of the article behind the header.
+// So only the box around the menu moves.
+function scrollMenuTo(target: Element | null, block: 'start' | 'nearest') {
+    let box = target?.parentElement
+    while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) {
+        box = box.parentElement
+    }
+
+    if (!target || !box) {
+        return
+    }
+
+    let outer = box.getBoundingClientRect()
+    let inner = target.getBoundingClientRect()
+
+    if (block === 'start' || inner.top < outer.top) {
+        box.scrollTop += inner.top - outer.top
+    } else if (inner.bottom > outer.bottom) {
+        box.scrollTop += inner.bottom - outer.bottom
+    }
+}
+
 export function Navigation({
     className,
     onLinkClick,
@@ -43,11 +65,8 @@ export function Navigation({
         let activeSection = nav.querySelector('[data-active-section="true"]')
         let activeLink = nav.querySelector('[data-active-link="true"]')
         let frameId = requestAnimationFrame(() => {
-            ;(activeGroup ?? activeSection)?.scrollIntoView({
-                block: 'start',
-                inline: 'nearest',
-            })
-            activeLink?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+            scrollMenuTo(activeGroup ?? activeSection, 'start')
+            scrollMenuTo(activeLink, 'nearest')
         })
 
         return () => cancelAnimationFrame(frameId)
