@@ -6,6 +6,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "add-to-calendar": [
@@ -19,6 +21,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "announcement-pill": [
@@ -36,6 +40,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "auto-complete": [
@@ -49,6 +55,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "avatar-group": [
@@ -58,6 +66,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "back-to-top": [
@@ -75,6 +85,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "badge-count": [
@@ -84,6 +96,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "banner": [
@@ -101,6 +115,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "button": [
@@ -109,7 +125,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "calendar": [
     "vue",
@@ -122,6 +140,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "carousel": [
@@ -145,7 +165,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "checkbox-group": [
     "vue",
@@ -153,7 +175,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "chip-group": [
     "vue",
@@ -162,6 +186,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "code-block": [
@@ -175,6 +201,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "collapse-panel": [
@@ -203,6 +231,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "count": [
@@ -211,7 +241,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "countdown": [
     "vue",
@@ -220,6 +252,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "date-picker": [
@@ -229,6 +263,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "descriptions": [
@@ -238,6 +274,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "descriptions-item": [
@@ -251,6 +289,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "drawer": [
@@ -260,6 +300,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "dropdown": [
@@ -273,6 +315,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "embed": [
@@ -286,6 +330,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "float-button": [
@@ -305,11 +351,15 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "icon": [
     "vue",
-    "blade"
+    "blade",
+    "react-native",
+    "flutter"
   ],
   "image": [
     "vue",
@@ -321,7 +371,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "input-number": [
     "vue",
@@ -330,6 +382,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "language-switch": [
@@ -343,6 +397,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "list": [
@@ -379,7 +435,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "network-status": [
     "vue",
@@ -398,7 +456,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "password-strength": [
     "vue",
@@ -415,6 +475,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "popover": [
@@ -424,6 +486,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "pricing-toggle": [
@@ -437,6 +501,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "qr-code": [
@@ -446,6 +512,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "radio": [
@@ -454,7 +522,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "radio-button": [
     "vue",
@@ -466,7 +536,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "range-picker": [
     "vue",
@@ -475,6 +547,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "rate": [
@@ -484,6 +558,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "rating-summary": [
@@ -493,6 +569,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "read-more": [
@@ -502,6 +580,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "reading-progress": [
@@ -515,6 +595,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "save-status": [
@@ -528,6 +610,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "select": [
@@ -536,7 +620,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "select-opt-group": [
     "vue",
@@ -557,6 +643,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "slider": [
@@ -566,6 +654,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "sortable-list": [
@@ -579,6 +669,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "stat-strip": [
@@ -588,6 +680,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "stat-tile": [
@@ -597,6 +691,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "statistic": [
@@ -606,6 +702,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "steps": [
@@ -615,6 +713,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "sticky-header": [
@@ -628,6 +728,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "tab-panel": [
@@ -640,7 +742,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "tabs": [
     "vue",
@@ -648,7 +752,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "tag": [
     "vue",
@@ -657,6 +763,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "testimonial": [
@@ -673,7 +781,9 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "theme-switch": [
     "vue",
@@ -690,6 +800,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "time-range-picker": [
@@ -699,6 +811,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "timeline": [
@@ -708,6 +822,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "timeline-item": [
@@ -716,11 +832,15 @@
     "react",
     "html",
     "astro",
-    "svelte"
+    "svelte",
+    "react-native",
+    "flutter"
   ],
   "toast": [
     "vue",
-    "blade"
+    "blade",
+    "react-native",
+    "flutter"
   ],
   "toc": [
     "vue",
@@ -733,6 +853,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "tooltip": [
@@ -742,6 +864,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "tree": [
@@ -751,6 +875,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ],
   "upload": [
@@ -764,6 +890,8 @@
     "html",
     "astro",
     "svelte",
+    "react-native",
+    "flutter",
     "mendix"
   ]
 }

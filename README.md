@@ -6,7 +6,7 @@ Documentation site of [iSPA Element](https://github.com/iSPA-tech/ispa-element),
 
 - **Component pages** (`/components/<id>`) are generated at build time from the behavior contracts (`components/*.md` of `@ispa-tech/element-contracts`): summary, status, props, slots, events, keyboard, ARIA, motion, states, the ant-design-vue `replaces` mapping and the prose of the contract. Vietnamese prose is in `src/content/vi/components/<id>.md`; `node scripts/check-vi.mjs` compares it with the contract.
 - **Guides** are Markdoc files in `src/content/en/**/page.md`. Vietnamese pages go in `src/content/vi/**/page.md`; a page without one shows the English text with a "translation in progress" notice.
-- **Live examples** are iframes to the example harness (`ispa-element/apps/docs`, built as a static site). The source of each example is shown in a Code tab, read from `src/generated/examples.json`, for Vue, Blade, React, HTML, Astro and Svelte.
+- **Live examples** are iframes to the example harness (`ispa-element/apps/docs`, built as a static site). The source of each example is shown in a Code tab, read from `src/generated/examples.json`, for Vue, Blade, React, HTML, Astro, Svelte, React Native and Flutter. A browser cannot run the last two, so they show pictures from `public/examples` instead.
 - **Platforms.** `src/generated/platforms.json` says which package has which component. The component pages, the switch above the examples and the counts in the guides (`{% component-count platform="react" /%}`) read it. The names and links of the platforms are in `src/lib/content/platforms.mjs`.
 
 ## Develop
@@ -39,6 +39,15 @@ After the examples change, or a package gets or loses a component, refresh `exam
 
 ```bash
 npm run sync:examples
+```
+
+The pictures of the native samples are taken in `ispa-element` and converted here. The first two commands need Flutter, and a Mac with Expo Go in an iPhone simulator:
+
+```bash
+(cd ../ispa-element/packages/flutter/example && flutter test test/examples_test.dart --dart-define=EXAMPLE_SHOTS=/tmp/flutter-shots)
+(cd ../ispa-element/packages/react-native/example && node shots.mjs "iPhone 17" /tmp/react-native-shots)
+node scripts/native-pictures.mjs flutter /tmp/flutter-shots
+node scripts/native-pictures.mjs react-native /tmp/react-native-shots
 ```
 
 ## Deploy

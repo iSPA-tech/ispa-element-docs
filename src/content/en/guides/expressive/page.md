@@ -1,9 +1,9 @@
 ---
 title: Expressive layer
-description: Opt in to richer motion and depth with data-motion and data-look, on every platform.
+description: Opt in to richer motion and depth with data-motion and data-look on the web, and with one option in React Native and Flutter.
 ---
 
-By default the components are calm: short transitions and flat surfaces, suited to a data-dense admin. The expressive layer adds considered motion and depth on top. It is opt-in, and it is the same switch in every package. With the switches off, every component renders exactly as before.
+By default the components are calm: short transitions and flat surfaces, suited to a data-dense admin. The expressive layer adds considered motion and depth on top. It is opt-in, and it is the same switch in every web package. [React Native and Flutter](#react-native-and-flutter) have the motion part. With the switches off, every component renders exactly as before.
 
 ## The two switches
 
@@ -45,6 +45,24 @@ Panels and dialogs do not animate when they close. They are gone at once.
 
 These are the most used ones. A component that reacts to the layer describes it in an Expressive section of its guide on its component page.
 
+## React Native and Flutter
+
+A phone app has the motion part of the layer, without the glass and the shadows. The movements take longer, and a selection springs. Turn it on in the theme:
+
+```tsx
+<IspaProvider theme={{ expressive: true }}>
+```
+
+```dart
+IspaTheme(
+  light: IspaThemeData.light(motion: IspaMotion.expressive),
+  dark: IspaThemeData.dark(motion: IspaMotion.expressive),
+  child: child,
+)
+```
+
+The rest of this page is about the web packages.
+
 ## Rules the layer keeps
 
 - **Nothing slow on frequent actions.** No animation over 300ms on anything an operator triggers many times, such as menus, selects, table rows and tabs.
@@ -54,7 +72,7 @@ These are the most used ones. A component that reacts to the layer describes it 
 
 ## Try it
 
-Every example on the component pages has an Expressive toggle above the preview. It reloads the example with `motion=expressive&look=expressive`, so you can compare the two presets on the same markup.
+On the component pages, the examples of the web packages have an Expressive toggle above the preview. It reloads the example with `motion=expressive&look=expressive`, so you can compare the two presets on the same markup.
 
 ## Tokens
 

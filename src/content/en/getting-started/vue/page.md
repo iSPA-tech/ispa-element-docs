@@ -8,10 +8,10 @@ The Vue package has every component: {% component-count platform="vue" /%}. It n
 ## Install
 
 ```bash
-npm install @ispa-tech/element-vue @ispa-tech/element-tokens @jamescoyle/vue-icon dayjs
+npm install @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 ```
 
-`@jamescoyle/vue-icon` draws the icons, and the date pickers use `dayjs`. Without the first one the build still passes, but the page stays empty.
+The date pickers use `dayjs`.
 
 ## Set up Tailwind
 
@@ -102,10 +102,10 @@ To follow the operating system setting, set the attribute with the script in [Th
 
 ## Unit tests with Vitest
 
-Let Vite process the package and the icon component it uses, so the tests share one copy of Vue:
+Let Vite process the package, so the tests share one copy of Vue:
 
 ```ts
-test: { server: { deps: { inline: [/@ispa-tech\/element-/, '@jamescoyle/vue-icon'] } } }
+test: { server: { deps: { inline: [/@ispa-tech\/element-/] } } }
 ```
 
 ## Next steps

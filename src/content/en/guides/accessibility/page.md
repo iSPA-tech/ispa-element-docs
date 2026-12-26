@@ -1,9 +1,11 @@
 ---
 title: Accessibility and motion
-description: How iSPA Element is checked for keyboard use, ARIA, contrast and reduced motion.
+description: How iSPA Element is checked for keyboard use, ARIA, contrast and reduced motion, on the web and in phone apps.
 ---
 
 Accessibility is part of each component contract, not an afterthought. A contract lists the keyboard map, the ARIA role and attributes and the motion with its reduced-motion behavior. The component pages show them as tables, and the quality gate checks the real component against them.
+
+Most of this page is about the web packages. [React Native and Flutter](#react-native-and-flutter) have a section of their own.
 
 ## What the gate checks
 
@@ -47,6 +49,23 @@ Under the [expressive layer](/guides/expressive) the same rule applies. The laye
 ## Browsers and screen readers
 
 The checks run in Chromium only. They do not replace a test with a screen reader, or in Safari and Firefox. Try the pages that matter to you there as well.
+
+## React Native and Flutter
+
+Tests draw every native component and check it, without a browser and without axe:
+
+| Check | React Native | Flutter |
+| --- | --- | --- |
+| Contrast of the texts, in light and dark | Yes | Yes |
+| A name for every control | Yes | Yes |
+| An area of 48 by 48 for a finger | | Yes |
+| Text twice as large on a screen 320 wide | | Yes |
+
+The React Native tests run on every change to the code. Those of Flutter are started by hand before a release.
+
+A component gives VoiceOver and TalkBack its role, its state and its name. When a person has reduced motion turned on in the phone, sheets and dialogs open at once.
+
+Nobody has gone through all components with VoiceOver and TalkBack yet. Listen to the screens that matter to you before you release your app.
 
 ## Pages without JavaScript
 

@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react'
 
 // Which platform the examples show. One choice for the whole site, kept in the browser of the reader.
-export type Platform = 'vue' | 'blade' | 'react' | 'html' | 'astro' | 'svelte'
+export type Platform = 'vue' | 'blade' | 'react' | 'html' | 'astro' | 'svelte' | 'react-native' | 'flutter'
 
 const key = 'element-platform'
 const listeners = new Set<() => void>()

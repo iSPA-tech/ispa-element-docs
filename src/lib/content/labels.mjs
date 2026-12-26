@@ -6,7 +6,7 @@ export const labels = {
     guide: 'Guide',
     api: 'API',
     apiIntro:
-      'These names are those of the contract, and of the Vue and Blade components. React, Astro and Svelte take some of them under another name, and their types list the exact props. Plain HTML sets the same choices with classes and attributes. [Choose a package](/getting-started/packages) shows the differences.',
+      'These names are those of the contract, and of the Vue and Blade components. React, Astro and Svelte take some of them under another name, and their types list the exact props. Plain HTML sets the same choices with classes and attributes. React Native and Flutter have the parts that make sense on a phone. The keyboard, ARIA and motion tables are about the web packages. [Choose a package](/getting-started/packages) shows the differences.',
     props: 'Props',
     slots: 'Slots',
     events: 'Events',
@@ -42,7 +42,7 @@ export const labels = {
     groups: {},
     componentsTitle: 'Components',
     componentsDescription: (n) =>
-      `${n} components for Vue, Blade, React, plain HTML, Astro and Svelte, each with a behavior contract.`,
+      `${n} components for Vue, Blade, React, plain HTML, Astro, Svelte, React Native and Flutter, each with a behavior contract.`,
     componentsIntro: (n) =>
       `${n} components. All of them exist for Vue, and each page names the other platforms that have the component. The pages are generated from the behavior contracts, so the props, keyboard map, ARIA attributes and motion on a page are the ones the quality gate checks.`,
   },
@@ -52,7 +52,7 @@ export const labels = {
     guide: 'Hướng dẫn',
     api: 'API',
     apiIntro:
-      'Các tên dưới đây lấy từ contract, và component Vue, Blade dùng đúng những tên này. Với React, Astro và Svelte, một số prop có tên khác; kiểu TypeScript của package liệt kê đầy đủ. Với HTML thuần, bạn đặt các lựa chọn đó bằng class và thuộc tính. Trang [Chọn package](/getting-started/packages) trình bày các điểm khác nhau.',
+      'Các tên dưới đây lấy từ contract, và component Vue, Blade dùng đúng những tên này. Với React, Astro và Svelte, một số prop có tên khác; kiểu TypeScript của package liệt kê đầy đủ. Với HTML thuần, bạn đặt các lựa chọn đó bằng class và thuộc tính. React Native và Flutter có những phần hợp với điện thoại. Các bảng bàn phím, ARIA và chuyển động nói về các package web. Trang [Chọn package](/getting-started/packages) trình bày các điểm khác nhau.',
     props: 'Props',
     slots: 'Slots',
     events: 'Events',
@@ -98,7 +98,7 @@ export const labels = {
     },
     componentsTitle: 'Component',
     componentsDescription: (n) =>
-      `${n} component cho Vue, Blade, React, HTML thuần, Astro và Svelte. Mỗi component có một contract mô tả hành vi.`,
+      `${n} component cho Vue, Blade, React, HTML thuần, Astro, Svelte, React Native và Flutter. Mỗi component có một contract mô tả hành vi.`,
     componentsIntro: (n) =>
       `${n} component. Component nào cũng có bản cho Vue. Trang của từng component ghi rõ các nền tảng khác có component đó. Mỗi trang được sinh từ contract mô tả hành vi, nên props, bảng phím, thuộc tính ARIA và chuyển động trên trang chính là những gì quality gate kiểm tra.`,
   },

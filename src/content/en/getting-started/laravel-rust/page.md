@@ -197,11 +197,11 @@ The components bring their own styles, so there is no stylesheet to import. This
 ## Vue
 
 ```bash
-npm install vue @inertiajs/vue3 @vitejs/plugin-vue @ispa-tech/element-vue @ispa-tech/element-tokens @jamescoyle/vue-icon dayjs
+npm install vue @inertiajs/vue3 @vitejs/plugin-vue @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 npm install --save-dev vue-tsc
 ```
 
-`@jamescoyle/vue-icon` draws the icons, and the date pickers use `dayjs`. Without the first one the build still passes, but the page stays empty.
+The date pickers use `dayjs`.
 
 The Vue components carry Tailwind classes, and the starter has Tailwind CSS 4 already. Put these lines in `resources/css/app.css`, in place of `@import 'tailwindcss';`:
 

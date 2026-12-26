@@ -1,9 +1,11 @@
 ---
 title: Khả năng truy cập và chuyển động
-description: Cách iSPA Element được kiểm tra về thao tác bàn phím, ARIA, độ tương phản và giảm chuyển động.
+description: Cách iSPA Element được kiểm tra về thao tác bàn phím, ARIA, độ tương phản và giảm chuyển động, trên web và trong ứng dụng điện thoại.
 ---
 
 Khả năng truy cập là một phần của contract (bản mô tả hành vi) của mỗi component, không phải việc làm thêm sau cùng. Một contract liệt kê bảng phím, role và thuộc tính ARIA. Nó cũng liệt kê chuyển động và cách xử lý khi người dùng bật giảm chuyển động. Các trang component trình bày những mục này dưới dạng bảng. Cổng kiểm tra chất lượng sẽ đối chiếu component thật với các bảng đó.
+
+Phần lớn trang này nói về các package web. [React Native và Flutter](#react-native-va-flutter) có mục riêng.
 
 ## Cổng kiểm tra làm gì
 
@@ -47,6 +49,23 @@ Lớp expressive cũng tuân theo quy tắc này. Lớp này không thêm chuy�
 ## Trình duyệt và trình đọc màn hình
 
 Các mục kiểm tra trên chỉ chạy trên Chromium. Chúng không thay thế việc dùng thử với trình đọc màn hình, hoặc trên Safari và Firefox. Với những trang quan trọng, bạn nên thử thêm ở những nơi đó.
+
+## React Native và Flutter
+
+Các bài test vẽ từng component native rồi kiểm tra, không qua trình duyệt và không dùng axe:
+
+| Kiểm tra | React Native | Flutter |
+| --- | --- | --- |
+| Độ tương phản của chữ, ở chế độ sáng và tối | Có | Có |
+| Mỗi component thao tác được đều có tên | Có | Có |
+| Vùng chạm 48 x 48 | | Có |
+| Chữ lớn gấp đôi trên màn hình rộng 320 | | Có |
+
+Bài test của React Native chạy mỗi khi code thay đổi. Bài test của Flutter được chạy thủ công trước khi phát hành.
+
+Component cho VoiceOver và TalkBack biết vai trò, trạng thái và tên của nó. Khi người dùng bật giảm chuyển động trên điện thoại, sheet và hộp thoại mở ra ngay.
+
+Hiện chưa có lượt nghe thử toàn bộ component bằng VoiceOver và TalkBack. Với những màn hình quan trọng, bạn nên nghe thử trước khi phát hành ứng dụng.
 
 ## Trang không có JavaScript
 

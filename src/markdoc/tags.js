@@ -7,6 +7,7 @@ import { ExampleFrame } from '@/components/ExampleFrame'
 import { PlatformSwitch } from '@/components/PlatformSwitch'
 import { StatusBadge } from '@/components/StatusBadge'
 import examples from '@/generated/examples.json'
+import pictures from '@/generated/pictures.json'
 import platformsOf from '@/generated/platforms.json'
 import { examplePlatforms } from '@/lib/content/platforms.mjs'
 
@@ -34,6 +35,7 @@ const tags = {
         render: StatusBadge,
     },
     // {% example id="button" name="basic" /%}: a live preview (iframe to the example harness) and the source, on the chosen platform.
+    // The phone platforms show a picture instead.
     example: {
         selfClosing: true,
         attributes: {
@@ -50,7 +52,11 @@ const tags = {
                 })
             )
 
-            return new Tag(this.render, { id, name, sources, available })
+            const pictured = Object.fromEntries(
+                Object.entries(pictures).flatMap(([platform, sizes]) => (sizes[id] ? [[platform, sizes[id]]] : []))
+            )
+
+            return new Tag(this.render, { id, name, sources, pictures: pictured, available })
         },
         render: ExampleFrame,
     },

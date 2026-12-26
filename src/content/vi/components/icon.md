@@ -3,7 +3,7 @@ summary: "Icon SVG một path, lấy theo tên trong registry icon hoặc vẽ t
 ---
 # Icon
 
-Component render `SvgIcon` từ `@jamescoyle/vue-icon`, với type `mdi` và class `cms-icon`. Đây là peer dependency tùy chọn, nhưng phải cài khi dùng component này. Icon có màu theo màu chữ hiện tại.
+Component render một `svg` có một path và class `cms-icon`. Icon có màu theo màu chữ hiện tại.
 
 ## Cách xác định path
 

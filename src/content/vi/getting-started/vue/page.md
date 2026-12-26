@@ -8,10 +8,10 @@ Package Vue có đủ mọi component: {% component-count platform="vue" /%}. Pa
 ## Cài đặt
 
 ```bash
-npm install @ispa-tech/element-vue @ispa-tech/element-tokens @jamescoyle/vue-icon dayjs
+npm install @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 ```
 
-`@jamescoyle/vue-icon` vẽ các icon, còn `dayjs` được ô chọn ngày sử dụng. Nếu thiếu package thứ nhất, lệnh build vẫn chạy xong nhưng trang sẽ trống.
+Các ô chọn ngày cần `dayjs`.
 
 ## Thiết lập Tailwind
 
@@ -102,10 +102,10 @@ Muốn trang theo cài đặt của hệ điều hành, hãy đặt thuộc tín
 
 ## Unit test với Vitest
 
-Hãy để Vite xử lý package và component icon mà nó dùng. Nhờ vậy các bài test dùng chung một bản Vue:
+Hãy để Vite xử lý package này. Nhờ vậy các bài test dùng chung một bản Vue:
 
 ```ts
-test: { server: { deps: { inline: [/@ispa-tech\/element-/, '@jamescoyle/vue-icon'] } } }
+test: { server: { deps: { inline: [/@ispa-tech\/element-/] } } }
 ```
 
 ## Bước tiếp theo

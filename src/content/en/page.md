@@ -1,9 +1,9 @@
 ---
 title: Get started with iSPA Element
-description: An open source component library for admin interfaces and websites, for Vue, Laravel, React, Astro, Svelte, Shopify, Mendix and plain HTML.
+description: An open source component library for admin interfaces, websites and phone apps, for Vue, Laravel, React, Astro, Svelte, Shopify, Mendix, plain HTML, React Native and Flutter.
 ---
 
-iSPA Element is an open source (MIT) component library for admin interfaces and websites, published at [github.com/iSPA-tech/ispa-element](https://github.com/iSPA-tech/ispa-element). One set of design tokens, behavior contracts and style recipes stands behind every package, so a component looks and behaves the same in a Vue application, a Laravel view and a page without any framework.
+iSPA Element is an open source (MIT) component library for admin interfaces, websites and phone apps, published at [github.com/iSPA-tech/ispa-element](https://github.com/iSPA-tech/ispa-element). One set of design tokens, behavior contracts and style recipes stands behind every package, so a component looks and behaves the same in a Vue application, a Laravel view and a page without any framework. The React Native and Flutter packages follow the same tokens and contracts with native views.
 
 ## Where to start
 
@@ -29,6 +29,10 @@ iSPA Element is an open source (MIT) component library for admin interfaces and 
 
 {% quick-link title="Mendix" icon="presets" href="/getting-started/mendix" description="Pluggable widgets for Studio Pro." /%}
 
+{% quick-link title="React Native" icon="installation" href="/getting-started/react-native" description="Native components for Android and iOS, with or without Expo." /%}
+
+{% quick-link title="Flutter" icon="installation" href="/getting-started/flutter" description="Widgets for Material apps, Cupertino apps and apps with neither." /%}
+
 {% /quick-links %}
 
 ## What is in the library
@@ -42,6 +46,8 @@ iSPA Element is an open source (MIT) component library for admin interfaces and 
 | `@ispa-tech/element-html` | One stylesheet and one script for pages without a framework. |
 | `@ispa-tech/element-astro` | Components for Astro. |
 | `@ispa-tech/element-svelte` | Components for Svelte 5 and SvelteKit. |
+| `@ispa-tech/element-react-native` | Components for React Native apps on Android and iOS. |
+| `ispa_element` | The Flutter widgets, on pub.dev. |
 | `@ispa-tech/element-css` | The styles as compiled CSS, for pages without Tailwind. |
 | `@ispa-tech/element-tokens` | Tailwind CSS 4 `@theme` design tokens: colours with light and dark values, status colours, chart colours, motion. CSS only. |
 | `@ispa-tech/element-contracts` | Behavior contracts (states, keyboard, ARIA, motion) checked against a JSON Schema. The component pages are generated from them. |
@@ -53,10 +59,10 @@ iSPA Element is an open source (MIT) component library for admin interfaces and 
 ## Principles
 
 - **Contract first.** Each component has a contract that lists its props, slots, events, keyboard map, ARIA attributes and motion. A test and a browser gate check the component against it, so the tables on a component page are what the code does.
-- **Tokens, not themes.** Colours, curves and durations are CSS variables. A site maps its own palette by setting a few semantic names. See [Theming](/guides/theming).
+- **Tokens, not themes.** Colours, curves and durations are CSS variables on the web, and a theme object in React Native and Flutter. You map your own palette by setting a few semantic names. See [Theming](/guides/theming).
 - **Readable before JavaScript.** Where a server writes the page, as with Blade, Next.js, Astro and SvelteKit, the content is in the HTML before any script runs.
 - **Calm by default.** The expressive layer, with richer motion and depth, is opt-in. See [Expressive layer](/guides/expressive).
-- **Accessible by default.** Every component is checked in light and dark, at 375px, with the keyboard only, under reduced motion, and with axe. See [Accessibility and motion](/guides/accessibility).
+- **Accessible by default.** The web components are checked in light and dark, at 375px, with the keyboard only, under reduced motion, and with axe. The native ones have checks of their own. See [Accessibility and motion](/guides/accessibility).
 
 {% callout title="Versions" %}
 Releases use calendar versions: the year, the month and the count of releases in that month, such as `2026.12.12`. All packages of one release have the same number. Update them together.

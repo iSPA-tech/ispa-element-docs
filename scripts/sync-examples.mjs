@@ -2,6 +2,7 @@
 // Snapshots what the site shows of ispa-element, so it builds without the sibling checkouts (for example on Vercel):
 //   src/generated/examples.json   the example sources of every platform, by component and name
 //   src/generated/platforms.json  the platforms each component exists on
+// The pictures of the native samples come from scripts/native-pictures.mjs.
 // Usage: node scripts/sync-examples.mjs [path-to-ispa-element] [path-to-element-mendix-widget]
 // The compiled styles must be there (`pnpm --filter @ispa-tech/element-css build` in ispa-element): they say what plain HTML has.
 import * as fs from 'fs'
@@ -30,6 +31,18 @@ function collect(dir, ext) {
   return result
 }
 
+/** The native packages have one sample for each component, in one folder. Dart writes the names of files with underscores. */
+function collectFlat(dir, ext) {
+  return Object.fromEntries(
+    list(path.join(element, dir))
+      .filter(({ name }) => name.endsWith(ext))
+      .map(({ name }) => [
+        name.slice(0, -ext.length).replaceAll('_', '-'),
+        { basic: clean(fs.readFileSync(path.join(element, dir, name), 'utf8')) },
+      ]),
+  )
+}
+
 // The mark that the browser checks look for, and the path inside the repository, are not part of an example.
 const clean = (source) =>
   source
@@ -44,6 +57,8 @@ const sources = {
   html: collect('apps/docs/src/html', '.html'),
   astro: collect('packages/astro/examples', '.astro'),
   svelte: collect('apps/docs/src/svelte', '.svelte'),
+  'react-native': collectFlat('packages/react-native/example/src/examples', '.tsx'),
+  flutter: collectFlat('packages/flutter/example/lib/examples', '.dart'),
 }
 const ids = [...new Set(Object.values(sources).flatMap((source) => Object.keys(source)))].sort()
 const examples = Object.fromEntries(
@@ -54,6 +69,9 @@ const read = (file) => fs.readFileSync(path.join(element, file), 'utf8')
 const files = (dir, ext) => new Set(list(path.join(element, dir)).flatMap(({ name }) => (name.endsWith(ext) ? [name.slice(0, -ext.length)] : [])))
 /** The components among the exports of a package. The types beside them have names of their own. */
 const exported = (file) => new Set(read(file).replace(/\btype (?:\{[^}]*\}|\w+)/g, '').match(/\bI[A-Z]\w*/g))
+/** The components in the source of a native package: what a pattern finds in its files. */
+const declared = (dir, ext, pattern) =>
+  new Set([...files(dir, ext)].flatMap((name) => [...read(`${dir}/${name}${ext}`).matchAll(pattern)].map((match) => match[1])))
 const pascal = (id) => id.split('-').map((part) => part[0].toUpperCase() + part.slice(1)).join('')
 
 const vue = files('packages/vue/src/components', '.vue')
@@ -61,6 +79,10 @@ const blade = files('packages/blade/resources/views/components', '.blade.php')
 const react = exported('packages/react/src/index.ts')
 const astro = exported('packages/astro/src/index.ts')
 const svelte = exported('packages/svelte/src/index.ts')
+// The native packages show messages with an IToaster in the app, and draw icons in their foundation.
+const reactNative = declared('packages/react-native/src/components', '.tsx', /^export (?:function|const) (I[A-Z]\w*)/gm).add('IIcon')
+const flutter = declared('packages/flutter/lib/src/components', '.dart', /^class (I[A-Z]\w*)[^{]* extends \w*Widget\b/gm).add('IIcon')
+const native = (names, id) => names.has(id === 'toast' ? 'IToaster' : `I${pascal(id)}`)
 const styles = files('packages/css/dist', '.css')
 const tags = read('packages/html/src/index.ts')
 const widgets = new Set(list(path.join(mendix, 'packages')).map(({ name }) => name))
@@ -73,6 +95,8 @@ const has = {
   html: (id) => styles.has(id) || tags.includes(`'ispa-${id}'`),
   astro: (id) => astro.has(`I${pascal(id)}`),
   svelte: (id) => svelte.has(`I${pascal(id)}`),
+  'react-native': (id) => native(reactNative, id),
+  flutter: (id) => native(flutter, id),
   mendix: (id) => widgets.has(id.replaceAll('-', '')),
 }
 const components = [...files('packages/contracts/components', '.md')].sort()

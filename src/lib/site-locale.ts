@@ -70,7 +70,7 @@ const localeMessages: Record<SiteLocale, LocaleMessages> = {
         themeDarkLabel: 'Dark',
         themeSystemLabel: 'System',
         heroDescription:
-            'iSPA Element is an open source (MIT) component library for admin interfaces and websites. One set of tokens, behavior contracts and motion rules drives the components for Vue, Laravel Blade, React, Astro, Svelte, plain HTML, Shopify and Mendix.',
+            'iSPA Element is an open source (MIT) component library for admin interfaces, websites and phone apps. One set of tokens, behavior contracts and motion rules drives the components for Vue, Laravel Blade, React, Astro, Svelte, plain HTML, Shopify, Mendix, React Native and Flutter.',
         heroPrimaryActionLabel: 'Get started',
         heroSecondaryActionLabel: 'View on GitHub',
         notFoundTitle: 'Page not found',
@@ -93,7 +93,7 @@ const localeMessages: Record<SiteLocale, LocaleMessages> = {
         themeDarkLabel: 'Tối',
         themeSystemLabel: 'Hệ thống',
         heroDescription:
-            'iSPA Element là thư viện component mã nguồn mở (MIT) cho giao diện quản trị và website. Các component cho Vue, Laravel Blade, React, Astro, Svelte, HTML thuần, Shopify và Mendix dùng chung một bộ token, contract mô tả hành vi và quy tắc chuyển động.',
+            'iSPA Element là thư viện component mã nguồn mở (MIT) cho giao diện quản trị, website và ứng dụng điện thoại. Các component cho Vue, Laravel Blade, React, Astro, Svelte, HTML thuần, Shopify, Mendix, React Native và Flutter dùng chung một bộ token, contract mô tả hành vi và quy tắc chuyển động.',
         heroPrimaryActionLabel: 'Bắt đầu',
         heroSecondaryActionLabel: 'Xem trên GitHub',
         notFoundTitle: 'Không tìm thấy trang',

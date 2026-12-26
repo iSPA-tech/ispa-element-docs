@@ -1,9 +1,9 @@
 ---
 title: Lớp expressive
-description: Bật thêm chuyển động và chiều sâu bằng data-motion và data-look, trên mọi nền tảng.
+description: Bật thêm chuyển động và chiều sâu bằng data-motion và data-look trên web, và bằng một tùy chọn trong React Native và Flutter.
 ---
 
-Mặc định, các component tĩnh: transition ngắn và bề mặt phẳng, hợp với trang quản trị nhiều dữ liệu. Lớp expressive thêm chuyển động và chiều sâu được cân nhắc kỹ lên trên mức đó. Đây là tùy chọn bạn tự bật, và mọi package dùng cùng một công tắc. Khi tắt công tắc, mọi component render đúng như trước.
+Mặc định, các component tĩnh: transition ngắn và bề mặt phẳng, hợp với trang quản trị nhiều dữ liệu. Lớp expressive thêm chuyển động và chiều sâu được cân nhắc kỹ lên trên mức đó. Đây là tùy chọn bạn tự bật, và mọi package web dùng cùng một công tắc. [React Native và Flutter](#react-native-va-flutter) có phần chuyển động. Khi tắt công tắc, mọi component render đúng như trước.
 
 ## Hai công tắc
 
@@ -45,6 +45,24 @@ Panel và hộp thoại không có animation khi đóng mà biến mất ngay.
 
 Trên đây là các component thường dùng. Component nào phản ứng với lớp này sẽ mô tả điều đó trong mục Lớp expressive của hướng dẫn, trên trang component.
 
+## React Native và Flutter
+
+Ứng dụng điện thoại có phần chuyển động của lớp này, không có panel kính mờ và bóng đổ. Chuyển động dài hơn, và thao tác chọn có hiệu ứng nảy. Bạn bật trong theme:
+
+```tsx
+<IspaProvider theme={{ expressive: true }}>
+```
+
+```dart
+IspaTheme(
+  light: IspaThemeData.light(motion: IspaMotion.expressive),
+  dark: IspaThemeData.dark(motion: IspaMotion.expressive),
+  child: child,
+)
+```
+
+Phần còn lại của trang này nói về các package web.
+
 ## Các quy tắc mà lớp này giữ
 
 - **Không có gì chậm ở thao tác thường gặp.** Không animation nào dài quá 300ms với những thứ người vận hành kích hoạt nhiều lần, như menu, select, hàng của table và tab.
@@ -54,7 +72,7 @@ Trên đây là các component thường dùng. Component nào phản ứng vớ
 
 ## Dùng thử
 
-Mọi ví dụ trên trang component đều có nút bật Expressive ở phía trên phần xem trước. Nút này tải lại ví dụ với `motion=expressive&look=expressive`. Nhờ vậy bạn so sánh được hai preset trên cùng một markup.
+Trên trang component, ví dụ của các package web có nút bật Expressive ở phía trên phần xem trước. Nút này tải lại ví dụ với `motion=expressive&look=expressive`. Nhờ vậy bạn so sánh được hai preset trên cùng một markup.
 
 ## Token
 

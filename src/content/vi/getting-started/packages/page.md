@@ -3,7 +3,7 @@ title: Chọn package
 description: Package iSPA Element nào hợp với dự án của bạn, cần những gì và có những gì.
 ---
 
-Các package dùng chung một bộ token, contract mô tả hành vi và công thức kiểu dáng. Nhờ vậy, một button trông giống nhau, có cùng thao tác bàn phím và cùng thuộc tính ARIA trên mọi nền tảng. Các package khác nhau ở cách cài đặt và số component có sẵn.
+Các package dùng chung một bộ token, contract mô tả hành vi và công thức kiểu dáng. Nhờ vậy, một button trông giống nhau, có cùng thao tác bàn phím và cùng thuộc tính ARIA trên mọi nền tảng web. Trong ứng dụng điện thoại, button có cùng hình dáng, còn cách chạm và tên cho trình đọc màn hình theo điện thoại. Các package khác nhau ở cách cài đặt và số component có sẵn.
 
 ## Theo dự án
 
@@ -18,20 +18,22 @@ Các package dùng chung một bộ token, contract mô tả hành vi và công 
 | [Svelte, SvelteKit](/getting-started/svelte) | `@ispa-tech/element-svelte` | Svelte 5.57 | {% component-count platform="svelte" /%} |
 | [Theme Shopify](/getting-started/shopify) | Theme app extension, tải ở mục releases trên GitHub | Một app Shopify, theme Online Store 2.0 | 26 block |
 | [App Mendix](/getting-started/mendix) | Widget, nằm ở repository riêng | Studio Pro, đã dùng thử trên bản 11.11 | {% component-count platform="mendix" /%} widget |
+| [Ứng dụng React Native](/getting-started/react-native) | `@ispa-tech/element-react-native` | React Native 0.81, React 19 | {% component-count platform="react-native" /%} |
+| [Ứng dụng Flutter](/getting-started/flutter) | `ispa_element`, trên pub.dev | Flutter 3.44 | {% component-count platform="flutter" /%} |
 | [Markup tự viết, không có Tailwind](/getting-started/css) | `@ispa-tech/element-css` | Không cần gì thêm | Chỉ có kiểu dáng |
 | [Component tự viết, có Tailwind](/getting-started/tokens) | `@ispa-tech/element-tokens` | Tailwind CSS 4.2 | Chỉ có token |
 
-Các phiên bản trong bảng là mức thấp nhất. `@ispa-tech/element-core` chứa phần logic dùng chung và được cài tự động theo package.
+Các phiên bản trong bảng là mức thấp nhất. `@ispa-tech/element-core` chứa phần logic dùng chung và được cài tự động theo các package npm.
 
 ## Kiểm tra component trước khi chọn
 
-Chỉ bản Vue có đủ mọi component. Các package không cần Tailwind có những component mà phần lớn trang đều dùng: button, form, ô chọn ngày, table, hộp thoại, tab, trạng thái và tiến độ. Các package này chưa có menu, dropdown, toast, upload hay chart.
+Chỉ bản Vue có đủ mọi component. Các package không cần Tailwind có những component mà phần lớn trang đều dùng: button, form, ô chọn ngày, table, hộp thoại, tab, trạng thái và tiến độ. Các package này chưa có menu, dropdown, upload hay chart. Toast có trong Vue, Blade, React Native và Flutter.
 
 Mỗi trang trong mục [Component](/components) ghi các nền tảng có component đó ngay dưới tiêu đề, và hiện ví dụ theo nền tảng bạn chọn.
 
 ## Có hoặc không có Tailwind CSS
 
-Component Vue và Blade viết kiểu dáng bằng class utility của Tailwind, và chính bản build của bạn tạo ra CSS. Các package còn lại có sẵn CSS đã dựng, với tên class bắt đầu bằng `ispa-`. Trang dùng chúng không cần Tailwind, không cần CSS reset, và phần CSS này không thay đổi gì bên ngoài component.
+Component Vue và Blade viết kiểu dáng bằng class utility của Tailwind, và chính bản build của bạn tạo ra CSS. Các package web còn lại có sẵn CSS đã dựng, với tên class bắt đầu bằng `ispa-`. Trang dùng chúng không cần Tailwind, không cần CSS reset, và phần CSS này không thay đổi gì bên ngoài component.
 
 Dự án có Tailwind vẫn dùng được các package có CSS dựng sẵn, với một điểm cần biết. Tailwind 4 đặt các utility trong một cascade layer, mà quy tắc nằm ngoài layer luôn được ưu tiên hơn. Vì vậy một utility không đổi được những gì component đã tự đặt, chẳng hạn độ bo góc của button. Hãy thêm dấu chấm than cho utility đó:
 
@@ -41,6 +43,8 @@ Dự án có Tailwind vẫn dùng được các package có CSS dựng sẵn, v�
 ```
 
 Trong ví dụ trên, `mt-4` có tác dụng ngay vì button không tự đặt margin, còn độ bo góc thì cần dấu chấm than. Với màu sắc, hãy đặt lại [token](/guides/theming) thay vì thêm từng class.
+
+Package React Native và Flutter hoàn toàn không có CSS. Màu của hai package này lấy từ một object theme.
 
 ## Cùng một button trên từng nền tảng
 
@@ -80,6 +84,18 @@ Trong ví dụ trên, `mt-4` có tác dụng ngay vì button không tự đặt 
 <button type="button" class="ispa-button ispa-button--primary ispa-button--base" id="save">Save</button>
 ```
 
+**React Native**
+
+```tsx
+<IButton variant="primary" onPress={save}>Save</IButton>
+```
+
+**Flutter**
+
+```dart
+IButton(variant: IButtonVariant.primary, onPressed: save, child: const Text('Save'))
+```
+
 ## Giá trị, event và nội dung
 
 Bảng trên trang component dùng tên trong contract. Mỗi nền tảng viết như sau:
@@ -92,16 +108,26 @@ Bảng trên trang component dùng tên trong contract. Mỗi nền tảng viế
 | Nội dung có markup | Slot | Slot | Một prop, như `title` hoặc `footer` | Snippet | Slot trong Astro, markup của bạn trong HTML |
 | Đổi chữ hiển thị | `t` của plugin | File ngôn ngữ của Laravel | `IspaProvider` | `setTexts` | `data-ispa-texts` |
 
+Hai package cho ứng dụng điện thoại viết như sau:
+
+| | React Native | Flutter |
+| --- | --- | --- |
+| Giá trị | `value` và `onChange` | `value` và `onChanged` |
+| Mở modal | `open` và `onClose` | `IModal.show` hoặc `IModal.confirm` |
+| Event | `onPress`, `onChange` | `onPressed`, `onChanged` |
+| Nội dung của bạn | Một prop, như `title` hoặc `footer` | Một widget ở `child`, `title` hoặc `footer` |
+| Đổi chữ hiển thị | `t` của `IspaProvider` | `t` của `IspaTheme` |
+
 ## Phiên bản
 
-Mọi package npm và package Blade có cùng số phiên bản, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.12`. Hãy cập nhật chúng cùng lúc. `@ispa-tech/element-react` cần đúng phiên bản `@ispa-tech/element-css` trùng với nó. Nếu hai phiên bản trong dự án lệch nhau, npm dừng và báo lỗi `ERESOLVE`. Hãy ghi cả hai trong một lệnh:
+Các package npm, package Blade và package Flutter có cùng số phiên bản, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.12`. Hãy cập nhật chúng cùng lúc. `@ispa-tech/element-react` cần đúng phiên bản `@ispa-tech/element-css` trùng với nó. Nếu hai phiên bản trong dự án lệch nhau, npm dừng và báo lỗi `ERESOLVE`. Hãy ghi cả hai trong một lệnh:
 
 ```bash
 npm install @ispa-tech/element-react@latest @ispa-tech/element-css@latest
 ```
 
-Extension cho Shopify mang số của bản phát hành chứa nó. Widget Mendix có số phiên bản riêng.
+Package Flutter được cập nhật bằng `flutter pub upgrade ispa_element`. Extension cho Shopify mang số của bản phát hành chứa nó. Widget Mendix có số phiên bản riêng.
 
 ## Trình duyệt
 
-Các package có CSS dựng sẵn chạy trên Chrome 114, Firefox 128 và Safari 17 trở lên. Package Vue và Blade cần tối thiểu [các trình duyệt mà Tailwind CSS 4 hỗ trợ](https://tailwindcss.com/docs/compatibility). Các bài kiểm tra của một bản phát hành chạy trên Chromium. Với những trang quan trọng, bạn nên mở thử trên Safari và Firefox trước khi đăng.
+Mục này dành cho các package web. Các package có CSS dựng sẵn chạy trên Chrome 114, Firefox 128 và Safari 17 trở lên. Package Vue và Blade cần tối thiểu [các trình duyệt mà Tailwind CSS 4 hỗ trợ](https://tailwindcss.com/docs/compatibility). Các bài kiểm tra của một bản phát hành chạy trên Chromium. Với những trang quan trọng, bạn nên mở thử trên Safari và Firefox trước khi đăng.

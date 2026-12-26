@@ -3,7 +3,7 @@ title: Theming
 description: Map a site palette to the iSPA Element semantic tokens, and switch between light and dark.
 ---
 
-Components never use raw colours. They read CSS variables with semantic names, such as `--color-surface`, `--color-ink` and `--color-primary`. To theme a site, you set those names. The names and the values are the same in every package. Where you set them depends on whether the project uses Tailwind CSS.
+Components never use raw colours. They read CSS variables with semantic names, such as `--color-surface`, `--color-ink` and `--color-primary`. To theme a site, you set those names. The names and the values are the same in every web package. Where you set them depends on whether the project uses Tailwind CSS. React Native and Flutter have the same values in a [theme object](#react-native-and-flutter).
 
 ## Three layers
 
@@ -79,6 +79,28 @@ body {
 
 A Shopify block does not read these names from the theme. The merchant chooses its scheme and its accent colour in the settings of the block.
 
+## React Native and Flutter
+
+There are no CSS variables in a phone app. You give the primary colour once, and the package makes the text on it, the text in the colour and its soft fill, each with enough contrast on the default surfaces. When you change the surfaces as well, check the pairs again.
+
+In React Native:
+
+```tsx
+<IspaProvider theme={{ primary: '#1e3a8a', light: { bg: '#f8f3e8' }, dark: { bg: '#0f172a' } }}>
+```
+
+In Flutter:
+
+```dart
+IspaTheme(
+  light: IspaThemeData.light(primary: const Color(0xFF1E3A8A)),
+  dark: IspaThemeData.dark(primary: const Color(0xFF93C5FD)),
+  child: child,
+)
+```
+
+The colours have the names of the table below, without `--color-` and written together: `--color-surface-sunken` is `surfaceSunken`. The guides for [React Native](/getting-started/react-native) and [Flutter](/getting-started/flutter) list the other options, such as the font and the corners.
+
 ## Roles
 
 | Role | Tokens |
@@ -96,6 +118,8 @@ A Shopify block does not read these names from the theme. The merchant chooses i
 With Tailwind CSS, use them as utilities: `bg-surface`, `text-ink-muted`, `border-border`, `bg-primary text-on-primary`.
 
 ## Dark mode
+
+In a phone app the components follow the setting of the phone. This section is about the web packages.
 
 Put `class="dark"` or `data-theme="dark"` on `<html>`, or on an element around the components. The dark values override the semantic variables only, so components carry no `dark:` prefixes.
 

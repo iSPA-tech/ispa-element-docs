@@ -2,13 +2,14 @@
 
 import { useEffect, useId, useState } from 'react'
 import clsx from 'clsx'
-import { Highlight } from 'prism-react-renderer'
 import { useTheme } from 'next-themes'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 
+import { Highlight } from '@/components/highlight'
 import { usePlatform, type Platform } from '@/components/platform'
 import { Segment } from '@/components/Segment'
-import { platforms } from '@/lib/content/platforms.mjs'
+import { nativePlatforms, platforms } from '@/lib/content/platforms.mjs'
 import { resolveLocaleFromPathname } from '@/lib/site-locale'
 
 const ui = {
@@ -29,6 +30,9 @@ const ui = {
 // Where the example harness (ispa-element/apps/docs, built as a static site) is served. Empty means not configured.
 const examplesBase = (process.env.NEXT_PUBLIC_ELEMENT_EXAMPLES_URL ?? '').replace(/\/$/, '')
 
+/** The other platforms write markup. */
+const languages: Partial<Record<Platform, string>> = { react: 'tsx', 'react-native': 'tsx', flutter: 'dart' }
+
 function frameUrl(platform: Platform, id: string, name: string, theme: string, expressive: boolean) {
     const query = new URLSearchParams({ theme })
     if (expressive) {
@@ -47,12 +51,15 @@ export function ExampleFrame({
     id,
     name,
     sources,
+    pictures,
     available,
 }: {
     id: string
     name: string
     /** The source on each platform that has this example. */
     sources: Partial<Record<Platform, string>>
+    /** The width and height of the picture of the component, on the platforms a browser cannot run. */
+    pictures: Partial<Record<Platform, number[]>>
     /** The platforms that have any example of the component. */
     available: Platform[]
 }) {
@@ -74,6 +81,10 @@ export function ExampleFrame({
     const source = sources[platform]
     if (source === undefined) return null
     const title = name.replace(/-/g, ' ')
+    const native = nativePlatforms.includes(platform)
+    const picture = pictures[platform]
+    // Without a picture there is only the code to see.
+    const shown = native && !picture ? 'code' : view
 
     return (
         <figure
@@ -84,18 +95,20 @@ export function ExampleFrame({
                 <figcaption id={headingId} className="mr-auto text-sm font-medium capitalize text-slate-700 dark:text-slate-200">
                     {title}
                 </figcaption>
-                <Segment
-                    label={t.view}
-                    value={view}
-                    onChange={setView}
-                    options={[
-                        { value: 'preview', label: t.preview },
-                        { value: 'code', label: t.code },
-                    ]}
-                />
+                {(!native || picture) && (
+                    <Segment
+                        label={t.view}
+                        value={view}
+                        onChange={setView}
+                        options={[
+                            { value: 'preview', label: t.preview },
+                            { value: 'code', label: t.code },
+                        ]}
+                    />
+                )}
             </div>
 
-            {view === 'preview' ? (
+            {shown === 'preview' ? (
                 <>
                     <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800/60">
                         <Segment
@@ -107,26 +120,41 @@ export function ExampleFrame({
                                 { value: 'dark', label: t.dark },
                             ]}
                         />
-                        <Segment
-                            label={t.layer}
-                            value={expressive ? 'on' : 'off'}
-                            onChange={(value) => setExpressive(value === 'on')}
-                            options={[
-                                { value: 'off', label: t.calm },
-                                { value: 'on', label: t.expressive },
-                            ]}
-                        />
-                        <Segment
-                            label={t.width}
-                            value={narrow ? 'narrow' : 'full'}
-                            onChange={(value) => setNarrow(value === 'narrow')}
-                            options={[
-                                { value: 'full', label: t.full },
-                                { value: 'narrow', label: '375px' },
-                            ]}
-                        />
+                        {!native && (
+                            <>
+                                <Segment
+                                    label={t.layer}
+                                    value={expressive ? 'on' : 'off'}
+                                    onChange={(value) => setExpressive(value === 'on')}
+                                    options={[
+                                        { value: 'off', label: t.calm },
+                                        { value: 'on', label: t.expressive },
+                                    ]}
+                                />
+                                <Segment
+                                    label={t.width}
+                                    value={narrow ? 'narrow' : 'full'}
+                                    onChange={(value) => setNarrow(value === 'narrow')}
+                                    options={[
+                                        { value: 'full', label: t.full },
+                                        { value: 'narrow', label: '375px' },
+                                    ]}
+                                />
+                            </>
+                        )}
                     </div>
-                    {examplesBase ? (
+                    {picture ? (
+                        <div className="bg-slate-100 dark:bg-slate-950">
+                            <Image
+                                src={`/examples/${platform}/${id}-${theme}.webp`}
+                                alt={`${title} (${platforms[platform].label})`}
+                                width={picture[0]}
+                                height={picture[1]}
+                                unoptimized
+                                className="mx-auto block h-auto w-[390px] max-w-full"
+                            />
+                        </div>
+                    ) : examplesBase ? (
                         <div className="overflow-x-auto bg-slate-100 dark:bg-slate-950">
                             <iframe
                                 key={platform}
@@ -147,7 +175,7 @@ export function ExampleFrame({
                     )}
                 </>
             ) : (
-                <Highlight code={source} language={platform === 'react' ? 'tsx' : 'markup'} theme={{ plain: {}, styles: [] }}>
+                <Highlight code={source} language={languages[platform] ?? 'markup'} theme={{ plain: {}, styles: [] }}>
                     {({ className, style, tokens, getTokenProps }) => (
                         <pre
                             tabIndex={0}

@@ -3,7 +3,7 @@ title: Theming
 description: Ánh xạ bảng màu của site vào các token ngữ nghĩa của iSPA Element, và chuyển giữa chế độ sáng và tối.
 ---
 
-Component không bao giờ dùng màu thô. Chúng đọc các biến CSS có tên ngữ nghĩa, như `--color-surface`, `--color-ink` và `--color-primary`. Để đổi theme cho site, bạn đặt lại giá trị của các biến này. Tên biến và giá trị mặc định giống nhau ở mọi package. Nơi đặt giá trị tùy vào việc dự án có dùng Tailwind CSS hay không.
+Component không bao giờ dùng màu thô. Chúng đọc các biến CSS có tên ngữ nghĩa, như `--color-surface`, `--color-ink` và `--color-primary`. Để đổi theme cho site, bạn đặt lại giá trị của các biến này. Tên biến và giá trị mặc định giống nhau ở mọi package web. Nơi đặt giá trị tùy vào việc dự án có dùng Tailwind CSS hay không. React Native và Flutter có cùng các giá trị đó trong một [object theme](#react-native-va-flutter).
 
 ## Ba lớp
 
@@ -79,6 +79,28 @@ body {
 
 Block Shopify không đọc các biến này từ theme. Người bán chọn giao diện sáng hoặc tối và màu nhấn trong phần cài đặt của block.
 
+## React Native và Flutter
+
+Ứng dụng điện thoại không có biến CSS. Bạn chỉ cần đặt màu chính một lần. Package tính ra màu chữ trên nền màu đó, màu chữ cùng tông và nền nhạt, đủ tương phản trên các bề mặt mặc định. Nếu bạn đổi cả màu bề mặt, hãy kiểm tra lại các cặp màu.
+
+Trong React Native:
+
+```tsx
+<IspaProvider theme={{ primary: '#1e3a8a', light: { bg: '#f8f3e8' }, dark: { bg: '#0f172a' } }}>
+```
+
+Trong Flutter:
+
+```dart
+IspaTheme(
+  light: IspaThemeData.light(primary: const Color(0xFF1E3A8A)),
+  dark: IspaThemeData.dark(primary: const Color(0xFF93C5FD)),
+  child: child,
+)
+```
+
+Tên màu giống trong bảng bên dưới, bỏ `--color-` và viết liền: `--color-surface-sunken` thành `surfaceSunken`. Trang [React Native](/getting-started/react-native) và [Flutter](/getting-started/flutter) liệt kê các tùy chọn khác, như font chữ và độ bo góc.
+
 ## Vai trò
 
 | Vai trò | Token |
@@ -96,6 +118,8 @@ Block Shopify không đọc các biến này từ theme. Người bán chọn gi
 Khi có Tailwind CSS, hãy dùng chúng như các utility: `bg-surface`, `text-ink-muted`, `border-border`, `bg-primary text-on-primary`.
 
 ## Dark mode
+
+Trong ứng dụng điện thoại, component theo chế độ của điện thoại. Mục này nói về các package web.
 
 Đặt `class="dark"` hoặc `data-theme="dark"` trên `<html>`, hoặc trên phần tử bao quanh các component. Các giá trị cho chế độ tối chỉ ghi đè biến ngữ nghĩa, nên component không có tiền tố `dark:` nào.
 

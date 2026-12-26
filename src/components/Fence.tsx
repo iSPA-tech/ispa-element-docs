@@ -1,7 +1,8 @@
 'use client'
 
 import { Fragment } from 'react'
-import { Highlight } from 'prism-react-renderer'
+
+import { Highlight } from '@/components/highlight'
 
 export function Fence({ children, language }: { children: string; language: string }) {
     return (

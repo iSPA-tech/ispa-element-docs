@@ -197,11 +197,11 @@ Trang [Svelte và SvelteKit](/getting-started/svelte) hướng dẫn các phần
 ## Vue
 
 ```bash
-npm install vue @inertiajs/vue3 @vitejs/plugin-vue @ispa-tech/element-vue @ispa-tech/element-tokens @jamescoyle/vue-icon dayjs
+npm install vue @inertiajs/vue3 @vitejs/plugin-vue @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 npm install --save-dev vue-tsc
 ```
 
-`@jamescoyle/vue-icon` vẽ các icon, còn `dayjs` được ô chọn ngày sử dụng. Nếu thiếu package thứ nhất, lệnh build vẫn chạy xong nhưng trang sẽ trống.
+Các ô chọn ngày cần `dayjs`.
 
 Component Vue viết kiểu dáng bằng class Tailwind, và starter đã có sẵn Tailwind CSS 4. Trong `resources/css/app.css`, thay dòng `@import 'tailwindcss';` bằng các dòng sau:
 

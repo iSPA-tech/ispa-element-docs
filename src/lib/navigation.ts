@@ -41,6 +41,8 @@ const staticSections: Navigation[] = [
             { title: 'Svelte and SvelteKit', href: '/getting-started/svelte' },
             { title: 'Shopify', href: '/getting-started/shopify' },
             { title: 'Mendix', href: '/getting-started/mendix' },
+            { title: 'React Native', href: '/getting-started/react-native' },
+            { title: 'Flutter', href: '/getting-started/flutter' },
             { title: 'Compiled CSS', href: '/getting-started/css' },
             { title: 'Tokens only', href: '/getting-started/tokens' },
         ],
