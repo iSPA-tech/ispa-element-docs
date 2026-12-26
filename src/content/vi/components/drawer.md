@@ -6,6 +6,7 @@ keyboard:
   - "Nhấn Enter hoặc Space để bấm nút đang được focus, kể cả nút đóng."
 reduced:
   - "Drawer hiện ra ngay lập tức."
+  - "Drawer hiện ra ngay lập tức."
 ---
 # Drawer
 
@@ -31,6 +32,6 @@ Component không bao giờ tự đóng. Nút đóng, thao tác bấm vào vùng 
 - Khi đóng, focus quay về phần tử đã giữ focus trước đó. Trang phía sau không cuộn. Nếu có các drawer hoặc modal lồng nhau, trang chỉ bị khóa một lần.
 - `bodyStyle` là một object các thuộc tính CSS, được đặt lên phần tử thân. `headerStyle`, `maskStyle` (vùng tối) và `contentWrapperStyle` (panel) hoạt động tương tự trên các phần tương ứng. Tất cả đều dùng `important`. Truyền `headerStyle` là `{ display: 'none' }` sẽ ẩn phần đầu. `rootClassName` được thêm vào `<dialog>` gốc.
 
-## Lớp expressive
+## Chuyển động
 
-Với `data-motion="expressive"`, panel trượt vào từ cạnh của nó (`animate-drawer-in`, 280ms, `ease-smooth`). Không dùng hiệu ứng lò xo, vì nó sẽ vọt quá mép màn hình. Vùng tối mờ dần hiện ra trong 200ms. Khi đóng, drawer không có hoạt ảnh.
+Panel trượt vào từ chính cạnh mà nó nằm. Drawer `right` trượt từ mép phải sang trái, drawer `left` trượt từ mép trái sang phải, `top` và `bottom` cũng theo cách đó (`animate-drawer-in`, 280ms, `ease-smooth`). Không dùng hiệu ứng lò xo, vì nó sẽ vọt quá mép màn hình. Panel hiện rõ ngay từ đầu, chỉ vùng tối phía sau hiện dần. Có hay không có `data-motion="expressive"` đều như nhau. Khi người dùng bật giảm chuyển động, drawer hiện ra ngay. Khi đóng, drawer không có hoạt ảnh.

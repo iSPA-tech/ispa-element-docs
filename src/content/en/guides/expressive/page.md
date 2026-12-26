@@ -31,7 +31,7 @@ The two are independent. You can take the motion and leave the depth, or the oth
 | input, textarea | The focus ring grows in. | |
 | select, dropdown, popover, popconfirm, date picker | The panel fades in and grows from its anchor. | Glass panel, larger shadow. |
 | tooltip | Fades in and grows from its anchor. | |
-| modal, drawer | The modal fades in and grows with a spring; the drawer slides in from its edge. | |
+| modal | Fades in and grows with a spring. | |
 | confirm | Fades in and grows with a spring. | Glass panel. |
 | notification, toast | Slide in over 280ms. | Glass card. |
 | tabs | One line slides under the chosen tab. | |

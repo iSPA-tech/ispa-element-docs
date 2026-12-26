@@ -31,7 +31,7 @@ Hai công tắc hoạt động độc lập. Bạn có thể giữ chuyển đ�
 | input, textarea | Vòng focus nở dần ra. | |
 | select, dropdown, popover, popconfirm, date picker | Panel hiện dần và phóng to từ điểm neo. | Panel kính mờ, bóng đổ lớn hơn. |
 | tooltip | Hiện dần và phóng to từ điểm neo. | |
-| modal, drawer | Modal hiện dần và phóng to theo kiểu spring. Drawer trượt vào từ cạnh màn hình. | |
+| modal | Hiện dần và phóng to theo kiểu spring. | |
 | confirm | Hiện dần và phóng to theo kiểu spring. | Panel kính mờ. |
 | notification, toast | Trượt vào trong 280ms. | Card kính mờ. |
 | tabs | Một đường kẻ trượt đến dưới tab được chọn. | |

@@ -40,7 +40,8 @@ Slot `icon`, hoặc prop `icon` với một VNode hay một component (ví dụ 
 Nhãn vẫn giữ nguyên. Sau nhãn, component thêm chữ `Done` ẩn khỏi mắt, chỉ trình đọc màn hình nghe thấy. Nhờ vậy tên của nút cũng nói rõ trạng thái mới. Nút disabled vẫn giữ kiểu disabled.
 
 - Trang đặt `done`, rồi xóa nó đi khi cần. `doneFor` (tính bằng mili giây, mặc định `0`) khiến nút tự phát `update:done` với giá trị `false` sau khoảng thời gian đó. Vì vậy `v-model:done` cùng `done-for="2000"` tạo ra một thông báo xác nhận chỉ hiện trong vài giây.
-- Chiều rộng nút không đổi giữa các trạng thái idle, loading và done. Khi truyền `done` (kể cả `false`) hoặc `doneFor`, component giữ một ô cố định 16px. Ô này luôn có sẵn, và vòng xoay, icon của trang và dấu tích đều vẽ bên trong ô đó. Nếu không truyền cả hai prop, nút render y như trước và không giữ chỗ.
+- Nút không có icon thì rộng vừa bằng nhãn. Khi hiện vòng xoay hoặc dấu tích, nút giãn thêm 22px (icon và khoảng cách) theo thời lượng base, sau đó co lại, nên phần tử đứng cạnh cũng dịch chuyển chừng đó. Nút có icon riêng thì giữ nguyên chiều rộng ở cả ba trạng thái idle, loading và done, vì vòng xoay và dấu tích hiện ngay tại chỗ của icon.
+- Cách này áp dụng khi trang truyền `done` (kể cả `false`) hoặc `doneFor`. Nếu không truyền cả hai prop, nút hiển thị như trước và vòng xoay hiện ra ngay.
 - Dấu tích phóng to từ 60% trong 150ms khi bật hiệu ứng expressive. Nếu không, dấu tích hiện ngay.
 
 ## Phần tử được hiển thị
