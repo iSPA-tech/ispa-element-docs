@@ -50,8 +50,6 @@ message.success({ content: 'Post deleted', action: { label: 'Undo', onClick: res
 </div>
 ```
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #470 và #071 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#470
-
 Thông báo được gọi trước khi host được mount (ví dụ một router guard lỗi sớm) sẽ chờ host. Bộ đếm giờ của chúng chỉ bắt đầu khi host xuất hiện.
 
 ## Hành vi

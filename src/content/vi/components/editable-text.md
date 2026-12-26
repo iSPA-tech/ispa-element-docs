@@ -8,8 +8,6 @@ reduced:
 ---
 # Editable text
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #033 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#033
-
 Dùng cho tiêu đề, tên hoặc nhãn ngắn mà khách đã đăng nhập có thể sửa ngay tại chỗ. Với văn bản dài hoặc nhiều trường, hãy dùng form.
 
 - `label` là bắt buộc. Đây là tên của trường. Component dùng tên này cho chính ô nhập và cho tên của nút bút chì, ví dụ "Edit Project name".

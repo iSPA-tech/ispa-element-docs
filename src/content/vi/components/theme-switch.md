@@ -13,8 +13,6 @@ reduced:
 ---
 # Theme switch
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #447 và #219 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#447
-
 Dùng ở phần đầu hoặc chân trang của một trang công khai.
 
 - `variant="segmented"` (mặc định): ba nút biểu tượng trong một `radiogroup`, có tên là `label` ("Theme"). Ba lựa chọn là Light, Dark và System. Mỗi nút có tên của nó trong `aria-label` và `title`.

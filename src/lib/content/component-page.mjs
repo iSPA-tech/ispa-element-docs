@@ -61,9 +61,10 @@ export function componentPageMarkdown(contract, examples, on, locale = 'en', ove
     '',
   )
 
-  const names = [...new Set(Object.values(examples ?? {}).flatMap((sources) => Object.keys(sources)))].sort(
-    (a, b) => (a === 'basic' ? -1 : b === 'basic' ? 1 : a.localeCompare(b)),
-  )
+  // The examples named `vi` show the Vietnamese texts of a component, so only the Vietnamese pages have them.
+  const names = [...new Set(Object.values(examples ?? {}).flatMap((sources) => Object.keys(sources)))]
+    .filter((name) => locale === 'vi' || name !== 'vi')
+    .sort((a, b) => (a === 'basic' ? -1 : b === 'basic' ? 1 : a.localeCompare(b)))
   if (names.length) {
     out.push(`## ${L.examples}`, '')
     if (Object.keys(examples).length > 1) out.push(`{% platform-switch id="${id}" /%}`, '')

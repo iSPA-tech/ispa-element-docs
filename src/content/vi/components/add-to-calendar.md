@@ -11,8 +11,6 @@ reduced:
 ---
 # Add to calendar
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #059 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#059
-
 Dùng cho giờ của một buổi lễ, một cuộc họp hoặc một sự kiện. Component chỉ tạo liên kết. Nó không tải script hay SDK của dịch vụ lịch nào, và không gửi gì tới dịch vụ lịch cho đến khi người dùng mở một liên kết.
 
 - `title` (bắt buộc) và `start` (bắt buộc) mô tả sự kiện. `start` là một chuỗi ISO, có ba dạng:

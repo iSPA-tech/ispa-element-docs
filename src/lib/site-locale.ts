@@ -45,6 +45,7 @@ const navigationTitleMap: Record<string, Record<SiteLocale, string>> = {
     Theming: { en: 'Theming', vi: 'Theming' },
     'Expressive layer': { en: 'Expressive layer', vi: 'Lớp expressive' },
     'Accessibility and motion': { en: 'Accessibility and motion', vi: 'Khả năng truy cập và chuyển động' },
+    Credits: { en: 'Credits', vi: 'Ghi công' },
     'All components': { en: 'All components', vi: 'Tất cả component' },
     'Components · Overview': { en: 'Components · Overview', vi: 'Component · Tổng quan' },
     'Components · General': { en: 'Components · General', vi: 'Component · Chung' },

@@ -5,8 +5,6 @@ reduced:
 ---
 # Usage meter
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #299 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#299
-
 Dùng cho hạn mức của gói dịch vụ, như dung lượng, số tài khoản hoặc số email gửi mỗi tháng. Một thanh chứa các phần nằm cạnh nhau (ảnh, tài liệu, bản sao lưu). Chú giải nêu tên từng phần kèm giá trị. Dòng tiêu đề cho biết đã dùng bao nhiêu.
 
 - `segments`: danh sách dạng `[{ label, value, color? }]`. `color` là một trong các giá trị `primary`, `info`, `success`, `warning`, `danger` và `neutral`. Đoạn không có màu sẽ theo trạng thái: primary, rồi warning, rồi danger. Giá trị không phải số dương được tính là 0.

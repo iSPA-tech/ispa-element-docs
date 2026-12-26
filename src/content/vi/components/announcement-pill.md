@@ -7,8 +7,6 @@ reduced:
 ---
 # Announcement pill
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #414 và #252 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#414
-
 Đặt nút này phía trên tiêu đề chính của trang. Ví dụ: `<i-announcement-pill href="/releases/2026-12" badge="New">Element 2026.12 is out</i-announcement-pill>`.
 
 - `href` là bắt buộc. Toàn bộ nút là một thẻ `<a>`.

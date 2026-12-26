@@ -8,8 +8,6 @@ reduced:
 ---
 # Toggle button
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #022 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#022
-
 Dùng cho nút thích, lưu hoặc yêu thích. Bấm một lần để bật, bấm lần nữa để tắt.
 
 - `label` là tên của nút và không bao giờ đổi, ví dụ "Thích" hoặc "Lưu bài". Trạng thái được ghi trong `aria-pressed`, không phải trong tên. Vì vậy trình đọc màn hình đọc là "Thích, toggle button, pressed".

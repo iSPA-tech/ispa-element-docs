@@ -10,8 +10,6 @@ reduced:
 ---
 # Share button
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #254 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#254
-
 Dùng cho trang bài viết, trang sản phẩm hoặc trang sự kiện. Các liên kết chia sẻ là liên kết thường, trỏ tới địa chỉ chia sẻ công khai của từng dịch vụ. Component không tải script, SDK hay mã theo dõi nào của dịch vụ.
 
 - `url`: trang cần chia sẻ. Nếu để trống, component dùng trang hiện tại: `location.href` trong Vue, `url()->current()` trong Blade.

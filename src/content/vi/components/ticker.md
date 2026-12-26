@@ -8,8 +8,6 @@ reduced:
 ---
 # Ticker
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #322 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#322
-
 Dòng tin tức trên thanh đầu trang, gồm một hoặc hai tin có ngày, nằm trên cùng một hàng. Component này thay cho thẻ `<marquee>` đã lỗi thời.
 
 - `items`: danh sách `{ label, href?, meta? }`. `meta` là phần chữ nhỏ, màu nhạt đứng trước tin, ví dụ ngày đăng. Item có `href` là một liên kết. Với Blade, bạn cũng truyền các item qua slot mặc định: mỗi item là một phần tử, có thể là liên kết hoặc `<span>`.

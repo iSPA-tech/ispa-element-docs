@@ -3,8 +3,6 @@ summary: "Hàng ảnh đại diện chồng lên nhau cho những người cùng
 ---
 # Avatar group
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #054 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#054
-
 Dùng cho những người cùng làm một việc hoặc cùng tham gia một luồng trao đổi. Vài ảnh đại diện nằm trên một hàng, thay cho một danh sách dài.
 
 - `items`: danh sách `{ name, src? }`. Item có `src` hiện ảnh. Item không có `src` hiện chữ cái đầu của `name`, giống `avatar`. `name` là tên truy cập của từng ảnh. Với Blade, bạn cũng có thể truyền các phần tử `<x-ispa::avatar>` qua slot mặc định. Các phần tử này được vẽ đúng như bạn viết, không giới hạn số lượng và không có chip "+N".

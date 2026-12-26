@@ -29,8 +29,6 @@ Các hiệu ứng:
 
 - `circle`: `text` được đặt vòng quanh một hình tròn bằng SVG `textPath`, dùng làm huy hiệu hoặc con dấu. Đây chỉ là phần trang trí. Văn bản thật nằm trong trang đúng một lần, trong một phần tử ẩn khỏi mắt. Vòng SVG có `aria-hidden`. Nhờ vậy người đọc màn hình, công cụ tìm kiếm và khách không có CSS vẫn đọc được chữ đúng thứ tự. Vòng hiển thị chữ kèm một chấm sau mỗi cụm, và lặp lại cho đầy vòng khi chữ ngắn. Khi chữ dài, cỡ chữ nhỏ lại. `size` là chiều rộng tính bằng px (mặc định 120). Vòng không bao giờ rộng hơn vùng chứa. `speed` là tốc độ quay: `slow` (mặc định, 4 giây một vòng), `normal` (2 giây) hoặc `none`. Vòng chỉ quay trong khung của nó, và chỉ khi bật preset chuyển động expressive. Vòng không bao giờ quay khi giảm chuyển động, và khi đó nó đứng yên. Vòng quay mãi, nên chỉ dùng làm huy hiệu bên cạnh nội dung. Đừng đặt thông tin vào vòng mà trang không có. Chữ rỗng thì không vẽ gì.
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #392 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#392
-
 Component không cung cấp hiệu ứng chữ bị xáo trộn hoặc nhiễu (glitch). Loại chữ này trình đọc màn hình và công cụ tìm kiếm không đọc được.
 
 ## Lớp expressive

@@ -5,8 +5,6 @@ reduced:
 ---
 # Password strength
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #036 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#036
-
 Đặt thanh này dưới ô nhập mật khẩu. Thanh chỉ cho người dùng biết mức độ mạnh yếu. Nó không khoá nút gửi và không từ chối giá trị nào. Máy chủ vẫn là bên áp dụng chính sách mật khẩu.
 
 - `value`: mật khẩu cần đánh giá (Vue). Nếu dùng prop `for`, bạn truyền id của ô nhập thay thế. Khi đó thanh theo dõi những gì người dùng gõ vào ô đó. Trong Blade, cách này dùng Alpine và lắng nghe sự kiện `input`. Đặt `id` cho thanh, rồi trỏ `aria-describedby` của ô nhập về id đó.

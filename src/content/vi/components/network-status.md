@@ -6,8 +6,6 @@ reduced:
 ---
 # Network status
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #091 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#091
-
 Đặt component một lần trong layout của trang có lưu dữ liệu, ví dụ trang quản trị hoặc form. Component dùng sự kiện `online` và `offline` của trình duyệt, và đọc `navigator.onLine` khi trang tải.
 
 - `placement`: `bottom` (mặc định) hoặc `top`. Thanh được cố định ở vị trí này. Trên màn hình rộng, thanh có một dòng. Trên màn hình hẹp, thanh rộng bằng chiều rộng màn hình trừ 16px. Khi thanh ở dưới, nó tránh vùng an toàn của thiết bị.

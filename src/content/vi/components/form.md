@@ -33,8 +33,6 @@ Form xử lý sự kiện `submit` gốc của trình duyệt. Thứ tự là: p
 
 ## Tóm tắt lỗi
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #244 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#244
-
 Với `errorSummary`, khi gửi form thất bại, một khung tóm tắt lỗi sẽ hiện ở đầu form. Tiêu đề của khung (`ispa.form.error-summary`, `tabindex="-1"`) nhận focus, nên trình đọc màn hình đọc tiêu đề trước. Bên dưới, mỗi trường lỗi là một liên kết gồm nhãn của item, rồi đến thông báo lỗi đầu tiên. Bấm vào liên kết sẽ đưa focus tới control của trường đó.
 
 Khung cũng mở trường đó trước. Control phát một sự kiện `ispa:reveal` lan lên trên. Một `collapse` đang đóng hoặc một tab chưa được chọn (`tabs`, ở cả Vue và Alpine) sẽ giữ panel hoặc tab đó mở, hoặc tự chọn khi nghe thấy sự kiện này. Bất kỳ container nào khác cũng có thể lắng nghe sự kiện này. Một trường phải có sẵn trong trang thì mới được liệt kê. Vì vậy, panel chứa form item cần `forceRender`, còn tab thì phải đã được hiển thị ít nhất một lần.

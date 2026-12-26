@@ -48,8 +48,6 @@ Các option được mô tả như sau. Package cũng xuất ra `Modal` cùng v�
 
 ## Gõ để xác nhận
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #269 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#269
-
 ```ts
 confirm({
   title: 'Delete the site "my-site"?',

@@ -6,8 +6,6 @@ reduced: []
 ---
 # Read more
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #235 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#235
-
 Dùng cho mô tả, đánh giá hoặc tiểu sử có thể dài. Đặt văn bản thuần vào slot mặc định.
 
 - `lines`: số dòng hiện khi đang thu gọn (mặc định là 3). Việc cắt dùng `line-clamp`, nên cuối đoạn có dấu ba chấm.

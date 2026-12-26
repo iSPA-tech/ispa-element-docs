@@ -11,8 +11,6 @@ reduced:
 ---
 # Sortable list
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #144 và #255 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#144
-
 Dùng cho danh sách có thứ tự mà người dùng tự sắp xếp: các dòng của một repeater, các bước của form, menu, bảng xếp hạng. Mọi thao tác đều làm được bằng bàn phím, nên kéo thả không phải là cách duy nhất.
 
 - `modelValue` là danh sách. Component không tự đổi danh sách này. Khi người dùng thả một mục, component phát ra mảng mới (`v-model`).

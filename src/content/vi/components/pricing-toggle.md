@@ -12,7 +12,7 @@ reduced:
 ---
 # Pricing toggle
 
-Đây là component expressive đầu tiên, lấy cảm hứng từ Lucian UX/UI Prompt #056 (MIT). Component dành cho các trang của site. Hãy dùng nó với `data-motion="expressive"`.
+Đây là component expressive đầu tiên, dành cho các trang của site. Hãy dùng nó với `data-motion="expressive"`.
 
 ## Các gói
 

@@ -5,8 +5,6 @@ reduced:
 ---
 # Sticky header
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #212 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#212
-
 Đây là khung cho phần đầu trang của site, gồm logo, menu và các nút bấm. Khung dùng `sticky top-0`, nên khi không có JavaScript, nó vẫn là một header dính bình thường và không có gì nhảy. Header giữ chỗ trong luồng trang ở mọi trạng thái, nên nội dung bên dưới không bao giờ bị xê dịch.
 
 - `hide`: trượt header đi khi người dùng cuộn xuống, và hiện lại khi họ cuộn lên. Mặc định là `true`. Với `false`, header luôn đứng yên.

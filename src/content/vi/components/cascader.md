@@ -35,7 +35,7 @@ reduced:
 
 ## Tìm kiếm
 
-Với `showSearch`, khi người dùng gõ, component liệt kê các đường dẫn có nhãn chứa văn bản đã gõ, ví dụ `Đà Nẵng / Hải Châu`. Việc so khớp không phân biệt chữ hoa, chữ thường. Enter chọn đường dẫn đang được tô sáng. `showSearch` cũng có thể là `{ filter(inputValue, path) }`, trong đó `path` là một mảng các tùy chọn. Khi bật `changeOnSelect`, các nhánh cũng được liệt kê. Nếu không có kết quả nào khớp, component hiển thị `notFoundContent`.
+Với `showSearch`, khi người dùng gõ, component liệt kê các đường dẫn có nhãn chứa văn bản đã gõ, ví dụ `Japan / Osaka`. Việc so khớp không phân biệt chữ hoa, chữ thường. Enter chọn đường dẫn đang được tô sáng. `showSearch` cũng có thể là `{ filter(inputValue, path) }`, trong đó `path` là một mảng các tùy chọn. Khi bật `changeOnSelect`, các nhánh cũng được liệt kê. Nếu không có kết quả nào khớp, component hiển thị `notFoundContent`.
 
 ## Lớp expressive
 

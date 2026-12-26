@@ -3,8 +3,6 @@ summary: "Một thanh mỏng cố định ở mép trên hoặc mép dưới c�
 ---
 # Reading progress
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #058 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#058
-
 Thanh này dành cho bài viết dài và tài liệu. Thanh chỉ mang tính trang trí, nên được ẩn khỏi trình đọc màn hình (`aria-hidden="true"`). Thanh cuộn đã cho người dùng biết họ đang ở đâu. Nếu thanh tiến độ được đọc liên tục, nó chỉ gây nhiễu.
 
 - `target`: một CSS selector trỏ đến bài viết. Khi có giá trị, thanh bắt đầu chạy từ lúc đầu bài viết chạm mép trên cửa sổ, và kết thúc khi cuối bài chạm mép dưới cửa sổ. Nếu để trống, hoặc selector không khớp phần tử nào, thanh đo toàn bộ trang.

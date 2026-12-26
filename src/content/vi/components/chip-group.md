@@ -9,8 +9,6 @@ reduced:
 ---
 # Chip group
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #019 và #242 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#019
-
 Dùng cho thanh lọc hoặc danh sách chọn ngắn: danh mục, thẻ, loại địa điểm, buổi trong ngày.
 
 - `options` là danh sách các mục có dạng `{ value, label, count?, disabled? }`. `count` hiện sau nhãn bằng chữ màu nhạt, theo dạng `(12)`.

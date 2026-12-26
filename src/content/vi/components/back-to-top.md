@@ -7,8 +7,6 @@ reduced:
 ---
 # Back to top
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #343 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#343
-
 Nút này dành cho các trang dài, như bài viết, chính sách hoặc danh sách sản phẩm. Nút cố định ở một góc dưới màn hình. Nếu không dùng nút, trang vẫn hoạt động bình thường.
 
 - `threshold`: số pixel người dùng cần cuộn xuống trước khi nút hiện ra. Mặc định là 400.

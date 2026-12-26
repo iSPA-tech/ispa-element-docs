@@ -11,8 +11,6 @@ reduced: []
 ---
 # Code block
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #272 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#272
-
 Dùng cho lệnh cài đặt và đoạn mã ngắn trên trang công khai.
 
 - `code`: một khối mã. `items`: danh sách `{ label, code }`, hiện thành các tab. Khi có `items`, component dùng `items` và bỏ qua `code`.

@@ -18,8 +18,6 @@ Mục lục gồm các liên kết thật đến các heading của một trang 
 
 ## Dạng chip
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #242 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#242
-
 `layout="chips"` hiện các liên kết y hệt, nhưng xếp thành một hàng chip nằm ngang. Dạng này hợp với trang ngắn, hoặc với một dải liên kết đặt phía trên bài viết.
 
 - Hàng chip cuộn ngang (`overflow-x-auto`) và ẩn thanh cuộn. Người dùng vẫn đi tới các liên kết bằng Tab. Vòng focus vẽ bên trong chip sẽ không bị hàng cắt mất.

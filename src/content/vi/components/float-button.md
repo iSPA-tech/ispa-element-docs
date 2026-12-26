@@ -7,8 +7,6 @@ reduced:
 ---
 # Float button
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #450 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#450
-
 Dùng cho các nút gọi điện, chat và gửi email đi theo khách khi khách cuộn trang. Đặt component một lần trong layout.
 
 - `items`: danh sách các `{ label, href?, icon?, path?, tone? }`. `label` là tên của nút. `icon` là tên lấy từ icon registry. `path` là đường dẫn SVG thô cho icon 24px, và nếu có `path` thì nó được dùng thay cho `icon`. `tone` có thể là `primary`, `neutral` (mặc định) hoặc `success`. Một item có `href` là liên kết (`tel:`, `mailto:`, `https:` hoặc một đường dẫn). Giá trị có thể chạy mã (`javascript:`, `vbscript:`, `data:`, kể cả khi có khoảng trắng hoặc ký tự điều khiển bên trong) bị `safeHref` (core) loại bỏ. Một item không có `href` là nút bấm. Với Vue, component phát sự kiện `select` kèm chỉ số và item. Với Blade, view phát `ispa-float-button-select` với `detail: { index }`.

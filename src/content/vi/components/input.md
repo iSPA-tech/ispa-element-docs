@@ -32,8 +32,6 @@ Nút xóa và nút tìm kiếm không nằm trong thứ tự Tab: Tab đi từ �
 
 ## Gợi ý email
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #264 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#264
-
 Với `type="email"` và `suggest`, ô sẽ kiểm tra nội dung khi bạn rời khỏi ô. Nếu phần sau dấu `@` cuối cùng chỉ sai một hoặc hai ký tự so với một tên miền quen thuộc (đảo chữ, thiếu, thừa hoặc gõ sai, ví dụ `gmial.com` thay cho `gmail.com`), một dòng dưới ô sẽ hiện `ispa.input.email-suggest`. Trong dòng này, `{email}` là một nút chứa toàn bộ địa chỉ đã sửa. Bấm nút này sẽ đưa địa chỉ vào ô, rồi trả focus về ô.
 
 - Các tên miền quen thuộc là `gmail.com`, `yahoo.com`, `yahoo.com.vn`, `outlook.com`, `hotmail.com`, `icloud.com` và `live.com`. `suggestDomains` sẽ thay thế danh sách này.

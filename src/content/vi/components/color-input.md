@@ -12,8 +12,6 @@ reduced:
 ---
 # Color input
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #020 và #124 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#020
-
 Dùng cho một thiết lập có giá trị là màu, ví dụ màu thương hiệu, màu menu hoặc màu của một danh mục. Giá trị luôn được lưu dạng `#rrggbb`.
 
 ## Giá trị

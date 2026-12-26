@@ -8,8 +8,6 @@ reduced:
 ---
 # Save status
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #355 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#355
-
 Dùng cho form hoặc trình chỉnh sửa tự lưu. Component nằm cạnh tiêu đề hoặc các nút thao tác, và luôn chỉ chiếm một dòng.
 
 - `idle`: không hiện gì, nhưng phần tử vẫn nằm trên trang. Nhờ vậy vùng live region đã sẵn sàng trước lần thay đổi đầu tiên.

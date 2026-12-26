@@ -5,8 +5,6 @@ keyboard:
 ---
 # QR code
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #478 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#478
-
 Dùng khi khách cần mở một liên kết bằng điện thoại: vé, trang thanh toán qua điện thoại, thẻ Wi-Fi hoặc danh thiếp.
 
 - `value` là bắt buộc. Giá trị được lưu theo UTF-8, nên chữ có dấu tiếng Việt quét lại vẫn đúng.

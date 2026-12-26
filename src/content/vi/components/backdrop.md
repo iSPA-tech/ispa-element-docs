@@ -7,8 +7,6 @@ reduced:
 ---
 # Backdrop
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #226 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#226
-
 Dùng backdrop làm nền cho hero hoặc một khu vực trên trang. Backdrop chiếm toàn bộ phần tử cha và nằm sau nội dung (`-z-10`). Nó không nhận thao tác chuột, và trình đọc màn hình bỏ qua nó (`aria-hidden="true"`). Phần tử cha phải có `relative isolate`:
 
 ```vue

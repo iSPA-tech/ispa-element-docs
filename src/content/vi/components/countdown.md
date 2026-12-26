@@ -6,8 +6,6 @@ reduced:
 ---
 # Countdown
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #265 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#265
-
 Dùng cho đợt giảm giá sắp hết, sự kiện sắp bắt đầu hoặc một hạn chót. Mỗi đơn vị thời gian có một ô riêng. Trong ô là số hai chữ số, và tên đơn vị nằm ngay dưới.
 
 - `to` là bắt buộc. Đó là chuỗi ISO 8601 có múi giờ, ví dụ `2027-03-01T00:00:00+07:00`, hoặc số mili giây tính từ epoch. View Blade cũng nhận đối tượng `DateTimeInterface`. Nếu giá trị không phải thời gian, view Blade sẽ báo lỗi. Component Vue thì cảnh báo trong môi trường phát triển và hiện trạng thái đã kết thúc.

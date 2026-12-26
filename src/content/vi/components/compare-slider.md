@@ -7,8 +7,6 @@ keyboard:
 ---
 # Compare slider
 
-Lấy cảm hứng từ Lucian UX/UI Prompt #060 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#060
-
 Dùng cho ảnh đã chỉnh sửa, ảnh thiết kế lại hoặc ảnh sửa chữa. Hai ảnh phải có cùng khung hình. Mỗi ảnh được vẽ vừa khít khung.
 
 - `before` và `after`: có dạng `{ src, alt }`. Mỗi ảnh cần có `alt` riêng, để người dùng trình đọc màn hình biết hai ảnh cho thấy gì.
