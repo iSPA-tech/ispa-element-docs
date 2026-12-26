@@ -8,20 +8,25 @@ The Vue package has every component: {% component-count platform="vue" /%}. It n
 ## Install
 
 ```bash
-npm install @ispa-tech/element-vue @ispa-tech/element-tokens
+npm install @ispa-tech/element-vue @ispa-tech/element-tokens @jamescoyle/vue-icon dayjs
 ```
+
+`@jamescoyle/vue-icon` draws the icons, and the date pickers use `dayjs`. Without the first one the build still passes, but the page stays empty.
 
 ## Set up Tailwind
 
-The components carry their styling as Tailwind utility classes, so Tailwind has to scan the package. In your main CSS file:
+The components carry their styling as Tailwind utility classes, so Tailwind has to scan the package. If your project does not have Tailwind yet, [install it with the Vite plugin](https://tailwindcss.com/docs/installation/using-vite) first. In your main CSS file:
 
 ```css
 @import "tailwindcss";
 @import "@ispa-tech/element-tokens";
+@import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
 
 Adjust the relative path of the `@source` line to where your CSS file lives. The line covers `dist/index.js` and `dist/classes.txt`. The second file lists every Tailwind class found in the component sources, extracted with Tailwind's own scanner, so classes built from bindings and class maps are not missed.
+
+The `dark-variant.css` line makes Tailwind's `dark:` follow the theme of the page, as explained under [Dark mode](#dark-mode). Leave it out if your project declares a `dark` variant of its own.
 
 The package injects no CSS at run time.
 
@@ -31,6 +36,7 @@ The package injects no CSS at run time.
 import { createApp } from 'vue'
 import { IspaElement } from '@ispa-tech/element-vue'
 import App from './App.vue'
+import './style.css'
 
 createApp(App)
   .use(IspaElement, { locale: () => 'en-US' })
@@ -47,6 +53,8 @@ The plugin registers every component with an `i-` prefix: `<i-button>`, `<i-inpu
 | `t` | A function `(key, fallback) => string` for the default strings of the components. Connect it to your own i18n. |
 | `icons` | A map from icon name to SVG path. The package ships no icon map; register the icons your application uses. |
 | `router` | Set to `true` to render `RouterLink` for the `to` prop of `button` when vue-router is installed. |
+
+The SVG paths in this sample come from `@mdi/js`. Install it with `npm install @mdi/js`.
 
 ```ts
 import { mdiCheck, mdiHome } from '@mdi/js'
@@ -86,7 +94,11 @@ Components({ resolvers: [IspaElementResolver()] }) // <i-button> and <IButton>
 
 ## Dark mode
 
-The tokens write their dark values under `.dark` and `[data-theme="dark"]`. Add the class or the attribute to `<html>` and every component follows. To follow the operating system setting, import `@ispa-tech/element-tokens/system-dark.css`. See [Theming](/guides/theming).
+The tokens write their dark values under `.dark` and `[data-theme="dark"]`. Add the class or the attribute to `<html>` and every component follows.
+
+Some components, such as the table and the tag, also use the `dark:` variant of Tailwind. By default that variant follows the operating system, not your class or attribute. The import of `@ispa-tech/element-tokens/dark-variant.css` above corrects this. Without it, a dark page on a computer that is set to light keeps white table lines and light tags.
+
+To follow the operating system setting, set the attribute with the script in [Theming](/guides/theming#dark-mode). A page without a theme switch can do without the script: import `@ispa-tech/element-tokens/system-dark.css` in place of `dark-variant.css`. Do not import both, because the table lines and the tags then stay light when the operating system is dark.
 
 ## Unit tests with Vitest
 
