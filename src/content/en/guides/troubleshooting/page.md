@@ -61,6 +61,18 @@ Add `novalidate` to the form. The library then checks the rules, shows your mess
 
 Wrong data is not sent in either case.
 
+## A required number field says it is empty, and the form is not sent
+
+This affects versions 2026.12.11 to 2026.12.18. A form item that has a label and a rule that only says `required` rejects a value that is not text: a number, a boolean, a list or a date. The item shows the rule's message, or "is not a string", although the field has a value.
+
+Until you can upgrade to the release after 2026.12.18, give the rule the type of the value:
+
+```ts
+discount: [{ required: true, type: 'number', message: 'Enter a discount' }]
+```
+
+Use `type: 'boolean'`, `'array'`, `'date'` or `'object'` for the other kinds of value.
+
 ## Form rules fail in Vitest with "Schema is not a constructor"
 
 This affects versions up to 2026.12.17. Upgrade to 2026.12.18 or later. If you cannot upgrade yet, inline the packages in the Vitest configuration:

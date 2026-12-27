@@ -61,6 +61,18 @@ Hãy thêm `novalidate` vào form. Khi đó thư viện kiểm tra các rule, hi
 
 Trong cả hai trường hợp, dữ liệu sai đều không được gửi đi.
 
+## Trường số bắt buộc báo là đang trống, và form không được gửi
+
+Lỗi này xảy ra ở các phiên bản từ 2026.12.11 đến 2026.12.18. Form item có label và có rule chỉ ghi `required` sẽ từ chối giá trị không phải văn bản: số, boolean, danh sách hoặc ngày. Form item hiện thông báo của rule, hoặc "is not a string", dù trường đã có giá trị.
+
+Trong lúc chưa thể nâng cấp lên bản phát hành sau 2026.12.18, hãy khai báo kiểu của giá trị trong rule:
+
+```ts
+discount: [{ required: true, type: 'number', message: 'Enter a discount' }]
+```
+
+Với các loại giá trị khác, hãy dùng `type: 'boolean'`, `'array'`, `'date'` hoặc `'object'`.
+
 ## Rule của form lỗi trong Vitest với thông báo "Schema is not a constructor"
 
 Lỗi này xảy ra ở các phiên bản đến 2026.12.17. Hãy nâng cấp lên 2026.12.18 trở lên. Nếu chưa thể nâng cấp, hãy khai báo inline cho các package trong cấu hình Vitest:

@@ -26,6 +26,8 @@ After the first release of a new year, change the range by hand, in `package.jso
 
 These are changes of behaviour. None removes a prop, an event or a slot.
 
+**Form rules.** A rule that only says `required` again accepts a number, a boolean, a list, a date or an object when the form item has a label. From 2026.12.11 to 2026.12.18 such a value was rejected, see [Troubleshooting](/guides/troubleshooting). A `type` that you added as a workaround can stay.
+
 **Popconfirm, when the confirm handler returns a promise that rejects.** In React, plain HTML, Alpine and Blade the panel now stays open and OK can be pressed again, as it already did in Vue. A page that relied on the panel closing after a failure must close it itself.
 
 **Popconfirm for a destructive action.** In React, plain HTML, Alpine and Blade the focus now starts on Cancel, and returns to Cancel after a rejection. A plain confirmation still starts on OK. A test that presses Enter right after opening a destructive confirmation now cancels it.

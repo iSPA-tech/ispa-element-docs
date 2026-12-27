@@ -26,6 +26,8 @@ Sau bản phát hành đầu tiên của năm mới, bạn cần tự sửa ph�
 
 Đây là các thay đổi về hành vi. Không có prop, event hay slot nào bị gỡ bỏ.
 
+**Rule của form.** Rule chỉ ghi `required` nay lại chấp nhận số, boolean, danh sách, ngày hoặc object khi form item có label. Từ bản 2026.12.11 đến 2026.12.18, các giá trị này bị từ chối, xem trang [Xử lý sự cố](/guides/troubleshooting). Nếu bạn đã thêm `type` để tạm khắc phục thì có thể giữ nguyên.
+
 **Popconfirm, khi hàm xử lý confirm trả về một promise bị reject.** Ở React, HTML thuần, Alpine và Blade, bảng xác nhận nay vẫn mở và người dùng có thể bấm OK lần nữa, giống như ở Vue từ trước. Trang nào đang dựa vào việc bảng tự đóng sau khi thất bại thì cần tự đóng bảng.
 
 **Popconfirm cho thao tác có tính phá hủy.** Ở React, HTML thuần, Alpine và Blade, focus nay bắt đầu ở nút Cancel và quay lại nút Cancel sau khi bị reject. Xác nhận thông thường vẫn bắt đầu ở nút OK. Test nào bấm Enter ngay sau khi mở một xác nhận có tính phá hủy thì nay sẽ hủy thao tác đó.
