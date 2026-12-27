@@ -53,6 +53,8 @@ const staticSections: Navigation[] = [
             { title: 'Theming', href: '/guides/theming' },
             { title: 'Expressive layer', href: '/guides/expressive' },
             { title: 'Accessibility and motion', href: '/guides/accessibility' },
+            { title: 'Troubleshooting', href: '/guides/troubleshooting' },
+            { title: 'Upgrading', href: '/guides/upgrading' },
             { title: 'Credits', href: '/credits' },
         ],
     },
