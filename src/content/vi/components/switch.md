@@ -57,7 +57,7 @@ Công tắc được đặt tên bởi `title` và chữ trạng thái; khi khô
 
 ## Loading
 
-`loading` hiện một vòng nhỏ trên núm và đặt `aria-busy`. Khi đang loading, công tắc không bật tắt được cho đến khi loading kết thúc.
+`loading` hiện một vòng nhỏ trên núm, đặt `aria-busy` và `aria-disabled`. Khi đang loading, công tắc không bật tắt được cho đến khi loading kết thúc. Công tắc vẫn giữ focus vì nó không mang thuộc tính `disabled`.
 
 ## Lớp expressive
 

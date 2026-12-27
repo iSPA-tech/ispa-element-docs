@@ -25,7 +25,7 @@ Hãy bọc quanh phần tử khởi động một hành động nhỏ, có thể
 - Phần tử kích hoạt giữ nguyên vị trí. Không có phần tử nào được thêm bọc quanh nó.
 - Khi hộp mở, focus chuyển đến OK, nên nhấn Enter là xác nhận; với hành động phá hủy (`okType` hoặc `okButtonProps.danger`), focus bắt đầu ở Cancel. Tab di chuyển giữa Cancel và OK.
 - Escape, Cancel và bấm ra ngoài đều đóng hộp. Cancel phát `cancel`. Escape và bấm ra ngoài chỉ đóng hộp, không phát event nào khác.
-- OK phát `confirm`. Nếu listener trả về một promise, nút OK hiện vòng quay cho đến khi promise xong, rồi popconfirm đóng; khi promise bị reject, lỗi được xử lý, vòng quay dừng và popconfirm vẫn mở.
+- OK phát `confirm`. Nếu listener trả về một promise, nút OK hiện vòng quay cho đến khi promise xong, rồi popconfirm đóng; khi promise bị reject, lỗi được xử lý, vòng quay dừng và popconfirm vẫn mở. Focus khi đó quay lại nút đã được focus lúc đầu: OK, hoặc Cancel với hành động phá hủy, nên nhấn Enter lần nữa sau một lần xóa thất bại sẽ không xóa lại.
 - Khi đóng, focus quay về phần tử kích hoạt, trừ khi hộp bị đóng do bấm ra ngoài trong lúc promise còn đang chờ: người dùng đã chuyển sang việc khác, và focus ở nguyên chỗ của nó.
 - Bên trong một dialog, Escape chỉ đóng popconfirm, không đóng dialog.
 - Khi nút OK bị disabled, chính panel nhận focus, nên Escape và Tab vẫn hoạt động.

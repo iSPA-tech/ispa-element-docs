@@ -22,6 +22,7 @@ reduced:
 - Giờ kết thúc nằm trước giờ bắt đầu là một khoảng không hợp lệ: cả hai giờ giữ nguyên như đã nhập, giờ kết thúc được đánh dấu là không hợp lệ với `ispa.timepicker.end_before_start` dưới trường, **OK** ở giờ kết thúc bị tắt, và không có gì được phát, dù là gõ tay hay chọn. Hai giờ bằng nhau là hợp lệ. Giá trị được bind theo thứ tự đó cũng được đánh dấu như vậy.
 - `autoSwap` thay vào đó sẽ đổi chỗ hai giờ, và dòng sau trường kết thúc ghi "Swapped".
 - `allowOvernight` giữ nguyên hai giờ như đã nhập và dòng đó ghi "Next day". Nó được ưu tiên hơn `autoSwap`.
+- Một đầu được gõ mà sai thứ tự với đầu kia chưa được sửa sẽ chờ trong trường của nó và không có gì được phát, cho đến khi đầu kia được gõ hoặc focus rời khỏi control. Khi đó `autoSwap` quyết định cặp giờ được đổi chỗ hay bị từ chối. Escape trong panel đang mở sẽ bỏ giá trị này. Khi có `allowOvernight`, không có giá trị nào phải chờ.
 
 ## Bản nháp, xác nhận và hủy
 
