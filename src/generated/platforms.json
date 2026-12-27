@@ -403,11 +403,13 @@
   ],
   "list": [
     "vue",
-    "blade"
+    "blade",
+    "flutter"
   ],
   "list-item": [
     "vue",
-    "blade"
+    "blade",
+    "flutter"
   ],
   "list-item-meta": [
     "vue",
