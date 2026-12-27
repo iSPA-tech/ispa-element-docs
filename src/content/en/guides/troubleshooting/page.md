@@ -3,7 +3,7 @@ title: Troubleshooting
 description: Faults that are easy to make with iSPA Element and hard to see, each with its cause and its fix.
 ---
 
-Each entry below was reproduced on the released packages. The cause comes first, then the fix.
+Each entry below is a fault that you can meet with a released version. The cause comes first, then the fix.
 
 ## A component renders without styles
 
@@ -38,7 +38,7 @@ Importing by name also keeps the bundle small. In the example `vue-admin-list`, 
 
 ## A button has the wrong look and nothing warns
 
-`variant`, `size` and `shape` are typed as strings, so a wrong value passes the type check and the build.
+`variant`, `size` and `shape` are typed as strings, so a wrong value passes the type check and the build. From the next release, a development server writes a console warning in Vue and React for an unknown `variant` or `size`.
 
 | Written | What renders | Write instead |
 |---|---|---|
@@ -63,7 +63,7 @@ Wrong data is not sent in either case.
 
 ## A required number field says it is empty, and the form is not sent
 
-This affects versions 2026.12.11 to 2026.12.18. A form item that has a label and a rule that only says `required` rejects a value that is not text: a number, a boolean, a list or a date. The item shows the rule's message, or "is not a string", although the field has a value.
+This affects the Vue package in versions 2026.12.11 to 2026.12.18. A form item that has a `label` or a `name`, and a rule that only says `required`, rejects a value that is not text: a number, a boolean, a list, a date or an object. A rule with `required: false` does the same. The item shows the rule's message, or "is not a string", although the field has a value.
 
 Until you can upgrade to the release after 2026.12.18, give the rule the type of the value:
 
@@ -72,6 +72,12 @@ discount: [{ required: true, type: 'number', message: 'Enter a discount' }]
 ```
 
 Use `type: 'boolean'`, `'array'`, `'date'` or `'object'` for the other kinds of value.
+
+## A typed date or time range changes places with the old value
+
+This affects versions up to 2026.12.18, in the date range picker and in a time range picker that swaps the two times. When you type a new range over an old one, a start after the old end (or an end before the old start) is swapped as soon as you press Enter, so the old value takes the place of the one you typed.
+
+Upgrade to the release after 2026.12.18. There the first value waits in its field until you type the other one.
 
 ## Form rules fail in Vitest with "Schema is not a constructor"
 

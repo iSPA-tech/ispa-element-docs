@@ -26,17 +26,47 @@ After the first release of a new year, change the range by hand, in `package.jso
 
 These are changes of behaviour. None removes a prop, an event or a slot.
 
-**Form rules.** A rule that only says `required` again accepts a number, a boolean, a list, a date or an object when the form item has a label. From 2026.12.11 to 2026.12.18 such a value was rejected, see [Troubleshooting](/guides/troubleshooting). A `type` that you added as a workaround can stay.
+**Form rules.** In Vue, a rule that only says `required` again accepts a number, a boolean, a list, a date or an object. From 2026.12.11 to 2026.12.18 such a value was rejected when the form item had a `label` or a `name`, also when the rule said `required: false`, see [Troubleshooting](/guides/troubleshooting). A `type` that you added as a workaround can stay.
 
-**Popconfirm, when the confirm handler returns a promise that rejects.** In React, plain HTML, Alpine and Blade the panel now stays open and OK can be pressed again, as it already did in Vue. A page that relied on the panel closing after a failure must close it itself.
+**Popconfirm, when the confirm handler returns a promise that rejects.** In React, plain HTML, Svelte, Astro, Alpine and Blade the panel now stays open and OK can be pressed again, as it already did in Vue. A page that relied on the panel closing after a failure must close it itself.
 
-**Popconfirm for a destructive action.** In React, plain HTML, Alpine and Blade the focus now starts on Cancel, and returns to Cancel after a rejection. A plain confirmation still starts on OK. A test that presses Enter right after opening a destructive confirmation now cancels it.
+**Popconfirm for a destructive action.** In React, plain HTML, Svelte, Astro, Alpine and Blade the focus now starts on Cancel, and returns to Cancel after a rejection. A plain confirmation still starts on OK. A test that presses Enter right after opening a destructive confirmation now cancels it.
 
-**Popconfirm that is closed and opened again while an answer is pending.** The late answer no longer closes the new panel or ends its wait (Vue, Alpine, Blade).
+**Popconfirm that is closed and opened again while an answer is pending.** The late answer no longer closes the new panel or ends its wait (Vue, React, Alpine, Blade).
 
 **Required fields in Vue.** A control inside a required `i-form-item` now has `aria-required="true"`: input, textarea, number input, select, auto-complete, cascader, OTP input and colour input. An `aria-required` that you pass yourself wins.
 
+**Typed date and time ranges.** A new range typed over an old one no longer swaps at once when the first date or time is out of order with the old value of the other end. It waits in its field until you type the other end or leave the control, and then the pair is put in order. A time range with `autoSwap` set to `false` refuses the pair instead. This changes `IRangePicker` in Vue and React, `ITimeRangePicker` in React and in Vue with `auto-swap`, `<ispa-picker>` with two inputs (also in Svelte and Astro), and the Alpine and Blade pickers with a range. A test that types one end and expects the two to swap on Enter must type the other end, or move the focus out of the control, before it reads the value.
+
+**Loading switch.** In Vue, React and Blade a loading switch no longer has the `disabled` attribute. It has `aria-disabled="true"` and `aria-busy="true"`, keeps the keyboard focus, and no press toggles it. It looks the same, and a form receives the same value as before. CSS or a test that matches `:disabled` or `[disabled]` on a loading switch stops matching. Use `[aria-busy="true"]` instead.
+
+**Focus after a dialog closes.** A modal, drawer, lightbox or confirm gives the focus back in more cases, where it used to be lost:
+
+- A dialog that was opened from a dropdown, a popover or a popconfirm that has closed returns the focus to the button of that panel.
+- When the button that opened the dialog is loading, disabled or removed, the focus waits on the nearest element around it. That element has `tabindex="-1"` for that time.
+- With dialogs over one another, the focus returns to the control of the page that opened the lower one, in any order of closing.
+
+A page or a test that expected the focus on the body after such a dialog sees a different element.
+
+**Action bar.** While it shows, `IActionBar` in React, Svelte and Blade sets `--ispa-action-bar-offset` on the root element to its height and gap, so an element fixed to the bottom of the window can sit above it. When the bar closes with the focus inside, the focus goes back to where it came from.
+
+**Empty tree.** In React, Svelte and Astro, `ITree` without nodes now says "No data". Pass `empty` for your own content.
+
+**Disabled select in React.** A disabled `ISelect` now looks disabled, and its box has `aria-disabled`.
+
+**Rating summary.** In English it now says "1 star" and "1 review" in React, React Native, Svelte, Astro and Blade. A test that matches "1 stars" must change.
+
 **Alpine class list.** `dist/classes.txt` now also lists the classes that the plugin switches from JavaScript. Projects that follow the Blade guide need no change.
+
+## New in the release after 2026.12.18
+
+These are additions. A time range without the new options still swaps the two times without a message.
+
+- `ITimeRangePicker` in React and `ispaTimePicker` with `range` in Alpine take `allowOvernight`, which keeps an end before the start and shows "Next day", and `autoSwap`: `true` swaps the two and shows "Swapped", `false` refuses the pair.
+- `ISwitch` in Svelte and Astro takes `textOff`. The tag `ispa-popconfirm` takes a question with markup from `<template data-part="title">` and `<template data-part="description">`.
+- The date, time and range pickers in React take a `ref`, which gives the first field.
+- On a development server (`NODE_ENV` is `development`), `IButton` in Vue and React writes a console warning for a `variant` or a `size` that it does not know. Tests and production builds stay silent.
+- Under Windows forced colours (high contrast), buttons, text fields, selects, dialogs, checkboxes, radios, switches, sliders, progress lines, tabs and segmented controls keep their edges and states visible in Vue, React, plain HTML and the compiled CSS. Nothing changes in normal colours.
 
 ## Deprecated
 

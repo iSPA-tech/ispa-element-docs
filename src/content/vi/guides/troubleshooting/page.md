@@ -3,7 +3,7 @@ title: Xử lý sự cố
 description: Những lỗi dễ mắc khi dùng iSPA Element nhưng khó nhận ra, kèm nguyên nhân và cách sửa.
 ---
 
-Mỗi mục dưới đây đã được tái hiện trên các package đã phát hành. Nguyên nhân được nêu trước, cách sửa nêu sau.
+Mỗi mục dưới đây là một lỗi bạn có thể gặp với phiên bản đã phát hành. Nguyên nhân được nêu trước, cách sửa nêu sau.
 
 ## Component hiển thị nhưng không có style
 
@@ -38,7 +38,7 @@ Import theo tên còn giúp bundle nhỏ hơn. Ở ví dụ `vue-admin-list`, kh
 
 ## Button hiển thị sai kiểu mà không có cảnh báo
 
-`variant`, `size` và `shape` có kiểu là chuỗi, nên một giá trị sai vẫn qua được bước kiểm tra kiểu và bước build.
+`variant`, `size` và `shape` có kiểu là chuỗi, nên một giá trị sai vẫn qua được bước kiểm tra kiểu và bước build. Từ bản phát hành tiếp theo, trên development server, Vue và React ghi cảnh báo ra console khi gặp `variant` hoặc `size` không được hỗ trợ.
 
 | Bạn viết | Kết quả hiển thị | Nên viết |
 |---|---|---|
@@ -63,7 +63,7 @@ Trong cả hai trường hợp, dữ liệu sai đều không được gửi đi
 
 ## Trường số bắt buộc báo là đang trống, và form không được gửi
 
-Lỗi này xảy ra ở các phiên bản từ 2026.12.11 đến 2026.12.18. Form item có label và có rule chỉ ghi `required` sẽ từ chối giá trị không phải văn bản: số, boolean, danh sách hoặc ngày. Form item hiện thông báo của rule, hoặc "is not a string", dù trường đã có giá trị.
+Lỗi này xảy ra với package Vue ở các phiên bản từ 2026.12.11 đến 2026.12.18. Form item có `label` hoặc `name` và có rule chỉ ghi `required` sẽ từ chối giá trị không phải văn bản: số, boolean, danh sách, ngày hoặc object. Rule ghi `required: false` cũng bị như vậy. Form item hiện thông báo của rule, hoặc "is not a string", dù trường đã có giá trị.
 
 Trong lúc chưa thể nâng cấp lên bản phát hành sau 2026.12.18, hãy khai báo kiểu của giá trị trong rule:
 
@@ -72,6 +72,12 @@ discount: [{ required: true, type: 'number', message: 'Enter a discount' }]
 ```
 
 Với các loại giá trị khác, hãy dùng `type: 'boolean'`, `'array'`, `'date'` hoặc `'object'`.
+
+## Khoảng ngày hoặc khoảng giờ gõ tay bị đổi chỗ với giá trị cũ
+
+Lỗi này xảy ra ở các phiên bản đến 2026.12.18, với picker chọn khoảng ngày và với picker chọn khoảng giờ có đổi chỗ hai giờ. Khi bạn gõ một khoảng mới đè lên khoảng cũ, giá trị bắt đầu nằm sau giá trị kết thúc cũ (hoặc giá trị kết thúc nằm trước giá trị bắt đầu cũ) bị đổi chỗ ngay khi bạn nhấn Enter, nên giá trị cũ chiếm chỗ của giá trị vừa gõ.
+
+Hãy nâng cấp lên bản phát hành sau 2026.12.18. Ở bản đó, giá trị gõ trước sẽ chờ trong trường của nó cho đến khi bạn gõ giá trị còn lại.
 
 ## Rule của form lỗi trong Vitest với thông báo "Schema is not a constructor"
 
