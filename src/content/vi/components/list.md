@@ -11,6 +11,10 @@ Slot `renderItem` được gọi một lần cho mỗi bản ghi trong `dataSour
 - Mọi thứ đặt trong slot mặc định được hiện sau các bản ghi. Nhờ vậy trang cũng có thể tự viết các phần tử `i-list-item` bằng tay.
 - Chưa hỗ trợ: `header`, `footer`, `grid`, `loadMore`, `pagination`.
 
+## Flutter
+
+`IList` nhận `children`, là các `IListItem` hoặc widget khác, kèm `title` và `action` tùy chọn ở phía trên khung. `bordered: false` bỏ khung và `split: false` bỏ các đường kẻ. `IList` dựng toàn bộ các hàng, nên danh sách dài cần đặt trong một `ListView.builder` với các `IListItem` của riêng bạn.
+
 ## Lớp expressive
 
 Component này không có hiệu ứng expressive riêng.

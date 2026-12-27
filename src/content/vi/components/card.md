@@ -32,6 +32,10 @@ Với `spotlight`, một vệt sáng mềm đi theo con trỏ chuột trên card
 
 Vệt sáng chỉ hiện khi bật `data-motion="expressive"`, trên thiết bị có chuột hoặc bàn di chuột (`hover: hover` và `pointer: fine`). Vệt sáng không bao giờ hiện khi người dùng bật giảm chuyển động. Trên màn hình cảm ứng, hoặc khi không bật công tắc chuyển động, card trông y như khi không có option này. Vị trí con trỏ được lưu trong `--x` và `--y` trên card.
 
+## Flutter
+
+`ICard` còn nhận `onPressed`, biến cả card thành một nút (nút nằm bên trong card vẫn nhận cú bấm của riêng nó), `padding` để thay khoảng cách quanh nội dung, và `color` để thay màu bề mặt.
+
 ## Lớp expressive
 
 Với `data-motion="expressive"`, card nhấc lên 2px khi rê chuột (`translate`, 100ms). Với `data-look="expressive"`, card có bóng đổ nhẹ và bo góc 12px (`--radius-card-x`). Mỗi hiệu ứng chỉ áp dụng khi bật đúng công tắc của nó.

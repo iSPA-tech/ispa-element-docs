@@ -40,6 +40,10 @@ Từ trường nhập, phím ArrowDown đưa focus vào các cột. ArrowLeft v�
 
 Khi nhấn Enter hoặc rời khỏi trường, văn bản được đọc theo `format`. Văn bản không đúng định dạng hoặc giờ không tồn tại (`10:75`) sẽ nằm lại trong trường, được đánh dấu là không hợp lệ, với `ispa.timepicker.invalid` ở bên dưới. Văn bản được gõ khi panel đang mở cũng được đọc theo cách đó khi panel đóng do nhấn Tab.
 
+## Flutter
+
+`showIspaTimePicker` mở các bánh xe chọn giờ từ bất kỳ thành phần nào bấm được, và trả về giờ mà người dùng xác nhận bằng OK, hoặc null khi bị đóng.
+
 ## Lớp expressive
 
 Panel bật ra từ trường nhập. Khi bật các công tắc opt-in, panel dùng bề mặt mờ kính (frosted).

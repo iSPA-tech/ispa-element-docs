@@ -18,6 +18,7 @@ Dùng cho thanh lọc hoặc danh sách chọn ngắn: danh mục, thẻ, loại
 - Chip đã chọn có dấu tích đứng trước nhãn. Nhờ vậy trạng thái không chỉ dựa vào màu sắc.
 - `size`: `base` (cao 32px, là chiều cao của control; 44px trên màn hình cảm ứng) hoặc `sm` (28px; 36px trên màn hình cảm ứng, vùng bấm được đệm lên 44px).
 - Khi tắt `wrap`, các chip nằm trên một hàng và cuộn ngang, có scroll snap. Dùng cách này cho thanh danh mục trên điện thoại.
+- Flutter: hàng duy nhất đó đưa giá trị đang chọn vào tầm nhìn, cả lúc đầu lẫn khi giá trị thay đổi. `clipBehavior: Clip.none` cho phép hàng kéo dài qua padding của trang, ra tới mép màn hình.
 - `autoSubmit` gửi form gần nhất mỗi khi giá trị đổi (`requestSubmit()`). Tính năng này cần script.
 - Vue phát `update:modelValue`, rồi phát `change`, kèm giá trị mới. Blade phát sự kiện `change` gốc từ các input, và sự kiện này nổi bọt lên tới nhóm.
 - Blade nhận `value`: một giá trị, hoặc một danh sách khi ở chế độ `multiple`. Sau khi gửi form bị lỗi, Blade điền lại các giá trị từ `old()`.

@@ -47,6 +47,10 @@ Khi chuyển lựa chọn, chỉ `translate` và `scale` có hiệu ứng. Chỉ
 
 Đặt tên cho nhóm bằng `ariaLabel`. Nếu trên trang đã có tiêu đề hiển thị mô tả nhóm, hãy dùng `aria-labelledby` để trỏ tới tiêu đề đó.
 
+## Flutter
+
+`ISegmented(block: true)` chiếm hết chiều rộng của phần tử cha, và các lựa chọn được chia phần bằng nhau; khi một nhãn không đủ chỗ, hàng sẽ cuộn. Mỗi lựa chọn nhận một `icon` đứng trước nhãn.
+
 ## Lớp expressive
 
 Không thay đổi gì. Chỉ báo vốn đã trượt, và `ease-selection` thành `ease-spring` khi có `data-motion="expressive"`.

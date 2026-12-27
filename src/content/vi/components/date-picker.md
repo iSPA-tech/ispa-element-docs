@@ -56,6 +56,10 @@ Lưới là một điểm dừng và mỗi cột giờ là một điểm dừng:
 
 Panel rộng bằng đúng một lịch, khoảng 17rem. Panel luôn được giữ trong viewport, nên vừa với màn hình 320px.
 
+## Flutter
+
+`showIspaDatePicker` mở lịch từ bất kỳ thành phần nào bấm được, chẳng hạn một hàng trong danh sách, và trả về ngày đã chọn, hoặc null khi lịch bị đóng.
+
 ## Lớp expressive
 
 Panel bật ra từ trường nhập. Khi bật các công tắc opt-in, panel dùng bề mặt kính mờ. Nếu không bật, không có gì thay đổi.

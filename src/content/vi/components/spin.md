@@ -13,3 +13,7 @@ Vòng xoay báo rằng đang tải.
 - `indicator` (một VNode, hoặc slot `indicator`) thay thế vòng xoay mặc định.
 
 Trình đọc màn hình đọc "Loading" (chuỗi `ispa.spin.loading`, hoặc nội dung của `tip`) một lần, ở mức lịch sự. Khi giảm chuyển động, vòng xoay không quay.
+
+## Flutter
+
+Khi phủ lên nội dung, vòng xoay có `tip` nằm trên một bề mặt nhỏ riêng, để vẫn đọc được `tip` khi bên dưới là chữ.

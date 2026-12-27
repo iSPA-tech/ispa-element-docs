@@ -22,6 +22,10 @@ Thư viện ảnh. Mỗi ảnh thu nhỏ là một liên kết thật, trỏ đ�
 - Ảnh đang tải hiện một vòng loading; ảnh bị lỗi hiện `ispa.lightbox.error`. Bộ đếm và chú thích là một vùng live ở chế độ polite.
 - Dialog được đặt tên theo chú thích của ảnh đang xem, hoặc theo văn bản alt nếu ảnh không có chú thích. Bộ đếm hiện dạng "2 trên 6".
 
+## Flutter
+
+Nút chuyển sang ảnh trước và ảnh sau hiện từ chiều rộng 600px. Trên điện thoại, người dùng vuốt bằng ngón tay; trình đọc màn hình tìm thấy "Next image" và "Previous image" trong số các thao tác của ảnh.
+
 ## Lớp expressive
 
 Khi `data-motion="expressive"`, dialog mờ dần hiện ra và phóng lớn từ 96%, trong 200ms. Ảnh chuyển sang tấm khác bằng cách mờ dần, trong 150ms.
