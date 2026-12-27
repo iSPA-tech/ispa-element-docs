@@ -1,12 +1,12 @@
 ---
 summary: "Khối mã có nút sao chép, hoặc nhiều khối mã dạng tab (npm, pnpm, yarn). Các tab giữ chiều cao của tab cao nhất, nên nội dung bên dưới không nhảy khi đổi tab."
 keyboard:
-  - { keys: [ArrowRight, ArrowDown], action: "chọn tab kế tiếp và chuyển focus tới tab đó" }
-  - { keys: [ArrowLeft, ArrowUp], action: "chọn tab trước đó và chuyển focus tới tab đó" }
-  - { keys: [Home], action: "chọn tab đầu tiên" }
-  - { keys: [End], action: "chọn tab cuối cùng" }
-  - { keys: [Tab], action: "vào thanh tab tại tab đã chọn, rồi chuyển tới nút sao chép và tới mã. Mã cuộn bằng phím mũi tên" }
-  - { keys: [Enter, Space], action: "nhấn nút sao chép" }
+  - "chọn tab kế tiếp và chuyển focus tới tab đó"
+  - "chọn tab trước đó và chuyển focus tới tab đó"
+  - "chọn tab đầu tiên"
+  - "chọn tab cuối cùng"
+  - "vào thanh tab tại tab đã chọn, rồi chuyển tới nút sao chép và tới mã. Mã cuộn bằng phím mũi tên"
+  - "nhấn nút sao chép"
 reduced: []
 ---
 # Code block

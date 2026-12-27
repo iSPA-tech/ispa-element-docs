@@ -12,7 +12,7 @@ reduced:
 - `href` là bắt buộc. Toàn bộ nút là một thẻ `<a>`.
 - `badge` là nhãn ngắn, như "New". Nếu không có `badge`, nút chỉ gồm chữ và mũi tên.
 - `tone`: `primary` (màu thương hiệu nhạt) hoặc `neutral` (màu nền và viền của bề mặt).
-- Chữ luôn nằm trên một dòng. Khi khung chứa hẹp (320px), chữ bị cắt và có dấu ba chấm. Chỉ khi bị cắt, toàn bộ chữ mới được đặt trong `title`.
+- Chữ nằm trên một dòng, tối đa hai dòng dưới breakpoint `sm`, và bị cắt kèm dấu ba chấm khi không đủ chỗ. Chỉ khi bị cắt, toàn bộ chữ mới được đặt trong `title`.
 - Khi rê chuột hoặc focus bằng bàn phím, mũi tên dịch về phía trước 2px. Trên trang viết từ phải sang trái, mũi tên chỉ ngược lại và dịch theo hướng ngược lại.
 
 ## Lớp expressive

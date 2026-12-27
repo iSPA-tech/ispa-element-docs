@@ -3,7 +3,7 @@ summary: "Hàng sao hiển thị một điểm số, hoặc cho phép người d
 keyboard:
   - "Mũi tên phải hoặc lên: tăng một sao. Khi có allowHalf, tăng nửa sao."
   - "Mũi tên trái hoặc xuống: giảm một sao. Khi có allowHalf, giảm nửa sao."
-  - "Home và End: không có sao nào, hoặc tất cả các sao."
+  - "không có sao nào, hoặc tất cả các sao"
 reduced:
   - "đổi ngay lập tức"
 ---

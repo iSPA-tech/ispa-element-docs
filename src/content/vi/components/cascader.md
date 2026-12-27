@@ -23,7 +23,7 @@ reduced:
 
 - `options`: mỗi tùy chọn có dạng `{ label, value, disabled, children }`. `fieldNames` đổi tên các trường, ví dụ `{ label: 'name', value: 'id', children: 'kids' }`.
 - `change(value, selectedOptions)` trả về các tùy chọn đúng như trang đã khai báo. Mỗi cấp của mỗi đường dẫn có một tùy chọn.
-- Ô hiển thị đường dẫn đã chọn. Các nhãn được ngăn cách bằng ` / `.
+- Ô hiển thị đường dẫn đã chọn. Các nhãn được ngăn cách bằng ` / `; một bản sao ẩn của đường dẫn này được dùng để mô tả ô nhập.
 
 ## Cách chọn
 

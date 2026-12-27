@@ -22,7 +22,15 @@ reduced:
 - `link`: chữ theo màu thương hiệu, không có nền. `text`: chữ có màu đầy đủ, không có viền, nền nhạt hiện ra khi rê chuột. `dashed`: nút trung tính có viền nét đứt.
 - Nếu variant không hợp lệ, component hiển thị như `gray`.
 
-`danger` chuyển nút `primary`, `default`, `dashed`, `ghost`, `text` hoặc `link` sang màu đỏ, theo đúng kiểu của nó: có nền, có viền hoặc chỉ có chữ. `ghost` bỏ nền của nút `primary`, `default` hoặc `dashed`, và giữ lại viền và chữ. Cách này phù hợp khi nút đặt trên nền có màu. Các variant khác bỏ qua cả hai prop này.
+`danger` (boolean) là cách để đánh dấu một hành động phá hủy. Nó chuyển nút `primary`, `default`, `dashed`, `ghost`, `text` hoặc `link` sang màu đỏ, theo đúng kiểu của nó: có nền, có viền hoặc chỉ có chữ. `ghost` bỏ nền của nút `primary`, `default` hoặc `dashed`, và giữ lại viền và chữ. Cách này phù hợp khi nút đặt trên nền có màu. Các variant khác bỏ qua cả hai prop này.
+
+### Không còn khuyến nghị: `variant="danger"`
+
+Hãy dùng prop `danger` thay thế. Giá trị này vẫn hoạt động và hiển thị như trước (nền đỏ nhạt với chữ đỏ), không có cảnh báo trên console. Không có cách kết hợp `danger` nào cho ra đúng kiểu nhạt đó; gần nhất là `danger` trên variant `default` (viền và chữ đỏ trên nền bề mặt). `tone-danger` cũng cho kiểu nhạt này và không nằm trong diện không còn khuyến nghị.
+
+## Kích thước
+
+`size` là `xs`, `sm`, `base` (mặc định), `md` hoặc `lg`. Kích thước không hợp lệ được tính là `base`.
 
 ## Biểu tượng
 
@@ -57,12 +65,27 @@ Package không bao giờ import vue-router. Nó dùng component `RouterLink` mà
 
 ## Disabled và loading
 
-Nút disabled và nút đang loading đều đặt `aria-disabled="true"`, không phát `click`, không đi theo liên kết và không submit form, kể cả khi người dùng nhấn Enter trong một field của form. Hai trạng thái khác nhau ở focus:
+Nút disabled và nút đang loading đều đặt `aria-disabled="true"`, không phát `click`, không đi theo liên kết và không submit form, kể cả khi người dùng nhấn Enter trong một field của form. Một nút submit đang loading còn chặn event `submit` của chính form chứa nó, nên form không bị gửi lại qua một nút submit khác hoặc qua `requestSubmit()`. Cú click bật `loading` vẫn submit form. `form.submit()` không phát event nào và không bị chặn. Hai trạng thái khác nhau ở focus:
 
 - `disabled`: nút bỏ qua con trỏ. Nút HTML gốc còn nhận thuộc tính `disabled`, còn liên kết nhận `tabindex="-1"`, nên cả hai đều không nhận focus.
-- `loading`: không có `disabled` và không có `tabindex`. Người vừa bấm nút vẫn giữ focus trong khi thao tác đang chạy, trình đọc màn hình có thể báo là nút đang bận, và tooltip trên nút vẫn mở được. Nút đặt `aria-busy="true"`, và một vòng xoay thay thế slot `icon`.
+- `loading`: không có `disabled` và không có `tabindex`. Người vừa bấm nút vẫn giữ focus trong khi thao tác đang chạy, trình đọc màn hình có thể báo là nút đang bận, và tooltip trên nút vẫn mở được. Nút đặt `aria-busy="true"`, và một vòng xoay thay thế slot `icon`. Nút đang loading giữ nguyên màu và chỉ ngừng phản hồi con trỏ.
 
 Khi có cả hai, `disabled` quyết định focus. Adapter phải tự chặn cú click, trước mọi listener khác trên nút. Trong Blade, plugin Alpine làm việc này cho cả trang.
+
+Nút chỉ có thể chặn những gì xảy ra sau khi `loading` đã bật. Hai lần gọi `requestSubmit()` trong cùng một task, trước khi trang bật `loading`, đều đến được handler submit, nên một handler chỉ được chạy một lần cần tự giữ cờ riêng:
+
+```ts
+let saving = false
+async function onSubmit() {
+  if (saving) return
+  saving = true
+  try {
+    await save()
+  } finally {
+    saving = false
+  }
+}
+```
 
 ## Focus
 

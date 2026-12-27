@@ -16,8 +16,8 @@ Save this as a file and open it in a browser:
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>iSPA Element</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.16/dist/element.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.16/dist/element.iife.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.18/dist/element.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.18/dist/element.iife.js" defer></script>
   </head>
   <body>
     <span class="ispa-badge ispa-badge--success ispa-badge--md">Paid</span>
@@ -128,6 +128,8 @@ city.closest('ispa-select').refresh()
 ```
 
 The server still has to check what it gets.
+
+While a submit button of a form has `aria-busy="true"`, the script does not let the form be sent again: another submit button, the Enter key in a field and `requestSubmit()` do nothing. Take the attribute away when the work is done. `form.submit()` is not stopped.
 
 ## Dialogs
 

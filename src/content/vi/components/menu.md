@@ -2,8 +2,8 @@
 summary: "Danh sách các hành động hoặc lựa chọn, với hành vi bàn phím của một menu. Khi nằm trong dropdown, menu có giao diện của dropdown."
 keyboard:
   - "Mũi tên lên và xuống: chuyển đến mục khả dụng kế tiếp hoặc liền trước. Đến cuối thì quay vòng về đầu."
-  - "Home và End: chuyển đến mục khả dụng đầu tiên hoặc cuối cùng."
-  - "Enter hoặc Space: kích hoạt mục đang có focus."
+  - "chuyển đến mục khả dụng đầu tiên hoặc cuối cùng"
+  - "kích hoạt mục đang có focus"
   - "Phím chữ cái: nhảy đến mục có văn bản bắt đầu bằng các chữ cái bạn vừa gõ."
 ---
 # Menu

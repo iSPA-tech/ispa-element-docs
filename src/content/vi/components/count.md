@@ -25,6 +25,8 @@ Component hiển thị `value` đã được định dạng bằng `Intl.NumberF
 
 ## Khả năng truy cập
 
+Khi bật `compact`, số từ một triệu trở lên được rút gọn; số đầy đủ được đọc cho công nghệ hỗ trợ, và hiển thị trong `title` cũng như khi focus hoặc chạm.
+
 Công nghệ hỗ trợ luôn nhận được giá trị cuối cùng đã định dạng. Công nghệ này không bao giờ nhận các số trung gian hay các cột chữ số. Khi đang đếm lên, và luôn luôn ở chế độ `odometer`, văn bản hiển thị có `aria-hidden`. Một phần tử ẩn về mặt hình ảnh sẽ giữ giá trị cuối cùng. Một count ở chế độ đếm lên khi đang nghỉ là văn bản thuần, không có bản sao ẩn. Nhờ vậy, giá trị chỉ được đọc và sao chép một lần.
 
 Component này không phải là một live region. Nếu cần thông báo khi giá trị thay đổi, hãy đặt nó bên trong một live region.

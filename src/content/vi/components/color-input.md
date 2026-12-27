@@ -1,11 +1,11 @@
 ---
 summary: "Ô chọn màu gồm ô màu gốc của trình duyệt, ô nhập mã hex, các màu có sẵn (tùy chọn) và phần kiểm tra độ tương phản với màu nền (tùy chọn)."
 keyboard:
-  - { keys: [Enter], action: "ở ô hex: nhận màu vừa nhập nếu hợp lệ, nếu không thì hiện thông báo lỗi" }
-  - { keys: [Tab], action: "chuyển từ ô màu sang ô hex rồi tới các màu có sẵn (cả nhóm màu có sẵn chỉ là một điểm dừng Tab)" }
-  - { keys: [ArrowRight, ArrowDown, ArrowLeft, ArrowUp], action: "ở các màu có sẵn: chuyển sang màu kế tiếp hoặc màu trước đó và chọn màu đó" }
-  - { keys: [Home, End], action: "ở các màu có sẵn: chọn màu đầu tiên hoặc màu cuối cùng" }
-  - { keys: [Space, Enter], action: "ở một màu có sẵn: chọn màu đó" }
+  - "ở ô hex: nhận màu vừa nhập nếu hợp lệ, nếu không thì hiện thông báo lỗi"
+  - "chuyển từ ô màu sang ô hex rồi tới các màu có sẵn (cả nhóm màu có sẵn chỉ là một điểm dừng Tab)"
+  - "ở các màu có sẵn: chuyển sang màu kế tiếp hoặc màu trước đó và chọn màu đó"
+  - "ở các màu có sẵn: chọn màu đầu tiên hoặc màu cuối cùng"
+  - "ở một màu có sẵn: chọn màu đó"
 reduced:
   - "ô nhập và màu có sẵn đổi trạng thái ngay lập tức"
   - "màu có sẵn đổi trạng thái ngay lập tức"
@@ -31,7 +31,7 @@ Dùng cho một thiết lập có giá trị là màu, ví dụ màu thương hi
 - `contrastWith` (mặc định rỗng): màu nền để kiểm tra độ tương phản.
 - `name`: tên của ô hex trong form.
 - `disabled`: vô hiệu hóa toàn bộ component.
-- `size`: `sm` (28px), `base` (32px, mặc định) hoặc `md` (36px).
+- `size`: `xs` (24px), `sm` (28px), `base` (32px, mặc định), `md` (36px) hoặc `lg` (40px). Kích thước không hợp lệ được tính là `base`.
 - `placeholder`: gợi ý trong ô hex, mặc định `#000000`.
 - `status`: rỗng hoặc `error`.
 

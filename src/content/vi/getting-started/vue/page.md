@@ -30,7 +30,32 @@ Dòng `dark-variant.css` giúp `dark:` của Tailwind đổi theo theme của tr
 
 Package không chèn CSS nào khi chạy.
 
-## Đăng ký plugin
+## Dùng một component
+
+Hãy import từng component theo tên, ngay trong component cần dùng. Bundler sẽ bỏ qua những component bạn không import.
+
+```html
+<script setup lang="ts">
+import { IButton, IInput } from '@ispa-tech/element-vue'
+import { ref } from 'vue'
+
+const name = ref('')
+const saving = ref(false)
+</script>
+
+<template>
+  <IInput v-model="name" aria-label="Name" placeholder="Type a name" />
+  <IButton variant="primary" :loading="saving">Save changes</IButton>
+</template>
+```
+
+Trong template, `<IButton>` và `<i-button>` là cùng một component. Các trang component viết theo dạng thứ hai.
+
+Props, slot và event của từng component nằm trên trang riêng của component, trong mục [Component](/components). Các ví dụ chạy trực tiếp trên trang đó chính là những file mà cổng kiểm tra chất lượng chạy.
+
+## Đăng ký mọi component
+
+Plugin đăng ký tất cả component cùng lúc với tiền tố `i-`: `<i-button>`, `<i-input>`, `<i-table>`. Khi đó bạn không cần import trong từng component:
 
 ```ts
 import { createApp } from 'vue'
@@ -43,14 +68,22 @@ createApp(App)
   .mount('#app')
 ```
 
-Plugin đăng ký mọi component với tiền tố `i-`: `<i-button>`, `<i-input>`, `<i-table>`.
+Đổi lại, bundle sẽ lớn hơn vì chứa mọi component. Với [một trang danh sách quản trị dùng 13 component](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list), toàn bộ JavaScript của ứng dụng là 246 kB khi dùng plugin và 102 kB khi import theo tên (gzip, phiên bản 2026.12.17). Phần CSS như nhau.
 
-### Tùy chọn của plugin
+## Tùy chọn
+
+Bạn có thể bỏ qua bất kỳ tùy chọn nào. Khi dùng plugin, các tùy chọn là tham số thứ hai của `app.use`. Khi không dùng plugin, hãy tự cung cấp chúng:
+
+```ts
+import { ISPA_ELEMENT_CONFIG } from '@ispa-tech/element-vue'
+
+app.provide(ISPA_ELEMENT_CONFIG, { locale: () => 'en-US' })
+```
 
 | Tùy chọn | Mục đích |
 | --- | --- |
 | `locale` | Hàm trả về mã locale hiện tại. Dùng để định dạng số và ngày trong `count`, `stat-tile` và `chart`. |
-| `t` | Hàm `(key, fallback) => string` trả về chuỗi mặc định của component. Hãy nối nó với hệ thống i18n của bạn. |
+| `t` | Hàm `(key, fallback) => string` trả về chuỗi mặc định của component. Xem phần [Chữ hiển thị và ngôn ngữ](#chu-hien-thi-va-ngon-ngu). |
 | `icons` | Bảng ánh xạ từ tên icon sang đường dẫn SVG. Package không kèm sẵn bảng icon, nên bạn cần đăng ký các icon mà ứng dụng dùng. |
 | `router` | Đặt là `true` để `button` render `RouterLink` cho prop `to`, khi bạn đã cài vue-router. |
 
@@ -59,30 +92,73 @@ Các đường dẫn SVG trong ví dụ này lấy từ `@mdi/js`. Hãy cài pac
 ```ts
 import { mdiCheck, mdiHome } from '@mdi/js'
 
-app.use(IspaElement, {
+app.provide(ISPA_ELEMENT_CONFIG, {
   icons: { check: mdiCheck, home: mdiHome },
 })
 ```
 
-## Dùng một component
+Sau đó `IIcon` vẽ icon theo tên. Prop `icon` của `IButton` nhận một component hoặc VNode, vì vậy hãy đặt icon đã đăng ký vào slot của nó:
 
 ```html
 <script setup lang="ts">
-import { ref } from 'vue'
-
-const saving = ref(false)
+import { IButton, IIcon } from '@ispa-tech/element-vue'
 </script>
 
 <template>
-  <i-button variant="primary" :loading="saving">Save changes</i-button>
+  <IButton><template #icon><IIcon icon="home" :size="16" /></template>Home</IButton>
 </template>
 ```
 
-Props, slot và event của từng component nằm trên trang riêng của component, trong mục [Component](/components). Các ví dụ chạy trực tiếp trên trang đó chính là những file mà cổng kiểm tra chất lượng chạy.
+## Chữ hiển thị và ngôn ngữ
+
+Component có sẵn chữ tiếng Anh, chẳng hạn "Close" và "Today". Package còn có một gói chữ tiếng Anh và một gói chữ tiếng Việt. Mỗi gói được import riêng, nên bundle chỉ chứa gói bạn dùng:
+
+```ts
+import { ISPA_ELEMENT_CONFIG, textsOf } from '@ispa-tech/element-vue'
+import vi from '@ispa-tech/element-vue/locale/vi'
+
+app.provide(ISPA_ELEMENT_CONFIG, { locale: () => 'vi-VN', t: textsOf(vi) })
+```
+
+Nếu dùng plugin, hãy truyền các tùy chọn này vào `app.use(IspaElement, …)`.
+
+Danh sách key nằm trong bảng Chuỗi văn bản trên trang của từng component. Muốn đổi một vài chữ, hãy sao chép gói chữ rồi ghi đè các key đó. Với key không có trong gói, component dùng chữ tiếng Anh của nó:
+
+```ts
+textsOf({ ...vi, 'ispa.modal.ok': 'Đồng ý' })
+```
+
+Với ứng dụng có nhiều ngôn ngữ, `t` đọc ngôn ngữ hiện tại và chữ trên trang đổi theo:
+
+```ts
+import en from '@ispa-tech/element-vue/locale/en'
+import vi from '@ispa-tech/element-vue/locale/vi'
+import { ref } from 'vue'
+
+const packs = { en, vi }
+export const language = ref<'en' | 'vi'>('en')
+
+app.provide(ISPA_ELEMENT_CONFIG, {
+  locale: () => (language.value === 'vi' ? 'vi-VN' : 'en-US'),
+  t: (key, fallback) => textsOf(packs[language.value])(key, fallback),
+})
+```
+
+## Form và hộp thoại khi đang lưu
+
+Khi một nút gửi của form đang ở trạng thái `loading`, form không được gửi thêm lần nào: nút gửi khác, phím Enter trong ô nhập và `requestSubmit()` đều không có tác dụng. Lần bấm làm `loading` bật lên vẫn gửi form như bình thường. Nếu code của bạn bật `loading` để kiểm tra dữ liệu rồi tự gọi `requestSubmit()`, hãy tắt `loading` trước lệnh gọi đó.
+
+Modal cũng hoạt động như vậy. Khi `confirm-loading` là true, nút OK ở trạng thái đang xử lý và người dùng không đóng được hộp thoại. Nếu yêu cầu thất bại, hãy đặt lại thành `false` và hiện lỗi; hộp thoại vẫn đang mở:
+
+```html
+<IModal v-model="open" title="Rename the tag" :confirm-loading="saving" @ok="save">
+  <IInput v-model="name" aria-label="Name" />
+</IModal>
+```
 
 ## Tự động import
 
-Để import component theo nhu cầu thay vì đăng ký tất cả, hãy dùng resolver với `unplugin-vue-components`:
+Nếu không muốn import trong từng file mà cũng không muốn đăng ký tất cả, hãy dùng resolver với `unplugin-vue-components`:
 
 ```ts
 import Components from 'unplugin-vue-components/vite'
@@ -110,5 +186,6 @@ test: { server: { deps: { inline: [/@ispa-tech\/element-/] } } }
 
 ## Bước tiếp theo
 
+- [Trang danh sách quản trị](https://examples-element.ispa.tech/demo/admin-list/) làm bằng package này: bộ lọc, bảng, form chỉnh sửa, cách xử lý khi yêu cầu chậm hoặc lỗi, có tiếng Anh và tiếng Việt. [Mã nguồn](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list) nằm trong repository.
 - [Theming](/guides/theming): ánh xạ bảng màu của bạn vào các token.
 - [Lớp expressive](/guides/expressive): bật chuyển động và chiều sâu nhiều hơn.

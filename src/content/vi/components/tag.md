@@ -7,7 +7,7 @@ reduced:
 ---
 # Tag
 
-Nhãn được vẽ bằng các token của element. Nó giữ khoảng cách 8px phía sau, và các trang vẫn dựa vào khoảng cách này.
+Nhãn được vẽ bằng các token của element. Nó không có margin riêng: khung chứa đặt khoảng cách giữa các tag bằng `gap`.
 
 ## Màu sắc
 

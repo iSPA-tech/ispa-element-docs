@@ -16,8 +16,8 @@ Lưu đoạn sau thành một file rồi mở bằng trình duyệt:
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>iSPA Element</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.16/dist/element.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.16/dist/element.iife.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.18/dist/element.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.18/dist/element.iife.js" defer></script>
   </head>
   <body>
     <span class="ispa-badge ispa-badge--success ispa-badge--md">Paid</span>
@@ -128,6 +128,8 @@ city.closest('ispa-select').refresh()
 ```
 
 Server vẫn phải tự kiểm tra dữ liệu nhận được.
+
+Khi một nút gửi của form có `aria-busy="true"`, script không cho form gửi thêm lần nào: nút gửi khác, phím Enter trong ô nhập và `requestSubmit()` đều không có tác dụng. Hãy gỡ thuộc tính này khi xử lý xong. Riêng `form.submit()` không bị chặn.
 
 ## Hộp thoại
 

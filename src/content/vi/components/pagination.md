@@ -1,8 +1,8 @@
 ---
 summary: "Các số trang kèm nút trước và sau. Có thể thêm bộ chọn kích thước trang và dòng hiển thị tổng số."
 keyboard:
-  - "Tab: di chuyển giữa các nút trang."
-  - "Enter hoặc Space: đến trang đang có focus, hoặc nhảy năm trang (ba trang khi dùng showLessItems)."
+  - "di chuyển giữa các nút trang"
+  - "đến trang đang có focus, hoặc nhảy năm trang (ba trang khi dùng showLessItems)"
   - "Enter ở chế độ simple: đến trang đã nhập."
 ---
 # Pagination
@@ -15,6 +15,8 @@ keyboard:
 
 `change(page, pageSize)` được phát khi trang hoặc kích thước trang thay đổi. `showSizeChange(current, size)` được phát khi kích thước trang thay đổi. `size="small"` đổi thành `xs` (mục cao 24px). Mặc định là `base` (mục cao 32px).
 
+Trên thiết bị cảm ứng (`pointer: coarse`), các nút `xs` và mũi tên chuyển trang cao 32px, và bộ chọn kích thước trang cùng ô nhập trang của `simple` cũng cao như vậy. Khi dùng chuột, chúng vẫn cao 24px.
+
 Bộ chọn kích thước trang hiện khi `showSizeChanger` là true. Nó cũng hiện khi bạn không truyền prop này và `total` lớn hơn 50. Bộ chọn là một `i-select` với `pageSizeOptions` và các nhãn "N / page". Nếu kích thước trang hiện tại không có trong danh sách, nó sẽ được thêm vào. `showTotal(total, [from, to])` trả về dòng văn bản hiển thị trước các số trang.
 
 `showQuickJumper` chưa được hỗ trợ, vì chưa có trang nào dùng đến.
@@ -25,8 +27,10 @@ Khi có tối đa bảy trang, tất cả đều được hiện (tối đa năm
 
 ## Hành vi
 
-- Khi đổi kích thước trang, trang hiện tại được giữ nguyên, nhưng không vượt quá trang cuối của kích thước mới. Component phát `update:pageSize`. Nếu trang thay đổi, nó phát tiếp `update:modelValue`. Sau đó phát `showSizeChange`, rồi `change`.
+- Khi đổi kích thước trang, mục đầu tiên đang trên màn hình được giữ lại: trang mới là trang chứa mục đó. Component phát `update:pageSize`. Nếu trang thay đổi, nó phát tiếp `update:modelValue`. Sau đó phát `showSizeChange`, rồi `change`.
 - Bấm vào trang hiện tại không phát event nào. Trang hiện tại có `aria-current="page"`.
+- Khi các nút trang không vừa trên một dòng, dạng simple được vẽ.
+- Nút trước, các trang và nút sau nằm trên cùng một dòng. Khi dòng tổng số không vừa bên cạnh, nó chiếm một dòng riêng, và bộ chọn kích thước được xuống dòng nguyên khối. Việc đo này và dạng simple cho chỗ hẹp có trong Vue; các web adapter khác xuống dòng theo từng mục.
 - Chế độ `simple` hiện nút trước, một ô nhập số trang, "/ total" và nút sau. Nhấn Enter trong ô nhập để đến trang đã nhập; số trang không tồn tại sẽ đưa đến trang gần nhất, còn văn bản không phải là số thì bị bỏ.
 - Trang vượt quá trang cuối sẽ hiển thị trang cuối. Component không phát event nào cho việc này: giá trị do trang giữ không đổi cho đến khi người đọc chuyển trang.
 

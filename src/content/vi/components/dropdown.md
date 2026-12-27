@@ -3,8 +3,8 @@ summary: "Menu hoặc panel khác, mở ra bên cạnh một phần tử khi rê
 keyboard:
   - "Enter, Space hoặc mũi tên xuống khi đang ở phần tử kích hoạt: mở panel và chuyển focus đến mục menu khả dụng đầu tiên."
   - "Mũi tên xuống khi phần tử kích hoạt đang mở: chuyển focus vào menu."
-  - "Escape: đóng panel và trả focus về phần tử kích hoạt."
-  - "Tab: đóng panel và chuyển sang phần tử kế tiếp."
+  - "đóng panel và trả focus về phần tử kích hoạt"
+  - "đóng panel và chuyển sang phần tử kế tiếp"
 reduced:
   - "hiện ngay lập tức"
 ---

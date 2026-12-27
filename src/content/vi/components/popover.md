@@ -1,8 +1,8 @@
 ---
 summary: "Bảng có tiêu đề và nội dung, mở ra bên cạnh một phần tử khi rê chuột, nhấp hoặc focus."
 keyboard:
-  - "Escape: đóng bảng và trả focus về phần tử kích hoạt, trừ khi focus đang ở một trường khác."
-  - "Khi trigger là focus: đưa focus vào phần tử kích hoạt sẽ mở bảng, còn rời khỏi phần tử đó sẽ đóng bảng."
+  - "đóng bảng và trả focus về phần tử kích hoạt, trừ khi focus đang ở một trường khác"
+  - "Khi trigger là focus: đưa focus vào phần tử kích hoạt sẽ mở bảng, còn rời khỏi phần tử đó sẽ đóng bảng. Khi trigger là click: nhấn Tab vượt quá một trong hai đầu của bảng sẽ đóng bảng và quay về phần tử kích hoạt."
 reduced:
   - "xuất hiện ngay lập tức"
 ---
@@ -21,8 +21,8 @@ Padding là 12px và bo góc 8px. Tiêu đề có cỡ chữ 14px, đậm, và c
 
 ## Hành vi
 
-- `hover` là kiểu mặc định. Bảng mở sau 0.1 giây kể từ khi con trỏ đi vào, và đóng sau 0.1 giây kể từ khi con trỏ rời đi. Con trỏ có thể nằm trên bảng.
-- `click` bật hoặc tắt bảng. Bảng đóng khi nhấp ra ngoài hoặc nhấn Escape.
+- `click` là kiểu mặc định: bảng được bật hoặc tắt, đóng khi nhấp ra ngoài hoặc nhấn Escape, và focus chuyển đến điều khiển đầu tiên của bảng.
+- `hover` mở bảng sau 0.15 giây kể từ khi con trỏ đi vào, và đóng sau 0.1 giây kể từ khi con trỏ rời đi. Con trỏ có thể nằm trên bảng.
 - `focus` mở bảng khi phần tử kích hoạt nhận focus.
 - `overlayClassName` được thêm vào bảng. `overlayStyle` và `overlayInnerStyle` là các object CSS, được đặt lên bảng với `important`. Lớp ngoài và lớp trong thực ra là cùng một bảng, và style của lớp trong được ưu tiên. `zIndex` không được hỗ trợ, vì bảng nằm ở top layer hoặc bên trong dialog.
 - Với `focus`, chuyển focus từ bảng sang phần tử khác sẽ đóng bảng, giống như khi rời khỏi phần tử kích hoạt.

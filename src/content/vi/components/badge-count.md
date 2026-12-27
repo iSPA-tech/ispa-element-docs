@@ -13,4 +13,4 @@ Component này là con số nằm ở góc của một phần tử. (`i-badge` l
 - `numberStyle` là một đối tượng style áp dụng cho số đếm.
 - Khi `count` là một chuỗi biểu diễn số (`"12"`), component tính nó như số đó. Mọi chuỗi khác được hiển thị nguyên văn.
 
-Số đếm là một phần của văn bản trang, nên trình đọc màn hình sẽ đọc nó ngay sau phần tử mà nó gắn vào. Hãy đặt tên cho phần tử sao cho con số có ý nghĩa, ví dụ "Inbox" rồi "12".
+Số đếm là một phần của văn bản trang, nên trình đọc màn hình sẽ đọc nó ngay sau phần tử mà nó gắn vào. Hãy đặt tên cho phần tử sao cho con số có ý nghĩa, ví dụ "Inbox" rồi "12", hoặc đặt `label` ("3 unread messages"): khi đó nhãn này được đọc thay cho con số hoặc chấm.

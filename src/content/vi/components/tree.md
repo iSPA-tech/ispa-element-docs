@@ -5,7 +5,7 @@ keyboard:
   - "trên nút cha đang đóng: mở nút đó; trên nút cha đang mở: chuyển đến nút con đầu tiên"
   - "trên nút cha đang mở: đóng nút đó; trên nút con hoặc nút đang đóng: chuyển đến nút cha"
   - "chuyển đến nút hiển thị đầu tiên hoặc cuối cùng"
-  - "chọn nút đang được focus"
+  - "chọn nút đang được focus; khi có `checkable` và `selectable` là false, đánh dấu chọn nút đó"
   - "bật hoặc tắt dấu chọn của nút đang được focus; nếu cây không có checkbox thì chọn nút đó"
   - "cả cây chỉ có một điểm dừng Tab: nút đang được focus"
 reduced:
@@ -20,9 +20,11 @@ Cây theo kiểu treeview của WAI-ARIA. Cả cây chỉ có một điểm dừ
 - `treeData`: danh sách các object `{ key, title, children, isLeaf, disabled }`. `fieldNames` đổi tên các trường này, ví dụ `{ key: 'uuid', title: 'name', children: 'kids' }`.
 - Slot `title` nhận data node, tức toàn bộ các trường của node. Trong đó, `key` và `title` được lấy theo `fieldNames`.
 - `defaultExpandAll` mở mọi nút khi bạn không truyền `expandedKeys`.
+- Khi không có dữ liệu, slot `empty` hoặc chuỗi `ispa.tree.empty` hiện ra.
 
 ## Trạng thái
 
+- Khi `selectable` là false, không có gì được chọn và các hàng không có `aria-selected`; trong cây có checkbox, nhấn vào một hàng sẽ đánh dấu chọn hàng đó.
 - `expandedKeys`, `selectedKeys` và `checkedKeys` đều có thể được gắn bằng `v-model:expandedKeys` và tương tự. Nếu không gắn, cây tự giữ trạng thái của nó.
 - `select(selectedKeys, { selected, node, selectedNodes, event })`. Nhấn vào một nút đang được chọn sẽ bỏ chọn nó.
 - `check(checkedKeys, { checked, node, checkedNodes })`. Chọn một nút cha sẽ chọn mọi nút bên dưới nó. Nút cha được chọn khi tất cả nút con được chọn. Khi chỉ một số nút con được chọn, nút cha ở trạng thái chọn một nửa. Nút bị disabled, cùng mọi nút bên dưới nó, giữ nguyên trạng thái khi bạn nhấn vào nút cha; nút cha đó ở trạng thái chọn một nửa cho đến khi nút bị disabled cũng được chọn, và lần nhấn thứ hai bỏ chọn các nút mà lần nhấn đầu đã chọn.
@@ -31,7 +33,7 @@ Cây theo kiểu treeview của WAI-ARIA. Cả cây chỉ có một điểm dừ
 
 ## Tải dữ liệu
 
-Với `loadData(node)`, một nút không có nút con, và không có `isLeaf: true`, vẫn có thể được mở. Khi đó nút hiện spinner và đặt `aria-busy`. `loadData` được gọi một lần cho nút đó. Khi đã có nút con, trang đưa chúng vào `treeData`. Nút đã có nút con thì không được tải lại. Nếu promise bị reject, nút sẽ đóng lại. Nút bị mất các nút con khi dữ liệu được làm mới sẽ được tải lại.
+Với `loadData(node)`, một nút không có nút con, và không có `isLeaf: true`, vẫn có thể được mở. Khi đó nút hiện spinner và đặt `aria-busy`. `loadData` được gọi một lần cho nút đó. Khi đã có nút con, trang đưa chúng vào `treeData`. Nút đã có nút con thì không được tải lại. Nếu promise bị reject, nút sẽ đóng lại và hàng của nút hiện "Could not load" cùng nút Retry. Nút bị mất các nút con khi dữ liệu được làm mới sẽ được tải lại.
 
 ## Bàn phím
 

@@ -45,7 +45,7 @@ Trong Blade, `errorSummary` tạo khung ngay trên máy chủ, từ bag `$errors
 
 ## Quy tắc
 
-Quy tắc theo async-validator. Các khóa dùng được gồm `required`, `message`, `type`, `min`, `max`, `len`, `pattern`, `whitespace`, `enum`, `transform`, `validator(rule, value, callback)`, `warningOnly` và `trigger` (`change` hoặc `blur`). Quy tắc không khai báo `trigger` sẽ chạy theo `validateTrigger` của form, mặc định là `change`. Trong thông báo, `${label}` được thay bằng nhãn của item. Quy tắc `required` không có thông báo sẽ dùng `ispa.form.required` ("Please enter ${label}").
+Quy tắc theo async-validator. Các khóa dùng được gồm `required`, `message`, `type`, `min`, `max`, `len`, `pattern`, `whitespace`, `enum`, `transform`, `validator(rule, value, callback)`, `warningOnly` và `trigger` (`change` hoặc `blur`). Quy tắc không khai báo `trigger` sẽ chạy theo `validateTrigger` của form; mặc định là khi blur, và cả khi thay đổi một khi item đã hiện thông báo. Trong thông báo, `${label}` được thay bằng nhãn của item. Quy tắc `required` không có thông báo sẽ dùng `ispa.form.required` ("Please enter ${label}").
 
 Một `validator` trả lời theo một trong ba cách: gọi callback (không truyền gì, hoặc truyền một chuỗi hay một Error), trả về một promise (lý do reject là thông báo lỗi), hoặc trả về ngay: `true` là đạt; `false`, một Error hoặc một danh sách lỗi là không đạt. `false` mà không có `message` sẽ hiện `ispa.form.invalid`. Validator không trả về gì thì phải gọi callback, nếu không việc kiểm tra sẽ không bao giờ kết thúc.
 
@@ -53,6 +53,6 @@ Các quy tắc có sẵn khác cũng gọi trường bằng nhãn của item ("P
 
 `labelSpacing` đặt khoảng cách dưới nhãn ở bố cục dọc: `default` là 8px, `tight` là 4px (class `.cms-form` của trang quản trị), `none` là không cách. Nếu item có `labelSpacing` riêng thì giá trị của item được dùng.
 
-`disabled` vô hiệu hóa mọi control gốc bên trong, qua một `<fieldset>` có `display: contents`. Slider, rate và vùng thả tệp của upload không phải control gốc: chúng đọc trạng thái này từ form.
+`disabled` vô hiệu hóa mọi control gốc bên trong, qua một `<fieldset>` có `display: contents`; trường có khung riêng cũng mang giao diện disabled. Slider, rate và vùng thả tệp của upload không phải control gốc: chúng đọc trạng thái này từ form.
 
 `Form.useForm(model, rules)` dành cho các trang giữ một object trạng thái nằm ngoài form. Gọi `resetFields()` sẽ đưa các giá trị của object về giá trị lúc hàm được gọi.

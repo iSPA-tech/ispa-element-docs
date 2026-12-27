@@ -15,7 +15,7 @@ Nút này dùng cho khóa API, liên kết chia sẻ, lệnh cài đặt và kh�
 - Event: `copy` kèm chuỗi đã sao chép. `error` khi trình duyệt từ chối hoặc không có gì để sao chép.
 - Văn bản rỗng (không có `value` và `target` không khớp phần tử nào) là một lần sao chép thất bại, và clipboard được giữ nguyên.
 
-Truy cập clipboard cần một secure context (HTTPS hoặc localhost). Nếu `navigator.clipboard` không có sẵn hoặc bị từ chối, nút sẽ thử cách cũ là `execCommand('copy')`. Khi cả hai cách đều thất bại, nút hiển thị `failedLabel` ("Copy failed, select the text") và biểu tượng đổi thành dấu chéo màu đỏ, kể cả khi slot mặc định thay thế nhãn. Nếu có `target`, nút sẽ chọn sẵn văn bản của phần tử đó, để người truy cập tự sao chép bằng tay.
+Truy cập clipboard cần một secure context (HTTPS hoặc localhost). Nếu `navigator.clipboard` không có sẵn hoặc bị từ chối, nút sẽ thử cách cũ là `execCommand('copy')`. Khi cả hai cách đều thất bại, nút hiển thị `failedLabel` ("Copy failed, select the text") và biểu tượng đổi thành dấu chéo màu đỏ, kể cả khi slot mặc định thay thế nhãn. Nếu có `target`, nút sẽ chọn sẵn văn bản của phần tử đó, để người truy cập tự sao chép bằng tay. Khi không có `target`, một trường chỉ đọc chứa văn bản hiện ra, được focus và chọn sẵn, cho đến khi người truy cập rời khỏi trường.
 
 ## Lớp expressive
 

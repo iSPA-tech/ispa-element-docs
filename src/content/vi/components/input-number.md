@@ -3,7 +3,7 @@ summary: "Ô nhập số có giới hạn, bước nhảy, số thập phân c�
 keyboard:
   - "Mũi tên lên hoặc xuống: tăng hoặc giảm một bước, nhưng vẫn nằm trong min và max."
   - "Shift cùng mũi tên lên hoặc xuống: tăng hoặc giảm mười bước."
-  - "Enter: làm tròn và giới hạn số đã gõ, rồi phát pressEnter."
+  - "làm tròn và giới hạn số đã gõ, rồi phát pressEnter"
 reduced:
   - "đổi trạng thái ngay lập tức"
   - "hiện ngay lập tức"

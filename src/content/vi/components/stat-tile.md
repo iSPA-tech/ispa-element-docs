@@ -27,7 +27,8 @@ Mặc định, ô có màu trung tính. Màu chỉ xuất hiện khi con số c�
 - `format="currency"` dùng `currency`. `format="percent"` hiện tối đa một chữ số thập phân và đơn vị `%`.
 - `fractionDigits` chỉ áp dụng cho số thông thường.
 - Khi bật `compact`, giá trị từ một triệu trở lên dùng ký hiệu rút gọn. `title` giữ giá trị đầy đủ.
-- Ký hiệu tiền tệ hoặc `%` được tách ra thành một đơn vị mờ.
+- Ký hiệu tiền tệ hoặc `%` được tách ra thành một đơn vị mờ, đặt trước con số khi locale viết nó ở đó.
+- `tone` `error` được hiểu là `danger`, còn `processing` được hiểu là `info`. Ô là liên kết hoặc nút sẽ hiện một chevron.
 - Chuỗi không phải số được hiện nguyên văn.
 
 ## Đếm tăng dần

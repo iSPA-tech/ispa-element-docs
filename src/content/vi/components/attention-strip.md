@@ -2,7 +2,7 @@
 summary: "Panel liệt kê những việc cần người vận hành xử lý. Mỗi mục là một hàng, gồm số lượng, nhãn và liên kết đến nơi xử lý."
 keyboard:
   - "Nhấn Tab để chuyển đến liên kết hành động của hàng tiếp theo."
-  - "Nhấn Enter để mở liên kết hành động."
+  - "Nhấn Enter để mở liên kết hành động; trên nút \"Show N more\", nhấn Enter để hiện các hàng còn lại."
 ---
 # Attention strip
 
@@ -28,7 +28,7 @@ keyboard:
 
 - Hàng có số lượng bằng 0 (hoặc `false`) sẽ bị bỏ qua.
 - Hàng danger hiện trước. Sau đó đến các hàng có số lượng lớn hơn. Các hàng cùng mức ưu tiên giữ nguyên thứ tự ban đầu. Một cờ (flag) được tính là 1.
-- Tối đa `max` hàng được hiển thị. Con số ở phần đầu panel là số hàng đang hiển thị.
+- Lúc đầu hiển thị tối đa `max` hàng; nút "Show N more" hiện các hàng còn lại. Con số ở phần đầu panel đếm tất cả các hàng.
 
 ## Chuỗi văn bản
 
@@ -38,6 +38,7 @@ Các chuỗi văn bản đi qua hàm `t(key, fallback)` của plugin.
 |---|---|
 | `text.dashboard.attention.title` | Needs attention |
 | `text.dashboard.attention.open` | Handle |
+| `text.dashboard.attention.more` | Show {count} more |
 | `text.dashboard.attention.<item.key>` | khóa của mục, viết thành chữ. Ví dụ `posts_pending` hiển thị là "Posts pending" |
 
 `label` và `action` của mục được ưu tiên hơn `t`. Nhãn của mỗi hàng do module báo cáo hàng đó quản lý, nên ứng dụng cần cung cấp nhãn, dưới dạng `label` hoặc bản dịch.

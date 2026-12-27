@@ -70,6 +70,8 @@ An Astro component has no state in the browser. After the page has loaded it is 
 </IForm>
 ```
 
+While a submit button of a form is `loading` (`aria-busy="true"`), the form is not sent again: another submit button, the Enter key in a field and `requestSubmit()` do nothing.
+
 ## Content with markup
 
 A prop that takes React content in React takes a text here, or a slot of the same name. The entries of a list take their content from the slot with their `key`:

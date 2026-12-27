@@ -21,7 +21,11 @@ Cho người dùng chọn một trong vài lựa chọn, và tất cả đều h
 { label: string; value: string | number; disabled?: boolean }
 ```
 
-Có từ hai đến năm lựa chọn. Bản development sẽ cảnh báo nếu số lượng nằm ngoài khoảng này. Nhãn không xuống dòng. Nếu cả nhóm rộng hơn khung chứa, nhóm sẽ cuộn ngang ngay trong chính nó, nên trang không bao giờ bị tràn.
+Có từ hai đến năm lựa chọn. Bản development sẽ cảnh báo nếu số lượng nằm ngoài khoảng này. Nhãn không xuống dòng. Nếu cả nhóm rộng hơn khung chứa, nhóm sẽ cuộn ngang ngay trong chính nó, nên trang không bao giờ bị tràn; phía bị cắt mờ dần và lựa chọn đang chọn được cuộn vào tầm nhìn.
+
+## Kích thước
+
+`size` là `xs`, `sm`, `base` (mặc định), `md` hoặc `lg`: 24, 28, 32, 36 và 40px, bằng chiều cao của các control khác. Chiều cao gồm padding của track (2px ở `xs` và `sm`, 4px ở các cỡ còn lại) cộng với lựa chọn. Cỡ không xác định được coi là `base`.
 
 ## Giá trị
 

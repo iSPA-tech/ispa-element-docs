@@ -3,8 +3,8 @@ summary: "Tập hợp các radio hoặc các đoạn nút liền nhau, giữ m�
 keyboard:
   - "Mũi tên xuống hoặc phải: chuyển đến radio kế tiếp đang bật và chọn nó. Đến cuối thì quay vòng về đầu."
   - "Mũi tên lên hoặc trái: chuyển đến radio trước đó đang bật và chọn nó. Đến đầu thì quay vòng về cuối."
-  - "Tab: vào hoặc rời nhóm. Cả nhóm chỉ là một điểm dừng Tab."
-  - "Space: chọn radio đang có focus."
+  - "vào hoặc rời nhóm. Cả nhóm chỉ là một điểm dừng Tab."
+  - "chọn radio đang có focus"
 ---
 # Radio group
 

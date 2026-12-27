@@ -1,11 +1,11 @@
 ---
 summary: "Danh sách mà người dùng sắp xếp lại các mục bằng tay nắm, bằng bàn phím hoặc bằng chuột. Mỗi bước được đọc cho trình đọc màn hình."
 keyboard:
-  - { keys: [Space, Enter], action: "trên tay nắm: nhấc mục lên; khi mục đang được giữ, thả mục xuống" }
-  - { keys: [ArrowUp, ArrowDown], action: "khi đang giữ: đưa mục lên hoặc xuống một vị trí" }
-  - { keys: [Home, End], action: "khi đang giữ: đưa mục lên vị trí đầu hoặc vị trí cuối" }
-  - { keys: [Escape], action: "khi đang giữ: trả mục về vị trí cũ" }
-  - { keys: [Tab], action: "khi đang giữ: thả mục xuống, rồi chuyển focus đi tiếp" }
+  - "trên tay nắm: nhấc mục lên; khi mục đang được giữ, thả mục xuống"
+  - "khi đang giữ: đưa mục lên hoặc xuống một vị trí"
+  - "khi đang giữ: đưa mục lên vị trí đầu hoặc vị trí cuối"
+  - "khi đang giữ: trả mục về vị trí cũ"
+  - "khi đang giữ: thả mục xuống, rồi chuyển focus đi tiếp"
 reduced:
   - "các mục khác nhảy ngay lập tức"
 ---
@@ -27,13 +27,13 @@ Khi đang giữ một mục, danh sách đã hiện thứ tự mới, nhưng `up
 
 ## Nhấn một lần
 
-Khi tay nắm được kích hoạt mà không di chuyển (chạm, nhấp chuột, chạm hai lần của trình đọc màn hình, điều khiển bằng giọng nói, công tắc trợ năng), mục được nhấc lên. Khi đang giữ một mục, nhấn một tay nắm khác sẽ đưa mục đến vị trí của tay nắm đó rồi thả xuống; nhấn tay nắm của chính nó sẽ thả mục ngay tại chỗ. Vì vậy, việc sắp xếp lại không bắt buộc phải dùng bàn phím hay kéo thả.
+Khi tay nắm được kích hoạt mà không di chuyển (chạm, nhấp chuột, chạm hai lần của trình đọc màn hình, điều khiển bằng giọng nói, công tắc trợ năng), mục được nhấc lên. Khi đang giữ một mục, nhấn một tay nắm khác sẽ đưa mục đến vị trí của tay nắm đó rồi thả xuống; nhấn tay nắm của chính nó sẽ thả mục ngay tại chỗ. Vì vậy, việc sắp xếp lại không bắt buộc phải dùng bàn phím hay kéo thả. Khi đang giữ một mục, dòng `ispa.sortable-list.hint` hiện bên dưới danh sách.
 
 Khi đang giữ một mục, thao tác nhấn bằng con trỏ không bắt đầu kéo, nên lượt di chuyển đang dở không bao giờ bị bỏ mất.
 
 ## Chuột và cảm ứng
 
-Nhấn giữ tay nắm để con trỏ bắt lấy mục. Mục đi theo con trỏ, các mục khác trượt sang bên. Mục được thả khi bạn nhả chuột. Nhấn Escape khi đang kéo sẽ hủy thao tác. Danh sách không tự cuộn khi kéo sát mép. Với danh sách dài, hãy dùng bàn phím, hoặc đặt danh sách trong một vùng cuộn ngắn.
+Nhấn giữ tay nắm để con trỏ bắt lấy mục. Mục đi theo con trỏ, các mục khác trượt sang bên. Mục được thả khi bạn nhả chuột. Nhấn Escape khi đang kéo sẽ hủy thao tác. Khi ở gần mép trên hoặc mép dưới, trang hoặc khung cuộn chứa danh sách sẽ tự cuộn.
 
 ## Blade
 

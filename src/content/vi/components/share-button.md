@@ -1,10 +1,10 @@
 ---
 summary: "Nút mở bảng chia sẻ của thiết bị. Nếu thiết bị không có bảng này, nút mở một menu gồm các liên kết chia sẻ và mục sao chép liên kết."
 keyboard:
-  - { keys: [Enter, Space], action: "trên nút: mở bảng chia sẻ, hoặc mở và đóng menu" }
-  - { keys: [ArrowDown, ArrowUp], action: "trong menu: chuyển tới mục kế tiếp hoặc mục trước đó" }
-  - { keys: [Home, End], action: "trong menu: chuyển tới mục đầu tiên hoặc mục cuối cùng" }
-  - { keys: [Escape], action: "đóng menu và đưa focus về nút" }
+  - "trên nút: mở bảng chia sẻ, hoặc mở và đóng menu"
+  - "trong menu: chuyển tới mục kế tiếp hoặc mục trước đó"
+  - "trong menu: chuyển tới mục đầu tiên hoặc mục cuối cùng"
+  - "đóng menu và đưa focus về nút"
 reduced:
   - "hiện ngay lập tức"
 ---

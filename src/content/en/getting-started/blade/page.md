@@ -68,6 +68,24 @@ Put `<x-ispa::strings />` once in the layout. It writes the texts that JavaScrip
 With `x-model` on a component, do not give the page variable the same name as the component's own property on the same element: `open` on dropdown, popover, popconfirm and tooltip, `value` on the form controls. The expression would bind the component to itself. Use names such as `isOpen` or `selected`.
 {% /callout %}
 
+## Forms and dialogs that save
+
+While a submit button of a form is `loading`, the form is not sent again: another submit button, the Enter key in a field and `requestSubmit()` do nothing.
+
+OK of a modal closes the dialog at once. To save first, give the promise of the request to `wait`. Until it settles, OK is busy and the person cannot close the dialog:
+
+```html
+<div x-data="{ save: () => fetch('/tags/12', { method: 'POST' }).then((answer) => { if (! answer.ok) throw answer }) }">
+  <x-ispa::button x-on:click="$dispatch('ispa-dialog-open', { id: 'rename' })">Rename</x-ispa::button>
+
+  <x-ispa::modal id="rename" title="Rename the tag" x-on:ispa-ok="$event.detail.wait(save())">
+    The new name is shown to everyone.
+  </x-ispa::modal>
+</div>
+```
+
+The dialog closes when the promise fulfils and stays open when it rejects, so show the error yourself. `fetch` does not reject on an error status, which is why the sample throws. With `ok-form`, the form is sent when the promise fulfils.
+
 ## Functions that take a callback in Vue
 
 Props that take a function in Vue have a Blade form: `cells` closures on `table`, `load-url` on `tree`, `disabled-dates` on the date pickers. The header comment of each Blade view says which. The `chart` component and the small chart of the stat tile are not available in Blade.

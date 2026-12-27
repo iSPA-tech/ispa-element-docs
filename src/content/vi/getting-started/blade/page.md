@@ -68,6 +68,24 @@ Nếu bạn nạp Alpine bằng script tĩnh, hãy nạp file IIFE của plugin 
 Khi dùng `x-model` trên một component, đừng đặt tên biến của trang trùng với thuộc tính riêng của component trên cùng phần tử. Ví dụ: `open` trên dropdown, popover, popconfirm và tooltip, hoặc `value` trên các form control. Khi đó biểu thức sẽ tự bind component vào chính nó. Hãy đặt tên khác, như `isOpen` hoặc `selected`.
 {% /callout %}
 
+## Form và hộp thoại khi đang lưu
+
+Khi một nút gửi của form đang ở trạng thái `loading`, form không được gửi thêm lần nào: nút gửi khác, phím Enter trong ô nhập và `requestSubmit()` đều không có tác dụng.
+
+Nút OK của modal đóng hộp thoại ngay khi bấm. Muốn lưu trước rồi mới đóng, hãy truyền promise của yêu cầu vào `wait`. Cho đến khi promise hoàn tất, nút OK ở trạng thái đang xử lý và người dùng không đóng được hộp thoại:
+
+```html
+<div x-data="{ save: () => fetch('/tags/12', { method: 'POST' }).then((answer) => { if (! answer.ok) throw answer }) }">
+  <x-ispa::button x-on:click="$dispatch('ispa-dialog-open', { id: 'rename' })">Rename</x-ispa::button>
+
+  <x-ispa::modal id="rename" title="Rename the tag" x-on:ispa-ok="$event.detail.wait(save())">
+    The new name is shown to everyone.
+  </x-ispa::modal>
+</div>
+```
+
+Hộp thoại đóng khi promise thành công và vẫn mở khi promise bị từ chối (reject), nên bạn cần tự hiện lỗi. `fetch` không reject khi server trả về mã lỗi, vì vậy ví dụ trên có lệnh throw. Nếu dùng `ok-form`, form được gửi khi promise thành công.
+
 ## Props nhận hàm trong Vue
 
 Các props nhận hàm trong Vue có dạng tương ứng trong Blade. Ví dụ: closure `cells` của `table`, `load-url` của `tree` và `disabled-dates` của các date picker. Chú thích đầu mỗi view Blade cho biết cụ thể. Component `chart` và biểu đồ nhỏ của stat tile không có trong Blade.

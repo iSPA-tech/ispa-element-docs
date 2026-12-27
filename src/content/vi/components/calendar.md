@@ -1,12 +1,12 @@
 ---
 summary: "Lịch tháng hiển thị các sự kiện. Lưới luôn có sáu hàng nên chiều cao không đổi khi chuyển tháng. Trong Blade, nút tháng trước, tháng sau và hôm nay là các liên kết, nên lịch vẫn dùng được khi không có script."
 keyboard:
-  - { keys: [ArrowLeft, ArrowRight], action: "khi có selectable, ở một ngày: chuyển focus lùi hoặc tiến một ngày" }
-  - { keys: [ArrowUp, ArrowDown], action: "khi có selectable, ở một ngày: chuyển focus lùi hoặc tiến một tuần" }
-  - { keys: [Home, End], action: "khi có selectable, ở một ngày: chuyển focus tới ngày đầu hoặc ngày cuối của tuần" }
-  - { keys: [PageUp, PageDown], action: "khi có selectable, ở một ngày: hiển thị tháng trước hoặc tháng sau và giữ focus ở cùng ngày trong tháng" }
-  - { keys: [Enter, Space], action: "khi có selectable, ở một ngày: chọn ngày đó" }
-  - { keys: [Enter, Space], action: "ở \"+N nữa\": hiện hoặc ẩn các sự kiện còn lại của ngày đó" }
+  - "khi có selectable, ở một ngày: chuyển focus lùi hoặc tiến một ngày"
+  - "khi có selectable, ở một ngày: chuyển focus lùi hoặc tiến một tuần"
+  - "khi có selectable, ở một ngày: chuyển focus tới ngày đầu hoặc ngày cuối của tuần"
+  - "khi có selectable, ở một ngày: hiển thị tháng trước hoặc tháng sau và giữ focus ở cùng ngày trong tháng"
+  - "khi có selectable, ở một ngày: chọn ngày đó"
+  - "ở \"+N nữa\": hiện hoặc ẩn các sự kiện còn lại của ngày đó"
 reduced: []
 ---
 # Calendar

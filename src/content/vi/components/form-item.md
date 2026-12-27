@@ -7,6 +7,8 @@ keyboard:
 
 Đặt bên trong `i-form`. Item đọc giá trị của nó tại `name` trong model của form. Nó lấy các quy tắc kiểm tra của tên đó từ form, trừ khi chính item có `rules` riêng. Item cũng gán cho control bên trong một id (`form_item_<name>`, hoặc `<form name>_<name>`), để nhãn trỏ đúng vào control.
 
+Khi hai form trên cùng một trang có field trùng tên và cả hai form đều không có `name`, item đầu tiên giữ id thuần, còn item sau nhận một hậu tố riêng, nên nhãn không bao giờ trỏ sang form kia. Hãy đặt `name` cho mỗi form khi trang hoặc test chọn field theo id.
+
 ```vue
 <i-form-item label="Email" name="email" :rules="[{ required: true }, { type: 'email', message: 'Not an email' }]" extra="We never share it.">
   <i-input v-model="form.email" />
@@ -17,11 +19,15 @@ Khi input của Element bên trong báo có thay đổi hoặc mất focus (blur
 
 ## Tên và thông báo của control
 
-- Nhãn và thông báo đều có id. Khi thông báo đang hiện, control trỏ tới nó bằng `aria-describedby`, đặt sau `aria-describedby` của trang và dòng trợ giúp của chính control. Một nhóm (radio, checkbox, chip) đặt thuộc tính này ở phần tử gốc.
+- Nhãn và thông báo đều có id. Khi thông báo đang hiện, control trỏ tới nó bằng `aria-describedby`, đặt sau `aria-describedby` của trang và dòng trợ giúp của chính control. Dòng `extra` cũng được dùng để mô tả control theo cách này. Một item bắt buộc đặt `aria-required` trên control (với checkbox group thì không đặt trên từng ô). Một nhóm (radio, checkbox, chip) đặt thuộc tính này ở phần tử gốc.
 - Control dạng văn bản lấy tên từ `for` của nhãn. Control mà `<label>` không đặt tên được thì nhận nhãn qua `aria-labelledby`: radio group, checkbox group, slider, rate, checkbox có slot rỗng, switch không có `title`, vùng thả của upload (nhãn, rồi đến chữ trong vùng) và phần tử gốc của upload dùng nút (`role="group"`). `aria-label` hoặc `aria-labelledby` của trang được ưu tiên. Chip group luôn lấy tên từ `legend` của chính nó.
 - Nhấp vào nhãn sẽ chuyển focus vào control, kể cả khi control là một nút.
 - `aria-invalid` nằm trên chính control: radio group đặt ở phần tử gốc, checkbox group và chip ở chế độ `multiple` đặt trên từng ô.
 - Trong Blade, item không thể truyền nhãn của nó cho một control đã render. Khi slot không có field nào có id, nhãn là một `<span>` và cột control là `role="group"` với `aria-labelledby`; nhấp vào nhãn đó không có tác dụng. Switch không có tên riêng thì có một `<label for>` thật. Phần tử gốc mang `data-field` chứa tên dạng dấu chấm, dùng cho phần tóm tắt lỗi.
+
+## Kiểm tra dữ liệu
+
+Khi không có `validateTrigger`, các quy tắc chạy lúc blur, nên không có lỗi nào hiện ngay ở ký tự đầu tiên; sau khi item đã hiện một thông báo, chúng cũng chạy khi giá trị thay đổi. Nội dung lỗi thay đổi được đọc một lần qua một vùng live lịch sự (polite).
 
 ## Tùy chọn
 
@@ -32,4 +38,4 @@ Khi input của Element bên trong báo có thay đổi hoặc mất focus (blur
 
 ## Bố cục
 
-Trong trang quản trị, nhãn có cỡ chữ 14px và dấu `*` màu đỏ đứng trước. Ở bố cục ngang và inline, nhãn có thêm dấu hai chấm phía sau. Hàng control cao ít nhất 32px. Thông báo dùng cỡ 12px, dòng cao 16px, nằm trong một dòng 24px thay cho khoảng margin dưới 24px của item. Nhờ vậy các trường bên dưới không bị đẩy xuống khi thông báo xuất hiện. Dòng bổ sung dùng cỡ 14px, màu xám.
+Trong trang quản trị, nhãn có cỡ chữ 14px và dấu `*` màu đỏ đứng trước. Ở bố cục ngang và inline, nhãn có thêm dấu hai chấm phía sau. Hàng control cao ít nhất 32px. Thông báo dùng cỡ 12px, dòng cao 16px, nằm trong một dòng 24px thay cho khoảng margin dưới 24px của item. Nhờ vậy các trường bên dưới không bị đẩy xuống khi thông báo xuất hiện. Dòng bổ sung dùng cỡ 12px, màu xám. Item bố cục ngang sẽ xếp chồng khi màn hình hẹp hơn 640px.

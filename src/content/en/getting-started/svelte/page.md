@@ -50,6 +50,16 @@ Every field sends its value by `name`, so a form action of SvelteKit reads it fr
 </IForm>
 ```
 
+While a submit button of a form is `loading`, the form is not sent again: another submit button, the Enter key in a field and `requestSubmit()` do nothing. The click that turns `loading` on still sends the form.
+
+`onok` of a modal can return a promise. Until it settles, OK is busy and the person cannot close the dialog. The dialog closes when the promise fulfils. It stays open when the promise rejects or gives `false`, so show the error yourself:
+
+```html
+<IModal bind:open title="Rename the tag" onok={saveTag}>
+  <IInput bind:value={name} aria-label="Name" />
+</IModal>
+```
+
 ## Content with markup
 
 The props have the names of the React package. A prop that takes React content in React takes a text or a snippet here. One snippet writes the cells of a table:

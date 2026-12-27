@@ -1,7 +1,7 @@
 ---
-summary: "Video, bản đồ hoặc trang khác được nhúng trong một khung giữ nguyên kích thước. Video và bản đồ hiện ảnh poster và một nút trước, nên không có gì của bên thứ ba tải cho đến khi khách bấm."
+summary: "Video, bản đồ hoặc trang khác được nhúng trong một khung giữ nguyên kích thước. Video và bản đồ hiện ảnh poster và một nút trước, nên không có gì của bên thứ ba tải cho đến khi khách bấm (trừ khi trang đặt poster từ xa hoặc youtubePoster)."
 keyboard:
-  - { keys: [Enter, Space], action: "ở facade: tải khung và chuyển focus vào trong khung" }
+  - "ở facade: tải khung và chuyển focus vào trong khung"
 reduced:
   - "hiện ngay lập tức"
 ---
@@ -15,7 +15,8 @@ Dùng để nhúng video YouTube hoặc Vimeo, bản đồ Google Maps, hoặc b
 - `ratio`: `16/9` (mặc định), `4/3`, `1/1`, hoặc `auto`. Với `auto`, chiều cao lấy theo `height`, tính bằng pixel (mặc định 360). Cách này hợp với bản đồ.
 - `facade` (mặc định bật cho video và bản đồ, tắt cho các trang khác): khung đầu tiên chỉ hiện ảnh `poster` và một nút. Tên nút lấy từ `ispa.embed.play`, `ispa.embed.show-map` hoặc `ispa.embed.show`, kèm tên khung. Khi khách bấm, khung thật thay vào đúng chỗ đó, focus chuyển vào khung, và với video thì trình phát tự chạy. Nút này là liên kết đến địa chỉ gốc, nên khi không có JavaScript, khách vẫn mở được nội dung.
 - Không có facade thì khung được ghi ngay, kèm `loading="lazy"`.
-- `poster`: địa chỉ ảnh. Video YouTube có sẵn ảnh poster từ `i.ytimg.com`. Đây là ảnh thường, không có script hay cookie. Bản đồ và trang không có poster sẽ hiện một khung trung tính.
+- `poster`: địa chỉ ảnh. Khi không có, facade là một khung trung tính. `youtubePoster` hiện ảnh riêng của video YouTube thay cho khung đó (`i.ytimg.com`, một ảnh thường không có script hay cookie, nhưng vẫn là một request đến Google).
+- Nút hiện biểu tượng play với video và biểu tượng mở với mọi trang khác.
 - Khung luôn có `title`, `allowfullscreen` và `referrerpolicy="strict-origin-when-cross-origin"`.
 - Với bản đồ có tham số `q` trong địa chỉ, component hiện thêm liên kết `ispa.embed.open-map` ngay dưới khung.
 

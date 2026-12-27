@@ -17,10 +17,10 @@ Slot mặc định là phần tử mở hộp thoại chọn tệp. Đó có th�
 - `v-model:fileList` giữ danh sách tệp. Mỗi tệp có dạng `{ uid, name, size, type, status, percent, response, error, originFileObj }`. `status` là `uploading`, `done` hoặc `error`. Tệp bị `beforeUpload` giữ lại sẽ không có status.
 - `change({ file, fileList })` được phát khi thêm tệp, khi tiến trình hoặc status của tệp thay đổi, và khi tệp bị xóa. Tệp có status `error` mang theo `response` (phản hồi của server, được phân tích thành JSON nếu đó là JSON) và `error`.
 - `beforeUpload(file, fileList)` trả về `false` để giữ tệp trong danh sách mà không gửi đi. Khi đó trang tự gửi tệp. Hàm cũng có thể trả về một promise của giá trị này. Nếu promise bị reject, tệp sẽ bị loại bỏ.
-- `maxCount` bằng 1 thì tệp mới thay thế tệp cũ trong danh sách. Số lớn hơn 1 thì nhận thêm tệp cho đến khi đầy.
+- `maxCount` bằng 1 thì tệp mới thay thế tệp cũ trong danh sách, chỉ sau khi tệp mới được chấp nhận và đã qua `beforeUpload`. Số lớn hơn 1 thì nhận thêm tệp cho đến khi đầy.
 - Thao tác thả tuân theo cùng quy tắc với hộp thoại: chỉ tệp đầu tiên được nhận, trừ khi có `multiple` hoặc `maxCount` lớn hơn 1.
 - `beforeUpload` có thể resolve ra một Blob để gửi thay cho tệp; Blob được gửi dưới tên của tệp đã chọn.
-- `accept` lọc cả tệp kéo thả lẫn tệp chọn từ hộp thoại. `*` nhận mọi tệp. Tệp bị loại không bao giờ xuất hiện trong danh sách: `reject(files)` giao các tệp này cho trang, và trang cho người dùng biết lý do.
+- `accept` lọc cả tệp kéo thả lẫn tệp chọn từ hộp thoại. `*` nhận mọi tệp. Tệp bị từ chối không bao giờ xuất hiện trong danh sách: một dòng bên dưới control cho biết lý do, và `reject(files, reasons)` giao các tệp này cho trang, kèm `type` hoặc `count` cho từng tệp.
 - `data` là một object, hoặc một hàm nhận tệp và trả về object đó. Tệp được gửi dưới dạng multipart form data với tên `name`, kèm `headers`. Dùng `withCredentials` để gửi cookie.
 - `remove` được phát trước khi một tệp rời khỏi danh sách. Nếu tệp đang tải lên, quá trình tải sẽ bị hủy.
 

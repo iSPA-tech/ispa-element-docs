@@ -1,11 +1,11 @@
 ---
 summary: "Nút mở một menu nhỏ gồm các liên kết để thêm một sự kiện vào Google Calendar, Outlook.com hoặc ứng dụng lịch khác qua file .ics. Không có yêu cầu nào gửi tới bên thứ ba cho đến khi người dùng chọn một liên kết."
 keyboard:
-  - { keys: [Enter, Space, ArrowDown], action: "ở nút: mở menu và chuyển focus tới liên kết đầu tiên" }
-  - { keys: [ArrowDown, ArrowUp], action: "trong menu: chuyển tới liên kết kế tiếp hoặc liên kết trước đó" }
-  - { keys: [Home, End], action: "trong menu: chuyển tới liên kết đầu tiên hoặc liên kết cuối cùng" }
-  - { keys: [Escape], action: "đóng menu và đưa focus về nút" }
-  - { keys: [Tab], action: "đóng menu và chuyển focus đi tiếp" }
+  - "ở nút: mở menu và chuyển focus tới liên kết đầu tiên"
+  - "trong menu: chuyển tới liên kết kế tiếp hoặc liên kết trước đó"
+  - "trong menu: chuyển tới liên kết đầu tiên hoặc liên kết cuối cùng"
+  - "đóng menu và đưa focus về nút"
+  - "đóng menu và chuyển focus đi tiếp"
 reduced:
   - "menu hiện ngay lập tức"
 ---

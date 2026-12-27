@@ -1,7 +1,7 @@
 ---
 summary: "Mã QR cho một liên kết hoặc một đoạn chữ ngắn. Mã được vẽ bằng một đường SVG nên nét luôn sắc ở mọi kích cỡ. Có thể thêm biểu tượng ở giữa và nút tải về."
 keyboard:
-  - { keys: [Enter, Space], action: "nhấn nút Tải về" }
+  - "nhấn nút Tải về"
 ---
 # QR code
 

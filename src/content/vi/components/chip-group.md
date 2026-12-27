@@ -1,9 +1,9 @@
 ---
 summary: "Một nhóm chip dạng viên để chọn một giá trị hoặc nhiều giá trị, ví dụ bộ lọc theo danh mục. Nhóm được làm từ radio hoặc checkbox gốc của HTML, nên form vẫn hoạt động khi không có script."
 keyboard:
-  - { keys: [Tab], action: "chế độ nhiều lựa chọn: di chuyển từ chip này sang chip khác; chế độ một lựa chọn: vào và rời nhóm" }
-  - { keys: [Space], action: "chế độ nhiều lựa chọn: bật hoặc tắt chip đang có focus" }
-  - { keys: [ArrowDown, ArrowRight, ArrowUp, ArrowLeft], action: "chế độ một lựa chọn: chuyển sang chip trước hoặc sau và chọn chip đó (radio gốc)" }
+  - "chế độ nhiều lựa chọn: di chuyển từ chip này sang chip khác; chế độ một lựa chọn: vào và rời nhóm"
+  - "chế độ nhiều lựa chọn: bật hoặc tắt chip đang có focus"
+  - "chế độ một lựa chọn: chuyển sang chip trước hoặc sau và chọn chip đó (radio gốc)"
 reduced:
   - "đổi màu nền và màu viền ngay lập tức"
 ---
@@ -16,7 +16,7 @@ Dùng cho thanh lọc hoặc danh sách chọn ngắn: danh mục, thẻ, loại
 - `name` là tên trường của form. Ở chế độ `multiple`, các input có tên `name[]`, nên form GET gửi `type[]=a&type[]=b`. Nhóm một lựa chọn chỉ gửi một giá trị. Cách này vẫn chạy khi tắt script.
 - `label` là bắt buộc và là tên của nhóm. Nó hiện dưới dạng `legend` mà người dùng nhìn thấy, trừ khi bật `hideLabel`. Khi đó, `label` chỉ dành cho trình đọc màn hình.
 - Chip đã chọn có dấu tích đứng trước nhãn. Nhờ vậy trạng thái không chỉ dựa vào màu sắc.
-- `size`: `base` (cao 44px) hoặc `sm` (cao 36px, vùng bấm được đệm lên 44px).
+- `size`: `base` (cao 32px, là chiều cao của control; 44px trên màn hình cảm ứng) hoặc `sm` (28px; 36px trên màn hình cảm ứng, vùng bấm được đệm lên 44px).
 - Khi tắt `wrap`, các chip nằm trên một hàng và cuộn ngang, có scroll snap. Dùng cách này cho thanh danh mục trên điện thoại.
 - `autoSubmit` gửi form gần nhất mỗi khi giá trị đổi (`requestSubmit()`). Tính năng này cần script.
 - Vue phát `update:modelValue`, rồi phát `change`, kèm giá trị mới. Blade phát sự kiện `change` gốc từ các input, và sự kiện này nổi bọt lên tới nhóm.

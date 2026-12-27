@@ -2,7 +2,7 @@
 summary: "Nơi hiển thị các hộp thoại xác nhận được gọi từ mã. Hộp thoại có tiêu đề, nội dung và hai nút OK và Cancel."
 keyboard:
   - "Nhấn Escape để hủy và đóng hộp thoại."
-  - "Nhấn Enter để xác nhận. Khi hộp thoại mở, focus nằm ở nút OK."
+  - "Nhấn Enter để bấm nút đang được focus; focus bắt đầu ở OK, hoặc ở Cancel khi hành động có tính phá hủy."
   - "Nhấn Enter trong ô nhập có `confirmText`: chỉ xác nhận khi nội dung khớp, còn chưa khớp thì không làm gì."
   - "Nhấn Tab để di chuyển giữa Cancel và OK. Focus luôn nằm trong hộp thoại."
 reduced:
@@ -64,9 +64,11 @@ Khi có `confirmText`, hộp thoại hiện thêm một ô nhập ngay dưới n
 ## Hành vi
 
 - Đây là một `<dialog>` gốc, được mở ở chế độ modal. Người dùng không thể thao tác với trang phía sau, và focus luôn nằm trong hộp thoại.
-- Focus bắt đầu ở OK (với `confirmText`, focus bắt đầu ở ô nhập). Enter xác nhận, còn Escape hủy. Nhấp ra ngoài hộp thoại không có tác dụng.
+- Focus bắt đầu ở OK, ở Cancel khi hành động có tính phá hủy (với `confirmText`, focus bắt đầu ở ô nhập). Enter bấm nút đang được focus, còn Escape hủy. Nhấp ra ngoài hộp thoại không có tác dụng.
 - Khi promise từ `onOk` được resolve, hộp thoại đóng lại. Khi promise bị reject, hộp thoại vẫn mở, spinner dừng lại, và lỗi được xử lý ngay trong component. Không có lỗi nào bị ném ra ngoài.
+- Khôi phục: sau khi thất bại, người dùng có thể bấm OK lần nữa hoặc hủy (Cancel hoặc Escape), và focus nằm trên một trong hai nút. Hộp thoại không tự hiện lỗi; việc đó do trang đảm nhận. Khi `onOk` ném lỗi đồng bộ, hành vi cũng như vậy.
 - Khi `onOk` đang chờ, Cancel và Escape không có tác dụng, dù Escape được nhấn bao nhiêu lần. Mỗi hộp thoại có trạng thái chờ riêng: hộp thoại đang đợi dưới một hộp thoại thứ hai vẫn ở trạng thái bận khi quay lại.
+- Trang phía sau hộp thoại không cuộn được.
 - Khi hộp thoại đóng, focus quay về phần tử đã giữ focus trước đó.
 
 ## Lớp expressive

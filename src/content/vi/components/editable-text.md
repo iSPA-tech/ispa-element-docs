@@ -1,8 +1,8 @@
 ---
 summary: "Văn bản biến thành một ô nhập khi khách nhấn vào nút bút chì, và được lưu khi khách nhấn Enter hoặc nút Lưu."
 keyboard:
-  - { keys: [Enter], action: "trong ô nhập: lưu văn bản" }
-  - { keys: [Escape], action: "trong ô nhập hoặc trên hai nút: đóng mà không lưu và đưa focus về nút bút chì" }
+  - "trong ô nhập: lưu văn bản"
+  - "trong ô nhập hoặc trên hai nút: đóng mà không lưu và đưa focus về nút bút chì"
 reduced:
   - "đứng yên"
 ---

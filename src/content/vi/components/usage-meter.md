@@ -7,7 +7,7 @@ reduced:
 
 Dùng cho hạn mức của gói dịch vụ, như dung lượng, số tài khoản hoặc số email gửi mỗi tháng. Một thanh chứa các phần nằm cạnh nhau (ảnh, tài liệu, bản sao lưu). Chú giải nêu tên từng phần kèm giá trị. Dòng tiêu đề cho biết đã dùng bao nhiêu.
 
-- `segments`: danh sách dạng `[{ label, value, color? }]`. `color` là một trong các giá trị `primary`, `info`, `success`, `warning`, `danger` và `neutral`. Đoạn không có màu sẽ theo trạng thái: primary, rồi warning, rồi danger. Giá trị không phải số dương được tính là 0.
+- `segments`: danh sách dạng `[{ label, value, color? }]`. `color` là một trong các giá trị `primary`, `info`, `success`, `warning`, `danger`, `neutral`, `processing` và `error`. Đoạn không có màu dùng primary, kể cả khi sắp chạm hoặc vượt giới hạn. Giá trị không phải số dương được tính là 0.
 - `max`: giới hạn. Mỗi đoạn rộng bằng phần của nó trong `max`. Nếu tổng các đoạn lớn hơn `max`, hoặc `max` bằng 0, thanh sẽ đầy. Khi đó độ rộng các đoạn tính theo tỉ lệ trên tổng, nên thanh không bao giờ vượt 100%.
 - `unit`: đơn vị, viết sau các con số. Ví dụ: "12 GB trên 50 GB đã dùng". `locale` là thẻ BCP 47 dùng để định dạng số. Để trống thì thanh dùng ngôn ngữ của ứng dụng.
 - `label`: tên của thanh đo, hiện ở bên trái dòng tiêu đề.

@@ -7,7 +7,7 @@ Lưới các ô `i-stat-tile` nằm trong một khung chứa. Mỗi ô vẽ cạ
 
 ## Số cột
 
-`cols` là số cột ở breakpoint rộng nhất. Hãy đặt giá trị này khớp với số tile để không có ô trống nào hiện ra. Giá trị không hợp lệ sẽ hoạt động như 6.
+`cols` là số cột tối đa ở breakpoint rộng nhất. Khi có ít tile hơn, số cột bằng số tile (ít nhất là hai), nên không có ô trống nào hiện ra. Giá trị không hợp lệ sẽ hoạt động như 6.
 
 | `cols` | Điện thoại | Từ `sm` | Từ `lg` | Từ `xl` |
 |---|---|---|---|---|

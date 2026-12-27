@@ -60,6 +60,28 @@ export function Profile() {
 - Khi dữ liệu của tree và table thay đổi, hãy truyền vào một mảng mới. Tree không nhận ra thay đổi nằm bên trong mảng cũ.
 - Package không có component form để kiểm tra dữ liệu. `IFormItem` hiện nhãn, gợi ý và `error` bạn truyền vào, nên dùng được với mọi thư viện form.
 
+## Form và hộp thoại khi đang lưu
+
+Khi một nút gửi của form đang ở trạng thái `loading`, form không được gửi thêm lần nào: nút gửi khác, phím Enter trong ô nhập và `requestSubmit()` đều không có tác dụng, và `onSubmit` không chạy. Lần bấm làm `loading` bật lên vẫn gửi form như bình thường. Nếu code của bạn bật `loading` để kiểm tra dữ liệu rồi tự gọi `requestSubmit()`, hãy tắt `loading` trước lệnh gọi đó.
+
+`onOk` của modal có thể trả về một promise. Cho đến khi promise hoàn tất, nút OK ở trạng thái đang xử lý và người dùng không đóng được hộp thoại:
+
+```tsx
+<IModal
+  open={open}
+  title="Save the profile?"
+  onClose={() => setOpen(false)}
+  onOk={async () => {
+    await saveProfile()
+    setOpen(false)
+  }}
+>
+  The new name is shown to everyone.
+</IModal>
+```
+
+Khi promise bị từ chối (reject), hộp thoại vẫn mở và dùng lại được. Bạn cần tự hiện lỗi. Hãy đặt giới hạn thời gian cho yêu cầu, vì hộp thoại sẽ không đóng được nếu promise không bao giờ kết thúc.
+
 ## Next.js
 
 Package chạy được ngay trong App Router. Import file CSS trong layout gốc:

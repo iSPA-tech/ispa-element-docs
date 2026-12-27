@@ -3,7 +3,7 @@ summary: "Trường chọn một ngày, tuần, tháng, quý hoặc năm từ l�
 keyboard:
   - "Khi focus ở trường nhập, nhấn mũi tên xuống để mở panel và di chuyển vào đó. Focus đến ngày đang chọn, hoặc ngày khả dụng đầu tiên."
   - "Khi focus ở trường nhập, nhấn Enter để xác nhận văn bản đã gõ, hoặc để mở panel."
-  - "Nhấn Escape để đóng panel, giữ nguyên giá trị và quay về trường nhập."
+  - "Nhấn Escape để đóng panel, bỏ bản nháp và quay về trường nhập."
   - "Tab hoặc Shift+Tab. Ở trường nhập: đóng panel và chuyển focus đi tiếp. Trong panel: đến điểm dừng kế tiếp hoặc trước đó (các preset, các nút ở phần đầu, lưới, từng cột giờ, các nút ở phần chân); đi quá điểm dừng cuối hoặc đầu thì panel đóng và focus đi tiếp từ trường nhập."
   - "Nhấn mũi tên trái hoặc phải để di chuyển một ngày."
   - "Nhấn mũi tên lên hoặc xuống để di chuyển một tuần."
@@ -26,6 +26,15 @@ reduced:
 - Giá trị của `week`, `month`, `quarter` hoặc `year` là ngày đầu tiên của khoảng thời gian đó.
 - Khi chọn một ngày, giá trị giữ nguyên giờ của giá trị hiện tại. Nếu chưa có giá trị, giờ là nửa đêm.
 
+## Bản nháp, xác nhận và hủy
+
+Panel làm việc trên một bản nháp: không có gì được phát ra trong lúc người dùng đang chọn.
+
+- **Xác nhận.** Khi không có nút **OK**, cú bấm hoàn tất lựa chọn (một ngày, hoặc ngày thứ hai của một khoảng) sẽ xác nhận và đóng panel. Khi có nút **OK**, **OK** xác nhận, và nhấn Enter trong trường với một giá trị đã gõ hợp lệ cũng vậy. Một preset là một lựa chọn hoàn chỉnh và được xác nhận ngay. Một khoảng được xác nhận một lần, với cả hai đầu.
+- **Hủy.** Escape và thao tác bấm ra ngoài đóng panel, đồng thời bỏ bản nháp và văn bản đã gõ; trường hiện lại giá trị đã xác nhận, và Escape đưa focus về trường.
+- **Rời đi.** Nhấn Tab ra khỏi control, hoặc rời khỏi trường của nó, sẽ xác nhận một bản nháp đầy đủ và hợp lệ. Di chuyển giữa hai trường của một khoảng vẫn giữ bản nháp.
+- **Clear** xác nhận ngay một giá trị rỗng. `change` phát một lần cho mỗi lần xác nhận và không bao giờ phát cho một bản nháp đã hủy.
+
 ## Panel
 
 - Phần đầu panel có các nút chuyển năm và tháng trước, sau. Ngoài ra có một nút cho tháng và một nút cho năm. Hai nút này mở lưới tháng và lưới năm, và khi bạn kích hoạt chúng bằng bàn phím, focus chuyển vào lưới đó. Picker kiểu `month`, `quarter` hoặc `year` bắt đầu ở đúng lưới đó.
@@ -33,11 +42,11 @@ reduced:
 - `disabledDate(current)` nhận một giá trị dayjs. Nếu dayjs chưa được nạp, nó nhận một `Date`. Ngày bị vô hiệu hóa có `aria-disabled` và không thể chọn. Bàn phím vẫn có thể di chuyển đến ngày đó.
 - `showTime` (hoặc `{ format, use12Hours, hourStep, minuteStep, secondStep }`) thêm các cột giờ, phút và giây. Giá trị được xác nhận bằng nút **OK**. Nếu không có `showTime`, chọn một ngày sẽ xác nhận luôn và đóng panel.
 - `presets` có dạng `[{ label, value }]`. Bấm vào một preset sẽ đặt giá trị tương ứng. Nút **Today** đi theo lưới đang hiển thị.
-- Nhập tay: nhấn Enter, hoặc rời khỏi trường, sẽ đọc văn bản theo `format`. Nếu văn bản không khớp, là một giờ không tồn tại (`10:75`) hoặc là một ngày bị vô hiệu hóa, giá trị sẽ trở lại như trước. Văn bản gõ trong lúc panel đang mở cũng được đọc theo cách này khi Tab hoặc thao tác bấm ra ngoài đóng panel; Escape không xác nhận văn bản đó.
+- Nhập tay: nhấn Enter, hoặc rời khỏi trường, sẽ đọc văn bản theo `format`. Nếu văn bản không khớp, là một giờ không tồn tại (`10:75`) hoặc là một ngày bị vô hiệu hóa, văn bản sẽ ở lại trong trường, được đánh dấu là không hợp lệ, kèm lý do bên dưới. Văn bản gõ trong lúc panel đang mở cũng được đọc theo cách này khi Tab đóng panel.
 
 ## Focus trong panel
 
-Lưới là một điểm dừng và mỗi cột giờ là một điểm dừng: các phím mũi tên di chuyển bên trong chúng. Tab và Shift+Tab di chuyển giữa các điểm dừng, nên giá trị cần bấm **OK** vẫn có thể được chọn và xác nhận chỉ bằng bàn phím. Panel không phải là focus trap: nhấn Tab qua điểm dừng cuối sẽ đóng panel và đi tiếp từ trường nhập, và bản nháp chưa xác nhận bị bỏ.
+Lưới là một điểm dừng và mỗi cột giờ là một điểm dừng: các phím mũi tên di chuyển bên trong chúng. Tab và Shift+Tab di chuyển giữa các điểm dừng, nên giá trị cần bấm **OK** vẫn có thể được chọn và xác nhận chỉ bằng bàn phím. Panel không phải là focus trap: nhấn Tab qua điểm dừng cuối sẽ đóng panel và đi tiếp từ trường nhập.
 
 ## Blade
 

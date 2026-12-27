@@ -1,8 +1,8 @@
 ---
 summary: "Bảng dữ liệu với API cột: sắp xếp, chọn hàng, hàng mở rộng và hàng dạng cây, cột cố định, phân trang."
 keyboard:
-  - "đi đến từng tiêu đề có thể sắp xếp, rồi đến các checkbox và button của các hàng"
-  - "trên tiêu đề có thể sắp xếp: sắp xếp tăng dần, rồi giảm dần, rồi bỏ sắp xếp"
+  - "đi đến nút sắp xếp của từng tiêu đề có thể sắp xếp, rồi đến các checkbox và button của các hàng"
+  - "trên nút sắp xếp: sắp xếp tăng dần, rồi giảm dần, rồi bỏ sắp xếp"
   - "trên checkbox của hàng: chọn hàng"
 ---
 # Table
@@ -27,9 +27,9 @@ keyboard:
 
 ## Cột
 
-Cột có các thuộc tính sau: `title`, `dataIndex` (một key hoặc một mảng đường dẫn), `key`, `width`, `fixed` (`left`, `right`, `true`), `align`, `ellipsis`, `sorter` (`true` để sắp xếp ở server, hoặc một hàm so sánh), `sortOrder` (do bạn điều khiển), `defaultSortOrder`, `sortDirections`, `customRender({ text, record, index, column })`, `responsive` (các kích thước màn hình mà cột hiện ra) và `className`.
+Cột có các thuộc tính sau: `title`, `dataIndex` (một key hoặc một mảng đường dẫn), `key`, `width`, `fixed` (`left`, `right`, `true`), `align`, `ellipsis`, `sorter` (`true` để sắp xếp ở server, hoặc một hàm so sánh), `sortOrder` (do bạn điều khiển), `defaultSortOrder`, `sortDirections`, `customRender({ text, record, index, column })`, `responsive` (các kích thước màn hình mà cột hiện ra), `className` và `numeric`. `numeric: true` đánh dấu một cột số: ô tiêu đề và ô thân của cột được căn về cuối dòng, và các ô thân dùng chữ số có cùng độ rộng; `align` đặt trên cột được ưu tiên hơn cách căn này. Mũi tên sắp xếp của tiêu đề căn cuối nằm trước nhãn, nên nhãn vẫn nằm sát mép.
 
-Cột có `children` là một nhóm tiêu đề. Nó trải rộng qua các cột con, và các cột con này lại có thể là nhóm. Phần thân bảng vẽ các cột lá. Việc sắp xếp chỉ đọc các cột ở cấp trên cùng.
+Cột có `children` là một nhóm tiêu đề. Nó trải rộng qua các cột con, và các cột con này lại có thể là nhóm. Phần thân bảng vẽ các cột lá (cột lá bên trong một nhóm cũng sắp xếp được).
 
 Ô hiện slot `bodyCell` khi slot đó có nội dung cho cột này. Nếu không, ô dùng `customRender`. Nếu vẫn không có, ô dùng giá trị tại `dataIndex`.
 
@@ -37,13 +37,16 @@ Cột có `children` là một nhóm tiêu đề. Nó trải rộng qua các c�
 
 - **Phân trang.** Mỗi trang có mười bản ghi, trừ khi `pagination` là `false`. Khi `total` lớn hơn số bản ghi (phân trang từ server), các bản ghi hiện nguyên trạng. Nếu không, trang được cắt từ danh sách bản ghi. Phân trang bị ẩn khi không có gì để chia trang. Kích thước của nó theo bảng (`xs` cho small và middle).
 - **Event change.** `change(pagination, filters, sorter, { action, currentDataSource })` được phát khi đổi trang, đổi kích thước trang hoặc đổi cách sắp xếp.. Đối tượng `sorter = { column, columnKey, field, order }`. `pagination.onChange(page, pageSize)` cũng được gọi.
-- **Sắp xếp.** Nhấn chuột, hoặc nhấn Enter hay Space trên tiêu đề có thể sắp xếp, sẽ lần lượt chuyển qua tăng dần, giảm dần, rồi không sắp xếp. Với `sorter: true`, bảng không tự sắp xếp các bản ghi. Server làm việc đó.
+- **Sắp xếp.** Nhấn chuột trên tiêu đề có thể sắp xếp, hoặc nhấn Enter hay Space trên nút sắp xếp của nó, sẽ lần lượt chuyển qua tăng dần, giảm dần, rồi không sắp xếp. Với `sorter: true`, bảng không tự sắp xếp các bản ghi. Server làm việc đó. Sắp xếp khi đang ở trang sau sẽ quay về trang 1.
 - **Chọn hàng.** `rowSelection.selectedRowKeys` giữ key của cả các trang khác, nên lựa chọn vẫn còn khi bạn chuyển trang. `onChange(keys, rows)` trả về các hàng từ mọi trang đã xem. Ô checkbox ở tiêu đề chọn các hàng đang bật của trang hiện tại.
 - **Key của hàng.** `rowKey` chỉ ra trường (hoặc trong Vue có thể là một hàm) dùng để định danh một bản ghi. Hãy đặt nó mỗi khi hàng có thể được chọn, mở rộng, sắp xếp hoặc phân trang: nếu không, vị trí tính trên tất cả các trang được dùng làm key (`0-1` cho một hàng con trong cây), và sau khi sắp xếp hoặc tải lại, vị trí đó thuộc về bản ghi khác.
-- **Phím trên tiêu đề.** Enter và Space chỉ sắp xếp khi chính tiêu đề đang có focus; một ô nhập trong slot `headerCell` vẫn nhận các phím của nó.
+- **Phím trên tiêu đề.** Nút sắp xếp nằm cạnh chữ tiêu đề, nên một ô nhập trong slot `headerCell` vẫn nhận các phím của nó.
+- **Tên hàng.** `rowLabel` (một trường hoặc một hàm) đặt tên cho một hàng trên checkbox và nút mở rộng của hàng đó; nếu không có, chữ của cột đầu tiên được dùng.
+- **Ô bị cắt.** Ô bị cắt chữ trong cột `ellipsis` có thể nhận focus; khi đó ô xuống dòng để hiện toàn bộ nội dung.
 - **Mở rộng.** Slot `expandedRowRender` thêm một cột mở rộng rộng 48px. Bản ghi có `children` là hàng dạng cây, thụt vào 15px mỗi cấp. Nút mở rộng nằm ở cột đầu tiên.
 - **Cột cố định** dính vào mép khi cuộn. Một bóng đổ hiện ở mép khi bảng đang được cuộn.
 - **Trạng thái trống.** Hiện `i-empty` ở dạng đơn giản, với lề 32px. Nội dung lấy từ `locale.emptyText`, hoặc từ slot `emptyText`.
+- **Đang tải.** Trong lúc `loading` hiện spinner, bảng vẫn ở nguyên chỗ, bị làm mờ và `inert`: không gì trong bảng nhận được cú nhấp hay focus, và focus rời khỏi hàng đang giữ nó. Trang nào trả focus về một hàng sau khi tải lại thì làm việc đó khi `loading` đã tắt.
 
 Các tính năng sau không được hỗ trợ, vì không trang quản trị nào dùng: bộ lọc cột, `bordered`, `summary`, `title` và `footer`. Cột chỉ được khai báo qua `columns`, không khai báo bằng thẻ con trong slot.
 

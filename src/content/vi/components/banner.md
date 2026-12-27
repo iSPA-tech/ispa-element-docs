@@ -15,9 +15,11 @@ reduced:
 - Banner luôn có `position: fixed`, nên không đẩy nội dung trang và không gây xê dịch bố cục. Nếu banner không được che các dòng cuối của trang, hãy thêm padding dưới cho trang.
 - HTML từ server có sẵn banner ở trạng thái ẩn. Script của trang chỉ hiện banner sau khi đọc storage của trình duyệt. Nhờ vậy trang vẫn có thể cache, và người đã đóng banner sẽ không thấy nó chớp lên.
 - `storageKey` ghi nhớ lựa chọn trong `localStorage`. Nếu để trống, component không lưu gì. `dismissFor` là số ngày banner không hiện lại. Nếu đặt 0, banner được ghi nhớ trong một năm. Nếu storage bị chặn hoặc đã đầy, component bỏ qua lỗi, và banner sẽ hiện lại ở lần truy cập sau.
-- `dismissible` thêm một nút đóng. Slot `actions` dành cho các nút riêng của website. Trong Vue, slot nhận hàm `close()`. Trong Blade, markup có thể gọi `close()`.
+- `dismissible` thêm một nút đóng. Thông báo `consent` không có nút đóng, trừ khi trang tự đặt `dismissible`. Slot `actions` dành cho các nút riêng của website. Trong Vue, slot nhận hàm `close()`. Trong Blade, markup có thể gọi `close()`.
 - `announcement` là một vùng (region) có nhãn. `consent` và `popup` là hộp thoại không modal: chúng không chiếm hay giữ focus. Escape đóng `announcement` và `popup` khi focus nằm trong banner. Khi focus ở nơi khác trên trang, phím này dành cho việc khác (một dialog, một danh sách) và không được lưu trạng thái đã đóng. Escape không đóng thông báo `consent`, vì người truy cập phải tự chọn bằng các nút.
 - `modelValue` cho biết banner đang mở hay không (dùng với `v-model`). Trong Blade, `:model-value="false"` giữ banner ở trạng thái đóng.
+
+Khi banner đang hiện, chiều cao của nó được đặt lên phần tử gốc của trang (`--ispa-banner-top` hoặc `--ispa-banner-bottom`), nên các phần tử fixed và sticky khác ở cùng cạnh sẽ xếp sau nó. Khi banner đóng trong lúc focus đang nằm bên trong, focus quay về nơi nó đã đến từ đó.
 
 ## Thông báo xoay vòng
 

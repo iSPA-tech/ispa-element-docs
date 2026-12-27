@@ -30,7 +30,32 @@ The `dark-variant.css` line makes Tailwind's `dark:` follow the theme of the pag
 
 The package injects no CSS at run time.
 
-## Register the plugin
+## Use a component
+
+Import the components by name in the component that uses them. A bundler leaves out the ones you do not import.
+
+```html
+<script setup lang="ts">
+import { IButton, IInput } from '@ispa-tech/element-vue'
+import { ref } from 'vue'
+
+const name = ref('')
+const saving = ref(false)
+</script>
+
+<template>
+  <IInput v-model="name" aria-label="Name" placeholder="Type a name" />
+  <IButton variant="primary" :loading="saving">Save changes</IButton>
+</template>
+```
+
+In a template, `<IButton>` and `<i-button>` are the same component. The component pages write the second form.
+
+Props, slots and events of every component are on its page under [Components](/components). The live examples there are the same files the quality gate runs.
+
+## Register every component
+
+The plugin registers all the components at once, with an `i-` prefix: `<i-button>`, `<i-input>`, `<i-table>`. You then need no import in each component:
 
 ```ts
 import { createApp } from 'vue'
@@ -43,14 +68,22 @@ createApp(App)
   .mount('#app')
 ```
 
-The plugin registers every component with an `i-` prefix: `<i-button>`, `<i-input>`, `<i-table>`.
+The price is bundle size, because every component ends up in the bundle. In [an admin list with 13 components](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list), all the JavaScript of the application was 246 kB with the plugin and 102 kB with imports by name (gzip, version 2026.12.17). The CSS was the same.
 
-### Plugin options
+## Options
+
+Every option can be left out. With the plugin, they are the second argument of `app.use`. Without it, provide them yourself:
+
+```ts
+import { ISPA_ELEMENT_CONFIG } from '@ispa-tech/element-vue'
+
+app.provide(ISPA_ELEMENT_CONFIG, { locale: () => 'en-US' })
+```
 
 | Option | Purpose |
 | --- | --- |
 | `locale` | A function that returns the current locale tag. Used for number and date formatting in `count`, `stat-tile` and `chart`. |
-| `t` | A function `(key, fallback) => string` for the default strings of the components. Connect it to your own i18n. |
+| `t` | A function `(key, fallback) => string` for the default strings of the components. See [Texts and language](#texts-and-language). |
 | `icons` | A map from icon name to SVG path. The package ships no icon map; register the icons your application uses. |
 | `router` | Set to `true` to render `RouterLink` for the `to` prop of `button` when vue-router is installed. |
 
@@ -59,30 +92,73 @@ The SVG paths in this sample come from `@mdi/js`. Install it with `npm install @
 ```ts
 import { mdiCheck, mdiHome } from '@mdi/js'
 
-app.use(IspaElement, {
+app.provide(ISPA_ELEMENT_CONFIG, {
   icons: { check: mdiCheck, home: mdiHome },
 })
 ```
 
-## Use a component
+`IIcon` then draws an icon by its name. The `icon` prop of `IButton` takes a component or a VNode, so put a registered icon in its slot:
 
 ```html
 <script setup lang="ts">
-import { ref } from 'vue'
-
-const saving = ref(false)
+import { IButton, IIcon } from '@ispa-tech/element-vue'
 </script>
 
 <template>
-  <i-button variant="primary" :loading="saving">Save changes</i-button>
+  <IButton><template #icon><IIcon icon="home" :size="16" /></template>Home</IButton>
 </template>
 ```
 
-Props, slots and events of every component are on its page under [Components](/components). The live examples there are the same files the quality gate runs.
+## Texts and language
+
+The components bring English texts, such as "Close" and "Today". The package also has a text pack for English and one for Vietnamese. Each pack is an entry of its own, so the bundle holds only the one you import:
+
+```ts
+import { ISPA_ELEMENT_CONFIG, textsOf } from '@ispa-tech/element-vue'
+import vi from '@ispa-tech/element-vue/locale/vi'
+
+app.provide(ISPA_ELEMENT_CONFIG, { locale: () => 'vi-VN', t: textsOf(vi) })
+```
+
+With the plugin, give the same options to `app.use(IspaElement, …)`.
+
+The keys are in the Strings table of each component page. To change some of the texts, spread the pack. A key that the pack does not have keeps the English text of the component:
+
+```ts
+textsOf({ ...vi, 'ispa.modal.ok': 'Đồng ý' })
+```
+
+In an application with more than one language, `t` reads the current language, and the texts change with it:
+
+```ts
+import en from '@ispa-tech/element-vue/locale/en'
+import vi from '@ispa-tech/element-vue/locale/vi'
+import { ref } from 'vue'
+
+const packs = { en, vi }
+export const language = ref<'en' | 'vi'>('en')
+
+app.provide(ISPA_ELEMENT_CONFIG, {
+  locale: () => (language.value === 'vi' ? 'vi-VN' : 'en-US'),
+  t: (key, fallback) => textsOf(packs[language.value])(key, fallback),
+})
+```
+
+## Forms and dialogs that save
+
+While a submit button of a form is `loading`, the form is not sent again: another submit button, the Enter key in a field and `requestSubmit()` do nothing. The click that turns `loading` on still sends the form. If your code turns `loading` on for a check and then calls `requestSubmit()` itself, turn `loading` off before that call.
+
+A modal works the same way. While `confirm-loading` is true, OK is busy and the person cannot close the dialog. When the request fails, set it to `false` and show the error; the dialog is still open:
+
+```html
+<IModal v-model="open" title="Rename the tag" :confirm-loading="saving" @ok="save">
+  <IInput v-model="name" aria-label="Name" />
+</IModal>
+```
 
 ## Auto-import
 
-To import components on demand instead of registering them all, use the resolver with `unplugin-vue-components`:
+To use the components without an import in each file and without registering them all, use the resolver with `unplugin-vue-components`:
 
 ```ts
 import Components from 'unplugin-vue-components/vite'
@@ -110,5 +186,6 @@ test: { server: { deps: { inline: [/@ispa-tech\/element-/] } } }
 
 ## Next steps
 
+- [An admin list](https://examples-element.ispa.tech/demo/admin-list/) built with this package: filters, a table, an edit form, slow and failed requests, in English and Vietnamese. The [source](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list) is in the repository.
 - [Theming](/guides/theming): map your palette to the tokens.
 - [Expressive layer](/guides/expressive): turn on richer motion and depth.

@@ -19,7 +19,7 @@ Dùng skeleton cho nội dung tải lâu hơn một khoảnh khắc và bạn đ
 
 ## Khả năng truy cập
 
-Skeleton là một vùng status có `aria-busy`, kèm chữ ẩn `ispa.skeleton.loading` ("Loading"). Các khối xám chỉ để trang trí.
+Skeleton là một vùng status có `aria-busy`, kèm chữ ẩn `ispa.skeleton.loading` ("Loading"). Các khối xám chỉ để trang trí. Với `silent`, không có status, không có chữ và toàn bộ skeleton có `aria-hidden`: dùng khi có nhiều skeleton mà phần tử cha thông báo việc tải một lần.
 
 ## Giảm chuyển động
 

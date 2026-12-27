@@ -50,6 +50,16 @@ Mỗi ô nhập gửi giá trị theo `name`, nên form action của SvelteKit �
 </IForm>
 ```
 
+Khi một nút gửi của form đang ở trạng thái `loading`, form không được gửi thêm lần nào: nút gửi khác, phím Enter trong ô nhập và `requestSubmit()` đều không có tác dụng. Lần bấm làm `loading` bật lên vẫn gửi form như bình thường.
+
+`onok` của modal có thể trả về một promise. Cho đến khi promise hoàn tất, nút OK ở trạng thái đang xử lý và người dùng không đóng được hộp thoại. Hộp thoại đóng khi promise thành công. Nếu promise bị từ chối (reject) hoặc trả về `false`, hộp thoại vẫn mở và bạn cần tự hiện lỗi:
+
+```html
+<IModal bind:open title="Rename the tag" onok={saveTag}>
+  <IInput bind:value={name} aria-label="Name" />
+</IModal>
+```
+
 ## Nội dung có markup
 
 Prop có tên giống package React. Prop nào nhận nội dung React trong package React thì ở đây nhận một chuỗi hoặc một snippet. Với table, một snippet viết nội dung của các ô:

@@ -1,9 +1,9 @@
 ---
 summary: "Hộp thoại nằm trên trang, có tiêu đề, phần nội dung và các nút OK, Cancel. Component được xây dựng trên thẻ dialog modal gốc của trình duyệt."
 keyboard:
-  - "Escape: phát cancel và yêu cầu đóng, trừ khi keyboard là false."
-  - "Tab và Shift+Tab: chuyển giữa các điều khiển trong hộp thoại. Trang phía sau bị vô hiệu hóa (inert)."
-  - "Enter hoặc Space: nhấn nút đang có focus, kể cả nút đóng."
+  - "phát cancel và yêu cầu đóng, trừ khi keyboard là false hoặc confirmLoading là true"
+  - "chuyển giữa các điều khiển trong hộp thoại. Trang phía sau bị vô hiệu hóa (inert)."
+  - "nhấn nút đang có focus, kể cả nút đóng"
 reduced:
   - "xuất hiện ngay lập tức"
 ---
@@ -22,6 +22,11 @@ Component không tự đóng. Khi bạn bấm OK, Cancel, nút đóng, bấm và
 ## Hành vi
 
 - Phần nội dung được render lần đầu khi modal mở, và được giữ lại cho các lần sau. Nếu đặt `destroyOnClose`, nội dung sẽ bị gỡ khi đóng.
+- Khi `confirmLoading` là true, kết quả chưa được biết: các yêu cầu đóng bị bỏ qua, còn Cancel và nút đóng bị vô hiệu hóa. Trang vẫn có thể tự đóng hộp thoại.
+- React và Svelte: `onOk` / `onok` có thể trả về một promise, và điều tương tự được áp dụng cho đến khi promise kết thúc (trong Svelte còn áp dụng khi `confirmLoading` là true). Sau khi promise kết thúc, dù thành công hay bị reject, người dùng có thể đóng hộp thoại trở lại. Trong Svelte, hộp thoại đóng khi promise thành công, trừ khi nó trả về `false`; trong React, việc đóng do trang đảm nhiệm.
+- Blade: listener của `ispa-ok` có thể gọi `event.detail.wait(promise)`, và điều tương tự được áp dụng cho đến khi promise kết thúc; OK không phát `ispa-ok` lần thứ hai. Khi promise thành công, hộp thoại đóng, hoặc form của `okForm` được gửi; khi bị reject, hộp thoại vẫn mở, không có gì được gửi và có thể bấm OK lại. Nếu trong lúc đó trang đã đóng hộp thoại, hộp thoại được để yên, kể cả khi nó đã được mở lại. Nếu không có `wait`, hộp thoại đóng ngay, và một nút OK dạng submit gửi form của nó ngay.
+- HTML và Astro không có trạng thái chờ: OK đóng hộp thoại ngay.
+- Khôi phục: modal không giữ trạng thái nào về request. Khi request thất bại, trang đặt `confirmLoading` thành false và hiện thông báo lỗi của riêng nó; hộp thoại vẫn mở, và OK, Cancel, nút đóng, Escape cùng vùng tối hoạt động trở lại ngay.
 - Escape và bấm vào vùng tối sẽ hủy, trừ khi `keyboard` hoặc `maskClosable` là false. Nếu thao tác nhấn bắt đầu bên trong hộp thoại và kết thúc ở vùng tối (ví dụ kéo chuột qua một đoạn văn bản), thao tác đó không tính là hủy.
 - Việc đóng dialog do trang quyết định. Escape được xử lý hết ngay ở key down, kể cả khi `keyboard` là false: trình duyệt chỉ cho trang chặn event `cancel` của dialog một lần cho mỗi thao tác của người dùng, sau đó tự đóng dialog. Nếu dialog vẫn bị đóng theo cách gốc của trình duyệt (cử chỉ back lần thứ hai, một form có `method="dialog"`), component phát yêu cầu đóng, và hiện lại dialog nếu trang vẫn giữ nó mở. Khóa cuộn luôn được mở khi modal cuối cùng đóng.
 - Mỗi lần nhấn Escape chỉ đóng một lớp: panel, popconfirm hoặc tooltip bên trong hộp thoại đóng trước.
@@ -29,7 +34,7 @@ Component không tự đóng. Khi bạn bấm OK, Cancel, nút đóng, bấm và
 - Trang không cuộn khi hộp thoại đang mở. Các modal lồng nhau sẽ khóa trang một lần, và chỉ mở khóa khi modal cuối cùng đóng.
 - `afterClose` được phát sau khi hộp thoại đã đóng xong.
 - `footer`: nếu bỏ qua, phần chân gồm nút Cancel (kiểu mặc định) và nút OK (kiểu primary, hiện vòng quay khi `confirmLoading`). Hai nút cách nhau 8px và căn phải. Đặt `null` hoặc `false` để ẩn phần chân (trong Blade chỉ dùng được `false`: `null` được coi như không truyền). Slot `footer` sẽ thay thế hoàn toàn phần chân.
-- `okType="danger"` làm nút OK có kiểu mặc định là màu đỏ. Nếu muốn nút OK tô đặc màu đỏ, hãy dùng `:ok-button-props="{ danger: true }"`.
+- `okType="danger"` là nút tô đặc màu đỏ; `okType="default"` là nút kiểu thường.
 - `width` là một số tính bằng pixel, hoặc một độ dài CSS bất kỳ, kể cả `100%`. Chiều rộng không bao giờ vượt quá chiều rộng viewport trừ đi 32px.
 - `wrapClassName` được thêm vào thẻ `<dialog>` gốc. `class` và `style` đặt trên component sẽ được chuyển đến panel.
 - `fullscreen` làm panel lấp đầy viewport. Panel không còn chiều rộng, khoảng cách phía trên, margin hay bo góc. Panel là một cột flex: phần nội dung chiếm phần chiều cao còn lại và cuộn được, còn phần đầu và phần chân luôn ở vị trí cố định.

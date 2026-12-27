@@ -8,7 +8,7 @@ reduced:
 
 Đặt component một lần trong layout của trang có lưu dữ liệu, ví dụ trang quản trị hoặc form. Component dùng sự kiện `online` và `offline` của trình duyệt, và đọc `navigator.onLine` khi trang tải.
 
-- `placement`: `bottom` (mặc định) hoặc `top`. Thanh được cố định ở vị trí này. Trên màn hình rộng, thanh có một dòng. Trên màn hình hẹp, thanh rộng bằng chiều rộng màn hình trừ 16px. Khi thanh ở dưới, nó tránh vùng an toàn của thiết bị.
+- `placement`: `bottom` (mặc định) hoặc `top`. Thanh được cố định ở vị trí này. Trên màn hình rộng, thanh có một dòng. Trên màn hình hẹp, thanh rộng bằng chiều rộng màn hình trừ 16px. Khi thanh ở dưới, nó tránh vùng an toàn của thiết bị, banner ở dưới và thanh hành động. Khi một modal dialog đang mở, thông báo nằm bên trong dialog đó.
 - Khi tải trang lúc đang online: không có gì hiện và không có gì được đọc. Phần tử `role="status"` đã có sẵn trong trang, nên lần thay đổi đầu tiên sẽ được trình đọc màn hình đọc lên.
 - Khi offline: thanh hiện `ispa.network-status.offline`, và `data-state` là `offline`. Thanh vẫn hiện cho tới khi kết nối trở lại.
 - Khi trở lại online sau khi đã offline: thanh hiện `ispa.network-status.online` trong 3 giây, `data-state` là `restored`, rồi biến mất. Nếu mất kết nối lại trong 3 giây đó, thanh hiện ngay nội dung offline.

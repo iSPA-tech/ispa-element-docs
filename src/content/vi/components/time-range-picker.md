@@ -3,7 +3,7 @@ summary: "Cặp trường chọn giờ bắt đầu và giờ kết thúc trong 
 keyboard:
   - "trong trường: mở panel và di chuyển vào đó, đến ngày đã chọn hoặc ngày khả dụng đầu tiên"
   - "trong trường: xác nhận văn bản đã nhập, hoặc mở panel"
-  - "đóng panel, giữ nguyên giá trị và quay về trường"
+  - "đóng panel, bỏ bản nháp và quay về trường"
   - "trong trường: đóng panel và đi tiếp. Trong panel: đến điểm dừng kế tiếp hoặc trước đó (từng cột, OK); đi quá điểm dừng cuối hoặc đầu thì panel đóng và focus đi tiếp từ trường"
   - "trong một cột: di chuyển đến tùy chọn trước hoặc sau"
   - "di chuyển đến cột trước hoặc sau"
@@ -16,8 +16,21 @@ reduced:
 Đây là time picker được dùng hai lần.
 
 - Giá trị là `[start, end]`, với các kiểu giống như time picker.
-- **OK** xác nhận giờ bắt đầu và chuyển sang giờ kết thúc. **OK** ở giờ kết thúc sẽ xác nhận cả cặp. Khi dùng bàn phím, **OK** ở giờ bắt đầu chuyển focus sang các cột của giờ kết thúc. Nếu giờ kết thúc nằm trước giờ bắt đầu, hai giờ sẽ được đổi chỗ.
-- Có thể gõ tay vào từng trường. Văn bản được đọc khi nhấn Enter và khi rời khỏi trường, kể cả lúc panel đang mở. Một đầu được gõ khi đầu kia còn thiếu sẽ nằm lại trong trường của nó và chưa phải là giá trị: không có event nào được phát và không có gì được gửi đi cho đến khi biết đầu còn lại. Escape không xác nhận văn bản.
+- **OK** xác nhận giờ bắt đầu và chuyển sang giờ kết thúc. **OK** ở giờ kết thúc sẽ xác nhận cả cặp. Khi dùng bàn phím, **OK** ở giờ bắt đầu chuyển focus sang các cột của giờ kết thúc. Ở giờ bắt đầu, nút hiển thị **Next**.
+- Có thể gõ tay vào từng trường. Văn bản được đọc khi nhấn Enter và khi rời khỏi trường, kể cả lúc panel đang mở. Một đầu được gõ khi đầu kia còn thiếu sẽ nằm lại trong trường của nó và chưa phải là giá trị: không có event nào được phát và không có gì được gửi đi cho đến khi biết đầu còn lại.
+- Văn bản không đúng định dạng nằm lại trong trường của nó, được đánh dấu là không hợp lệ, với `ispa.timepicker.invalid` ở bên dưới.
+- Giờ kết thúc nằm trước giờ bắt đầu là một khoảng không hợp lệ: cả hai giờ giữ nguyên như đã nhập, giờ kết thúc được đánh dấu là không hợp lệ với `ispa.timepicker.end_before_start` dưới trường, **OK** ở giờ kết thúc bị tắt, và không có gì được phát, dù là gõ tay hay chọn. Hai giờ bằng nhau là hợp lệ. Giá trị được bind theo thứ tự đó cũng được đánh dấu như vậy.
+- `autoSwap` thay vào đó sẽ đổi chỗ hai giờ, và dòng sau trường kết thúc ghi "Swapped".
+- `allowOvernight` giữ nguyên hai giờ như đã nhập và dòng đó ghi "Next day". Nó được ưu tiên hơn `autoSwap`.
+
+## Bản nháp, xác nhận và hủy
+
+Panel làm việc trên một bản nháp: không có event nào được phát trong lúc đang chọn.
+
+- **Xác nhận.** Khi không có nút **OK**, cú bấm hoàn tất lựa chọn (một ngày, hoặc ngày thứ hai của một khoảng) sẽ xác nhận và đóng panel. Khi có nút **OK**, **OK** xác nhận, và nhấn Enter trong trường với một giá trị nhập tay hợp lệ cũng xác nhận. Một preset là một lựa chọn hoàn chỉnh và được xác nhận ngay. Một khoảng được xác nhận một lần, với cả hai đầu.
+- **Hủy.** Escape và thao tác nhấn ra ngoài đóng panel, bỏ bản nháp và văn bản đã gõ; trường hiện lại giá trị đã xác nhận, và Escape đưa focus về trường.
+- **Rời đi.** Nhấn Tab ra khỏi control, hoặc rời khỏi trường của nó, sẽ xác nhận một bản nháp đầy đủ và hợp lệ. Di chuyển giữa hai trường của một khoảng vẫn giữ bản nháp.
+- **Clear** xác nhận ngay một giá trị rỗng. `change` được phát một lần cho mỗi lần xác nhận và không bao giờ cho một bản nháp đã hủy.
 
 ## Lớp expressive
 

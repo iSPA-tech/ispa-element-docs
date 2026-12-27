@@ -60,6 +60,28 @@ export function Profile() {
 - Give the tree and the table a new array when their data changes. The tree does not see a change inside the old one.
 - There is no form component that checks the fields. `IFormItem` shows the label, the hint and the `error` you give it, so any form library works with it.
 
+## Forms and dialogs that save
+
+While a submit button of a form is `loading`, the form is not sent again: another submit button, the Enter key in a field and `requestSubmit()` do nothing, and `onSubmit` does not run. The click that turns `loading` on still sends the form. If your code turns `loading` on for a check and then calls `requestSubmit()` itself, turn `loading` off before that call.
+
+`onOk` of a modal can return a promise. Until it settles, OK is busy and the person cannot close the dialog:
+
+```tsx
+<IModal
+  open={open}
+  title="Save the profile?"
+  onClose={() => setOpen(false)}
+  onOk={async () => {
+    await saveProfile()
+    setOpen(false)
+  }}
+>
+  The new name is shown to everyone.
+</IModal>
+```
+
+When the promise rejects, the dialog stays open and works again. Show the error yourself, and give the request a time limit, because a promise that never settles keeps the dialog open.
+
 ## Next.js
 
 The package works in the App Router as it is. Import the stylesheet in the root layout:

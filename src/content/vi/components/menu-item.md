@@ -1,7 +1,7 @@
 ---
 summary: "Một mục trong menu."
 keyboard:
-  - "Enter hoặc Space: kích hoạt mục. Menu xử lý các phím còn lại."
+  - "kích hoạt mục. Menu xử lý các phím còn lại."
 ---
 # Menu item
 

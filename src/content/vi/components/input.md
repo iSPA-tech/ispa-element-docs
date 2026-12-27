@@ -1,10 +1,10 @@
 ---
 summary: "Ô nhập văn bản một dòng. Có thể kèm nút xóa, bộ đếm ký tự, nút hiện mật khẩu, nút tìm kiếm và văn bản gắn trước hoặc sau ô."
 keyboard:
-  - "Enter: phát pressEnter. Ô tìm kiếm còn phát thêm search kèm nội dung đã nhập."
-  - "Tab: chuyển sang ô kế tiếp. Các nút xóa và tìm kiếm không nằm trong thứ tự Tab."
-  - "Enter hoặc Space: trên nút hiện mật khẩu, hiện hoặc ẩn mật khẩu; focus vẫn ở trên nút."
-  - "Enter hoặc Space: khi đang hiện gợi ý, nút địa chỉ đang có focus sẽ đưa gợi ý đó vào ô."
+  - "phát pressEnter. Ô tìm kiếm còn phát thêm search kèm nội dung đã nhập."
+  - "chuyển sang ô kế tiếp. Các nút xóa và tìm kiếm không nằm trong thứ tự Tab."
+  - "trên nút hiện mật khẩu, hiện hoặc ẩn mật khẩu; focus vẫn ở trên nút"
+  - "khi đang hiện gợi ý, nút địa chỉ đang có focus sẽ đưa gợi ý đó vào ô"
 reduced:
   - "đổi trạng thái ngay lập tức"
 ---

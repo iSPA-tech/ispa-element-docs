@@ -2,8 +2,8 @@
 summary: "Ô nhập mã xác minh, được vẽ thành các ô riêng biệt. Hỗ trợ gõ, dán và tự điền."
 keyboard:
   - "Gõ ký tự tiếp theo."
-  - "Backspace: xóa ký tự cuối."
-  - "Ctrl+V hoặc Cmd+V: dán cả mã. Khoảng trắng và dấu gạch ngang sẽ bị bỏ."
+  - "xóa ký tự cuối"
+  - "dán cả mã. Khoảng trắng và dấu gạch ngang sẽ bị bỏ."
 reduced:
   - "0ms"
 ---

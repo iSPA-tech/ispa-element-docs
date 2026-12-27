@@ -1,7 +1,7 @@
 ---
 summary: "Một lựa chọn của nhóm radio, hiển thị như một đoạn trong hàng button liền nhau."
 keyboard:
-  - "Space: chọn đoạn đang có focus."
+  - "chọn đoạn đang có focus"
 reduced:
   - "đổi trạng thái ngay lập tức"
 ---

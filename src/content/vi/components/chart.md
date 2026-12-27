@@ -3,7 +3,7 @@ summary: "Biểu đồ ApexCharts có giao diện riêng, dùng cho dashboard: x
 keyboard:
   - "Focus vào biểu đồ, rồi lần lượt đến từng mục chú giải."
   - "Di chuyển giữa các điểm dữ liệu bằng phím mũi tên trái và phải."
-  - "Nhấn Enter hoặc Space để bật hoặc tắt mục chú giải đang được focus."
+  - "Nhấn Enter hoặc Space để bật hoặc tắt mục chú giải đang được focus; trên nút Retry: phát `retry` và vẽ lại."
 reduced:
   - "Biểu đồ được vẽ ở trạng thái cuối cùng, không có hoạt ảnh."
 ---
@@ -15,7 +15,7 @@ Component này cần package `apexcharts`, là một peer tùy chọn. Package �
 
 - `trend`: biểu đồ vùng mượt, thể hiện một giá trị theo thời gian. Chú giải hiện khi có từ hai series trở lên.
 - `bars`: biểu đồ cột. Đặt `horizontal` để xoay cột thành nằm ngang, giúp tên danh mục dài vẫn dễ đọc.
-- `donut`: thể hiện các phần của một tổng thể. `series` là một mảng số phẳng. Tên các phần đặt trong `options.labels`.
+- `donut`: thể hiện các phần của một tổng thể. `series` là một mảng số phẳng. Tên các phần đặt trong `options.labels`. Bên dưới biểu đồ có một chú giải ghi tên và giá trị của từng phần; `options.legend.show` dùng để tắt chú giải đó.
 - `spark`: đường cao 32px, không có trục, tooltip hay chú giải.
 
 ## Màu sắc
@@ -37,13 +37,21 @@ Trục giá trị bắt đầu từ 0. Với giá trị âm, hãy đặt `option
 
 Khi `series` thay đổi, biểu đồ được cập nhật tại chỗ. Khi options thay đổi, biểu đồ được giữ lại nếu kiểu ApexCharts không đổi. Nếu kiểu đổi, biểu đồ được dựng lại.
 
+## Trạng thái
+
+- `loading`: trang vẫn đang lấy dữ liệu. Một khung giữ chỗ kèm chữ ẩn `ispa.chart.loading` hiện ra, và phần tử gốc có `aria-busy`.
+- `error` (`true`, hoặc thông báo cần hiện), hoặc khi vẽ biểu đồ thất bại: hiện một cảnh báo kèm nút Retry, nút này phát `retry`.
+- Khi không có series, series không có điểm nào hoặc donut toàn số 0, chuỗi `ispa.chart.empty` hiện ra.
+
+Ở các trạng thái này, spark không hiện thông báo hay nút nào.
+
 ## Khả năng truy cập
 
 ApexCharts đảm nhận phần khả năng truy cập cho `trend`, `bars` và `donut`. Hình vẽ có thể focus được và có nhãn được tạo sẵn, ví dụ "area chart with 2 data series: …". Người dùng có thể di chuyển giữa các điểm bằng phím mũi tên. Các mục chú giải là button. Vì vậy:
 
 - Đừng đặt `role` hay `aria-label` lên component. Nếu làm vậy, phần tử gốc sẽ ẩn các điều khiển này đi.
 - Để mô tả chi tiết hơn, hãy truyền `options.chart.accessibility.description`.
-- Hãy nêu dữ liệu bằng văn bản nữa, dưới dạng một con số, một bảng hoặc một đoạn tóm tắt. Biểu đồ donut không có chú giải.
+- Hãy nêu dữ liệu bằng văn bản nữa, dưới dạng một con số, một bảng hoặc một đoạn tóm tắt.
 
 `spark` chỉ mang tính trang trí. Nó lặp lại một con số mà trang đã nêu. Spark có `aria-hidden`. ApexCharts không thêm role, nhãn hay điểm dừng Tab nào cho nó.
 

@@ -1,10 +1,10 @@
 ---
 summary: "Các ngôn ngữ của site dưới dạng liên kết. Mỗi ngôn ngữ hiện bằng tên của chính nó, xếp thành một hàng hoặc gom sau một nút."
 keyboard:
-  - { keys: [Enter, Space, ArrowDown], action: "kiểu menu, ở nút: mở bảng và đưa focus vào mục đầu tiên" }
-  - { keys: [ArrowDown, ArrowUp], action: "kiểu menu, trong bảng: chuyển đến mục kế tiếp hoặc mục trước đó; quay vòng khi hết danh sách" }
-  - { keys: [Home, End], action: "kiểu menu, trong bảng: chuyển đến mục đầu hoặc mục cuối" }
-  - { keys: [Escape], action: "kiểu menu: đóng bảng và đưa focus về nút" }
+  - "kiểu menu, ở nút: mở bảng và đưa focus vào mục đầu tiên"
+  - "kiểu menu, trong bảng: chuyển đến mục kế tiếp hoặc mục trước đó; quay vòng khi hết danh sách"
+  - "kiểu menu, trong bảng: chuyển đến mục đầu hoặc mục cuối"
+  - "kiểu menu: đóng bảng và đưa focus về nút"
 ---
 # Language switch
 

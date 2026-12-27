@@ -3,7 +3,7 @@ summary: "Bộ chọn gói có công tắc thanh toán theo tháng hoặc theo n
 keyboard:
   - "Trong công tắc chu kỳ thanh toán hoặc danh sách gói: chọn và chuyển focus đến tùy chọn kế tiếp."
   - "Trong công tắc chu kỳ thanh toán hoặc danh sách gói: chọn và chuyển focus đến tùy chọn trước đó."
-  - "Tab: chuyển từ công tắc chu kỳ thanh toán sang gói đang chọn, rồi đến nút hành động."
+  - "chuyển từ công tắc chu kỳ thanh toán sang gói đang chọn, rồi đến nút hành động"
 reduced:
   - "đặt ngay lên gói đang chọn"
   - "hiển thị ngay các chữ số cuối"
@@ -27,7 +27,7 @@ reduced:
 | `features` | Danh sách các văn bản ngắn (tùy chọn) |
 | `recommended` | Đặt `true` để hiện thẻ "Recommended" cạnh tên (tùy chọn) |
 
-`plan` là chỉ số của gói đang chọn. `cycle` là `monthly` hoặc `yearly`. Giá được định dạng theo `currency` (ISO 4217) của locale đang dùng, không có số thập phân. `yearlyNote` là một thẻ ngắn cạnh công tắc thanh toán, ví dụ "2 months free". Nếu để trống, thẻ này bị ẩn. `name` là tên của các radio button chọn gói trong một form. Nếu để trống, component tự sinh tên.
+`plan` là chỉ số của gói đang chọn. `cycle` là `monthly` hoặc `yearly`. Giá được định dạng theo `currency` (ISO 4217) của locale đang dùng; giá tròn không có số thập phân, mọi giá khác có hai chữ số thập phân. `yearlyNote` là một thẻ ngắn cạnh công tắc thanh toán, ví dụ "2 months free". Nếu để trống, thẻ này bị ẩn. `name` là tên của các radio button chọn gói trong một form. Nếu để trống, component tự sinh tên.
 
 ## Hành vi
 

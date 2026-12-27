@@ -12,6 +12,7 @@ Thanh này hiện ra khi có việc cần làm: biểu mẫu có thay đổi ch�
 
 - `modelValue` (dùng với Vue `v-model`, hoặc `open` trong Blade) cho biết thanh có đang hiện hay không. Khi thanh đóng, nó có `hidden` và `inert`, nên bàn phím không thể đi tới được.
 - Nội dung thông báo nằm trong một vùng live ở chế độ polite. Với `unsaved`, thanh đọc "You have unsaved changes". Với `bulk`, thanh đọc "{n} selected", số lấy từ `count`. Khi `count` là `0`, thanh đọc "0 selected". Nếu bạn truyền `message` hoặc nội dung slot mặc định, nội dung đó sẽ thay cho dòng chữ trên.
+- Khi đang hiện, thanh đặt `--ispa-action-bar-offset`, nhờ vậy thanh báo offline, các nút float và các thông báo xếp phía trên nó. Khi thanh đóng lúc focus đang nằm bên trong, focus quay về nơi nó đã đi tới từ đó.
 - Thanh không bao giờ nhận focus, và không phản hồi phím Escape. Trang tự quyết định cách thoát khỏi trạng thái này, bằng các nút do chính trang cung cấp.
 - Thanh được cố định ở cuối cửa sổ nên không làm trang bị đẩy đi. Khi thanh đang mở, hãy thêm padding dưới cho trang. Nhờ vậy thanh không che mất các dòng cuối hoặc nút hành động chính.
 - Trong Blade, hãy gửi sự kiện `ispa-action-bar` kèm `{ open, count }`, ví dụ `$dispatch('ispa-action-bar', { open: true })`. Cách này dùng để mở, đóng hoặc cập nhật thanh. `count` chỉ viết lại dòng chữ mặc định của `bulk`, không bao giờ thay `message` hay nội dung slot.

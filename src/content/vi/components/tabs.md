@@ -37,7 +37,7 @@ Chỉ panel đang chọn được hiển thị. Panel được dựng ở lần 
 
 ## Bàn phím
 
-Enter hoặc Space kích hoạt một tab. Tabs làm theo mẫu trong hướng dẫn WAI-ARIA authoring. Thanh tab là một điểm dừng Tab duy nhất, đặt ở tab đang chọn. Phím mũi tên di chuyển focus và quay vòng, còn Home và End đưa focus đến hai đầu. Phím mũi tên chỉ di chuyển focus. Enter hoặc Space mới thực sự chọn tab (kích hoạt thủ công). Nhờ vậy, khi đi dọc thanh tab, các panel trên đường đi không bị tải hết. Tab bị disabled được bỏ qua. Nếu các tab không vừa, thanh tab tự cuộn ngang bên trong nó. Không có menu tràn.
+Enter hoặc Space kích hoạt một tab. Tabs làm theo mẫu trong hướng dẫn WAI-ARIA authoring. Thanh tab là một điểm dừng Tab duy nhất, đặt ở tab đang chọn. Phím mũi tên di chuyển focus và quay vòng, còn Home và End đưa focus đến hai đầu. Phím mũi tên chỉ di chuyển focus. Enter hoặc Space mới thực sự chọn tab (kích hoạt thủ công). Nhờ vậy, khi đi dọc thanh tab, các panel trên đường đi không bị tải hết. Tab bị disabled được bỏ qua. Nếu các tab không vừa, thanh tab tự cuộn ngang bên trong nó, mờ dần ở phía bị cắt và đưa tab vừa được chọn vào tầm nhìn; không có menu tràn.
 
 ## Đặt tên
 

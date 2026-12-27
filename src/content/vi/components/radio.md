@@ -1,7 +1,7 @@
 ---
 summary: "Một lựa chọn trong nhóm radio, hiển thị dưới dạng một chấm kèm nhãn."
 keyboard:
-  - "Space: chọn radio đang có focus."
+  - "chọn radio đang có focus"
 reduced:
   - "đổi trạng thái ngay lập tức"
 ---

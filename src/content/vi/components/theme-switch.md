@@ -1,12 +1,12 @@
 ---
 summary: "Chọn chế độ sáng, tối hoặc theo hệ thống, và trình duyệt sẽ nhớ lựa chọn. Hoặc dùng một nút để đổi qua lại giữa sáng và tối."
 keyboard:
-  - { keys: [ArrowRight, ArrowDown], action: "dạng segmented: chọn chế độ kế tiếp và chuyển focus tới chế độ đó" }
-  - { keys: [ArrowLeft, ArrowUp], action: "dạng segmented: chọn chế độ trước đó và chuyển focus tới chế độ đó" }
-  - { keys: [Home], action: "dạng segmented: chọn chế độ đầu tiên" }
-  - { keys: [End], action: "dạng segmented: chọn chế độ cuối cùng" }
-  - { keys: [Space, Enter], action: "dạng segmented: chọn chế độ đang có focus. Dạng toggle: chuyển giữa sáng và tối" }
-  - { keys: [Tab], action: "dạng segmented: vào nhóm tại chế độ đã chọn, rồi rời khỏi nhóm" }
+  - "dạng segmented: chọn chế độ kế tiếp và chuyển focus tới chế độ đó"
+  - "dạng segmented: chọn chế độ trước đó và chuyển focus tới chế độ đó"
+  - "dạng segmented: chọn chế độ đầu tiên"
+  - "dạng segmented: chọn chế độ cuối cùng"
+  - "dạng segmented: chọn chế độ đang có focus. Dạng toggle: chuyển giữa sáng và tối"
+  - "dạng segmented: vào nhóm tại chế độ đã chọn, rồi rời khỏi nhóm"
 reduced:
   - "đổi màu ngay, không có chuyển động"
   - "giao diện đổi ngay, không có hiệu ứng vòng tròn"

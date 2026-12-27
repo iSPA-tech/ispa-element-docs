@@ -1,5 +1,5 @@
 ---
-summary: "Hoạ tiết trang trí nằm sau một khu vực: lưới đường kẻ, lưới chấm hoặc màu aurora mềm. Có thể làm mờ dần ở các mép."
+summary: "Hoạ tiết trang trí nằm sau một khu vực: lưới đường kẻ, lưới chấm hoặc màu aurora mềm. Có thể thêm hiệu ứng làm mờ dần."
 keyboard: []
 reduced:
   - "Tia sáng đứng yên."
@@ -17,7 +17,7 @@ Dùng backdrop làm nền cho hero hoặc một khu vực trên trang. Backdrop 
 ```
 
 - `variant`: `grid` vẽ các đường kẻ mỏng cách nhau 48px. `dots` vẽ một chấm cách nhau 20px. `aurora` vẽ ba đốm màu mờ. Giá trị không hợp lệ sẽ dùng `grid`.
-- `fade`: `radial` làm hoạ tiết mờ dần về phía các mép. `bottom` làm mờ dần về phía mép dưới. `none` giữ hoạ tiết ở độ đậm đầy đủ. Giá trị không hợp lệ sẽ dùng `radial`.
+- `fade`: `radial` giữ vùng giữa trống, nhờ vậy chữ đặt ở đó vẫn rõ ràng. `bottom` làm mờ dần về phía mép dưới. `none` giữ hoạ tiết ở độ đậm đầy đủ. Giá trị không hợp lệ sẽ dùng `radial`.
 - `color`: `neutral` dùng màu viền, `primary` dùng màu thương hiệu. Giá trị không hợp lệ sẽ dùng `neutral`.
 
 Ở trạng thái yên tĩnh, backdrop chỉ là hoạ tiết đứng yên. Hoạ tiết chỉ được vẽ bằng CSS, không có script, canvas hay ảnh.
