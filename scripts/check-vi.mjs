@@ -39,6 +39,8 @@ for (const contract of contracts) {
   if ((data.keyboard?.length ?? 0) !== kb) fail(`keyboard needs ${kb} entries, has ${data.keyboard?.length ?? 0}`)
   const mo = c.data.motion?.length ?? 0
   if ((data.reduced?.length ?? 0) !== mo) fail(`reduced needs ${mo} entries, has ${data.reduced?.length ?? 0}`)
+  // The page prints an entry as it is, next to the keys of the contract: an object would come out as "[object Object]".
+  if ([...(data.keyboard ?? []), ...(data.reduced ?? [])].some((entry) => typeof entry !== 'string')) fail('keyboard and reduced take plain strings, only the action')
   if (!/^# /m.test(body) || body.match(/^# (.+)$/m)[1] !== c.body.match(/^# (.+)$/m)?.[1]) fail('first line must be the same "# Title" as the contract')
   if (fences(body) !== fences(c.body)) fail(`code fences: ${fences(body)} vs ${fences(c.body)} in the contract`)
   if (headings(body) !== headings(c.body)) fail(`headings: ${headings(body)} vs ${headings(c.body)} in the contract`)
