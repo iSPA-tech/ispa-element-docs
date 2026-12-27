@@ -23,8 +23,10 @@ In the CSS entry, add the tokens and let Tailwind read the package views (the pa
 ```css
 @import "tailwindcss";
 @import "@ispa-tech/element-tokens";
-@source "../vendor/ispa-tech/element-blade/resources/views";
+@source "../../vendor/ispa-tech/element-blade/resources/views";
 ```
+
+The path is worked out from the folder of the CSS file that holds the `@source` line. From `resources/css/app.css`, the project root is two levels up, hence `../../`. If your CSS file is `resources/app.css`, the root is one level up, so write `../vendor/...` instead. A path that points nowhere does not fail the build. The components just come out unstyled.
 
 ## Set up Alpine
 
@@ -118,5 +120,7 @@ The Alpine plugin also registers directives that are useful outside the componen
 If you use the plugin without the Blade package, add its class list as a Tailwind source:
 
 ```css
-@source "../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
+@source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
+
+This path is for `resources/css/app.css` too. It follows the same rule as the one above.

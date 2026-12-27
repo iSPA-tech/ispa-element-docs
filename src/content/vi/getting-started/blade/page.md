@@ -23,8 +23,10 @@ Trong file CSS đầu vào, thêm các token. Sau đó cho Tailwind đọc các 
 ```css
 @import "tailwindcss";
 @import "@ispa-tech/element-tokens";
-@source "../vendor/ispa-tech/element-blade/resources/views";
+@source "../../vendor/ispa-tech/element-blade/resources/views";
 ```
+
+Đường dẫn được tính từ thư mục của file CSS chứa dòng `@source`. Từ `resources/css/app.css`, phải đi lên hai cấp mới đến thư mục gốc của project, nên đường dẫn bắt đầu bằng `../../`. Nếu file CSS của bạn là `resources/app.css` thì chỉ cần đi lên một cấp: `../vendor/...`. Đường dẫn trỏ sai chỗ không làm build báo lỗi, component chỉ hiện ra mà không có style.
 
 ## Thiết lập Alpine
 
@@ -118,5 +120,7 @@ Plugin Alpine còn đăng ký thêm các directive. Chúng hữu ích cả ngoà
 Nếu bạn dùng plugin mà không cài package Blade, hãy thêm danh sách class của plugin làm một nguồn Tailwind:
 
 ```css
-@source "../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
+@source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
+
+Đường dẫn này cũng viết cho file `resources/css/app.css`, theo cùng quy tắc ở phần trên.
