@@ -18,15 +18,18 @@ Service provider được tự động phát hiện.
 
 ## Thiết lập Tailwind
 
-Trong file CSS đầu vào, thêm các token. Sau đó cho Tailwind đọc các view của package. Đường dẫn tính từ vị trí file CSS đó:
+Trong file CSS đầu vào, thêm các token. Sau đó cho Tailwind đọc các view của package và danh sách class của plugin Alpine. Các đường dẫn tính từ vị trí file CSS đó:
 
 ```css
 @import "tailwindcss";
 @import "@ispa-tech/element-tokens";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
+@source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
-Đường dẫn được tính từ thư mục của file CSS chứa dòng `@source`. Từ `resources/css/app.css`, phải đi lên hai cấp mới đến thư mục gốc của project, nên đường dẫn bắt đầu bằng `../../`. Nếu file CSS của bạn là `resources/app.css` thì chỉ cần đi lên một cấp: `../vendor/...`. Đường dẫn trỏ sai chỗ không làm build báo lỗi, component chỉ hiện ra mà không có style.
+Dòng `@source` thứ hai dành cho phần giao diện mà plugin Alpine dựng bằng JavaScript. View Blade đã chứa phần lớn các class này nhưng bạn vẫn cần giữ dòng đó. Nếu thiếu, hộp thoại của `$ispaConfirm` và `x-ispa-confirm` sẽ hiện ở góc trên bên trái trang, chỉ rộng bằng phần chữ, và lớp nền phía sau mờ đi rất ít.
+
+Mỗi đường dẫn được tính từ thư mục của file CSS chứa dòng `@source`. Từ `resources/css/app.css`, phải đi lên hai cấp mới đến thư mục gốc của project, nên đường dẫn bắt đầu bằng `../../`. Nếu file CSS của bạn là `resources/app.css` thì chỉ cần đi lên một cấp: `../vendor/...` và `../node_modules/...`. Đường dẫn trỏ sai chỗ không làm build báo lỗi, component chỉ hiện ra mà không có style.
 
 ## Thiết lập Alpine
 
