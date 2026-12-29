@@ -3,17 +3,20 @@
 //   src/generated/examples.json   the example sources of every platform, by component and name
 //   src/generated/platforms.json  the platforms each component exists on
 // The pictures of the native samples come from scripts/native-pictures.mjs.
-// Usage: node scripts/sync-examples.mjs [path-to-ispa-element] [path-to-element-mendix-widget]
+// Usage: node scripts/sync-examples.mjs [--check] [--library=<path>] [path-to-element-mendix-widget]
+// The library can also come from ELEMENT_LIBRARY_PATH; default ../ispa-element.
 // The compiled styles must be there (`pnpm --filter @ispa-tech/element-css build` in ispa-element): they say what plain HTML has.
 import * as fs from 'fs'
 import * as path from 'path'
+
+import { libraryPath } from '../src/lib/content/library.mjs'
 
 const args = process.argv.slice(2)
 // --check writes nothing and fails when the committed files differ; it does nothing without the sibling checkouts.
 const check = args.includes('--check')
 const paths = args.filter((arg) => !arg.startsWith('--'))
-const element = path.resolve(paths[0] ?? '../ispa-element')
-const mendix = path.resolve(paths[1] ?? '../element-mendix-widget')
+const element = libraryPath(args)
+const mendix = path.resolve(paths[0] ?? '../element-mendix-widget')
 const generated = path.resolve('src/generated')
 
 const needed = [path.join(element, 'packages/css/dist'), path.join(mendix, 'packages')]

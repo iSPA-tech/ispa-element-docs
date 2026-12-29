@@ -1,15 +1,17 @@
 /* global process */
 // Snapshots what the site reads of packages/contracts in ispa-element, so it builds without the sibling checkout
 // (for example on Vercel): the behavior contracts, the component registry, the adapter status and the version.
-// Usage: node scripts/sync-contracts.mjs [--check] [path-to-packages/contracts]
+// Usage: node scripts/sync-contracts.mjs [--check] [--library=<path>]   (or ELEMENT_LIBRARY_PATH; default ../ispa-element)
 //   --check  write nothing; fail when the committed snapshot differs from the sources. Does nothing without the
 //            sibling checkout, and when ELEMENT_CONTRACTS_SOURCE=snapshot says to build from the committed copy.
 import * as fs from 'fs'
 import * as path from 'path'
 
+import { libraryPath } from '../src/lib/content/library.mjs'
+
 const args = process.argv.slice(2)
 const check = args.includes('--check')
-const src = path.resolve(args.find((arg) => !arg.startsWith('--')) ?? '../ispa-element/packages/contracts')
+const src = path.join(libraryPath(args), 'packages/contracts')
 const out = path.resolve('src/generated')
 
 if (check && (!fs.existsSync(src) || process.env.ELEMENT_CONTRACTS_SOURCE === 'snapshot')) {
@@ -33,10 +35,12 @@ for (const file of filesUnder(src, 'components').filter((file) => file.endsWith(
 }
 for (const file of filesUnder(src, 'registry')) take(file, file)
 take('adapter-status.json', 'adapter-status.json')
+// Versions with verification states publish the schema that names them.
+if (fs.existsSync(path.join(src, 'registry-entry.schema.json'))) take('registry-entry.schema.json', 'registry-entry.schema.json')
 const { version } = JSON.parse(fs.readFileSync(path.join(src, 'package.json'), 'utf8'))
 expected.set('contracts-version.json', JSON.stringify({ version }) + '\n')
 
-const roots = ['contracts', 'registry', 'adapter-status.json', 'contracts-version.json']
+const roots = ['contracts', 'registry', 'adapter-status.json', 'contracts-version.json', 'registry-entry.schema.json']
 
 if (check) {
   const present = new Set(roots.flatMap((root) => filesUnder(out, root)))

@@ -2,7 +2,7 @@
 // Loads the iSPA Element behavior contracts (components/*.md with YAML front-matter) at build time.
 //
 // Source switch (env ELEMENT_CONTRACTS_SOURCE):
-//   sibling  read ../ispa-element/packages/contracts/components  (default while the monorepo sits next to this one)
+//   sibling  read packages/contracts/components of the library (../ispa-element, or ELEMENT_LIBRARY_PATH)  (default while the monorepo sits next to this one)
 //   snapshot read src/generated/contracts, the committed copy made by `npm run sync:contracts`
 //            (used automatically when the sibling checkout is missing, for example on Vercel)
 //   npm      read node_modules/@ispa-tech/element-contracts/components  (the published package ships components/)
@@ -11,12 +11,14 @@ import * as fs from 'fs'
 import * as path from 'path'
 import yaml from 'js-yaml'
 
+import { libraryPath } from './library.mjs'
+
 const root = process.cwd()
 
 export function contractsDir() {
   if (process.env.ELEMENT_CONTRACTS_DIR) return path.resolve(process.env.ELEMENT_CONTRACTS_DIR)
 
-  const sibling = path.resolve(root, '../ispa-element/packages/contracts/components')
+  const sibling = path.join(libraryPath([]), 'packages/contracts/components')
   const npm = path.resolve(root, 'node_modules/@ispa-tech/element-contracts/components')
   const snapshot = path.resolve(root, 'src/generated/contracts')
   const source = process.env.ELEMENT_CONTRACTS_SOURCE ?? (fs.existsSync(sibling) ? 'sibling' : 'snapshot')
