@@ -23,7 +23,7 @@ This project uses iSPA Element. Before you write code with it, read https://elem
 | `/llms-guides.txt` | Các trang cài đặt và hướng dẫn gộp trong một file. |
 | `/llms-full.txt` | Các trang hướng dẫn và trang component gộp trong một file. File này lớn. |
 | `/en/<page>.md` | Một trang của site ở dạng Markdown thuần, ví dụ `/en/components/button.md` hoặc `/en/index.md`. |
-| `/api/index.json` | Toàn bộ component, kèm các nền tảng hỗ trợ và địa chỉ tài liệu tham chiếu. |
+| `/api/components.json` | Toàn bộ component, kèm các nền tảng hỗ trợ và địa chỉ tài liệu tham chiếu. |
 | `/api/components/<component>.json` | Một component: các nền tảng, tình trạng từng adapter và contract mô tả hành vi. |
 | `/api/components/<component>/<platform>.json` | Một component trên một nền tảng: mục trong registry nếu có, và mã nguồn ví dụ. |
 
@@ -39,19 +39,14 @@ Package `@ispa-tech/element-contracts` chứa sẵn contract và registry, nhờ
 npm install --save-dev @ispa-tech/element-contracts
 ```
 
-| Đường dẫn trong `node_modules/@ispa-tech/element-contracts` | Nội dung |
-| --- | --- |
-| `components/<component>.md` | Contract mô tả hành vi của một component. |
-| `registry/index.json` | Các component có trong registry và lệnh cài đặt của từng adapter. |
-| `registry/<adapter>/<component>.json` | Các tên, dòng import và một ví dụ của một component trên một adapter. |
-| `adapter-status.json` | Mức độ hoàn thiện của từng adapter đối với mỗi component. |
+{% registry-reference /%}
 
-Registry chưa bao gồm mọi component. Hãy cài package này cùng phiên bản với các package iSPA Element khác của dự án.
+Hãy cài package này cùng phiên bản với các package iSPA Element khác của dự án. Agent đọc điểm bắt đầu trước, sau đó chỉ đọc những mục cần dùng.
 
 ## Kiểm tra mã do agent viết
 
 Trong dự án TypeScript, chẳng hạn dự án React, bước kiểm tra kiểu sẽ báo nhiều tên không tồn tại. Tuy vậy, bước này không bắt được hết: template Vue có thể nhận một attribute lạ mà không báo lỗi, còn view Blade và HTML thuần thì không có kiểm tra kiểu. Bạn nên mở trang lên và đối chiếu các tên với tài liệu tham chiếu.
 
-## Agent skill (sắp có)
+## Agent skill (chưa phát hành)
 
-Một agent skill cho iSPA Element đang được viết trong [repository của thư viện](https://github.com/iSPA-tech/ispa-element), tại thư mục `agent-skills/`. Skill này chưa được phát hành. Khi phát hành, trang này sẽ hướng dẫn cách cài đặt.
+Một agent skill cho iSPA Element đang được chuẩn bị trong [repository của thư viện](https://github.com/iSPA-tech/ispa-element), tại thư mục `agent-skills/`. Skill và plugin cùng có tên `ispa-element`, được cài từ repository. Skill chưa được phát hành nên hiện chưa có gì để cài. Khi phát hành, trang này sẽ hướng dẫn cách cài đặt.

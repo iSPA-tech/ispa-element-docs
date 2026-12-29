@@ -23,7 +23,7 @@ This project uses iSPA Element. Before you write code with it, read https://elem
 | `/llms-guides.txt` | The setup and guide pages in one file. |
 | `/llms-full.txt` | The guide and component pages in one file. It is large. |
 | `/en/<page>.md` | A page of this site as plain Markdown, for example `/en/components/button.md` or `/en/index.md`. |
-| `/api/index.json` | Every component with its platforms and the addresses of its references. |
+| `/api/components.json` | Every component with its platforms and the addresses of its references. |
 | `/api/components/<component>.json` | One component: its platforms, its adapter status and its behavior contract. |
 | `/api/components/<component>/<platform>.json` | One component on one platform: the registry entry when there is one, and the example sources. |
 
@@ -39,19 +39,14 @@ The package `@ispa-tech/element-contracts` carries the contracts and the registr
 npm install --save-dev @ispa-tech/element-contracts
 ```
 
-| Path in `node_modules/@ispa-tech/element-contracts` | What it is |
-| --- | --- |
-| `components/<component>.md` | The behavior contract of one component. |
-| `registry/index.json` | The components in the registry, and the install command of each adapter. |
-| `registry/<adapter>/<component>.json` | The names, the import line and an example of one component in one adapter. |
-| `adapter-status.json` | How far each adapter of a component is. |
+{% registry-reference /%}
 
-The registry does not cover every component yet. Install this package at the same version as your other iSPA Element packages.
+Install this package at the same version as your other iSPA Element packages. An agent reads the entry point first, then only the entries it needs.
 
 ## Check what the agent writes
 
 In a TypeScript project, such as one with React, the type check reports many names that do not exist. It is not a full check: a Vue template can accept an unknown attribute without an error, and Blade views and plain HTML have no type check at all. Open the page, and compare the names with the reference.
 
-## Agent skill (coming)
+## Agent skill (not released yet)
 
-An agent skill for iSPA Element is being written in the [library repository](https://github.com/iSPA-tech/ispa-element), under `agent-skills/`. It is not released yet. This page will say how to install it when it is.
+An agent skill for iSPA Element is in preparation in the [library repository](https://github.com/iSPA-tech/ispa-element), in the folder `agent-skills/`. The skill and its plugin are named `ispa-element`, and they are installed from the repository. It is not published yet, so there is nothing to install today. This page will give the steps when it is released.
