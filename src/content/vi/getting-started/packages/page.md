@@ -120,7 +120,7 @@ Hai package cho ứng dụng điện thoại viết như sau:
 
 ## Phiên bản
 
-Các package npm, package Blade và package Flutter có cùng số phiên bản, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.12`. Hãy cập nhật chúng cùng lúc. `@ispa-tech/element-react` cần đúng phiên bản `@ispa-tech/element-css` trùng với nó. Nếu hai phiên bản trong dự án lệch nhau, npm dừng và báo lỗi `ERESOLVE`. Hãy ghi cả hai trong một lệnh:
+Các package npm, package Blade và package Flutter có cùng số phiên bản, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.21`. Hãy cập nhật chúng cùng lúc. `@ispa-tech/element-react` cần đúng phiên bản `@ispa-tech/element-css` trùng với nó. Nếu hai phiên bản trong dự án lệch nhau, npm dừng và báo lỗi `ERESOLVE`. Hãy ghi cả hai trong một lệnh:
 
 ```bash
 npm install @ispa-tech/element-react@latest @ispa-tech/element-css@latest
