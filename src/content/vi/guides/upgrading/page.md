@@ -128,6 +128,17 @@ function onFinishFailed({ outOfDate }: ValidateErrorInfo) {
 
 **Lưu ý cho người viết test.** Test Playwright bấm vào một phần tử bên trong hộp thoại có markup nằm trong một hộp thoại khác đang `inert` thì phải bấm bằng `page.mouse`. Playwright coi mọi thứ bên trong một phần tử `inert` là inert, còn trình duyệt thì không.
 
+## Bổ sung trong bản 2026.12.22
+
+Bản này không thay đổi component nào và bạn không cần sửa mã. Các phần mới dành cho agent lập trình và cho công cụ đọc dữ liệu component, xem trang [Sử dụng iSPA Element với AI Agent](/guides/ai-agents).
+
+- Registry trong `@ispa-tech/element-contracts` nay có dữ liệu cho contract của mọi component trên sáu adapter web. Trước đây registry chỉ có chín component.
+- `registry/catalog.json` là file cần đọc đầu tiên. `registry/lookup.json` giúp tìm component từ một tên bất kỳ của nó, còn `registry/groups.json` chứa cách chia nhóm.
+- Mỗi mục cho biết các tên trong đó đã được đối chiếu đến mức nào.
+- Repository của thư viện có agent skill dành cho Claude Code và Codex.
+
+**Đối với công cụ đọc registry.** Số schema vẫn là 1, nhưng có hai điểm có thể khiến công cụ kiểm tra chặt bị lỗi: `example` có thể là `null`, và các handler gốc như `onclick` của Svelte đã chuyển từ `api.events` sang `api.native_handlers`. Một số giá trị sai trong các mục cũ đã được sửa.
+
 ## Ngừng khuyến nghị
 
 `variant="danger"` trên button đã ngừng được khuyến nghị từ bản 2026.12.17. Hãy đánh dấu thao tác có tính phá hủy bằng prop `danger`: `<i-button danger>`. Giá trị cũ vẫn hoạt động.

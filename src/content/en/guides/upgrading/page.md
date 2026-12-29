@@ -128,6 +128,17 @@ These are additions. A time range without the new options still swaps the two ti
 
 **For test authors.** A Playwright test that presses something inside a dialog whose markup sits inside another, inert dialog has to press with `page.mouse`. Playwright treats everything inside an inert element as inert, and the browser does not.
 
+## New in 2026.12.22
+
+No component changes in this release, and no code change is needed. The new parts are for coding agents and for tools that read the component data; see [Using iSPA Element with AI agents](/guides/ai-agents).
+
+- The component registry in `@ispa-tech/element-contracts` covers every component contract in the six web adapters. Before, it covered nine components.
+- `registry/catalog.json` is the file to read first. `registry/lookup.json` finds a component from one of its names, and `registry/groups.json` holds the groups.
+- Each entry says how far its names were checked.
+- An agent skill for Claude Code and Codex is in the library repository.
+
+**For tools that read the registry.** The schema number is still 1, but two things can stop a strict reader: `example` can be `null`, and native handlers such as `onclick` in Svelte moved from `api.events` to `api.native_handlers`. Some wrong values of the older entries were corrected.
+
 ## Deprecated
 
 `variant="danger"` on a button is deprecated since 2026.12.17. Mark a destructive action with the `danger` prop: `<i-button danger>`. The old value keeps working.
