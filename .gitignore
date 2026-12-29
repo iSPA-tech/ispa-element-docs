@@ -36,3 +36,10 @@ next-env.d.ts
 
 # local
 .env*.local
+
+# written by scripts/build-ai.mjs before every build
+/public/llms.txt
+/public/llms-guides.txt
+/public/llms-full.txt
+/public/api/
+/public/en/

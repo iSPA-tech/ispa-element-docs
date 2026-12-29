@@ -41,6 +41,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         description: page.frontmatter.description,
         alternates: {
             canonical: withLocale(`/${slug.join('/')}`, locale),
+            // The plain Markdown twin (scripts/build-ai.mjs) is English only.
+            types: locale === 'en' ? { 'text/markdown': `/en/${slug.join('/') || 'index'}.md` } : undefined,
         },
     }
 }
