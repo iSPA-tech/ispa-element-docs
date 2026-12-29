@@ -1,9 +1,9 @@
 ---
 title: AI coding agents
-description: Point a coding agent at the machine-readable documentation of iSPA Element, so it uses the names that exist.
+description: Point a coding agent at the machine-readable documentation of iSPA Element, where it can read the names that each component has.
 ---
 
-A coding agent that guesses a component API often writes names from another library, or a Vue name in a React file. This site and the contracts package give the agent the real names to read. All of these files are in English.
+A coding agent that guesses a component API can write a name from another library, or a Vue name in a React file. This site and the contracts package list the names for the agent to read. All the files for agents are in English.
 
 ## Point an agent at the documentation
 
@@ -49,4 +49,4 @@ In a TypeScript project, such as one with React, the type check reports many nam
 
 ## Agent skill (not released yet)
 
-An agent skill for iSPA Element is in preparation in the [library repository](https://github.com/iSPA-tech/ispa-element), in the folder `agent-skills/`. The skill and its plugin are named `ispa-element`, and they are installed from the repository. It is not published yet, so there is nothing to install today. This page will give the steps when it is released.
+An agent skill for iSPA Element is being prepared. The skill and its plugin are both named `ispa-element`. The plan is to keep them in the folder `agent-skills/` of the [library repository](https://github.com/iSPA-tech/ispa-element) and to install them from there. The skill is not released, so there is nothing to install yet. This page will give the steps when it is.
