@@ -8,9 +8,19 @@
 import * as fs from 'fs'
 import * as path from 'path'
 
-const element = path.resolve(process.argv[2] ?? '../ispa-element')
-const mendix = path.resolve(process.argv[3] ?? '../element-mendix-widget')
+const args = process.argv.slice(2)
+// --check writes nothing and fails when the committed files differ; it does nothing without the sibling checkouts.
+const check = args.includes('--check')
+const paths = args.filter((arg) => !arg.startsWith('--'))
+const element = path.resolve(paths[0] ?? '../ispa-element')
+const mendix = path.resolve(paths[1] ?? '../element-mendix-widget')
 const generated = path.resolve('src/generated')
+
+const needed = [path.join(element, 'packages/css/dist'), path.join(mendix, 'packages')]
+if (check && (needed.some((dir) => !fs.existsSync(dir)) || process.env.ELEMENT_CONTRACTS_SOURCE === 'snapshot')) {
+  console.log('examples snapshot: not compared (a sibling checkout or its compiled styles are missing, or snapshot mode)')
+  process.exit(0)
+}
 
 function list(dir) {
   if (!fs.existsSync(dir)) throw new Error(`Not found: ${dir}`)
@@ -102,9 +112,21 @@ const has = {
 const components = [...files('packages/contracts/components', '.md')].sort()
 const platforms = Object.fromEntries(components.map((id) => [id, Object.keys(has).filter((platform) => has[platform](id))]))
 
+const outputs = { 'examples.json': examples, 'platforms.json': platforms }
+if (check) {
+  const stale = Object.entries(outputs).filter(
+    ([name, data]) => fs.readFileSync(path.join(generated, name), 'utf8') !== JSON.stringify(data, null, 2) + '\n',
+  )
+  if (stale.length) {
+    console.error(`examples snapshot is stale, run "npm run sync" and commit src/generated: ${stale.map(([name]) => name).join(', ')}`)
+    process.exit(1)
+  }
+  console.log('examples snapshot: up to date')
+  process.exit(0)
+}
+
 fs.mkdirSync(generated, { recursive: true })
-fs.writeFileSync(path.join(generated, 'examples.json'), JSON.stringify(examples, null, 2) + '\n')
-fs.writeFileSync(path.join(generated, 'platforms.json'), JSON.stringify(platforms, null, 2) + '\n')
+for (const [name, data] of Object.entries(outputs)) fs.writeFileSync(path.join(generated, name), JSON.stringify(data, null, 2) + '\n')
 
 const count = (platform) => Object.values(sources[platform] ?? {}).reduce((sum, names) => sum + Object.keys(names).length, 0)
 for (const platform of Object.keys(has)) {

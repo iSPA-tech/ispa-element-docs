@@ -1,16 +1,59 @@
 /* global process */
-// Snapshots the behavior contracts of ispa-element (packages/contracts/components) into src/generated/contracts,
-// so the site builds without the sibling checkout (for example on Vercel).
-// Usage: node scripts/sync-contracts.mjs [path-to-contracts/components]
+// Snapshots what the site reads of packages/contracts in ispa-element, so it builds without the sibling checkout
+// (for example on Vercel): the behavior contracts, the component registry, the adapter status and the version.
+// Usage: node scripts/sync-contracts.mjs [--check] [path-to-packages/contracts]
+//   --check  write nothing; fail when the committed snapshot differs from the sources. Does nothing without the
+//            sibling checkout, and when ELEMENT_CONTRACTS_SOURCE=snapshot says to build from the committed copy.
 import * as fs from 'fs'
 import * as path from 'path'
 
-const src = path.resolve(process.argv[2] ?? '../ispa-element/packages/contracts/components')
-const out = path.resolve('src/generated/contracts')
+const args = process.argv.slice(2)
+const check = args.includes('--check')
+const src = path.resolve(args.find((arg) => !arg.startsWith('--')) ?? '../ispa-element/packages/contracts')
+const out = path.resolve('src/generated')
 
-if (!fs.existsSync(src)) throw new Error(`Contracts directory not found: ${src}`)
-fs.rmSync(out, { recursive: true, force: true })
-fs.mkdirSync(out, { recursive: true })
-const files = fs.readdirSync(src).filter((file) => file.endsWith('.md'))
-for (const file of files) fs.copyFileSync(path.join(src, file), path.join(out, file))
-console.log(`contracts: ${files.length} files -> ${out}`)
+if (check && (!fs.existsSync(src) || process.env.ELEMENT_CONTRACTS_SOURCE === 'snapshot')) {
+  console.log('contracts snapshot: not compared (no sibling checkout, or ELEMENT_CONTRACTS_SOURCE=snapshot)')
+  process.exit(0)
+}
+if (!fs.existsSync(path.join(src, 'components'))) throw new Error(`Contracts package not found: ${src}`)
+
+/** The files under a folder, or the file itself, as paths relative to `base`. */
+function filesUnder(base, name) {
+  const full = path.join(base, name)
+  if (!fs.existsSync(full)) return []
+  if (!fs.statSync(full).isDirectory()) return [name]
+  return fs.readdirSync(full).flatMap((child) => filesUnder(base, path.join(name, child)))
+}
+
+const expected = new Map()
+const take = (from, to) => expected.set(to, fs.readFileSync(path.join(src, from), 'utf8'))
+for (const file of filesUnder(src, 'components').filter((file) => file.endsWith('.md'))) {
+  take(file, path.join('contracts', path.basename(file)))
+}
+for (const file of filesUnder(src, 'registry')) take(file, file)
+take('adapter-status.json', 'adapter-status.json')
+const { version } = JSON.parse(fs.readFileSync(path.join(src, 'package.json'), 'utf8'))
+expected.set('contracts-version.json', JSON.stringify({ version }) + '\n')
+
+const roots = ['contracts', 'registry', 'adapter-status.json', 'contracts-version.json']
+
+if (check) {
+  const present = new Set(roots.flatMap((root) => filesUnder(out, root)))
+  const stale = [
+    ...[...expected].filter(([file, content]) => !present.has(file) || fs.readFileSync(path.join(out, file), 'utf8') !== content).map(([file]) => file),
+    ...[...present].filter((file) => !expected.has(file)),
+  ]
+  if (stale.length) {
+    console.error(`contracts snapshot is stale, run "npm run sync" and commit src/generated:\n  ${stale.slice(0, 20).join('\n  ')}`)
+    process.exit(1)
+  }
+  console.log(`contracts snapshot: up to date (${expected.size} files)`)
+} else {
+  for (const root of roots) fs.rmSync(path.join(out, root), { recursive: true, force: true })
+  for (const [file, content] of expected) {
+    fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true })
+    fs.writeFileSync(path.join(out, file), content)
+  }
+  console.log(`contracts: ${expected.size} files of ${version} -> ${out}`)
+}
