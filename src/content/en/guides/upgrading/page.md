@@ -74,6 +74,41 @@ A dialog that was opened with the mouse, or by a click that a script sends, now 
 
 **Alpine class list.** `dist/classes.txt` now also lists the classes that the plugin switches from JavaScript. Projects that follow the Blade guide need no change.
 
+**Forms in Vue: when `finish` is emitted.** `finish` is emitted only for values that all rules accepted. When a value changes during the check (typed, written by the page or by a rule), also when it is back afterwards, the form checks every field again before it answers. Rules, also those that ask a server, can therefore run more than once in one submit. The form starts at most 10 extra rounds, not counting the rounds caused by typing, and waits 60 seconds in all for the values to stop changing. The time that the rules take comes on top.
+
+**Forms in Vue: the page must handle `outOfDate`.** When the form reaches such a limit, or cannot read or compare a value, it emits `finishFailed` with `outOfDate: true`. `errorFields` is then `[]`, or holds what rules had refused by then. With `[]` the form shows nothing: no message, an empty error summary and no move of the focus. Handle it in the page:
+
+```vue
+<script setup lang="ts">
+import { reactive } from 'vue'
+import { IButton, IForm, IFormItem, IInput, IToast, message, type ValidateErrorInfo } from '@ispa-tech/element-vue'
+
+const model = reactive({ title: '' })
+const rules = { title: [{ required: true }] }
+
+function save(values: Record<string, unknown>) {
+  // Send `values`, not `model`.
+}
+
+function onFinishFailed({ outOfDate }: ValidateErrorInfo) {
+  // Refused fields show their messages in the form. With `outOfDate` the form may show nothing.
+  if (outOfDate) message.warning('The form changed while it was being checked. Please submit again.')
+}
+</script>
+
+<template>
+  <i-toast />
+  <i-form :model="model" :rules="rules" @finish="save" @finish-failed="onFinishFailed">
+    <i-form-item label="Title" name="title"><i-input v-model="model.title" /></i-form-item>
+    <i-button native-type="submit" variant="primary">Save</i-button>
+  </i-form>
+</template>
+```
+
+**Forms in Vue: what a rule does to its value.** `finish` hands over the values in the model, which the rules judged. During a submit, and during a `validate()` while a submit waits, each `validator` and `transform` gets its own copy of a list, a plain object or a date, so what it changes in that copy is dropped. Write a corrected value to the model, such as `model.name = value.trim()`. A `Map`, a `Set` and an instance of a class are not copied.
+
+**Forms in Vue: overlapping submits.** A submit is answered once. A `validate()` that overlaps it no longer makes it fail with `outOfDate: true`, so a page that saves both in its `submit` handler and in `finish` now saves twice. A newer submit, `resetFields()` or the removal of the form ends a waiting submit, which then emits nothing: a page that clears its loading state in `finish` and `finishFailed` must also clear it when it resets the form. `resetFields()` and the removal of the form also reject a waiting `validate()` of those fields with `outOfDate: true`.
+
 ## New in 2026.12.21
 
 These are additions. A time range without the new options still swaps the two times without a message.

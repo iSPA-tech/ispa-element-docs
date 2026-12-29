@@ -73,6 +73,39 @@ discount: [{ required: true, type: 'number', message: 'Enter a discount' }]
 
 Use `type: 'boolean'`, `'array'`, `'date'` or `'object'` for the other kinds of value.
 
+## A form is submitted and nothing happens
+
+From 2026.12.21, a form in Vue can give up on a submit. It then emits `finishFailed` with `outOfDate: true`, and when no rule had refused anything, `errorFields` is `[]` and the form shows nothing. The usual cause is a rule that changes a field again in every round, for example by writing a counter, the time or `status = 'checking'` into the model. A value that cannot be read or compared, because a getter or a `format()` in it throws, ends the submit in the same way, and the console names the error.
+
+Keep such state out of the fields of the form, and handle the event:
+
+```vue
+<script setup lang="ts">
+import { reactive } from 'vue'
+import { IButton, IForm, IFormItem, IInput, IToast, message, type ValidateErrorInfo } from '@ispa-tech/element-vue'
+
+const model = reactive({ title: '' })
+const rules = { title: [{ required: true }] }
+
+function save(values: Record<string, unknown>) {
+  // Send `values`, not `model`.
+}
+
+function onFinishFailed({ outOfDate }: ValidateErrorInfo) {
+  // Refused fields show their messages in the form. With `outOfDate` the form may show nothing.
+  if (outOfDate) message.warning('The form changed while it was being checked. Please submit again.')
+}
+</script>
+
+<template>
+  <i-toast />
+  <i-form :model="model" :rules="rules" @finish="save" @finish-failed="onFinishFailed">
+    <i-form-item label="Title" name="title"><i-input v-model="model.title" /></i-form-item>
+    <i-button native-type="submit" variant="primary">Save</i-button>
+  </i-form>
+</template>
+```
+
 ## A typed date or time range changes places with the old value
 
 This affects versions up to 2026.12.19, in the date range picker and in a time range picker that swaps the two times. When you type a new range over an old one, a start after the old end (or an end before the old start) is swapped as soon as you press Enter, so the old value takes the place of the one you typed.

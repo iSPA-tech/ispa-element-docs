@@ -73,6 +73,39 @@ discount: [{ required: true, type: 'number', message: 'Enter a discount' }]
 
 Với các loại giá trị khác, hãy dùng `type: 'boolean'`, `'array'`, `'date'` hoặc `'object'`.
 
+## Gửi form mà không có gì xảy ra
+
+Từ bản 2026.12.21, form trong Vue có thể bỏ cuộc giữa một lần gửi. Khi đó form phát `finishFailed` với `outOfDate: true`, và nếu chưa quy tắc nào từ chối gì thì `errorFields` là `[]` và form không hiển thị gì. Nguyên nhân thường gặp là một quy tắc làm một trường thay đổi ở mọi lượt kiểm tra, ví dụ ghi vào model một bộ đếm, thời gian hoặc `status = 'checking'`. Giá trị không đọc hoặc không so sánh được, vì một getter hoặc `format()` bên trong nó ném lỗi, cũng kết thúc lần gửi theo cùng cách đó, và console nêu tên lỗi.
+
+Hãy để loại trạng thái này bên ngoài các trường của form, và xử lý sự kiện:
+
+```vue
+<script setup lang="ts">
+import { reactive } from 'vue'
+import { IButton, IForm, IFormItem, IInput, IToast, message, type ValidateErrorInfo } from '@ispa-tech/element-vue'
+
+const model = reactive({ title: '' })
+const rules = { title: [{ required: true }] }
+
+function save(values: Record<string, unknown>) {
+  // Send `values`, not `model`.
+}
+
+function onFinishFailed({ outOfDate }: ValidateErrorInfo) {
+  // Refused fields show their messages in the form. With `outOfDate` the form may show nothing.
+  if (outOfDate) message.warning('The form changed while it was being checked. Please submit again.')
+}
+</script>
+
+<template>
+  <i-toast />
+  <i-form :model="model" :rules="rules" @finish="save" @finish-failed="onFinishFailed">
+    <i-form-item label="Title" name="title"><i-input v-model="model.title" /></i-form-item>
+    <i-button native-type="submit" variant="primary">Save</i-button>
+  </i-form>
+</template>
+```
+
 ## Khoảng ngày hoặc khoảng giờ gõ tay bị đổi chỗ với giá trị cũ
 
 Lỗi này xảy ra ở các phiên bản đến 2026.12.19, với picker chọn khoảng ngày và với picker chọn khoảng giờ có đổi chỗ hai giờ. Khi bạn gõ một khoảng mới đè lên khoảng cũ, giá trị bắt đầu nằm sau giá trị kết thúc cũ (hoặc giá trị kết thúc nằm trước giá trị bắt đầu cũ) bị đổi chỗ ngay khi bạn nhấn Enter, nên giá trị cũ chiếm chỗ của giá trị vừa gõ.

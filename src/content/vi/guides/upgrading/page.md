@@ -74,6 +74,41 @@ Hộp thoại được mở bằng chuột, hoặc bằng cú click do script ph
 
 **Danh sách class của Alpine.** `dist/classes.txt` nay liệt kê thêm các class mà plugin bật tắt từ JavaScript. Dự án làm theo hướng dẫn Blade không cần thay đổi gì.
 
+**Form trong Vue: khi nào `finish` được phát.** `finish` chỉ được phát cho những giá trị mà mọi quy tắc đã chấp nhận. Khi một giá trị thay đổi trong lúc kiểm tra (do người dùng gõ, do trang hoặc một quy tắc ghi vào), kể cả khi sau đó nó trở lại như cũ, form kiểm tra lại mọi trường trước khi trả lời. Vì vậy các quy tắc, kể cả quy tắc có hỏi máy chủ, có thể chạy nhiều hơn một lần trong một lần gửi. Form tự chạy thêm tối đa 10 lượt, không tính các lượt do việc gõ phím, và chờ các giá trị ngừng thay đổi tổng cộng 60 giây. Thời gian chạy quy tắc được cộng thêm ngoài khoảng này.
+
+**Form trong Vue: trang bắt buộc phải xử lý `outOfDate`.** Khi chạm giới hạn đó, hoặc khi không đọc hay không so sánh được một giá trị, form phát `finishFailed` với `outOfDate: true`. Lúc này `errorFields` là `[]`, hoặc chứa những gì các quy tắc đã từ chối tính đến thời điểm đó. Với `[]`, form không hiển thị gì: không có thông báo, tóm tắt lỗi để trống và focus không di chuyển. Trang cần tự xử lý:
+
+```vue
+<script setup lang="ts">
+import { reactive } from 'vue'
+import { IButton, IForm, IFormItem, IInput, IToast, message, type ValidateErrorInfo } from '@ispa-tech/element-vue'
+
+const model = reactive({ title: '' })
+const rules = { title: [{ required: true }] }
+
+function save(values: Record<string, unknown>) {
+  // Send `values`, not `model`.
+}
+
+function onFinishFailed({ outOfDate }: ValidateErrorInfo) {
+  // Refused fields show their messages in the form. With `outOfDate` the form may show nothing.
+  if (outOfDate) message.warning('The form changed while it was being checked. Please submit again.')
+}
+</script>
+
+<template>
+  <i-toast />
+  <i-form :model="model" :rules="rules" @finish="save" @finish-failed="onFinishFailed">
+    <i-form-item label="Title" name="title"><i-input v-model="model.title" /></i-form-item>
+    <i-button native-type="submit" variant="primary">Save</i-button>
+  </i-form>
+</template>
+```
+
+**Form trong Vue: thay đổi mà quy tắc thực hiện trên giá trị nhận được.** `finish` trao các giá trị đang có trong model, là những giá trị các quy tắc đã đánh giá. Trong một lần gửi, và trong một lời gọi `validate()` khi có lần gửi đang chờ, mỗi `validator` và `transform` nhận bản sao riêng của danh sách, object thuần hoặc ngày, nên những gì nó thay đổi trên bản sao đó sẽ bị bỏ. Muốn sửa một giá trị, hãy ghi vào model, chẳng hạn `model.name = value.trim()`. `Map`, `Set` và instance của class không được sao chép.
+
+**Form trong Vue: các lần gửi chồng lên nhau.** Mỗi lần gửi được trả lời đúng một lần. Một lời gọi `validate()` chen vào không còn làm lần gửi thất bại với `outOfDate: true`, vì vậy trang nào lưu cả trong handler của `submit` lẫn trong `finish` thì nay sẽ lưu hai lần. Lần gửi mới hơn, `resetFields()` hoặc việc gỡ form sẽ kết thúc lần gửi đang chờ, và lần gửi đó không phát gì: trang tắt trạng thái loading trong `finish` và `finishFailed` cũng phải tắt nó khi reset form. `resetFields()` và việc gỡ form còn reject lời gọi `validate()` đang chờ của các trường đó với `outOfDate: true`.
+
 ## Bổ sung trong bản 2026.12.21
 
 Đây là các phần được bổ sung. Time range không dùng tùy chọn mới vẫn đổi chỗ hai giờ mà không hiện thông báo.
