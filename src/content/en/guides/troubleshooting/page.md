@@ -38,7 +38,7 @@ Importing by name also keeps the bundle small. In the example `vue-admin-list`, 
 
 ## A button has the wrong look and nothing warns
 
-`variant`, `size` and `shape` are typed as strings, so a wrong value passes the type check and the build. From the next release, a development server writes a console warning in Vue and React for an unknown `variant` or `size`.
+`variant`, `size` and `shape` are typed as strings, so a wrong value passes the type check and the build. From 2026.12.21, a development server writes a console warning in Vue and React for an unknown `variant` or `size`.
 
 | Written | What renders | Write instead |
 |---|---|---|
@@ -65,7 +65,7 @@ Wrong data is not sent in either case.
 
 This affects the Vue package in versions 2026.12.11 to 2026.12.18. A form item that has a `label` or a `name`, and a rule that only says `required`, rejects a value that is not text: a number, a boolean, a list, a date or an object. A rule with `required: false` does the same. The item shows the rule's message, or "is not a string", although the field has a value.
 
-Until you can upgrade to the release after 2026.12.18, give the rule the type of the value:
+Until you can upgrade to 2026.12.19 or later, give the rule the type of the value:
 
 ```ts
 discount: [{ required: true, type: 'number', message: 'Enter a discount' }]
@@ -75,9 +75,9 @@ Use `type: 'boolean'`, `'array'`, `'date'` or `'object'` for the other kinds of 
 
 ## A typed date or time range changes places with the old value
 
-This affects versions up to 2026.12.18, in the date range picker and in a time range picker that swaps the two times. When you type a new range over an old one, a start after the old end (or an end before the old start) is swapped as soon as you press Enter, so the old value takes the place of the one you typed.
+This affects versions up to 2026.12.19, in the date range picker and in a time range picker that swaps the two times. When you type a new range over an old one, a start after the old end (or an end before the old start) is swapped as soon as you press Enter, so the old value takes the place of the one you typed.
 
-Upgrade to the release after 2026.12.18. There the first value waits in its field until you type the other one.
+Upgrade to 2026.12.21 or later. There the first value waits in its field until you type the other one.
 
 ## Form rules fail in Vitest with "Schema is not a constructor"
 

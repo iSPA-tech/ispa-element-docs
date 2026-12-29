@@ -22,11 +22,15 @@ Trình quản lý package coi phần đầu của số phiên bản là số maj
 
 Sau bản phát hành đầu tiên của năm mới, bạn cần tự sửa phạm vi, trong `package.json` đối với npm và trong `composer.json` đối với `ispa-tech/element-blade`. Hãy đọc trang này trước: sang năm mới không có nghĩa là có thay đổi phá vỡ tương thích, và mọi thay đổi về hành vi đều được liệt kê tại đây.
 
-## Thay đổi trong bản phát hành sau 2026.12.18
+## Thay đổi trong bản 2026.12.19
 
-Đây là các thay đổi về hành vi. Không có prop, event hay slot nào bị gỡ bỏ.
+Bản này thay đổi một hành vi. Bản 2026.12.20 chỉ thay đổi package Flutter.
 
 **Rule của form.** Trong Vue, rule chỉ ghi `required` nay lại chấp nhận số, boolean, danh sách, ngày hoặc object. Từ bản 2026.12.11 đến 2026.12.18, các giá trị này bị từ chối khi form item có `label` hoặc `name`, kể cả khi rule ghi `required: false`, xem trang [Xử lý sự cố](/guides/troubleshooting). Nếu bạn đã thêm `type` để tạm khắc phục thì có thể giữ nguyên.
+
+## Thay đổi trong bản 2026.12.21
+
+Đây là các thay đổi về hành vi. Không có prop, event hay slot nào bị gỡ bỏ.
 
 **Popconfirm, khi hàm xử lý confirm trả về một promise bị reject.** Ở React, HTML thuần, Svelte, Astro, Alpine và Blade, bảng xác nhận nay vẫn mở và người dùng có thể bấm OK lần nữa, giống như ở Vue từ trước. Trang nào đang dựa vào việc bảng tự đóng sau khi thất bại thì cần tự đóng bảng.
 
@@ -36,7 +40,11 @@ Sau bản phát hành đầu tiên của năm mới, bạn cần tự sửa ph�
 
 **Trường bắt buộc trong Vue.** Control nằm trong `i-form-item` bắt buộc nay có `aria-required="true"`: input, textarea, input số, select, auto-complete, cascader, input OTP và input màu. Nếu bạn tự truyền `aria-required`, giá trị của bạn được ưu tiên.
 
-**Khoảng ngày và khoảng giờ gõ tay.** Khi bạn gõ một khoảng mới đè lên khoảng cũ, giá trị đầu tiên nếu sai thứ tự với giá trị cũ của đầu kia sẽ không còn bị đổi chỗ ngay. Giá trị đó chờ trong trường của nó cho đến khi bạn gõ đầu kia hoặc rời khỏi control. Lúc đó cặp giá trị được sắp lại đúng thứ tự. Riêng khoảng giờ có `autoSwap` là `false` thì cặp giá trị bị từ chối. Thay đổi này áp dụng cho `IRangePicker` trong Vue và React, `ITimeRangePicker` trong React và trong Vue có `auto-swap`, `<ispa-picker>` có hai ô nhập (kể cả trong Svelte và Astro), cùng các picker chọn khoảng của Alpine và Blade. Test nào gõ một đầu rồi chờ hai giá trị đổi chỗ khi bấm Enter thì cần gõ thêm đầu kia, hoặc chuyển focus ra khỏi control, trước khi đọc giá trị.
+**Khoảng ngày và khoảng giờ gõ tay.** Khi bạn gõ một khoảng mới đè lên khoảng cũ, giá trị đầu tiên nếu sai thứ tự với giá trị cũ của đầu kia sẽ không còn bị đổi chỗ ngay. Giá trị đó chờ trong trường của nó cho đến khi bạn gõ đầu kia hoặc rời khỏi control. Lúc đó cặp giá trị được sắp lại đúng thứ tự. Riêng khoảng giờ có `autoSwap` là `false` thì cặp giá trị bị từ chối. Trong HTML thuần, Svelte, Astro, Alpine và Blade, khi cặp giá trị đang bị từ chối, form không gửi giờ nào, nên server đang hiểu trường vắng mặt là "không đổi" cần yêu cầu cả hai trường. Thay đổi này áp dụng cho `IRangePicker` trong Vue và React, `ITimeRangePicker` trong React và trong Vue có `auto-swap`, `<ispa-picker>` có hai ô nhập (kể cả trong Svelte và Astro), cùng các picker chọn khoảng của Alpine và Blade. Test nào gõ một đầu rồi chờ hai giá trị đổi chỗ khi bấm Enter thì cần gõ thêm đầu kia, hoặc chuyển focus ra khỏi control, trước khi đọc giá trị.
+
+**Escape trong picker gõ tay của React.** Trong `IDatePicker`, `ITimePicker`, `IRangePicker` và `ITimeRangePicker`, phím Escape nay bỏ phần văn bản đang gõ. Trước đây trường vẫn giữ phần đó và ghi nhận khi focus rời đi.
+
+**Picker của React là component `forwardRef`.** `typeof IDatePicker` nay là `'object'`, không còn là `'function'`, và ba picker còn lại cũng vậy. Mã nào đang gọi một picker như một hàm, hoặc kiểm tra xem nó có phải là hàm không, thì cần render picker như một phần tử.
 
 **Switch đang loading.** Trong Vue, React và Blade, switch đang loading không còn thuộc tính `disabled`. Switch có `aria-disabled="true"` và `aria-busy="true"`, vẫn giữ focus của bàn phím và không bật tắt được. Giao diện không đổi, và form nhận cùng giá trị như trước. CSS hoặc test đang chọn switch loading bằng `:disabled` hay `[disabled]` sẽ không còn khớp. Hãy dùng `[aria-busy="true"]`.
 
@@ -48,25 +56,42 @@ Sau bản phát hành đầu tiên của năm mới, bạn cần tự sửa ph�
 
 Trang hoặc test đang mong focus nằm ở body sau những hộp thoại như vậy sẽ thấy một phần tử khác.
 
+Hộp thoại được mở bằng chuột, hoặc bằng cú click do script phát ra, nay cũng trả focus về nút đã bấm trên Safari. Sau khi bấm bằng con trỏ, nút không hiện vòng focus.
+
+**Hộp thoại mở chồng lên nhau.** Mỗi hộp thoại nằm dưới hộp thoại trên cùng nay có thuộc tính `inert` cho đến khi nó trở lại trên cùng. Thay đổi này áp dụng cho modal, drawer, hộp xác nhận, lightbox và command palette.
+
+**Một lần Escape chỉ đóng lớp trên cùng.** Popover, dropdown hoặc panel của picker còn mở bên dưới một modal không còn nhận phím này. Hộp thoại đóng trước, panel đóng ở lần bấm Escape tiếp theo.
+
 **Action bar.** Trong lúc hiển thị, `IActionBar` của React, Svelte và Blade đặt biến `--ispa-action-bar-offset` trên phần tử gốc bằng chiều cao của thanh cộng khoảng cách, để phần tử cố định ở đáy cửa sổ có thể nằm phía trên thanh. Khi thanh đóng lúc focus đang ở bên trong, focus quay về nơi trước đó.
 
-**Tree không có dữ liệu.** Trong React, Svelte và Astro, `ITree` không có node nào nay hiện "No data". Hãy truyền `empty` nếu bạn muốn dùng nội dung riêng.
+**Tree không có dữ liệu.** Trong React, Svelte và Astro, `ITree` không có node nào nay hiện "No data". Hãy truyền `empty` nếu bạn muốn dùng nội dung riêng, còn trong Astro thì điền slot `empty`. Trong Blade, `<x-ispa::tree>` cũng như vậy và slot `empty` thay thế dòng chữ đó. Nếu trang của bạn đang tự hiện thông báo khi tree trống, hãy chuyển thông báo vào chỗ này, nếu không trang sẽ hiện hai thông báo.
 
 **Select bị disabled trong React.** `ISelect` bị disabled nay hiển thị đúng trạng thái disabled, và hộp của nó có `aria-disabled`.
 
-**Tóm tắt đánh giá.** Bản tiếng Anh nay ghi "1 star" và "1 review" trong React, React Native, Svelte, Astro và Blade. Test nào đang khớp "1 stars" thì cần sửa.
+**Tóm tắt đánh giá.** Bản tiếng Anh nay ghi "1 star" và "1 review" trong React, React Native, Svelte, Astro và Blade. Test nào đang khớp "1 stars" thì cần sửa. Trang dùng bản dịch riêng nên bổ sung hai key `ispa.rating-summary.star` và `ispa.rating-summary.review`.
+
+**File ngôn ngữ của Blade.** Các key `tree.empty`, `timepicker.next_day`, `timepicker.swapped`, `timepicker.end_before_start`, `rating_summary.review` và `rating_summary.star` là key mới. Trang đã publish các file này cần bổ sung.
 
 **Danh sách class của Alpine.** `dist/classes.txt` nay liệt kê thêm các class mà plugin bật tắt từ JavaScript. Dự án làm theo hướng dẫn Blade không cần thay đổi gì.
 
-## Bổ sung trong bản phát hành sau 2026.12.18
+## Bổ sung trong bản 2026.12.21
 
 Đây là các phần được bổ sung. Time range không dùng tùy chọn mới vẫn đổi chỗ hai giờ mà không hiện thông báo.
 
 - `ITimeRangePicker` trong React và `ispaTimePicker` có `range` trong Alpine nhận thêm `allowOvernight` và `autoSwap`. `allowOvernight` giữ giờ kết thúc nằm trước giờ bắt đầu và hiện "Next day". `autoSwap` là `true` thì đổi chỗ hai giờ và hiện "Swapped", là `false` thì từ chối cặp giờ.
 - `ISwitch` trong Svelte và Astro nhận thêm `textOff`. Thẻ `ispa-popconfirm` nhận câu hỏi có markup qua `<template data-part="title">` và `<template data-part="description">`.
 - Các picker chọn ngày, giờ và khoảng trong React nhận `ref`, trỏ đến trường đầu tiên.
+- `<x-ispa::embed :youtube-poster="false">` trong Blade không tải ảnh của video từ i.ytimg.com. Thiết lập `ispa-element.embed.youtube_poster` làm điều tương tự cho toàn bộ trang web. Mặc định không đổi: ảnh vẫn được hiển thị.
 - Trên development server (`NODE_ENV` là `development`), `IButton` của Vue và React ghi cảnh báo ra console khi gặp `variant` hoặc `size` không được hỗ trợ. Khi chạy test và ở bản build production thì không có cảnh báo.
 - Khi Windows bật forced colours (chế độ tương phản cao), button, ô nhập văn bản, select, dialog, checkbox, radio, switch, slider, thanh tiến trình, tab và segmented vẫn hiện rõ đường viền và trạng thái trong Vue, React, HTML thuần và CSS đã biên dịch. Giao diện ở chế độ màu thông thường không thay đổi.
+
+## Hạn chế đã biết trong bản 2026.12.21
+
+- Trên Firefox, bấm Shift+Tab từ control đầu tiên của hộp thoại trên cùng sẽ đưa focus ra khỏi hộp thoại đó trong một bước. Đây là cách xử lý của chính trình duyệt đối với `<dialog>` dạng modal.
+- Hành vi của các hộp thoại mở chồng lên nhau đã được kiểm thử tự động trên Chromium, Firefox và WebKit. Phần này chưa được kiểm thử trên Safari cài trên máy, trên iOS hay với VoiceOver.
+- Khi một khoảng giờ bị từ chối, React và Vue vẫn gửi giá trị bắt đầu trong form gốc của trình duyệt. Các adapter khác không gửi giá trị nào.
+
+**Lưu ý cho người viết test.** Test Playwright bấm vào một phần tử bên trong hộp thoại có markup nằm trong một hộp thoại khác đang `inert` thì phải bấm bằng `page.mouse`. Playwright coi mọi thứ bên trong một phần tử `inert` là inert, còn trình duyệt thì không.
 
 ## Ngừng khuyến nghị
 

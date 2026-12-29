@@ -22,11 +22,15 @@ Package managers read the first part of a version as the major number. A range s
 
 After the first release of a new year, change the range by hand, in `package.json` for npm and in `composer.json` for `ispa-tech/element-blade`. Read this page first: a new year does not by itself mean a breaking change, and a change of behaviour is always listed here.
 
-## Changes in the release after 2026.12.18
+## Changes in 2026.12.19
 
-These are changes of behaviour. None removes a prop, an event or a slot.
+This release changes one behaviour. 2026.12.20 changed the Flutter package only.
 
 **Form rules.** In Vue, a rule that only says `required` again accepts a number, a boolean, a list, a date or an object. From 2026.12.11 to 2026.12.18 such a value was rejected when the form item had a `label` or a `name`, also when the rule said `required: false`, see [Troubleshooting](/guides/troubleshooting). A `type` that you added as a workaround can stay.
+
+## Changes in 2026.12.21
+
+These are changes of behaviour. None removes a prop, an event or a slot.
 
 **Popconfirm, when the confirm handler returns a promise that rejects.** In React, plain HTML, Svelte, Astro, Alpine and Blade the panel now stays open and OK can be pressed again, as it already did in Vue. A page that relied on the panel closing after a failure must close it itself.
 
@@ -36,7 +40,11 @@ These are changes of behaviour. None removes a prop, an event or a slot.
 
 **Required fields in Vue.** A control inside a required `i-form-item` now has `aria-required="true"`: input, textarea, number input, select, auto-complete, cascader, OTP input and colour input. An `aria-required` that you pass yourself wins.
 
-**Typed date and time ranges.** A new range typed over an old one no longer swaps at once when the first date or time is out of order with the old value of the other end. It waits in its field until you type the other end or leave the control, and then the pair is put in order. A time range with `autoSwap` set to `false` refuses the pair instead. This changes `IRangePicker` in Vue and React, `ITimeRangePicker` in React and in Vue with `auto-swap`, `<ispa-picker>` with two inputs (also in Svelte and Astro), and the Alpine and Blade pickers with a range. A test that types one end and expects the two to swap on Enter must type the other end, or move the focus out of the control, before it reads the value.
+**Typed date and time ranges.** A new range typed over an old one no longer swaps at once when the first date or time is out of order with the old value of the other end. It waits in its field until you type the other end or leave the control, and then the pair is put in order. A time range with `autoSwap` set to `false` refuses the pair instead. While a pair is refused in plain HTML, Svelte, Astro, Alpine or Blade, the form sends neither end, so a server that takes a missing field as "unchanged" should require both. This changes `IRangePicker` in Vue and React, `ITimeRangePicker` in React and in Vue with `auto-swap`, `<ispa-picker>` with two inputs (also in Svelte and Astro), and the Alpine and Blade pickers with a range. A test that types one end and expects the two to swap on Enter must type the other end, or move the focus out of the control, before it reads the value.
+
+**Escape in typed pickers in React.** In `IDatePicker`, `ITimePicker`, `IRangePicker` and `ITimeRangePicker`, Escape now drops the typed text. Before, the field kept it and committed it when the focus left.
+
+**React pickers are `forwardRef` components.** `typeof IDatePicker` is now `'object'` and no longer `'function'`, and the same holds for the other three pickers. Code that calls one of them as a function, or checks for a function, has to render it as an element instead.
 
 **Loading switch.** In Vue, React and Blade a loading switch no longer has the `disabled` attribute. It has `aria-disabled="true"` and `aria-busy="true"`, keeps the keyboard focus, and no press toggles it. It looks the same, and a form receives the same value as before. CSS or a test that matches `:disabled` or `[disabled]` on a loading switch stops matching. Use `[aria-busy="true"]` instead.
 
@@ -48,25 +56,42 @@ These are changes of behaviour. None removes a prop, an event or a slot.
 
 A page or a test that expected the focus on the body after such a dialog sees a different element.
 
+A dialog that was opened with the mouse, or by a click that a script sends, now also returns the focus to the button that was pressed in Safari. After a press with a pointer, the button shows no focus ring.
+
+**Dialogs over one another.** Each dialog under the top one now has the `inert` attribute until it is on top again. This concerns modals, drawers, confirms, lightboxes and the command palette.
+
+**One Escape closes the top layer only.** A popover, a dropdown or the panel of a picker that is still open under a modal dialog no longer takes the key. The dialog closes first, and the panel closes at the next Escape.
+
 **Action bar.** While it shows, `IActionBar` in React, Svelte and Blade sets `--ispa-action-bar-offset` on the root element to its height and gap, so an element fixed to the bottom of the window can sit above it. When the bar closes with the focus inside, the focus goes back to where it came from.
 
-**Empty tree.** In React, Svelte and Astro, `ITree` without nodes now says "No data". Pass `empty` for your own content.
+**Empty tree.** In React, Svelte and Astro, `ITree` without nodes now says "No data". Pass `empty` for your own content, or fill the slot `empty` in Astro. In Blade, `<x-ispa::tree>` does the same and its slot `empty` replaces the text. Move a message that your page shows for an empty tree into that place, or the page shows two.
 
 **Disabled select in React.** A disabled `ISelect` now looks disabled, and its box has `aria-disabled`.
 
-**Rating summary.** In English it now says "1 star" and "1 review" in React, React Native, Svelte, Astro and Blade. A test that matches "1 stars" must change.
+**Rating summary.** In English it now says "1 star" and "1 review" in React, React Native, Svelte, Astro and Blade. A test that matches "1 stars" must change. A page that gives its own texts should add the keys `ispa.rating-summary.star` and `ispa.rating-summary.review`.
+
+**Blade language files.** The keys `tree.empty`, `timepicker.next_day`, `timepicker.swapped`, `timepicker.end_before_start`, `rating_summary.review` and `rating_summary.star` are new. A page that published these files should add them.
 
 **Alpine class list.** `dist/classes.txt` now also lists the classes that the plugin switches from JavaScript. Projects that follow the Blade guide need no change.
 
-## New in the release after 2026.12.18
+## New in 2026.12.21
 
 These are additions. A time range without the new options still swaps the two times without a message.
 
 - `ITimeRangePicker` in React and `ispaTimePicker` with `range` in Alpine take `allowOvernight`, which keeps an end before the start and shows "Next day", and `autoSwap`: `true` swaps the two and shows "Swapped", `false` refuses the pair.
 - `ISwitch` in Svelte and Astro takes `textOff`. The tag `ispa-popconfirm` takes a question with markup from `<template data-part="title">` and `<template data-part="description">`.
 - The date, time and range pickers in React take a `ref`, which gives the first field.
+- `<x-ispa::embed :youtube-poster="false">` in Blade does not load the picture of the video from i.ytimg.com. The setting `ispa-element.embed.youtube_poster` does the same for the whole site. The default is unchanged: the picture is shown.
 - On a development server (`NODE_ENV` is `development`), `IButton` in Vue and React writes a console warning for a `variant` or a `size` that it does not know. Tests and production builds stay silent.
 - Under Windows forced colours (high contrast), buttons, text fields, selects, dialogs, checkboxes, radios, switches, sliders, progress lines, tabs and segmented controls keep their edges and states visible in Vue, React, plain HTML and the compiled CSS. Nothing changes in normal colours.
+
+## Known limitations in 2026.12.21
+
+- In Firefox, Shift+Tab from the first control of the top dialog leaves that dialog for one step. This is how the browser itself handles a modal `<dialog>`.
+- The behaviour of dialogs over one another was tested by automation in Chromium, Firefox and WebKit. It was not tested in an installed Safari, on iOS or with VoiceOver.
+- When a time range is refused, React and Vue still send the start value in a native form. The other adapters send nothing.
+
+**For test authors.** A Playwright test that presses something inside a dialog whose markup sits inside another, inert dialog has to press with `page.mouse`. Playwright treats everything inside an inert element as inert, and the browser does not.
 
 ## Deprecated
 
