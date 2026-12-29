@@ -69,7 +69,7 @@ Khi có `confirmText`, hộp thoại hiện thêm một ô nhập ngay dưới n
 - Khôi phục: sau khi thất bại, người dùng có thể bấm OK lần nữa hoặc hủy (Cancel hoặc Escape), và focus nằm trên một trong hai nút. Hộp thoại không tự hiện lỗi; việc đó do trang đảm nhận. Khi `onOk` ném lỗi đồng bộ, hành vi cũng như vậy.
 - Khi `onOk` đang chờ, Cancel và Escape không có tác dụng, dù Escape được nhấn bao nhiêu lần. Mỗi hộp thoại có trạng thái chờ riêng: hộp thoại đang đợi dưới một hộp thoại thứ hai vẫn ở trạng thái bận khi quay lại.
 - Trang phía sau hộp thoại không cuộn được.
-- Khi hộp thoại đóng, focus quay về phần tử đã giữ focus trước đó.
+- Khi hộp thoại đóng, focus quay về điều khiển đã mở nó, theo các quy tắc của [modal](modal.md).
 
 ## Lớp expressive
 

@@ -29,7 +29,7 @@ Component không bao giờ tự đóng. Nút đóng, thao tác bấm vào vùng 
 - `afterOpenChange` được phát với giá trị `true` sau khi drawer mở xong. Khi drawer đóng xong, event này được phát với giá trị `false`.
 - Việc đóng drawer do trang quyết định. Phím Escape được chặn ngay từ sự kiện key down, kể cả khi `keyboard` là false: trình duyệt chỉ cho trang ngăn event `cancel` của dialog một lần cho mỗi thao tác của người dùng, sau đó tự đóng dialog. Nếu dialog vẫn bị đóng theo cơ chế gốc (thao tác back lần thứ hai, một form có `method="dialog"`), component sẽ yêu cầu đóng, và hiện lại dialog nếu trang giữ nó ở trạng thái mở. Khóa cuộn luôn được gỡ cùng với lần đóng cuối cùng.
 - Mỗi lần nhấn Escape chỉ đóng một lớp: panel, popconfirm hoặc tooltip bên trong drawer đóng trước.
-- Khi đóng, focus quay về phần tử đã giữ focus trước đó. Trang phía sau không cuộn. Nếu có các drawer hoặc modal lồng nhau, trang chỉ bị khóa một lần.
+- Khi đóng, focus quay về điều khiển đã mở drawer, và drawer nằm dưới một hộp thoại khác sẽ có `inert`, cả hai đều theo các quy tắc của [modal](modal.md). Trang phía sau không cuộn. Nếu có các drawer hoặc modal lồng nhau, trang chỉ bị khóa một lần.
 - `bodyStyle` là một object các thuộc tính CSS, được đặt lên phần tử thân. `headerStyle`, `maskStyle` (vùng tối) và `contentWrapperStyle` (panel) hoạt động tương tự trên các phần tương ứng. Tất cả đều dùng `important`. Truyền `headerStyle` là `{ display: 'none' }` sẽ ẩn phần đầu. `rootClassName` được thêm vào `<dialog>` gốc.
 
 ## Chuyển động

@@ -20,6 +20,7 @@ Dùng cho thanh lọc hoặc danh sách chọn ngắn: danh mục, thẻ, loại
 - Khi tắt `wrap`, các chip nằm trên một hàng và cuộn ngang, có scroll snap. Dùng cách này cho thanh danh mục trên điện thoại.
 - Flutter: hàng duy nhất đó đưa giá trị đang chọn vào tầm nhìn, cả lúc đầu lẫn khi giá trị thay đổi. `clipBehavior: Clip.none` cho phép hàng kéo dài qua padding của trang, ra tới mép màn hình.
 - `autoSubmit` gửi form gần nhất mỗi khi giá trị đổi (`requestSubmit()`). Tính năng này cần script.
+- Bắt buộc nhập: ở cả hai chế độ, nhóm không có prop `required`, và cả nhóm lẫn các chip đều không nhận `aria-required`, kể cả khi nằm trong một form item bắt buộc. ARIA không cho phép thuộc tính này trên `group`, còn nếu đặt trên một chip thì nó sẽ có nghĩa là chính chip đó phải được chọn. Trang nào cần thông báo điều này cho công nghệ hỗ trợ thì viết luôn vào `label`.
 - Vue phát `update:modelValue`, rồi phát `change`, kèm giá trị mới. Blade phát sự kiện `change` gốc từ các input, và sự kiện này nổi bọt lên tới nhóm.
 - Blade nhận `value`: một giá trị, hoặc một danh sách khi ở chế độ `multiple`. Sau khi gửi form bị lỗi, Blade điền lại các giá trị từ `old()`.
 

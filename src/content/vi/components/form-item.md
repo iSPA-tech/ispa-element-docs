@@ -19,7 +19,9 @@ Khi input của Element bên trong báo có thay đổi hoặc mất focus (blur
 
 ## Tên và thông báo của control
 
-- Nhãn và thông báo đều có id. Khi thông báo đang hiện, control trỏ tới nó bằng `aria-describedby`, đặt sau `aria-describedby` của trang và dòng trợ giúp của chính control. Dòng `extra` cũng được dùng để mô tả control theo cách này. Một item bắt buộc đặt `aria-required` trên control (với checkbox group thì không đặt trên từng ô). Một nhóm (radio, checkbox, chip) đặt thuộc tính này ở phần tử gốc.
+- Nhãn và thông báo đều có id. Khi thông báo đang hiện, control trỏ tới nó bằng `aria-describedby`, đặt sau `aria-describedby` của trang và dòng trợ giúp của chính control. Dòng `extra` cũng được dùng để mô tả control theo cách này. 
+- Trong Vue và React, một item bắt buộc đặt `aria-required="true"` trên control, nếu role của control cho phép. Radio group và segmented control (`radiogroup`) mang thuộc tính này ở phần tử gốc. Checkbox group và chip group không mang thuộc tính này ở bất cứ đâu: ARIA không cho phép `aria-required` trên `group`, còn nếu đặt trên một ô thì nó sẽ có nghĩa là chính ô đó phải được tích. Vì vậy công nghệ hỗ trợ không được báo rằng nhóm như vậy là bắt buộc (dấu sao bị ẩn khỏi công nghệ hỗ trợ); trang nào cần thông báo điều này thì viết luôn vào tên của nhóm.
+- Trong Blade, Svelte và Astro, item chỉ vẽ dấu sao: control lấy `required` từ trang.
 - Control dạng văn bản lấy tên từ `for` của nhãn. Control mà `<label>` không đặt tên được thì nhận nhãn qua `aria-labelledby`: radio group, checkbox group, slider, rate, checkbox có slot rỗng, switch không có `title`, vùng thả của upload (nhãn, rồi đến chữ trong vùng) và phần tử gốc của upload dùng nút (`role="group"`). `aria-label` hoặc `aria-labelledby` của trang được ưu tiên. Chip group luôn lấy tên từ `legend` của chính nó.
 - Nhấp vào nhãn sẽ chuyển focus vào control, kể cả khi control là một nút.
 - `aria-invalid` nằm trên chính control: radio group đặt ở phần tử gốc, checkbox group và chip ở chế độ `multiple` đặt trên từng ô.

@@ -10,7 +10,7 @@ reduced:
 
 Thanh này hiện ra khi có việc cần làm: biểu mẫu có thay đổi chưa lưu (`unsaved`), hoặc có một số hàng đang được chọn (`bulk`). Trang quyết định khi nào thanh mở, và đưa các nút vào slot `actions`.
 
-- `modelValue` (dùng với Vue `v-model`, hoặc `open` trong Blade) cho biết thanh có đang hiện hay không. Khi thanh đóng, nó có `hidden` và `inert`, nên bàn phím không thể đi tới được.
+- `modelValue` (dùng với Vue `v-model`, hoặc `open` trong Blade) cho biết thanh có đang hiện hay không. Khi thanh đóng, nó có `hidden` và `inert`, nên bàn phím không thể đi tới được. Thanh không bao giờ tự thay đổi `modelValue` và không phát sự kiện nào: các nút của chính trang sẽ đóng thanh.
 - Nội dung thông báo nằm trong một vùng live ở chế độ polite. Với `unsaved`, thanh đọc "You have unsaved changes". Với `bulk`, thanh đọc "{n} selected", số lấy từ `count`. Khi `count` là `0`, thanh đọc "0 selected". Nếu bạn truyền `message` hoặc nội dung slot mặc định, nội dung đó sẽ thay cho dòng chữ trên.
 - Khi đang hiện, thanh đặt `--ispa-action-bar-offset`, nhờ vậy thanh báo offline, các nút float và các thông báo xếp phía trên nó. Khi thanh đóng lúc focus đang nằm bên trong, focus quay về nơi nó đã đi tới từ đó.
 - Thanh không bao giờ nhận focus, và không phản hồi phím Escape. Trang tự quyết định cách thoát khỏi trạng thái này, bằng các nút do chính trang cung cấp.

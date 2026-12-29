@@ -14,6 +14,7 @@ keyboard:
 - `max`: số ô tối đa có thể chọn. Khi đã chọn đủ số này, các ô chưa chọn bị vô hiệu hóa. Một dòng chữ live (polite) bên dưới nhóm sẽ cho người dùng biết lý do. Dòng chữ này được giữ chỗ từ đầu, nên khi nó hiện ra thì không có gì bị xê dịch. `0` (mặc định) nghĩa là không giới hạn. `max` dùng được với cả hai kiểu `look`.
 - `change` trả về mảng mới.
 - `disabled` vô hiệu hóa mọi ô.
+- Bắt buộc nhập: nhóm không có prop `required`, và cả nhóm lẫn các ô trong nhóm đều không nhận `aria-required`, kể cả khi nằm trong một form item bắt buộc. ARIA không cho phép thuộc tính này trên `group`, còn nếu đặt trên một ô thì nó sẽ có nghĩa là chính ô đó phải được tích. Trang nào cần thông báo điều này cho công nghệ hỗ trợ thì viết luôn vào tên của nhóm.
 
 Hãy đặt tên cho nhóm bằng `aria-label` hoặc `aria-labelledby`. Khi nhóm nằm trong một form item, nhãn của item là tên của nhóm.
 

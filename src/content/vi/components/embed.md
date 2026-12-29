@@ -16,6 +16,7 @@ Dùng để nhúng video YouTube hoặc Vimeo, bản đồ Google Maps, hoặc b
 - `facade` (mặc định bật cho video và bản đồ, tắt cho các trang khác): khung đầu tiên chỉ hiện ảnh `poster` và một nút. Tên nút lấy từ `ispa.embed.play`, `ispa.embed.show-map` hoặc `ispa.embed.show`, kèm tên khung. Khi khách bấm, khung thật thay vào đúng chỗ đó, focus chuyển vào khung, và với video thì trình phát tự chạy. Nút này là liên kết đến địa chỉ gốc, nên khi không có JavaScript, khách vẫn mở được nội dung.
 - Không có facade thì khung được ghi ngay, kèm `loading="lazy"`.
 - `poster`: địa chỉ ảnh. Khi không có, facade là một khung trung tính. `youtubePoster` hiện ảnh riêng của video YouTube thay cho khung đó (`i.ytimg.com`, một ảnh thường không có script hay cookie, nhưng vẫn là một request đến Google).
+  Trong Blade, mặc định của bản phát hành thì khác: ảnh được hiển thị trừ khi trang chủ động tắt, bằng `:youtube-poster="false"` trên thẻ, hoặc cho mọi embed của cả trang web bằng thiết lập `ispa-element.embed.youtube_poster` = `false` (`config/ispa-element.php`). Thuộc tính trên thẻ được ưu tiên hơn thiết lập. Trong Vue, ảnh bị tắt trừ khi trang đặt `youtubePoster`, và Vue không có thiết lập chung cho cả trang web.
 - Nút hiện biểu tượng play với video và biểu tượng mở với mọi trang khác.
 - Khung luôn có `title`, `allowfullscreen` và `referrerpolicy="strict-origin-when-cross-origin"`.
 - Với bản đồ có tham số `q` trong địa chỉ, component hiện thêm liên kết `ispa.embed.open-map` ngay dưới khung.
