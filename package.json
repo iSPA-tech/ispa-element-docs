@@ -17,9 +17,10 @@
         "sync:contracts": "node scripts/sync-contracts.mjs",
         "sync": "npm run sync:contracts && npm run sync:examples",
         "build:ai": "node scripts/build-ai.mjs",
-        "check:snapshot": "node scripts/sync-contracts.mjs --check && node scripts/sync-examples.mjs --check",
+        "check:snapshot": "node scripts/sync-contracts.mjs --check && node scripts/sync-examples.mjs --check && node scripts/check-groups.mjs",
         "check:ai": "npm run check:snapshot && node scripts/build-ai.mjs --check",
-        "check:site": "node scripts/check-site.mjs"
+        "check:site": "node scripts/check-site.mjs",
+        "test": "node --test scripts/test/*.test.mjs"
     },
     "browserslist": "defaults, not ie <= 11",
     "dependencies": {
