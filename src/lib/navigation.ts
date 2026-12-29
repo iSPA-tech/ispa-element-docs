@@ -19,8 +19,6 @@ export type ComponentNavItem = {
     status: string
 }
 
-const groupOrder = ['General', 'Layout', 'Navigation', 'Data entry', 'Data display', 'Feedback', 'Marketing', 'Other']
-
 const staticSections: Navigation[] = [
     {
         title: 'Introduction',
@@ -62,7 +60,8 @@ const staticSections: Navigation[] = [
 ]
 
 function buildSections(components: ComponentNavItem[]): Navigation[] {
-    const groups = groupOrder.flatMap((group) => {
+    // The server sends the components in the order of the groups (getComponentNav).
+    const groups = [...new Set(components.map((component) => component.group))].flatMap((group) => {
         const items = components.filter((component) => component.group === group)
         return items.length
             ? [

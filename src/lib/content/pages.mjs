@@ -9,6 +9,7 @@ import { loadContracts, titleCase } from './contracts.mjs'
 import { componentPageMarkdown } from './component-page.mjs'
 import { groupOf, groupOrder } from './groups.mjs'
 import { labels } from './labels.mjs'
+import { registryReference } from './registry.mjs'
 
 export const locales = ['en', 'vi']
 export const defaultLocale = 'en'
@@ -126,12 +127,17 @@ export function getPage(locale, slug) {
     }
   }
 
+  markdown = markdown?.replace('{% registry-reference /%}', () => registryReference(locale))
+
   return markdown ? { markdown, frontmatter: parseFrontmatter(markdown) } : null
 }
 
 /** Sidebar data for the component pages. */
 export function getComponentNav() {
-  return loadContracts().map((c) => ({ id: c.id, title: c.title, group: groupOf(c.id), status: c.data.status }))
+  // In the order of the groups: the sidebar takes its group order from this list.
+  return loadContracts()
+    .map((c) => ({ id: c.id, title: c.title, group: groupOf(c.id), status: c.data.status }))
+    .sort((a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group))
 }
 
 export { titleCase }
