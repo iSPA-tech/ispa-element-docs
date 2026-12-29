@@ -105,7 +105,11 @@ function page(slug) {
 }
 
 const files = new Map()
-const json = (file, data) => files.set(file, JSON.stringify(data, null, 1) + '\n')
+// Credits of other projects have one place, the credits page: a licence notice that the registry took from a source
+// comment does not go on a component's reference.
+const withoutCredits = (key, value) =>
+  key === 'doc' && typeof value === 'string' ? value.replace(/Ported from [^\n]*License[^\n]*\n?/g, '').trim() || undefined : value
+const json = (file, data) => files.set(file, JSON.stringify(data, withoutCredits, 1) + '\n')
 const pages = slugs.map((slug) => ({ slug, key: slug.join('/'), markdown: page(slug), ...getPage('en', slug).frontmatter }))
 for (const p of pages) files.set(markdownPath(p.slug).slice(1), p.markdown)
 
