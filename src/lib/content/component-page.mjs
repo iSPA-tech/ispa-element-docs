@@ -24,6 +24,8 @@ function demote(body) {
   let inFence = false
   return body
     .replace(/^#\s+.*\n+/, '')
+    // A contract links another one by its file name; the site has a page for it.
+    .replace(/\]\(([a-z0-9-]+)\.md(#[^)]*)?\)/g, '](/components/$1$2)')
     .split('\n')
     .map((line) => {
       if (/^\s*```/.test(line)) inFence = !inFence
