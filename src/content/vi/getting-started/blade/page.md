@@ -95,6 +95,28 @@ Hộp thoại đóng khi promise thành công và vẫn mở khi promise bị t�
 
 Các props nhận hàm trong Vue có dạng tương ứng trong Blade. Ví dụ: closure `cells` của `table`, `load-url` của `tree` và `disabled-dates` của các date picker. Chú thích đầu mỗi view Blade cho biết cụ thể. Component `chart` và biểu đồ nhỏ của stat tile không có trong Blade.
 
+## Embed và ảnh của video YouTube
+
+`<x-ispa::embed>` chỉ tạo trình phát video hoặc bản đồ sau khi khách bấm nút. Theo mặc định vẫn có một request được gửi sớm hơn: embed YouTube không có `poster` riêng sẽ hiện ảnh của video, và trình duyệt tải ảnh này từ `i.ytimg.com` cùng với trang. Từ bản 2026.12.21, trang có thể tắt ảnh này khi thông báo quyền riêng tư hoặc quy định về đồng ý yêu cầu không gửi gì đến bên thứ ba trước khi khách thao tác.
+
+Với một embed:
+
+```blade
+<x-ispa::embed src="https://youtu.be/VIDEO_ID" title="Welcome film" :youtube-poster="false" />
+```
+
+Với toàn bộ trang web, hãy publish tệp cấu hình bằng `php artisan vendor:publish --tag=ispa-element-config`, rồi đặt trong `config/ispa-element.php`:
+
+```php
+'embed' => [
+    'youtube_poster' => false,
+],
+```
+
+Tệp cấu hình đã publish từ trước không có mục `embed`; bạn cần thêm vào. Nếu trang web cache cấu hình, hãy chạy lại `php artisan config:cache`. Thuộc tính trên thẻ được ưu tiên hơn thiết lập, nên một embed riêng vẫn có thể hiện ảnh bằng `youtube-poster`.
+
+Tùy chọn này chỉ áp dụng cho ảnh nói trên. `poster` có địa chỉ trên một host khác, và `:facade="false"`, vẫn khiến trang liên hệ với host đó ngay khi tải. Embed của một trang không phải video hay bản đồ thì không có facade, trừ khi thẻ đặt `:facade="true"`. Những điểm cần kiểm tra trước khi bật được liệt kê trong [hướng dẫn về quyền riêng tư của embed](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/embed-privacy-migration.md) (tiếng Anh).
+
 ## Ngôn ngữ, số và icon
 
 Chuỗi hiển thị theo ngôn ngữ của ứng dụng (đã có sẵn `en` và `vi`). Muốn đổi cách diễn đạt, hãy publish các file này ra:

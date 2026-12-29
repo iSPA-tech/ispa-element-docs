@@ -95,6 +95,28 @@ The dialog closes when the promise fulfils and stays open when it rejects, so sh
 
 Props that take a function in Vue have a Blade form: `cells` closures on `table`, `load-url` on `tree`, `disabled-dates` on the date pickers. The header comment of each Blade view says which. The `chart` component and the small chart of the stat tile are not available in Blade.
 
+## Embeds and the YouTube picture
+
+`<x-ispa::embed>` creates the player of a video or the map only after the visitor presses the button. One request is still made earlier by default: a YouTube embed without its own `poster` shows the picture of the video, and the browser loads it from `i.ytimg.com` with the page. From 2026.12.21 a page can turn this off, when its privacy notice or consent rules require that nothing goes to a third party before the visitor acts.
+
+For one embed:
+
+```blade
+<x-ispa::embed src="https://youtu.be/VIDEO_ID" title="Welcome film" :youtube-poster="false" />
+```
+
+For the whole site, publish the configuration file with `php artisan vendor:publish --tag=ispa-element-config`, and set in `config/ispa-element.php`:
+
+```php
+'embed' => [
+    'youtube_poster' => false,
+],
+```
+
+A configuration file that was published earlier has no `embed` entry; add it. Run `php artisan config:cache` again if the site caches its configuration. The attribute on a tag wins over the setting, so one embed can still show the picture with `youtube-poster`.
+
+The option covers only this picture. A `poster` with an address on another host, and `:facade="false"`, still contact that host with the page. An embed of a page that is not a video or a map has no facade unless the tag sets `:facade="true"`. See the [embed privacy guide](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/embed-privacy-migration.md) for what to check before you turn it on.
+
 ## Language, numbers and icons
 
 Strings follow the application language (`en` and `vi` are included). To change the wording, publish them:
