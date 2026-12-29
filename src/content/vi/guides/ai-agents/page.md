@@ -1,21 +1,93 @@
 ---
-title: AI agent lập trình
-description: Cách cho agent lập trình đọc tài liệu dạng máy đọc được của iSPA Element, trong đó có các tên mà từng component thực sự có.
+title: Sử dụng iSPA Element với AI Agent
+description: Cách cài agent skill của iSPA Element, hoặc cung cấp dữ liệu dạng máy đọc được cho agent, để agent tra cứu API của đúng phiên bản mà dự án đang dùng.
 ---
 
-Nếu phải đoán API của một component, agent lập trình có thể viết tên của một thư viện khác, hoặc dùng tên bên Vue trong một file React. Trang tài liệu này và package contracts liệt kê sẵn các tên để agent đọc. Mọi file dành cho agent đều viết bằng tiếng Anh.
+Khi sử dụng Claude Code, Codex hoặc một AI Agent để xây dựng giao diện, bạn có thể cho agent tra cứu trực tiếp API của iSPA Element theo framework và phiên bản đang sử dụng. Nhờ đó, agent có cơ sở để lựa chọn component, props, events và cách tích hợp. Mọi file dành cho agent đều viết bằng tiếng Anh.
 
-## Dẫn agent đến tài liệu
+## Cài package contracts
 
-Thêm một đoạn như sau vào file chỉ dẫn cho agent trong dự án (ví dụ `AGENTS.md` hoặc `CLAUDE.md`):
+Package `@ispa-tech/element-contracts` chứa contract và registry của các component. Khi có package này, agent đọc được dữ liệu ngay trên máy, không cần mạng, và đúng với phiên bản mà dự án đã cài. Bạn cài package dưới dạng development dependency, đúng cùng số phiên bản với các package adapter như `@ispa-tech/element-vue` hoặc `@ispa-tech/element-react`. Thay `<version>` bằng số phiên bản đó:
 
-```text
-This project uses iSPA Element. Before you write code with it, read https://element.ispa.tech/llms.txt and the reference of each component for our platform. Do not invent props, events or slots.
+```bash
+npm install --save-dev --save-exact @ispa-tech/element-contracts@<version>
 ```
 
-`/llms.txt` được viết theo [định dạng llms.txt](https://llmstxt.org), gồm một đoạn giới thiệu ngắn về thư viện và một danh sách liên kết.
+Dự án Blade cũng cài package này bằng npm. Số phiên bản là số của `ispa-tech/element-blade` trong `composer.lock`, bỏ chữ `v` ở đầu nếu có.
 
-## Những tài liệu agent có thể tải
+{% registry-reference /%}
+
+## Cài plugin cho Claude Code
+
+Skill và plugin cùng có tên `ispa-element`, nằm trong thư mục `agent-skills/` của [repository thư viện](https://github.com/iSPA-tech/ispa-element). Số phiên bản của plugin trùng với số phiên bản của thư viện. Skill hướng dẫn agent xác định adapter đã cài cùng số phiên bản, tra cứu từng component trước khi viết mã và kiểm tra lại các file sau khi viết. Skill thực hiện các việc này bằng một script chỉ đọc file và cần Node 20 trở lên. Agent có thể hỏi bạn cho phép trước khi chạy script.
+
+Thêm marketplace rồi cài plugin:
+
+```bash
+claude plugin marketplace add iSPA-tech/ispa-element
+claude plugin install ispa-element@ispa-element
+```
+
+Khi cần cập nhật:
+
+```bash
+claude plugin marketplace update ispa-element
+claude plugin update ispa-element@ispa-element
+```
+
+Khi muốn gỡ bỏ:
+
+```bash
+claude plugin uninstall ispa-element@ispa-element
+claude plugin marketplace remove ispa-element
+```
+
+Nếu chỉ muốn dùng skill trong một dự án, trước hết hãy tải các thư mục skill từ repository về:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/iSPA-tech/ispa-element.git /tmp/ispa-element
+git -C /tmp/ispa-element sparse-checkout set agent-skills/claude/ispa-element/skills/ispa-element agent-skills/codex/ispa-element/skills/ispa-element
+```
+
+Sau đó, tại thư mục gốc của dự án, sao chép thư mục dành cho Claude Code:
+
+```bash
+mkdir -p .claude/skills
+cp -R /tmp/ispa-element/agent-skills/claude/ispa-element/skills/ispa-element .claude/skills/
+```
+
+## Cài skill cho Codex
+
+Tải các thư mục skill về, nếu bạn chưa thực hiện bước này:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/iSPA-tech/ispa-element.git /tmp/ispa-element
+git -C /tmp/ispa-element sparse-checkout set agent-skills/claude/ispa-element/skills/ispa-element agent-skills/codex/ispa-element/skills/ispa-element
+```
+
+Sau đó, tại thư mục gốc của dự án, sao chép thư mục dành cho Codex:
+
+```bash
+mkdir -p .agents/skills
+cp -R /tmp/ispa-element/agent-skills/codex/ispa-element/skills/ispa-element .agents/skills/
+```
+
+Bản sao chép không tự cập nhật. Để cập nhật, bạn xóa thư mục cũ và thư mục `/tmp/ispa-element`, tải lại repository rồi sao chép thư mục mới. Để gỡ skill, bạn chỉ cần xóa thư mục. Số phiên bản của bản sao được ghi ở đầu file `SKILL.md`.
+
+## Dùng dữ liệu mà không cần skill
+
+Bạn cũng có thể cho agent dùng dữ liệu bằng cách thêm vài dòng vào file chỉ dẫn của dự án (`AGENTS.md` hoặc `CLAUDE.md`):
+
+```text
+This project uses iSPA Element. Before you write code with it, find the installed version and read the names for that version:
+1. If @ispa-tech/element-contracts is installed, read node_modules/@ispa-tech/element-contracts/registry/catalog.json first, then only registry/<adapter>/<component>.json for each component you use.
+2. Otherwise read https://element.ispa.tech/llms.txt, which names the version it describes, and then the reference of each component for our platform.
+Do not invent props, events or slots. If you cannot find a name, say so.
+```
+
+Trong package, agent đọc `registry/catalog.json` trước, sau đó chỉ đọc file chi tiết của những component cần dùng.
+
+Trang tài liệu này cũng cung cấp cùng dữ liệu đó. `/llms.txt` được viết theo [định dạng llms.txt](https://llmstxt.org), gồm một đoạn giới thiệu ngắn về thư viện và một danh sách liên kết.
 
 | Địa chỉ | Nội dung |
 | --- | --- |
@@ -31,22 +103,35 @@ This project uses iSPA Element. Before you write code with it, read https://elem
 
 Trong file của từng nền tảng, trường `source` cho biết các tên được lấy từ đâu. Giá trị `registry` nghĩa là tên được đọc từ mã nguồn của chính nền tảng đó. Giá trị `contract` nghĩa là registry chưa có dữ liệu tương ứng. Contract dùng tên theo API của Vue, vì vậy agent cần đối chiếu với mã ví dụ và khai báo kiểu trong package đã cài.
 
-## Cùng dữ liệu đó trong package npm
+## Ví dụ về câu lệnh cho agent
 
-Package `@ispa-tech/element-contracts` chứa sẵn contract và registry. Nhờ đó, agent đọc được dữ liệu ngay trên máy, không cần mạng, và đúng với phiên bản mà dự án đã cài:
+Trong yêu cầu, bạn nên nêu rõ trang hoặc file cần làm, framework đang dùng, và đề nghị agent báo lại những điểm chưa xác minh được.
+
+- "Dựng trang danh sách sản phẩm bằng Vue với iSPA Element, gồm bảng, bộ lọc và phân trang. Trước khi viết mã, hãy tra API của từng component theo phiên bản đã cài."
+- "Chuyển form Vue này sang React. Trước tiên, hãy liệt kê tên tương ứng bên React của từng prop và event, đồng thời nêu rõ tên nào không ánh xạ được và phần nào React chưa có."
+- "Kiểm tra `src/pages/ProductList.vue` xem có prop, event hoặc slot nào của iSPA Element không tồn tại trong phiên bản đã cài. Liệt kê riêng những tên bạn không xác minh được."
+- "Thêm bước xác nhận trước khi xóa vào trang danh sách Blade này. Chỉ dùng những tên có trong phiên bản đã cài; nếu thiếu phần nào thì báo lại, không tự đặt ra."
+
+## Giới hạn hiện tại của dữ liệu
+
+- Registry có dữ liệu cho sáu adapter web: Vue, Blade, React, Svelte, Astro và HTML thuần. React Native, Flutter và Mendix chưa có.
+- Trường `example` có thể là `null`. Mã ví dụ chỉ được đưa vào khi có test trong package chạy đoạn mã đó.
+- Những tên có trạng thái `extracted`, `partial` hoặc `unknown` chưa được đối chiếu với nguồn thứ hai.
+- Các handler DOM gốc, chẳng hạn `onclick` của Svelte, được liệt kê trong `api.native_handlers`, không nằm trong `api.events`.
+- Bảng ánh xạ tên giữa các adapter mới có cho mười bốn component: button, checkbox, date picker, drawer, form, form item, input, modal, pagination, popconfirm, range picker, select, switch và table.
+- Các trường của cột và những object tùy chọn lồng nhau khác chưa được liệt kê.
+- Lệnh `check` của skill chỉ báo ERROR khi có bằng chứng, còn lại báo UNKNOWN. Vì vậy, lệnh này có thể bỏ sót một số tên sai.
+
+## Khi registry và adapter khác phiên bản
+
+Script tra cứu của skill sẽ cảnh báo khi adapter đã cài và package contracts khác số phiên bản. Với Vue, Blade, React, Svelte và Astro, khi đó lệnh `show` in khai báo của adapter đã cài thay cho dữ liệu trong registry. Để khắc phục, bạn cài `@ispa-tech/element-contracts` đúng số phiên bản của adapter:
 
 ```bash
-npm install --save-dev @ispa-tech/element-contracts
+npm install --save-dev --save-exact @ispa-tech/element-contracts@<version>
 ```
 
-{% registry-reference /%}
-
-Hãy cài package này cùng số phiên bản với các package iSPA Element khác của dự án. Agent đọc file đầu tiên của registry trước, sau đó chỉ đọc những mục cần dùng.
+Agent làm việc không có skill sẽ không nhận được cảnh báo này, vì vậy bạn nên so sánh hai số phiên bản mỗi khi nâng cấp adapter.
 
 ## Kiểm tra mã do agent viết
 
-Với dự án TypeScript, chẳng hạn dự án React, bước kiểm tra kiểu có thể phát hiện những tên không tồn tại. Tuy nhiên, bước này không phát hiện được hết: template Vue có thể chấp nhận một thuộc tính lạ mà không báo lỗi, còn view Blade và HTML thuần thì không được kiểm tra kiểu. Bạn nên mở trang lên chạy thử và đối chiếu các tên với tài liệu tham chiếu.
-
-## Agent skill (chưa phát hành)
-
-Một agent skill cho iSPA Element đang được chuẩn bị. Skill và plugin cùng có tên `ispa-element`. Theo kế hoạch, chúng nằm trong thư mục `agent-skills/` của [repository thư viện](https://github.com/iSPA-tech/ispa-element) và được cài từ đó. Skill chưa được phát hành nên hiện chưa có gì để cài. Khi phát hành, trang này sẽ bổ sung hướng dẫn cài đặt.
+Với dự án TypeScript, chẳng hạn dự án React, bước kiểm tra kiểu có thể phát hiện nhiều tên không tồn tại. Tuy nhiên, bước này không phát hiện được hết: template Vue có thể chấp nhận một thuộc tính lạ mà không báo lỗi, còn view Blade và HTML thuần thì không được kiểm tra kiểu. Bạn nên mở trang lên chạy thử và đối chiếu các tên với tài liệu tham chiếu.

@@ -47,7 +47,10 @@ const navigationTitleMap: Record<string, Record<SiteLocale, string>> = {
     'Accessibility and motion': { en: 'Accessibility and motion', vi: 'Khả năng truy cập và chuyển động' },
     Troubleshooting: { en: 'Troubleshooting', vi: 'Xử lý sự cố' },
     Upgrading: { en: 'Upgrading', vi: 'Nâng cấp' },
-    'AI coding agents': { en: 'AI coding agents', vi: 'AI agent lập trình' },
+    'Using iSPA Element with AI agents': {
+        en: 'Using iSPA Element with AI agents',
+        vi: 'Sử dụng iSPA Element với AI Agent',
+    },
     Credits: { en: 'Credits', vi: 'Ghi công' },
     'All components': { en: 'All components', vi: 'Tất cả component' },
     'Components · Overview': { en: 'Components · Overview', vi: 'Component · Tổng quan' },

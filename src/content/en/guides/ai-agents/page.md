@@ -1,21 +1,93 @@
 ---
-title: AI coding agents
-description: Point a coding agent at the machine-readable documentation of iSPA Element, where it can read the names that each component has.
+title: Using iSPA Element with AI agents
+description: Install the agent skill of iSPA Element, or give an agent the machine-readable data, so that it looks up the API of the version your project uses.
 ---
 
-A coding agent that guesses a component API can write a name from another library, or a Vue name in a React file. This site and the contracts package list the names for the agent to read. All the files for agents are in English.
+When you use Claude Code, Codex or another AI agent to build an interface, you can let the agent look up the iSPA Element API directly, for the framework and the version you are using. This gives the agent a basis for choosing components, props, events and the way to integrate them. All the files for agents are in English.
 
-## Point an agent at the documentation
+## Install the contracts package
 
-Add a line like this to the instructions file of your project (for example `AGENTS.md` or `CLAUDE.md`):
+The package `@ispa-tech/element-contracts` carries the contracts and the component registry. With it, an agent reads the data without the network and for the version your project has installed. Install it as a development dependency, at exactly the same version as your adapter packages, such as `@ispa-tech/element-vue` or `@ispa-tech/element-react`. Replace `<version>` with that number:
 
-```text
-This project uses iSPA Element. Before you write code with it, read https://element.ispa.tech/llms.txt and the reference of each component for our platform. Do not invent props, events or slots.
+```bash
+npm install --save-dev --save-exact @ispa-tech/element-contracts@<version>
 ```
 
-`/llms.txt` follows the [llms.txt format](https://llmstxt.org): a short description of the library and a list of links.
+A Blade project installs it with npm too. Take the number of `ispa-tech/element-blade` from `composer.lock`, without a leading `v`.
 
-## What the agent can fetch
+{% registry-reference /%}
+
+## Install the Claude Code plugin
+
+The skill and the plugin are both named `ispa-element`, and they are in the folder `agent-skills/` of the [library repository](https://github.com/iSPA-tech/ispa-element). The version of the plugin is the version of the library. The skill tells the agent to detect the installed adapter and its number, to look up each component before it writes code, and to check the files afterwards. It does this with a script that only reads files and needs Node 20 or later. Your agent may ask for permission before it runs the script.
+
+Add the marketplace and install the plugin:
+
+```bash
+claude plugin marketplace add iSPA-tech/ispa-element
+claude plugin install ispa-element@ispa-element
+```
+
+To update it later:
+
+```bash
+claude plugin marketplace update ispa-element
+claude plugin update ispa-element@ispa-element
+```
+
+To remove it:
+
+```bash
+claude plugin uninstall ispa-element@ispa-element
+claude plugin marketplace remove ispa-element
+```
+
+To keep the skill inside one project instead, fetch the skill folders from the repository:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/iSPA-tech/ispa-element.git /tmp/ispa-element
+git -C /tmp/ispa-element sparse-checkout set agent-skills/claude/ispa-element/skills/ispa-element agent-skills/codex/ispa-element/skills/ispa-element
+```
+
+Then, in the root folder of your project, copy the Claude Code folder:
+
+```bash
+mkdir -p .claude/skills
+cp -R /tmp/ispa-element/agent-skills/claude/ispa-element/skills/ispa-element .claude/skills/
+```
+
+## Install the Codex skill
+
+Fetch the skill folders if you have not done so:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/iSPA-tech/ispa-element.git /tmp/ispa-element
+git -C /tmp/ispa-element sparse-checkout set agent-skills/claude/ispa-element/skills/ispa-element agent-skills/codex/ispa-element/skills/ispa-element
+```
+
+Then, in the root folder of your project, copy the Codex folder:
+
+```bash
+mkdir -p .agents/skills
+cp -R /tmp/ispa-element/agent-skills/codex/ispa-element/skills/ispa-element .agents/skills/
+```
+
+A copied folder does not update itself. To update it, delete the old folder and `/tmp/ispa-element`, fetch the repository again and copy the new one. To remove the skill, delete the folder. The version of a copy is written at the top of its `SKILL.md`.
+
+## Use the data without the skill
+
+An agent can also use the data with a few lines in the instructions file of your project (`AGENTS.md` or `CLAUDE.md`):
+
+```text
+This project uses iSPA Element. Before you write code with it, find the installed version and read the names for that version:
+1. If @ispa-tech/element-contracts is installed, read node_modules/@ispa-tech/element-contracts/registry/catalog.json first, then only registry/<adapter>/<component>.json for each component you use.
+2. Otherwise read https://element.ispa.tech/llms.txt, which names the version it describes, and then the reference of each component for our platform.
+Do not invent props, events or slots. If you cannot find a name, say so.
+```
+
+In the package, the agent reads `registry/catalog.json` first, then only the detail file of each component it needs.
+
+This site serves the same data. `/llms.txt` follows the [llms.txt format](https://llmstxt.org): a short description of the library and a list of links.
 
 | Address | What it is |
 | --- | --- |
@@ -29,24 +101,37 @@ This project uses iSPA Element. Before you write code with it, read https://elem
 
 The platform is one of `vue`, `blade`, `react`, `html`, `astro`, `svelte`, `react-native`, `flutter` and `mendix`.
 
-In a platform file, `source` tells where the names come from. With `registry`, they were read from the source of that platform. With `contract`, the registry has no entry yet: the contract uses the names of the Vue API, so the agent should check the examples and the types of the installed package.
+In a platform file, `source` tells where the names come from. With `registry`, they were read from the source of that platform. With `contract`, the registry has no entry: the contract uses the names of the Vue API, so the agent should check the examples and the types of the installed package.
 
-## The same data in the npm package
+## Example prompts
 
-The package `@ispa-tech/element-contracts` carries the contracts and the registry, so an agent can read them without the network and at the version your project has installed:
+Name the page or the file, the framework, and ask the agent to say what it could not confirm.
+
+- "Build a product list page in Vue with a table, filters and paging, using iSPA Element. Look up the API of each component for the installed version before you write code."
+- "Port this Vue form to React. First list what each Vue prop and event is called in React, and say which names you cannot map and which parts React does not have."
+- "Check `src/pages/ProductList.vue` for iSPA Element props, events or slots that do not exist in the installed version. List separately what you could not confirm."
+- "Add a delete confirmation to this Blade list. Use only names that exist in the installed version, and say what is missing instead of inventing it."
+
+## Current limits of the metadata
+
+- The registry has entries for six web adapters: Vue, Blade, React, Svelte, Astro and plain HTML. React Native, Flutter and Mendix have none.
+- An `example` can be `null`. Code is given only when a test in the package runs it.
+- Names with the state `extracted`, `partial` or `unknown` were not compared with a second source.
+- Native DOM handlers, such as `onclick` in Svelte, are listed in `api.native_handlers`, not in `api.events`.
+- The mapping of names between adapters exists for fourteen components only: button, checkbox, date picker, drawer, form, form item, input, modal, pagination, popconfirm, range picker, select, switch and table.
+- Column fields and other nested option objects are not listed.
+- The `check` command of the skill reports ERROR only when it has evidence, and UNKNOWN otherwise. It therefore misses some wrong names.
+
+## When the registry and the adapter have different versions
+
+The lookup script of the skill warns when the installed adapter and the contracts have different numbers. For Vue, Blade, React, Svelte and Astro, its `show` command then prints the declarations of the installed adapter instead of the registry entry. To fix it, install `@ispa-tech/element-contracts` at the exact number of the adapter:
 
 ```bash
-npm install --save-dev @ispa-tech/element-contracts
+npm install --save-dev --save-exact @ispa-tech/element-contracts@<version>
 ```
 
-{% registry-reference /%}
-
-Install this package at the same version as your other iSPA Element packages. An agent reads the entry point first, then only the entries it needs.
+An agent that works without the skill gets no warning, so compare the two numbers when you upgrade the adapter.
 
 ## Check what the agent writes
 
 In a TypeScript project, such as one with React, the type check reports many names that do not exist. It is not a full check: a Vue template can accept an unknown attribute without an error, and Blade views and plain HTML have no type check at all. Open the page, and compare the names with the reference.
-
-## Agent skill (not released yet)
-
-An agent skill for iSPA Element is being prepared. The skill and its plugin are both named `ispa-element`. The plan is to keep them in the folder `agent-skills/` of the [library repository](https://github.com/iSPA-tech/ispa-element) and to install them from there. The skill is not released, so there is nothing to install yet. This page will give the steps when it is.
