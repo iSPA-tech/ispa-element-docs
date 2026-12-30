@@ -3,7 +3,7 @@ summary: "Cặp trường chọn giờ bắt đầu và giờ kết thúc trong 
 keyboard:
   - "trong trường: mở panel và di chuyển vào đó, đến ngày đã chọn hoặc ngày khả dụng đầu tiên"
   - "trong trường: xác nhận văn bản đã nhập, hoặc mở panel"
-  - "đóng panel, bỏ bản nháp và quay về trường"
+  - "đóng panel, bỏ bản nháp cùng văn bản đã gõ và quay về trường. Trong Vue, khi focus ở trường nhập và panel đã đóng: bỏ văn bản đã gõ nếu văn bản đó không phải là giá trị"
   - "trong trường: đóng panel và đi tiếp. Trong panel: đến điểm dừng kế tiếp hoặc trước đó (từng cột, OK); đi quá điểm dừng cuối hoặc đầu thì panel đóng và focus đi tiếp từ trường"
   - "trong một cột: di chuyển đến tùy chọn trước hoặc sau"
   - "di chuyển đến cột trước hoặc sau"
@@ -29,9 +29,16 @@ reduced:
 Panel làm việc trên một bản nháp: không có event nào được phát trong lúc đang chọn.
 
 - **Xác nhận.** Khi không có nút **OK**, cú bấm hoàn tất lựa chọn (một ngày, hoặc ngày thứ hai của một khoảng) sẽ xác nhận và đóng panel. Khi có nút **OK**, **OK** xác nhận, và nhấn Enter trong trường với một giá trị nhập tay hợp lệ cũng xác nhận. Một preset là một lựa chọn hoàn chỉnh và được xác nhận ngay. Một khoảng được xác nhận một lần, với cả hai đầu.
-- **Hủy.** Escape và thao tác nhấn ra ngoài đóng panel, bỏ bản nháp và văn bản đã gõ; trường hiện lại giá trị đã xác nhận, và Escape đưa focus về trường.
+- **Hủy.** Escape đóng panel, bỏ bản nháp và văn bản đã gõ; trường hiện lại giá trị đã xác nhận và giữ focus. Khi panel đã đóng, Escape trong trường cũng bỏ văn bản đã gõ theo cách đó. Thao tác bấm ra ngoài đóng panel và bỏ những gì mới chỉ được chọn trong panel. Trong React, HTML, Astro, Svelte và Blade, Escape không làm gì khi panel đã đóng.
+- **Văn bản đã gõ.** Thao tác bấm ra ngoài không hủy văn bản đã gõ: văn bản được đọc, giống như khi rời khỏi trường. Người gõ một ngày rồi bấm nút gửi không hề hủy ngày đó.
 - **Rời đi.** Nhấn Tab ra khỏi control, hoặc rời khỏi trường của nó, sẽ xác nhận một bản nháp đầy đủ và hợp lệ. Di chuyển giữa hai trường của một khoảng vẫn giữ bản nháp.
 - **Clear** xác nhận ngay một giá trị rỗng. `change` được phát một lần cho mỗi lần xác nhận và không bao giờ cho một bản nháp đã hủy.
+
+## Văn bản không được chấp nhận
+
+Giống [date picker](date-picker.md#van-ban-khong-duoc-chap-nhan), áp dụng cho từng đầu. Trong Vue, văn bản bị từ chối, đầu còn thiếu khi đầu kia đã được gõ (`ispa.timepicker.incomplete`) và giờ kết thúc được gõ nằm trước giờ bắt đầu đều chặn lần gửi. Giá trị được bind theo thứ tự đó chỉ bị đánh dấu: đó là giá trị, và nó vẫn được gửi đi.
+
+Đầu bị xóa trống, đầu trống bị trang vô hiệu hóa, và việc gửi form trong lúc panel đang mở hoạt động giống như ở [range picker](range-picker.md#van-ban-khong-duoc-chap-nhan).
 
 ## Lớp expressive
 

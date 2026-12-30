@@ -35,7 +35,7 @@ Cột có `children` là một nhóm tiêu đề. Nó trải rộng qua các c�
 
 ## Hành vi
 
-- **Phân trang.** Mỗi trang có mười bản ghi, trừ khi `pagination` là `false`. Khi `total` lớn hơn số bản ghi (phân trang từ server), các bản ghi hiện nguyên trạng. Nếu không, trang được cắt từ danh sách bản ghi. Phân trang bị ẩn khi không có gì để chia trang. Kích thước của nó theo bảng (`xs` cho small và middle).
+- **Phân trang.** Mỗi trang có mười bản ghi, trừ khi `pagination` là `false`. Khi `total` lớn hơn số bản ghi (phân trang từ server), các bản ghi hiện nguyên trạng. Nếu không, trang được cắt từ danh sách bản ghi. Phân trang bị ẩn khi không có gì để chia trang. `pagination.keepOnResize` quy định điều gì được giữ lại sau khi đổi kích thước trang, giống như ở [pagination](pagination.md). Kích thước của nó theo bảng (`xs` cho small và middle).
 - **Event change.** `change(pagination, filters, sorter, { action, currentDataSource })` được phát khi đổi trang, đổi kích thước trang hoặc đổi cách sắp xếp.. Đối tượng `sorter = { column, columnKey, field, order }`. `pagination.onChange(page, pageSize)` cũng được gọi.
 - **Sắp xếp.** Nhấn chuột trên tiêu đề có thể sắp xếp, hoặc nhấn Enter hay Space trên nút sắp xếp của nó, sẽ lần lượt chuyển qua tăng dần, giảm dần, rồi không sắp xếp. Với `sorter: true`, bảng không tự sắp xếp các bản ghi. Server làm việc đó. Sắp xếp khi đang ở trang sau sẽ quay về trang 1.
 - **Chọn hàng.** `rowSelection.selectedRowKeys` giữ key của cả các trang khác, nên lựa chọn vẫn còn khi bạn chuyển trang. `onChange(keys, rows)` trả về các hàng từ mọi trang đã xem. Ô checkbox ở tiêu đề chọn các hàng đang bật của trang hiện tại.

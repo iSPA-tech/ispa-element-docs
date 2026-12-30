@@ -21,16 +21,18 @@ Gọi qua template ref của form:
 
 - `validate(names?)` và `validateFields(names?)` chạy quy tắc của các trường được chỉ định, hoặc của mọi trường nếu không truyền tên. Khi kiểm tra đạt, promise được resolve với giá trị của các trường đó, ví dụ `{ title, address: { city } }`. Khi không đạt, promise bị reject với `{ values, errorFields: [{ name, errors, warnings }], outOfDate }`. `outOfDate` có giá trị true khi một lần kiểm tra mới hơn đã bắt đầu trước khi lần này kết thúc. Trong Vue, giá trị này cũng là true khi một trong các trường bị reset, hoặc form bị gỡ, trước khi các quy tắc trả lời xong, và khi form đã dừng một vòng lặp (xem mục Gửi form); khi đó lời gọi được trả lời ngay. Đoạn mã đứng sau `await validate()` sẽ không chạy, vì vậy hãy bắt lỗi reject, và không hiện thông báo kiểu "vui lòng kiểm tra lại form" khi `outOfDate: true`.
   Hạn chế đã biết trong Vue: lời gọi resolve với các giá trị mà model đang giữ tại thời điểm resolve. Giá trị được gõ hoặc được ghi trong lúc kiểm tra cũng nằm trong đó dù chưa được kiểm tra. `finish` không chứa giá trị như vậy, vì thế hãy lưu các giá trị của `finish`.
+  Trong Vue, date picker hoặc time picker đang chứa [văn bản không được chấp nhận](date-picker.md#van-ban-khong-duoc-chap-nhan) làm lời gọi bị reject, vì model vẫn giữ giá trị cũ. Picker trong item không có tên, hoặc không nằm trong item nào, chỉ được hỏi bởi lời gọi không truyền `names`, và mục của nó trong `errorFields` có tên là `[]`. Picker đã bị `v-if` gỡ đi thì không được hỏi: hãy gọi `validate()` trước khi wizard chuyển bước.
 - `resetFields(names?)` đưa giá trị của mỗi trường về giá trị lúc trường đó được mount, đồng thời xóa thông báo của trường.
-- `clearValidate(names?)` xóa các thông báo.
+- `clearValidate(names?)` xóa các thông báo, trong Vue xóa cả thông báo của `setFieldErrors`.
 - `scrollToField(name)` cuộn trường đó vào vùng nhìn thấy.
 - `getFieldsValue(names?)` lấy giá trị hiện tại của các trường.
+- `setFieldErrors(errors, values?)` và `getFieldErrors(names?)`, chỉ có trong Vue: xem mục Lỗi từ máy chủ.
 
 Tên trường là một chuỗi hoặc một đường dẫn, ví dụ `['address', 'city']`. Muốn truyền nhiều tên, hãy đưa chúng vào một mảng.
 
 ## Gửi form
 
-Form xử lý sự kiện `submit` gốc của trình duyệt: form phát `submit(event)`, kiểm tra mọi trường, rồi phát `finish(values)` hoặc `finishFailed(info)` và chuyển focus đến trường lỗi đầu tiên. Focus đến control mang id của trường. Nếu không có, focus đến ô văn bản, checkbox hoặc slider đầu tiên của item, rồi mới đến button đầu tiên: switch và button của upload nhận focus giống như một input.
+Form xử lý sự kiện `submit` gốc của trình duyệt: form phát `submit(event)`, kiểm tra mọi trường, rồi phát `finish(values)` hoặc `finishFailed(info)` và chuyển focus đến trường lỗi đầu tiên, trong Vue là trường đầu tiên theo thứ tự trên trang có thể nhận focus. Focus đến control mang id của trường. Nếu không có, focus đến ô văn bản, checkbox hoặc slider đầu tiên của item, rồi mới đến button đầu tiên: switch và button của upload nhận focus giống như một input.
 
 Trong Vue, mỗi lần gửi được trả lời đúng một lần, khi lần kiểm tra mới nhất của mọi trường đã trả lời. Lần gửi không phát gì nếu trước đó nó đã bị kết thúc bởi một lần gửi mới hơn, bởi `resetFields()` hoặc do form bị gỡ.
 
@@ -77,6 +79,79 @@ Khi đó lần gửi phát `finishFailed` với `outOfDate: true`, điều một
 ### Những việc form không làm
 
 Form quản lý việc kiểm tra và lần gửi cho đến khi có câu trả lời. Request sau `finish` thuộc về trang: trang gửi request, hiển thị trạng thái đang tải, chặn lần gửi khác cho đến khi biết kết quả và thử lại. Form không biết gì về request đó và nhận lần gửi tiếp theo vào bất kỳ lúc nào. Việc một request đến hai lần chỉ được thực hiện một lần là do máy chủ bảo đảm (idempotency).
+
+## Lỗi từ máy chủ
+
+Trong Vue, `setFieldErrors(errors, values?)` đặt vào đúng trường những lỗi mà không quy tắc nào phát hiện được. Form không biết gì về request: trang gửi các giá trị đi rồi chuyển lại cho form những gì máy chủ trả lời. Ví dụ với phản hồi 422 của Laravel:
+
+```vue
+<script setup lang="ts">
+const formRef = ref<InstanceType<typeof IForm>>()
+const notice = ref('')
+
+async function save(values: Record<string, unknown>) {
+  notice.value = ''
+  const answer = await fetch('/books', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(values) })
+  if (answer.ok) return
+  if (answer.status !== 422) return void (notice.value = 'The book was not saved. Please try again.')
+  // { message: '…', errors: { title: ['Already taken'], 'address.city': ['Unknown city'], 'rows.0.price': ['Too low'] } }
+  const { errors } = await answer.json()
+  // A form in a dialog that was closed can be gone.
+  const result = formRef.value?.setFieldErrors(errors, values)
+  // What no field shows must be told in another way, or the person sees nothing.
+  const elsewhere = Object.values(result?.unknown ?? {}).flat()
+  const late = !result || Object.keys(result.stale).length > 0
+  notice.value = [...elsewhere, late ? 'The form changed while it was saved, and it was not saved. Please save again.' : ''].join(' ').trim()
+}
+</script>
+```
+
+- `errors` chứa một thông báo hoặc một danh sách thông báo cho mỗi tên. Tên lồng nhau được viết bằng dấu chấm, giống key của `rules`. Lời gọi sau thay thế những gì lời gọi trước đã đặt cho cùng trường và giữ nguyên các trường khác. Danh sách rỗng xóa lỗi của trường; `clearValidate(names?)` cũng vậy, và khi không truyền tên thì xóa tất cả. `null` hoặc `undefined` (phản hồi không có `errors`) không hiện gì; bản build dành cho phát triển đưa ra cảnh báo.
+- **Truyền làm `values` chính đối tượng mà `finish` đã đưa**, không phải bản sao (`{ ...values }`). Nhờ đó form biết lần gửi nào đang được trả lời. Khi không có `values`, mọi lỗi được coi là nói về các giá trị hiện tại, nên chỉ làm vậy khi không gì có thể thay đổi trong lúc request đang chạy.
+- Đối tượng mà `validate()` đưa ra không phải đối tượng của `finish`: với đối tượng này, cũng như với bản sao, **mọi lỗi đều quay về trong `stale`**, ở mọi lần thử. Nút OK nằm ngoài form nên gửi form (`formRef.value.$el.requestSubmit()`), còn trang thì lưu trong `finish`. Trang nào vẫn lưu sau `await validate()` thì gọi `clearValidate()` trước khi gửi request, truyền lỗi mà không kèm `values`, và khóa form cho đến khi có câu trả lời.
+- Kết quả chứa những lỗi không được hiển thị, kèm thông báo. **Hãy hiển thị cả hai phần.** `unknown`: các lỗi có tên không khớp với trường nào của form, hoặc, khi có `values`, không khớp với trường nào tại thời điểm gửi; bản build dành cho phát triển cũng ghi tên chúng ra console. `stale`: các lỗi đến quá muộn (xem bên dưới).
+  Lỗi của một phần tử trong một trường (`tags.1` với select chọn nhiều giá trị có tên `tags`) cũng nằm trong `unknown`, vì vậy hãy đặt lỗi đó cho cả trường: `{ tags: … }`.
+- Lỗi được hiển thị và đọc lên giống lỗi của quy tắc, có `aria-invalid` và `aria-describedby`, và có trong tóm tắt lỗi. Các giá trị được giữ nguyên. Item có `help` thì hiện chữ của `help`, còn item có `noStyle` không có chỗ cho thông báo, giống như với lỗi của quy tắc; tóm tắt lỗi và `getFieldErrors` vẫn có lỗi đó.
+- Focus chuyển đến trường đầu tiên trong số này, theo thứ tự trên trang, có thể nhận focus, hoặc đến tiêu đề của tóm tắt lỗi. Khi form đang `disabled`, việc này đợi đến khi trang bật form lại. Focus ở nguyên chỗ cũ khi người dùng đã chuyển sang thứ gì đó ngoài form, đã sửa một trường sau khi gửi, hoặc đang ở một trường được chuyển đến sau đó.
+- Không quy tắc hay lần gửi nào xét đến lỗi này: `validate()` vẫn resolve dù lỗi còn đó, và lần gửi tiếp theo vẫn được thực hiện dù giá trị không đổi.
+- Khi picker của trường đang chứa văn bản không được chấp nhận, thông báo này không hiện: nó nói về giá trị trước đó.
+- Khi một quy tắc từ chối chính trường đó, thông báo của quy tắc được hiện thay, vì máy chủ thường lặp lại điều mà quy tắc đã nói. Thông báo của máy chủ hiện lại khi quy tắc đạt và giá trị vẫn như cũ.
+
+Khi nào một lỗi mất đi. Mỗi lỗi nói về một giá trị của một trường:
+
+- khi giá trị đó thay đổi, bất kể ai thay đổi (đặt lại giá trị cũ không làm lỗi quay lại), và khi trường bị reset, xóa lỗi hoặc gỡ đi;
+- khi một lần gửi sau đó đạt các quy tắc, trước `finish`. Lần gửi bị một quy tắc từ chối thì không hỏi máy chủ, nên lỗi của các trường khác vẫn còn;
+- khi item của nó nhận một `name` khác, chẳng hạn một ngôn ngữ khác của cùng một đoạn văn bản. Chỉ có chỉ số của dòng là được phép đổi;
+- trong danh sách, lỗi đi cùng dòng của nó. Khi các dòng có `:key` riêng, như một id, lỗi đi theo dòng được di chuyển. Khi dùng chỉ số làm `:key`, lỗi mất lúc dòng khác đến vị trí đó, kể cả dòng có cùng giá trị, nếu các dòng là object;
+- khi trường hiển thị một bản ghi khác: `id` của model, hoặc của một dòng hay object khác trên đường dẫn tới trường, là một id khác, hoặc trang đưa cho form một object `model` khác có các giá trị khác. Khi model có `id` không đổi, object mới vẫn là cùng một bản ghi. Khi không có `id`, trang nào tạo object model mới ở mỗi lần sửa sẽ mất toàn bộ các lỗi này khi sửa bất kỳ trường nào.
+
+Khi nào câu trả lời đến quá muộn. Khi có `values`, các lỗi sau quay về trong `stale` và không được hiển thị:
+
+- lỗi của những trường đã bị sửa, gỡ đi hoặc đổi tên từ lúc gửi, hoặc có dòng hay bản ghi đã là một dòng hay bản ghi khác theo các quy tắc ở trên. Các lỗi còn lại vẫn được hiện, kể cả ở dòng đã đổi chỗ;
+- toàn bộ lỗi khi form đã được gửi lại, kể cả khi một quy tắc từ chối lần gửi đó, hoặc đã được reset toàn bộ, hoặc khi `values` thuộc về một form khác, chẳng hạn form trong một dialog đã đóng rồi mở lại. `clearValidate()` xóa những gì đang hiển thị và không từ chối câu trả lời còn đang trên đường về.
+
+**Dialog chỉnh sửa giữ lại form của nó** (`i-modal` làm vậy khi không có `destroyOnClose`) lần lượt hiển thị hết bản ghi này đến bản ghi khác trong cùng một model. Câu trả lời cho bản ghi đầu có thể đến khi bản ghi thứ hai đang mở. Hãy reset form trước khi ghi bản ghi tiếp theo; cách này từ chối câu trả lời đó, dù dữ liệu có `id` hay không:
+
+```ts
+function edit(book: Book) {
+  formRef.value?.resetFields() // Not after the next line: it would put back the first values.
+  Object.assign(model, book)
+  open.value = true
+}
+```
+
+Những gì form không nhận thấy được:
+
+- Khi dữ liệu không có `id` và không reset như trên: việc trang đã ghi một bản ghi khác vào cùng object `model`. Trường có giá trị giống nhau ở cả hai bản ghi sẽ giữ lỗi của nó, và nhận cả lỗi đến muộn.
+- Khi không có `id` và dùng chỉ số làm `:key`: việc một dòng đã được thay bằng dòng mới có cùng giá trị ở cùng vị trí, trong một danh sách có cùng độ dài. Hãy đặt cho các dòng `:key` riêng. `id` rỗng, bằng `0` hoặc trùng giữa hai dòng được coi như không có.
+- Khi dùng chỉ số làm `:key`, trong danh sách các giá trị thuần (`['a', 'a']`): việc một giá trị bằng nhau đã đến vị trí của giá trị đầu.
+- Việc trang ghi một giá trị vào model không reactive. Thao tác sửa bằng control thì vẫn được nhận thấy.
+- Việc một lỗi phụ thuộc vào hai trường ("ngày kết thúc đứng trước ngày bắt đầu"). Lỗi chỉ mất khi trường đang hiển thị nó được sửa.
+- Trường chưa được render. Sau khi thêm một dòng, hãy `await nextTick()` trước khi đặt lỗi cho dòng đó.
+
+Khi chính `id` là một trường của form, sửa trường này được tính là chuyển sang bản ghi khác: lỗi của các trường còn lại, hoặc của các trường còn lại trong dòng đó, sẽ mất.
+
+`getFieldErrors(names?)` trả về những gì các trường đang hiển thị, theo thứ tự trên trang: `[{ name, errors, source }]`. `source` là `rule`, hoặc `server` với lỗi của `setFieldErrors`. Trong `computed`, kết quả cập nhật theo các trường, nên trang có thể tự dựng phần tóm tắt của riêng mình. Trường đang chạy quy tắc ở thời điểm đó không có lỗi nào của quy tắc.
 
 ## Tóm tắt lỗi
 

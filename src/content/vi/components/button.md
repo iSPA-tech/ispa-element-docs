@@ -20,7 +20,7 @@ reduced:
 - `gray`, `red`, `yellow`, `green`, `blue`, `indigo`, `purple`, `pink`: các màu thô của bảng màu. Được giữ lại cho những nơi đang dùng sẵn.
 - `solid-green`, `solid-cyan`, `solid-yellow`, `solid-indigo` (có nền) và `outline-green`, `outline-cyan` (viền màu, có nền khi rê chuột): được giữ lại cho những nơi đang dùng sẵn.
 - `link`: chữ theo màu thương hiệu, không có nền. `text`: chữ có màu đầy đủ, không có viền, nền nhạt hiện ra khi rê chuột. `dashed`: nút trung tính có viền nét đứt.
-- Nếu variant không hợp lệ, component hiển thị như `gray`.
+- Nếu variant không hợp lệ, component hiển thị như `gray` trong Vue và Blade, và như `default` trong React, Svelte và Astro.
 
 `danger` (boolean) là cách để đánh dấu một hành động phá hủy. Nó chuyển nút `primary`, `default`, `dashed`, `ghost`, `text` hoặc `link` sang màu đỏ, theo đúng kiểu của nó: có nền, có viền hoặc chỉ có chữ. `ghost` bỏ nền của nút `primary`, `default` hoặc `dashed`, và giữ lại viền và chữ. Cách này phù hợp khi nút đặt trên nền có màu. Các variant khác bỏ qua cả hai prop này.
 
@@ -31,6 +31,15 @@ Hãy dùng prop `danger` thay thế. Giá trị này vẫn hoạt động và hi
 ## Kích thước
 
 `size` là `xs`, `sm`, `base` (mặc định), `md` hoặc `lg`. Kích thước không hợp lệ được tính là `base`.
+
+## Hình dạng
+
+`shape` là `default` (góc bo tròn), `flat` (không bo góc) hoặc `circle`.
+
+- Nút `circle` có biểu tượng và không có nhãn là một hình tròn thật sự ở mọi kích thước: rộng bằng cao, biểu tượng nằm chính giữa. Khi đang loading, nút vẫn tròn. Nút không có chữ, nên cần có tên: `ariaLabel` (hoặc `aria-label`).
+- Nút `circle` có nhãn có hình viên thuốc. Nút có `block`, tức yêu cầu chiếm hết chiều rộng, cũng vậy.
+- "Không có nhãn" được hiểu theo những gì component nhìn thấy: các slot `left`, `default` và `right` đều trống (trong React và Svelte là không có children). Biểu tượng đặt trong `icon`; biểu tượng được viết làm nhãn thì được tính là nhãn, chữ ẩn đặt cạnh biểu tượng cũng vậy. Trong Svelte, một khối `{#if}` rỗng cũng được tính là nhãn: hãy viết riêng một nút có nhãn và một nút không có nhãn.
+- HTML thuần: CSS không biết được là nút thiếu chữ, nên trang tự thêm `ispa-button--icon-only` bên cạnh `ispa-button--round`.
 
 ## Biểu tượng
 

@@ -20,7 +20,7 @@ Dùng ở phần đầu hoặc chân trang của một trang công khai.
 - Lựa chọn được lưu trong `localStorage['ispa.theme']` với giá trị `light`, `dark` hoặc `system` (mặc định). Component đặt giao diện đã xác định lên `<html data-theme="light|dark">`. Các token của chế độ tối nhận biết `data-theme="dark"`.
 - Với `system`, trang theo dõi hệ điều hành khi đang mở, và tự đổi khi hệ điều hành đổi.
 - Nếu một trang có nhiều công tắc (ví dụ ở đầu và chân trang), các công tắc vẫn đồng bộ với nhau. Mỗi công tắc theo `applyTheme` qua sự kiện cửa sổ `ispa-theme`.
-- Sự kiện `change` (Vue) mang lựa chọn. Blade phát `change` trên phần tử gốc, với lựa chọn nằm trong `detail`.
+- Sự kiện `change` (Vue) mang lựa chọn, prop `onChange` trong React cũng vậy. Blade phát `change` trên phần tử gốc, với lựa chọn nằm trong `detail`.
 - Nếu trình duyệt chặn lưu trữ, component vẫn đổi giao diện nhưng không nhớ lựa chọn.
 
 ## Hiển thị lần đầu
@@ -29,6 +29,7 @@ Component chỉ đổi giao diện khi người dùng nhấn; nhấn vào lựa 
 
 - Blade: đặt `<x-ispa::theme-head />` trong `<head>`, trước stylesheet. Thẻ này in ra một script nội tuyến (dưới 400 byte), chỉ đặt `data-theme`. Nếu dùng Content-Security-Policy, hãy truyền nonce: `<x-ispa::theme-head nonce="{{ $nonce }}" />`.
 - Vue: gọi `applyTheme(readTheme())` (cả hai từ `@ispa-tech/element-core`) trong file entry của ứng dụng, trước `mount`.
+- React: gọi cùng hai hàm đó trong file entry của ứng dụng, trước `render`. Trang do server vẽ thì cần một script trong `<head>` để thay thế.
 
 ## Lớp expressive
 

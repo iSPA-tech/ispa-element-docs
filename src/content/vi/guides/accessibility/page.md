@@ -44,7 +44,7 @@ Mọi cặp token văn bản và bề mặt đều được kiểm tra ở cả 
 
 Token có một quy tắc nền. Với `prefers-reduced-motion: reduce`, mọi animation và transition chỉ còn 0.01ms. Nhờ vậy mỗi trạng thái kết thúc ngay ở vị trí cuối, không có chuyển động. Bảng Motion trên mỗi trang component ghi cách xử lý giảm chuyển động riêng của component đó. Ví dụ: "đổi trạng thái ngay lập tức".
 
-Lớp expressive cũng tuân theo quy tắc này. Lớp này không thêm chuyển động nào nằm ngoài phạm vi giới hạn đó.
+[Lớp expressive](/guides/expressive) cũng tuân theo quy tắc này. Lớp này không thêm chuyển động nào nằm ngoài phạm vi giới hạn đó.
 
 ## Trình duyệt và trình đọc màn hình
 

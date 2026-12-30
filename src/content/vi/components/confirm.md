@@ -28,7 +28,7 @@ confirm({
 })
 ```
 
-Các option được mô tả như sau. Package cũng xuất ra `Modal` cùng với `confirm`.
+Các option được mô tả như sau. Package cũng xuất ra `Modal` cùng với `confirm`. Trong React, các thành phần này là `<IConfirm />` và `confirm` từ `@ispa-tech/element-react`; không có đối tượng `Modal`, còn `type` đi cùng `okCancel: false` cho ra thông báo có một nút. Ở đó, nội dung và nhãn có thể là bất kỳ nội dung React nào, và lời gọi trên server không làm gì.
 
 | Option | Ý nghĩa |
 |---|---|
@@ -38,6 +38,7 @@ Các option được mô tả như sau. Package cũng xuất ra `Modal` cùng v�
 | `okButtonProps` | `{ danger, disabled }` |
 | `onOk` | Được gọi khi bấm OK. Nếu hàm này trả về một promise, nút OK hiển thị spinner cho đến khi promise kết thúc |
 | `onCancel` | Được gọi khi bấm Cancel hoặc nhấn Escape |
+| `afterClose` | Được gọi một lần sau khi hộp thoại đã đóng, dù đóng bằng cách nào; xem mục Chuyển focus. Có trong Vue |
 | `okCancel` | Đặt `false` để bỏ nút Cancel |
 | `confirmText` | Chữ người dùng phải gõ trước khi nút OK bật. Xem mục Gõ để xác nhận |
 | `type` | Biểu tượng: `confirm` (mặc định), `info`, `success`, `warning` hoặc `error` |
@@ -60,6 +61,19 @@ confirm({
 ```
 
 Khi có `confirmText`, hộp thoại hiện thêm một ô nhập ngay dưới nội dung. Ô có nhãn theo chuỗi `ispa.confirm.type-to-confirm`, ví dụ "Type my-site to confirm", và tên cần gõ được in đậm. Focus bắt đầu ở ô nhập thay vì nút OK. Nút OK vẫn bị vô hiệu cho đến khi nội dung ô khớp với `confirmText`. Cả hai đều được bỏ khoảng trắng ở hai đầu trước khi so sánh. Việc so khớp chính xác, kể cả chữ hoa và chữ thường. Enter trong ô nhập chỉ xác nhận khi nội dung khớp, còn chưa khớp thì không làm gì. Nếu `confirmText` rỗng sau khi bỏ khoảng trắng, hộp thoại không yêu cầu gõ gì. Mỗi lần mở, ô nhập bắt đầu rỗng. Trong Alpine, cách dùng giống hệt: `$ispaConfirm({ ..., confirmText })`. Nên dùng kiểu `danger` cùng với tùy chọn này.
+
+## Chuyển focus
+
+```ts
+confirm({
+  title: 'Delete "Dune"?',
+  okType: 'danger',
+  onOk: () => removeRow(id),                 // the button that opened the dialog goes with its row
+  afterClose: () => heading.value?.focus(),  // an element with tabindex="-1"
+})
+```
+
+Trong `onOk` và `onCancel`, hộp thoại vẫn đang mở, nên trang phía sau chưa nhận được focus. `afterClose` chạy sau khi hộp thoại đã đóng và đã trả focus lại: sau OK, Cancel, Escape và `destroy()`, và không chạy khi `onOk` bị reject giữ hộp thoại mở. Khi còn hộp thoại khác đang mở, việc gọi được hoãn đến khi hộp thoại cuối cùng đóng; các lời gọi khi đó diễn ra theo thứ tự các hộp thoại đã đóng. Đây là option của `confirm` và `Modal.*` trong Vue, trùng tên với event của [modal](modal.md).
 
 ## Hành vi
 

@@ -15,6 +15,8 @@ reduced:
 
 Đặt một `<i-toast />` gần gốc của ứng dụng. Component không render gì cho đến khi có thông báo được gọi.
 
+React cũng có hai thành phần này: một `<IToast />` đặt gần gốc, bên trong `IspaProvider`, cùng `message` hoặc `useToast()` từ `@ispa-tech/element-react`. Ở đó, `content` có thể là bất kỳ nội dung React nào. Trên server, lời gọi không làm gì, vì tiến trình server render cho nhiều người.
+
 ## Gọi một thông báo
 
 ```ts

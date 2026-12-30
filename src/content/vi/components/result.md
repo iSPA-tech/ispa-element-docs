@@ -9,4 +9,4 @@ Cho người dùng biết một thao tác vừa xảy ra điều gì, và bướ
 - `title` là kết quả, còn `subTitle` là một dòng giải thích. Mỗi phần đều có slot cùng tên.
 - `extra` chứa các hành động tiếp theo, căn giữa bên dưới phần chữ. Slot mặc định dùng để thêm chi tiết, đặt trong một khối lõm.
 
-Tiêu đề là heading cấp 2. Nếu kết quả này là toàn bộ nội dung của trang, hãy thêm một heading cấp 1 riêng cho trang.
+Tiêu đề là heading cấp 2. Nếu kết quả này là toàn bộ nội dung của trang, hãy thêm một heading cấp 1 riêng cho trang, hoặc đặt `headingLevel` bằng 1 để tiêu đề trở thành heading đó. `headingLevel` nhận các số từ 1 đến 6 (số khác được tính là 2), đi theo dàn ý của trang và không làm thay đổi giao diện. Đây là prop của Vue; các adapter khác luôn vẽ heading cấp 2.
