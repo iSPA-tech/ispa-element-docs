@@ -71,7 +71,7 @@ dibujo; se mantienen para las páginas de 0.x y están obsoletas.
 
 ## Estado de carga
 
-`loading` muestra un pequeño anillo en el tirador, establece `aria-busy` y `aria-disabled`, y el estado del switch no se puede cambiar hasta que termina. Conserva el foco: no lleva el atributo `disabled`.
+`loading` muestra un pequeño anillo en el tirador, establece `aria-busy` y `aria-disabled`, y el estado del switch no se puede cambiar hasta que termina, ni siquiera con un reset de su formulario. Conserva el foco: no lleva el atributo `disabled`.
 
 ## Capa expresiva
 

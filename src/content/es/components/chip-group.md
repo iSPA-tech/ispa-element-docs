@@ -14,6 +14,9 @@ Para una barra de filtros o una lista corta de opciones: categorías, etiquetas,
 - `options` es una lista de `{ value, label, count?, disabled? }`. `count` se muestra después de la etiqueta en texto atenuado, como `(12)`.
 - `multiple` desactivado (predeterminado): radios, un solo valor; `v-model` es ese valor. No hay un estado "ninguno": añade una opción "All"
   cuando la página la necesite. `multiple` activado: casillas de verificación; `v-model` es un array, en el orden de `options`.
+  Vue, React, Svelte, React Native y Flutter conservan al principio de la lista un valor que no tiene opción (aún no cargada), y con un `name` un formulario nativo lo envía.
+  Una clave que el servidor ha eliminado nunca obtiene una opción, y la persona no puede quitarla. Cuando el servidor rechace esas claves, descártalas cuando todo esté cargado:
+  `value = value.filter((v) => options.some((o) => o.value === v))`.
 - `name` es el nombre del campo del formulario. En el modo `multiple`, los inputs se llaman `name[]`, así que un formulario GET envía
   `type[]=a&type[]=b`, y un grupo de selección única envía un solo valor. Esto funciona con el script desactivado.
 - `label` es obligatorio y da nombre al grupo. Es un `legend` visible salvo que `hideLabel` esté activado; en ese caso es solo para los lectores

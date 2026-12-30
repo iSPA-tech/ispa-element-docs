@@ -156,6 +156,8 @@ Un modal funciona igual. Mientras `confirm-loading` es true, el botón OK está 
 </IModal>
 ```
 
+**Valores escritos.** Una fecha u hora que no se puede leer y, desde la versión 2026.12.25, un texto de color erróneo impiden el envío de `IForm`, con el motivo en el campo. Una pulsación en el botón de guardar confirma la elección hecha en un selector abierto. Para las opciones que vienen de un servidor, pasa `options-for`; consulta la página de [select](/components/select).
+
 ## Importación automática
 
 Para usar los componentes sin una importación en cada archivo y sin registrarlos todos, usa el resolver con `unplugin-vue-components`:

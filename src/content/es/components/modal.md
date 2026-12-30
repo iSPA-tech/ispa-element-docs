@@ -77,6 +77,12 @@ el modal.
   la altura restante y se desplaza, con la cabecera y el pie fijos en su sitio.
 - `bodyStyle` es un objeto de propiedades CSS que se aplican al elemento del cuerpo.
 
+## Blade: un diálogo abierto después de una recarga
+
+`open` renderiza el diálogo abierto, por ejemplo después de un formulario rechazado. Ninguna pulsación lo abrió, así que no hay ningún control al que pueda volver el foco. `opener` es el id de
+ese control: recibe el foco cuando el diálogo se cierra, también cuando otra cosa de la página había tomado el foco al cargar. Un diálogo que se abre con una pulsación sigue
+devolviendo el foco a lo que se pulsó; `opener` es solo para cuando no se pulsó nada.
+
 ## Capa expresiva
 
 Bajo `data-motion="expressive"`, el panel aparece con un efecto de rebote (`animate-pop-in`, 220ms, spring) y la zona oscura aparece con un fundido de 200ms. Bajo `data-look="expressive"` no cambia nada. No hay animación de salida.

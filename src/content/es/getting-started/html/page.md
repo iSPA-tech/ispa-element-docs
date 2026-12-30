@@ -16,8 +16,8 @@ Guarda esto como un archivo y ábrelo en un navegador:
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>iSPA Element</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.24/dist/element.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.24/dist/element.iife.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.25/dist/element.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.25/dist/element.iife.js" defer></script>
   </head>
   <body>
     <span class="ispa-badge ispa-badge--success ispa-badge--md">Paid</span>
@@ -71,7 +71,7 @@ Tú escribes el marcado, así que el contenido está en la página antes de que 
 
 | Tipo | Componentes | Sin el script |
 | --- | --- | --- |
-| Solo clases | Button, badge, tag, card, steps, timeline, progress, statistic, pagination, checkbox, radio, switch, rating y otros | Igual |
+| Solo clases | Button, badge, tag, card, steps, timeline, progress, statistic, pagination, checkbox, radio, switch, rating y otros | Igual, pero el botón de cerrar de un tag o un badge no hace nada y un botón ocupado sigue respondiendo a una pulsación |
 | Un elemento nativo con algo de ayuda | Modal y drawer (`<dialog>`), popover, collapse (`<details>`), campo de texto, campo numérico | Se abren y envían su valor. Faltan la zona oscura, el bloqueo del desplazamiento y los botones de un campo. |
 | Una etiqueta HTML que envuelve elementos nativos | Select con búsqueda, selectores de fecha y hora, slider, tabs, table, tree, lightbox, popconfirm | Los elementos nativos funcionan: el select y el calendario del navegador, una lista sencilla, enlaces a las imágenes |
 | Una etiqueta HTML que se dibuja sola | Botón de copiar, tooltip, código QR, count, countdown | No se dibuja. Un código QR, un count y un countdown muestran lo que hayas escrito dentro de la etiqueta. |
@@ -130,6 +130,8 @@ Un `<ispa-form>` alrededor de un `<form>` comprueba los campos con las reglas de
 El servidor todavía tiene que comprobar lo que recibe.
 
 Mientras un botón de envío de un formulario tiene `aria-busy="true"`, el script no permite que el formulario se vuelva a enviar: otro botón de envío, la tecla Enter en un campo y `requestSubmit()` no hacen nada. Quita el atributo cuando el trabajo haya terminado. `form.submit()` no se detiene.
+
+Desde la versión 2026.12.25, una fecha u hora que no se puede leer permanece en su campo con el motivo, y el formulario no se envía. Una página que envía mediante un script escucha `ispa:text-error` y guarda solo mientras el motivo está vacío.
 
 ## Diálogos
 

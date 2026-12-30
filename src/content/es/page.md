@@ -65,5 +65,5 @@ iSPA Element es una biblioteca de componentes de código abierto (MIT) para inte
 - **Accesible por defecto.** Los componentes web se comprueban en modo claro y oscuro, a 375px, solo con el teclado, con movimiento reducido y con axe. Los nativos tienen sus propias comprobaciones. Consulta [Accesibilidad y movimiento](/guides/accessibility).
 
 {% callout title="Versiones" %}
-Las versiones se numeran por calendario: el año, el mes y el número de versiones publicadas en ese mes, como `2026.12.24`. Todos los paquetes de una versión tienen el mismo número. Actualízalos juntos.
+Las versiones se numeran por calendario: el año, el mes y el número de versiones publicadas en ese mes, como `2026.12.25`. Todos los paquetes de una versión tienen el mismo número. Actualízalos juntos.
 {% /callout %}

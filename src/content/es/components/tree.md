@@ -33,7 +33,9 @@ Un treeview de WAI-ARIA: una sola parada de tabulación, las teclas de flecha mu
 - `check(checkedKeys, { checked, node, checkedNodes })`: al marcar un padre se marcan todos los nodos que están debajo de él; un padre está
   marcado cuando lo están todos sus hijos, y marcado a medias cuando solo lo están algunos. Un nodo deshabilitado, y todo lo que hay debajo de él, conserva
   su estado cuando se hace clic en un padre; ese padre permanece marcado a medias hasta que el nodo deshabilitado también esté marcado, y un segundo
-  clic desmarca los nodos que marcó el primero.
+  clic desmarca los nodos que marcó el primero. Una clave marcada que no está en `treeData` (su nodo aún no se ha cargado) permanece en la lista.
+  Una clave que el servidor ha eliminado nunca obtiene un nodo, y la persona no puede quitarla. Cuando el servidor rechace esas claves, descártalas cuando todo esté cargado:
+  `checkedKeys = checkedKeys.filter((key) => allKeys.has(key))`.
 - `expand(expandedKeys, { expanded, node })`.
 - `node` es el nodo de datos envuelto: sus campos, `key`, `title` y `dataRef` (el propio nodo de datos, que
   una página puede cambiar).
@@ -44,6 +46,10 @@ Con `loadData(node)`, se puede abrir un nodo que no tiene hijos y no es `isLeaf:
 `aria-busy`, y `loadData` se llama una vez para él. La página pone los hijos en `treeData` cuando los tiene. Un nodo que
 ya tiene hijos no se carga. Si la promesa se rechaza, el nodo se vuelve a cerrar y su fila muestra "Could not load" con un botón Retry. Un nodo que pierde sus hijos cuando
 se actualizan los datos se vuelve a cargar.
+
+En Blade, con `load-url` y un `name`, una clave de `checked-keys` cuyo nodo aún no se ha cargado se envía desde el principio, también sin script; cuando
+llega el nodo, es su propia casilla la que decide. El árbol no puede saber bajo qué nodo está una clave así, en ningún paquete: desmarcar un padre que no está cargado
+deja marcadas las claves guardadas que están debajo de él. Abre primero el nodo, o deja que el servidor las descarte. Sin `load-url`, una clave sin nodo no se envía.
 
 ## Teclado
 

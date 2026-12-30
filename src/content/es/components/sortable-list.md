@@ -15,6 +15,8 @@ Para un conjunto ordenado que organiza el visitante: las filas de un repeater, l
 funcionan desde el teclado, así que arrastrar y soltar nunca es la única manera.
 
 - `modelValue` es la lista. El componente nunca la modifica; emite el nuevo array al soltar (`v-model`).
+  Un cambio hecho por la página se muestra, también uno hecho en el propio array (`push`, `splice`). Mientras un elemento está tomado o se arrastra, el cambio espera: al soltar se conserva el
+  nuevo orden para las filas que siguen ahí, con las filas nuevas y modificadas de la página; Escape muestra la lista de la página.
 - `itemKey` indica el campo que identifica un elemento (valor predeterminado: `id`). `itemLabel` indica el campo con el texto que se lee
   en los anuncios y en el nombre del asa (valor predeterminado: `label`), o es una función que lo devuelve.
 - El slot `item` dibuja el contenido de una fila (`{ item, index }`). Sin él, la fila muestra la etiqueta.

@@ -120,7 +120,7 @@ Los dos paquetes para aplicaciones móviles:
 
 ## Versiones
 
-Todos los paquetes de npm, el paquete de Blade y el paquete de Flutter tienen el mismo número de versión: el año, el mes y el número de versiones publicadas en ese mes, como `2026.12.24`. Actualízalos juntos. `@ispa-tech/element-react` exige exactamente su misma versión de `@ispa-tech/element-css`, y npm se detiene con `ERESOLVE` cuando las versiones de tu proyecto no coinciden. Indica ambos en un solo comando:
+Todos los paquetes de npm, el paquete de Blade y el paquete de Flutter tienen el mismo número de versión: el año, el mes y el número de versiones publicadas en ese mes, como `2026.12.25`. Actualízalos juntos. `@ispa-tech/element-react` exige exactamente su misma versión de `@ispa-tech/element-css`, y npm se detiene con `ERESOLVE` cuando las versiones de tu proyecto no coinciden. Indica ambos en un solo comando:
 
 ```bash
 npm install @ispa-tech/element-react@latest @ispa-tech/element-css@latest

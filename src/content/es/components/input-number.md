@@ -18,9 +18,27 @@ Un campo para un solo número. `v-model` contiene un número, o `null` cuando el
   (`update:modelValue` y después `change`, ambos con el número).
 - Al salir del campo, o al pulsar Enter, el valor queda fijado: el número se ajusta a `min` y `max` y se redondea según `precision`,
   y un texto que no sea un número vuelve al último valor.
+- Vue y React: un formulario que se envía mientras la persona todavía está en el campo fija primero el valor, de la misma forma, así que lo que se envía
+  es lo que muestra el campo. Cuando la página solo tiene el número nuevo con un renderizado posterior, el envío se vuelve a realizar después de este: la página
+  recibe un solo `submit`. Una página de React que no acepta el número recibe el envío después de un segundo.
 - Un valor que la página establezca mientras el campo tiene el foco (un restablecimiento) sustituye al texto escrito, salvo que el texto ya exprese
   ese número.
 - El separador decimal es un punto.
+
+## Qué hacen los límites con un valor escrito
+
+`min` y `max` corrigen, no informan. El número que se ha escrito se sustituye sin ningún mensaje, así que ni una regla del formulario ni el servidor lo ven nunca:
+
+| Adaptador | Mientras se escribe | Al salir del campo, o con Enter | Enviado sin ninguna de las dos cosas (`requestSubmit()` en un script) |
+|---|---|---|---|
+| Vue, React | un número fuera del rango no se notifica; el valor sigue siendo el último que estaba dentro del rango | el valor pasa a ser el límite más cercano, y se notifica | lo mismo que al salir del campo |
+| React Native, Flutter | lo mismo | lo mismo | no hay formulario: el último valor dentro del rango, no el texto del campo |
+| Blade con Alpine | lo mismo para `change` y `x-model` | el texto pasa a ser el límite más cercano | el texto tal como se ha escrito |
+| Blade sin JavaScript | nada | nada | el texto tal como se ha escrito: `min` y `max` solo se anuncian |
+| Svelte, Astro, HTML | nada | nada | un `type="number"` nativo: el navegador rechaza el envío y dice por qué, salvo que el formulario tenga `novalidate` |
+
+- En las tres primeras filas, un valor que la página asigna fuera de los límites se muestra tal cual, y se corrige en cuanto la persona pasa por el campo, también sin escribir.
+- Para que sea una regla o el servidor quien diga qué está permitido, no pongas `min` ni `max` y da los límites a la regla. En ese caso, los botones de paso y las teclas de flecha tampoco tienen límite.
 
 ## Incremento por pasos
 

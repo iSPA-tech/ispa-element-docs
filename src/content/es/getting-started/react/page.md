@@ -82,6 +82,53 @@ El `onOk` de un modal puede devolver una promesa. Hasta que se resuelva o se rec
 
 Cuando la promesa se rechaza, el diálogo sigue abierto y vuelve a funcionar. Muestra tú mismo el error y pon un límite de tiempo a la petición, porque una promesa que nunca se resuelve ni se rechaza deja el diálogo abierto.
 
+**Fechas que no se pueden leer.** Desde la versión 2026.12.25, un selector de fecha u hora conserva en el campo el texto rechazado, con el motivo, y detiene el envío del formulario. Una página sin formulario obtiene el motivo de `onTextError` y guarda solo mientras el motivo está vacío.
+
+## Búsqueda en un servidor
+
+Desde la versión 2026.12.25, `ISelect` informa del texto escrito mediante `onSearch`. `filterOption={false}` deja el filtrado al servidor, y `optionsFor` indica el texto al que responden las `options`, de modo que no se pueda elegir un resultado de una búsqueda anterior. Guarda ambos en un mismo valor. Añade una espera antes de la petición si tu servidor la necesita.
+
+```tsx
+import { ISelect } from '@ispa-tech/element-react'
+import { useRef, useState } from 'react'
+
+type Person = { value: number; label: string }
+
+export function PersonSelect({ find }: { find: (query: string) => Promise<Person[]> }) {
+  const [answer, setAnswer] = useState<{ query: string; people: Person[] }>({ query: '', people: [] })
+  const [value, setValue] = useState<number | null>(null)
+  const [loading, setLoading] = useState(false)
+  const latest = useRef(0)
+
+  async function search(query: string) {
+    const request = ++latest.current
+    setLoading(true)
+    try {
+      const people = await find(query)
+      if (request === latest.current) setAnswer({ query, people })
+    } catch {
+      if (request === latest.current) setAnswer({ query, people: [] })
+    } finally {
+      if (request === latest.current) setLoading(false)
+    }
+  }
+
+  return (
+    <ISelect<number>
+      aria-label="Person"
+      showSearch
+      filterOption={false}
+      options={answer.people}
+      optionsFor={answer.query}
+      loading={loading}
+      value={value}
+      onSearch={search}
+      onChange={(next) => setValue(next ?? null)}
+    />
+  )
+}
+```
+
 ## Next.js
 
 El paquete funciona en el App Router tal como está. Importa la hoja de estilos en el layout raíz:

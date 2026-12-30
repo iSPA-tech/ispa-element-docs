@@ -145,6 +145,8 @@ Con Tailwind CSS hay dos archivos más:
 - **Sin script.** Importa `@ispa-tech/element-tokens/system-dark.css` para obtener los valores oscuros bajo `prefers-color-scheme: dark`, salvo que la página elija el modo claro con `.light` o `data-theme="light"`.
 - **La variante `dark:`.** El paquete no declara una variante `dark:`, así que nunca cambia el significado de `dark:` en tu proyecto. Si tu proyecto no tiene ninguna, importa `@ispa-tech/element-tokens/dark-variant.css`.
 
+**Otras pestañas.** Desde la versión 2026.12.25, una elección hecha con un selector de tema también se muestra en las demás pestañas abiertas del sitio. Solo una página con un selector de tema, o una que haya llamado a `watchTheme` de `@ispa-tech/element-core`, sigue a otra pestaña.
+
 ## Nombres de Tailwind
 
 `tokens.css` no define ningún nombre del tema predeterminado de Tailwind, así que tus fuentes, sombras y colores se quedan como están. El aspecto del panel de administración (pilas de fuentes del sistema, sombras slate, la escala slate `neutral-*`) está en `admin.css`. Impórtalo solo donde la página deba parecerse al panel de administración de iSPA.

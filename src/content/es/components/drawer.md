@@ -50,6 +50,12 @@ El componente nunca se cierra solo: el botón de cerrar, un clic en la zona oscu
 ## Movimiento
 
 El panel entra deslizándose desde el borde en el que está: desde el borde derecho hacia la izquierda con `right`, desde el borde izquierdo hacia la derecha con
-`left`, y del mismo modo desde arriba y desde abajo (`animate-drawer-in`, 280ms, `ease-smooth`; una curva spring lo haría sobrepasar
+`left`, y del mismo modo desde arriba y desde abajo (`animate-drawer-in`, 280ms, `ease-smooth`; una curva de rebote lo haría sobrepasar
 el borde de la pantalla). Es opaco desde el primer momento, y solo la zona oscura que hay detrás aparece con un fundido. Ocurre lo mismo con y sin
 `data-motion="expressive"`. Con movimiento reducido, el drawer aparece al instante. No hay animación de salida.
+
+## Blade: un diálogo abierto después de una recarga
+
+`open` renderiza el diálogo abierto, por ejemplo después de un formulario rechazado. Ninguna pulsación lo abrió, así que no hay ningún control al que pueda volver el foco. `opener` es el id de
+ese control: recibe el foco cuando el diálogo se cierra, también cuando otra cosa de la página había tomado el foco al cargar. Un diálogo que se abre con una pulsación sigue
+devolviendo el foco a lo que se pulsó; `opener` es solo para cuando no se pulsó nada.

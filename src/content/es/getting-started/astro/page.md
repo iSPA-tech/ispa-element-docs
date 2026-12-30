@@ -72,6 +72,8 @@ Un componente de Astro no tiene estado en el navegador. Una vez cargada la pági
 
 Mientras un botón de envío de un formulario está en `loading` (`aria-busy="true"`), el formulario no se vuelve a enviar: otro botón de envío, la tecla Enter en un campo y `requestSubmit()` no hacen nada.
 
+Desde la versión 2026.12.25, una fecha u hora que no se puede leer permanece en su campo con el motivo, y el formulario no se envía. Una página que envía mediante un script escucha `ispa:text-error` y guarda solo mientras el motivo está vacío.
+
 ## Contenido con marcado
 
 Una prop que en React recibe contenido de React recibe aquí un texto, o un slot del mismo nombre. Las entradas de una lista toman su contenido del slot que lleva su `key`:
@@ -116,7 +118,7 @@ Pon `data-theme="dark"` en `<html>`. Consulta [Temas](/guides/theming) para crea
 
 ## Diferencias con el paquete de React
 
-- `IStatStrip` recibe sus fichas como `items`.
+- `IStatStrip` recibe sus stat tiles en `items`.
 - `ITimeline` con `progress` necesita `progress` también en cada elemento.
 - `ITable` no tiene páginas ni estado de carga propio.
 - `IDescriptions` recibe un número de columnas, no uno para cada ancho de pantalla.

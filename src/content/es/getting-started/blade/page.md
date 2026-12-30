@@ -91,6 +91,33 @@ El botón OK de un modal cierra el diálogo al instante. Para guardar antes, pas
 
 El diálogo se cierra cuando la promesa se cumple y sigue abierto cuando se rechaza, así que muestra tú el error. `fetch` no rechaza la promesa ante un estado de error, y por eso el ejemplo lanza una excepción. Con `ok-form`, el formulario se envía cuando la promesa se cumple.
 
+**Enviar una sola vez.** Desde la versión 2026.12.25, `send-once` en un formulario deja pasar el primer envío y detiene los siguientes hasta que la página se sustituye: un doble clic, Enter después de un clic, otro botón de envío, `requestSubmit()`. El botón pulsado conserva su nombre y su valor. `send-once="5000"` permite volver a enviar el formulario después de cinco segundos, para una descarga o una respuesta que deja la página en su sitio. No detiene `form.submit()` y no aporta idempotencia en el servidor.
+
+**Formularios con los mismos nombres de campo.** Laravel guarda los datos de entrada anteriores (old input) en una sola lista plana, así que una bolsa de errores con nombre (named error bag) no mantiene separados dos formularios. `form-key` sí lo hace: después de una petición rechazada, solo el formulario que se envió muestra sus errores y lo que se escribió. El controlador se queda como está, pero tiene que redirigir con los datos de entrada, como hace `$request->validate()`.
+
+```blade
+<x-ispa::form method="post" :action="route('requests.reject', $request)" :form-key="'reject-'.$request->id" send-once>
+    <x-ispa::form-item name="reason" label="Reason">
+        <x-ispa::input name="reason" />
+    </x-ispa::form-item>
+    <x-ispa::button native-type="submit">Reject</x-ispa::button>
+</x-ispa::form>
+```
+
+**Errores, diálogos y subidas.** `error-bag` indica la bolsa de errores que lee un formulario, para `validateWithBag`. Un diálogo que está abierto después de una recarga admite `opener`, el id del control que recibe el foco cuando se cierra. Un control de subida con `action` rechaza el envío mientras un archivo todavía se está subiendo. El repositorio tiene [una guía con un controlador y una vista](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/forms.md).
+
+## Componentes en una celda de tabla
+
+`@ispaCell('key')` dibuja las celdas de una columna con cualquier código Blade, con `$record`, `$value`, `$index` y las variables de la página. `{{ }}` escapa como de costumbre. Las etiquetas de Blade dentro de una cadena o de una closure no se compilan, así que no escribas `'<x-ispa::button>'` en `cells`.
+
+```blade
+<x-ispa::table :columns="[['key' => 'name', 'title' => 'Name', 'dataIndex' => 'name'], ['key' => 'actions', 'title' => 'Actions']]" :data-source="$people">
+    @ispaCell('actions')
+        <x-ispa::button href="{{ route('people.edit', $record['id']) }}">Edit {{ $record['name'] }}</x-ispa::button>
+    @endIspaCell
+</x-ispa::table>
+```
+
 ## Funciones que reciben un callback en Vue
 
 Las props que reciben una función en Vue tienen un equivalente en Blade: las closures de `cells` en `table`, `load-url` en `tree` y `disabled-dates` en los selectores de fecha. El comentario de cabecera de cada vista de Blade indica cuál. El componente `chart` y el gráfico pequeño de stat tile no están disponibles en Blade.

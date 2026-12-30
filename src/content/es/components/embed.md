@@ -1,5 +1,5 @@
 ---
-summary: "Un video, un mapa o cualquier página en un marco que conserva su espacio, con un póster y un botón previos para un video o un mapa, de modo que nada de un tercero se carga antes de que la persona lo pida (salvo que la página defina un poster remoto o youtubePoster)."
+summary: "Un video, un mapa o cualquier página en un marco que conserva su espacio, con un póster y un botón previos para un video o un mapa, de modo que nada de un tercero se carga antes de que la persona lo pida (salvo que la página defina un poster remoto o youtubePoster; Blade, de forma predeterminada, sí carga la imagen del video de YouTube desde Google)."
 keyboard:
   - "En la fachada: carga el marco y le pasa el foco"
 reduced:
@@ -7,7 +7,7 @@ reduced:
 ---
 # Embed
 
-Para un video de YouTube o Vimeo, un mapa de Google o cualquier otra página. El marco es lo único que se comunica con un tercero,
+Para un video de YouTube o Vimeo, un mapa de Google o cualquier otra página. Aparte de la imagen de la fachada, el marco es lo único que se comunica con un tercero,
 y con una fachada no se crea hasta que la persona pulsa el botón.
 
 - `src`: la dirección. Una dirección de YouTube en cualquiera de sus formas (`watch?v=`, `youtu.be/`, `/live/`, `/shorts/`, `/embed/`) se convierte en la

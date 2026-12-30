@@ -38,6 +38,11 @@ flechas de ordenación de una cabecera alineada al final se sitúan antes de la 
 cuerpo dibuja las hojas (una hoja dentro de un grupo también puede ordenar). Una celda muestra el slot `bodyCell` cuando el slot renderiza algo para esa columna; si no,
 `customRender`; y si no, el valor de `dataIndex`.
 
+## Celdas en Blade
+
+`@ispaCell('key') ... @endIspaCell` dentro de la etiqueta es el slot `bodyCell` de una columna: cualquier código Blade, dibujado para cada fila con `$record`, `$value` y `$index`, y con las variables de la
+página. `{{ }}` escapa como en todas partes. Fuera de la etiqueta de una tabla es un error. Tiene prioridad sobre la prop `cells`, funciones por clave de columna cuyo resultado se escapa salvo que sea `Htmlable`, como lo es una vista.
+
 ## Comportamiento
 
 - **Paginación.** Diez registros por página, salvo que `pagination` sea `false`. Con un `total` superior al número de registros

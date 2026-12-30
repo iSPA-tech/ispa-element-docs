@@ -3,7 +3,7 @@ summary: "Campo que permite elegir un día, una semana, un mes, un trimestre o u
 keyboard:
   - "En el campo: abre el panel y entra en él, en el día elegido o en el primer día habilitado"
   - "En el campo: confirma el texto escrito o abre el panel"
-  - "Cierra el panel, descarta el borrador y el texto escrito y vuelve al campo. En Vue, en el campo con el panel cerrado: descarta el texto escrito que no sea el valor"
+  - "Cierra el panel, descarta el borrador y el texto escrito y vuelve al campo. En el campo con el panel cerrado: descarta el texto escrito que no sea el valor"
   - "En el campo: cierra el panel y sale del campo. En el panel: va a la parada siguiente o anterior (los ajustes predefinidos, los botones de la cabecera, la cuadrícula, cada columna de hora, los botones del pie); más allá de la última o de la primera, el panel se cierra y el foco continúa a partir del campo"
   - "Se mueve un día"
   - "Se mueve una semana"
@@ -34,10 +34,11 @@ misma capa flotante que la de un select, así que se voltea y se desplaza dentro
 
 El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo la elección.
 
-- **Confirmar.** Sin un botón **OK**, el clic que completa la elección (un día, o el segundo día de un rango) la confirma y cierra el panel. Con un botón **OK**, **OK** la confirma, y también Enter en el campo con un valor escrito válido. Un ajuste predefinido es una elección completa y se confirma al instante. Un rango se confirma una sola vez, con sus dos extremos.
-- **Cancelar.** Escape cierra el panel y descarta el borrador y el texto escrito; el campo vuelve a mostrar el valor confirmado y tiene el foco. Con el panel cerrado, Escape en el campo descarta el texto escrito de la misma forma. Una pulsación fuera cierra el panel y descarta lo que solo se había elegido en él. En React, HTML, Astro, Svelte y Blade, Escape con el panel cerrado no hace nada.
-- **Texto escrito.** Una pulsación fuera no cancela el texto escrito: se lee, como cuando se sale del campo. Una persona que escribe una fecha y pulsa un botón de envío no la ha cancelado.
-- **Salir.** Salir del control con Tab, o salir de su campo, confirma un borrador completo y válido. Moverse entre los dos campos de un rango conserva el borrador.
+- **Confirmar.** Sin un botón **OK**, el clic que completa la elección (un día, o el segundo día de un rango) la confirma y cierra el panel. Con un botón **OK**, **OK** la confirma, y también Enter en el campo: toma un valor escrito válido y lo que se ha elegido en el panel abierto. Un ajuste predefinido es una elección completa y se confirma al instante. Un rango se confirma una sola vez, con sus dos extremos.
+- **Cancelar.** Escape cierra el panel y descarta el borrador y el texto escrito; el campo vuelve a mostrar el valor confirmado y tiene el foco. Con el panel cerrado, Escape en el campo descarta el texto escrito de la misma forma. Nada más cancela: un control pensado para cancelar tiene que indicarlo expresamente.
+- **Salir.** Salir del control con Tab, salir de su campo y una pulsación fuera son una misma cosa, se pulse lo que se pulse: un botón, otro campo o la página vacía. Una elección completa y válida se confirma, antes de que la pulsación haga su efecto, y el texto escrito se lee. La mitad de un par, o un valor que se rechaza, se queda en los campos, marcado como no válido, con el motivo. Un envío desde un script hace lo mismo. Moverse entre los dos campos de un rango conserva el borrador, y también un cambio a otra ventana.
+- **Pantalla táctil.** Un dedo actúa cuando se levanta. Uno que desplaza la página no es una pulsación: el panel sigue abierto y la elección se queda como está.
+- **Lo rechazado se rechaza en todas partes.** Un valor bloqueado se rechaza con **OK**, con Enter, al salir y en un envío por igual, tanto si se ha escrito como si se ha elegido.
 - **Clear** confirma un valor vacío al instante. `change` se dispara una vez por cada confirmación y nunca por un borrador cancelado.
 
 ## Panel
@@ -47,6 +48,7 @@ El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo 
 - Los nombres de los meses y de los días de la semana, y el primer día de la semana, proceden de `Intl` y del `locale` del plugin.
 - `disabledDate(current)` recibe un valor dayjs (un `Date` cuando dayjs no está cargado). Un día deshabilitado lleva
   `aria-disabled` y no se puede elegir; el teclado sí puede llegar a él.
+- En HTML, Astro y Svelte, los `min` y `max` del input nativo se bloquean de la misma forma, también para una fecha escrita, y también con `novalidate`.
 - `showTime` (o `{ format, use12Hours, hourStep, minuteStep, secondStep }`) añade columnas de horas, minutos y segundos.
   El valor se confirma con **OK**; sin `showTime`, elegir un día lo confirma y cierra el panel.
 - `presets`: `[{ label, value }]`; un clic establece el valor. Después de la cuadrícula hay un botón **Today**.
@@ -56,20 +58,22 @@ El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo 
 
 ## Texto no aceptado
 
-Solo en Vue. Mientras una persona escribe, no se comprueba nada. El texto se lee al pulsar Enter, al salir del campo, con una pulsación fuera, con **OK**, y con un envío o un `validate()` que se produzca sin que antes se haya salido de ningún campo.
+Esto se cumple en todos los paquetes web. Mientras una persona escribe, no se comprueba nada. El texto se lee al pulsar Enter, al salir del campo, con una pulsación fuera, con **OK**, y con un envío, o un `validate()` de un `IForm` (Vue), que se produzca sin que antes se haya salido de ningún campo.
 Se rechaza lo que no encaja con `format`, un día que no existe (`31/02/2027`) y un día que `disabledDate` bloquea:
 
 - El texto se queda en el campo, que se marca como no válido, con el motivo debajo. No se adivina nada. El rechazo termina cuando el texto se corrige o se vacía, cuando Escape lo descarta, cuando se elige un valor en el panel, cuando la página escribe otro valor y con un reset. El texto que una persona todavía está escribiendo también desaparece cuando la página deshabilita el selector: el campo muestra entonces el valor que se envía.
-- Lo que `format` no muestra se toma del valor: `6 May` escrito en `D MMM` conserva el año, y el texto de una hora conserva su día. Sin un valor, se toma el de hoy. Esto se cumple también en React, HTML, Astro, Svelte y Blade. Un día no necesita una hora en su texto, así que un día nuevo tiene la hora 00:00.
+- Lo que `format` no muestra se toma del valor: `6 May` escrito en `D MMM` conserva el año, y el texto de una hora conserva su día. Sin un valor, se toma el de hoy. Un día no necesita una hora en su texto, así que un día nuevo tiene la hora 00:00.
 - **El modelo conserva el último valor aceptado** y no se emite nada por el texto, así que ningún código de la página se encuentra con un `null` que nadie ha elegido. Quien envíe los datos tiene que saber que el campo muestra otra cosa:
-- **En un elemento con nombre de un `IForm`**, el formulario consulta al campo. Un envío produce `finishFailed` con el elemento y el motivo en `errorFields`, en lugar de lo que sus reglas digan sobre el valor anterior, y da el foco al campo; `validate()` se rechaza de la misma manera. `clearValidate()` quita el mensaje, pero no el texto, que vuelve a rechazarse en el siguiente envío. El evento `submit` del formulario sigue llegando primero: envía los datos en `finish`.
-- **En un elemento sin nombre, o fuera de cualquier elemento**, el propio selector detiene el envío del `IForm`, sin `finishFailed`. `validate()` de todo el formulario también se rechaza, con `name: []` para ese selector; `validate(names)` no lo consulta.
-- **En cualquier otro formulario**, el input tiene el motivo como validez personalizada (custom validity), así que el navegador detiene el envío, y `checkValidity()` y `validationMessage` informan a un script. Un envío que un script provoca mientras todavía se está escribiendo el texto también se detiene, incluso con `novalidate` en el formulario. Cuando ese texto es una fecha nueva, el envío se detiene una vez y se vuelve a realizar, con el mismo botón, después de que la página se haya renderizado, para que un input oculto tenga la fecha nueva. El manejador propio de la página solo recibe el segundo envío; un listener en la fase de captura, en el formulario o por encima de él, recibe los dos, y el primero tiene el valor anterior. El envío no se vuelve a realizar cuando el selector se reemplaza al cambiar su valor, como ocurre con un `:key` construido a partir del valor. Un botón con `formnovalidate` envía el formulario tal como está.
+- **En un elemento con nombre de un `IForm` (Vue)**, el formulario consulta al campo. Un envío produce `finishFailed` con el elemento y el motivo en `errorFields`, en lugar de lo que sus reglas digan sobre el valor anterior, y da el foco al campo; `validate()` se rechaza de la misma manera. `clearValidate()` quita el mensaje, pero no el texto, que vuelve a rechazarse en el siguiente envío. El evento `submit` del formulario sigue llegando primero: envía los datos en `finish`.
+- **En un elemento sin nombre, o fuera de cualquier elemento (Vue)**, el propio selector detiene el envío del `IForm`, sin `finishFailed`. `validate()` de todo el formulario también se rechaza, con `name: []` para ese selector; `validate(names)` no lo consulta.
+- **En cualquier otro formulario, y en todos los formularios de los demás paquetes**, el input tiene el motivo como validez personalizada (custom validity), así que el navegador detiene el envío, y `checkValidity()` y `validationMessage` informan a un script. Un envío que un script provoca mientras todavía se está escribiendo el texto también se detiene, incluso con `novalidate` en el formulario. Cuando ese texto es una fecha nueva, o una elección que **OK** no ha confirmado, Vue, y Blade con `x-model`, detienen el envío una vez y lo vuelven a realizar, con el mismo botón, después de que la página se haya renderizado, para que un input oculto tenga la fecha nueva. El manejador propio de la página solo recibe el segundo envío; un listener en la fase de captura, en el formulario o por encima de él, recibe los dos, y el primero tiene el valor anterior. El envío no se vuelve a realizar cuando el selector se reemplaza al cambiar su valor, como ocurre con un `:key` construido a partir del valor. Un botón con `formnovalidate` envía el formulario tal como está, y `form.submit()` en un script no consulta a nadie.
 - **Un selector que desaparece se lleva consigo el rechazo**, como en un asistente que quita sus pasos con `v-if`: el modelo conserva el valor anterior, y `textError` da una cadena vacía. Llama a `validate()` antes de cambiar de paso. `KeepAlive` conserva el rechazo, pero nadie lo ve: un envío se detiene y `textError` vuelve a dar el motivo.
-- **Sin un formulario**, `textError` da el motivo cuando se rechaza un texto, y una cadena vacía cuando el rechazo termina. Guarda solo mientras esté vacía.
-- Un selector que la página deshabilita no interviene. Un `IForm` deshabilitado sigue consultando a sus selectores, porque un formulario se deshabilita mientras se guarda.
-
-React, HTML, Astro, Svelte y Blade, en cambio, vuelven a poner en el campo el último valor aceptado, sin ningún mensaje.
+- **El valor anterior no está en los datos del formulario** mientras HTML, Astro, Svelte, Alpine y Blade rechazan un texto: los inputs nativos pierden su `name`, y los inputs ocultos de Blade se deshabilitan, hasta que el rechazo termina. Un selector de React con un `name` envía el texto que muestra, nunca el anterior, y una página que envía su propio estado lo hace desde `onSubmit`, que no se ejecuta.
+- **Sin un formulario**, `textError` da el motivo cuando se rechaza un texto, y una cadena vacía cuando el rechazo termina. Guarda solo mientras esté vacía. Es `onTextError` en React, `ontexterror` en Svelte, el evento `ispa:text-error` de la etiqueta HTML en HTML y Astro, y `text-error` de la raíz en Alpine y Blade, ambos con el motivo en `detail`.
+- **Una página que establece su propia validez personalizada** en el input la conserva: un selector solo quita lo que él ha puesto.
+- **El texto que el servidor ha devuelto** (Blade, `old()`) y que no es una fecha es texto escrito: se queda, y el formulario no se envía con un valor vacío en su lugar.
+- Un selector que la página deshabilita no interviene, ni tampoco uno cuyos campos deshabilita un `<fieldset>` deshabilitado de la página. Un `IForm` que está él mismo `disabled` sigue consultando a sus selectores, porque un formulario se deshabilita mientras se guarda.
+- **Un selector que está oculto** y conserva un texto rechazado sigue deteniendo el envío, como hace un control no válido del navegador. Su motivo se muestra allí donde se muestra el selector, así que vuelve a mostrar esa parte, deshabilítala con un `<fieldset>` o quítala con `v-if`.
 
 ## El foco en el panel
 

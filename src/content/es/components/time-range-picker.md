@@ -3,7 +3,7 @@ summary: "Par de campos que permiten elegir una hora de inicio y una hora de fin
 keyboard:
   - "En el campo: abre el panel y entra en él, en el día elegido o en el primer día habilitado"
   - "En el campo: confirma el texto escrito o abre el panel"
-  - "Cierra el panel, descarta el borrador y el texto escrito y vuelve al campo. En Vue, en el campo con el panel cerrado: descarta el texto escrito que no sea el valor"
+  - "Cierra el panel, descarta el borrador y el texto escrito y vuelve al campo. En el campo con el panel cerrado: descarta el texto escrito que no sea el valor"
   - "En el campo: cierra el panel y sale del campo. En el panel: va a la parada siguiente o anterior (cada columna, OK); más allá de la última o de la primera, el panel se cierra y el foco continúa a partir del campo"
   - "En una columna: pasa a la opción anterior o siguiente"
   - "Pasa a la columna anterior o siguiente"
@@ -29,18 +29,19 @@ Es el selector de hora por duplicado.
 
 El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo la elección.
 
-- **Confirmar.** Sin un botón **OK**, el clic que completa la elección (un día, o el segundo día de un rango) la confirma y cierra el panel. Con un botón **OK**, **OK** la confirma, y también Enter en el campo con un valor escrito válido. Un ajuste predefinido es una elección completa y se confirma al instante. Un rango se confirma una sola vez, con sus dos extremos.
-- **Cancelar.** Escape cierra el panel y descarta el borrador y el texto escrito; el campo vuelve a mostrar el valor confirmado y tiene el foco. Con el panel cerrado, Escape en el campo descarta el texto escrito de la misma forma. Una pulsación fuera cierra el panel y descarta lo que solo se había elegido en él. En React, HTML, Astro, Svelte y Blade, Escape con el panel cerrado no hace nada.
-- **Texto escrito.** Una pulsación fuera no cancela el texto escrito: se lee, como cuando se sale del campo. Una persona que escribe una fecha y pulsa un botón de envío no la ha cancelado.
-- **Salir.** Salir del control con Tab, o salir de su campo, confirma un borrador completo y válido. Moverse entre los dos campos de un rango conserva el borrador.
+- **Confirmar.** Sin un botón **OK**, el clic que completa la elección (un día, o el segundo día de un rango) la confirma y cierra el panel. Con un botón **OK**, **OK** la confirma, y también Enter en el campo: toma un valor escrito válido y lo que se ha elegido en el panel abierto. Un ajuste predefinido es una elección completa y se confirma al instante. Un rango se confirma una sola vez, con sus dos extremos.
+- **Cancelar.** Escape cierra el panel y descarta el borrador y el texto escrito; el campo vuelve a mostrar el valor confirmado y tiene el foco. Con el panel cerrado, Escape en el campo descarta el texto escrito de la misma forma. Nada más cancela: un control pensado para cancelar tiene que indicarlo expresamente.
+- **Salir.** Salir del control con Tab, salir de su campo y una pulsación fuera son una misma cosa, se pulse lo que se pulse: un botón, otro campo o la página vacía. Una elección completa y válida se confirma, antes de que la pulsación haga su efecto, y el texto escrito se lee. La mitad de un par, o un valor que se rechaza, se queda en los campos, marcado como no válido, con el motivo. Un envío desde un script hace lo mismo. Moverse entre los dos campos de un rango conserva el borrador, y también un cambio a otra ventana.
+- **Pantalla táctil.** Un dedo actúa cuando se levanta. Uno que desplaza la página no es una pulsación: el panel sigue abierto y la elección se queda como está.
+- **Lo rechazado se rechaza en todas partes.** Un valor bloqueado se rechaza con **OK**, con Enter, al salir y en un envío por igual, tanto si se ha escrito como si se ha elegido.
 - **Clear** confirma un valor vacío al instante. `change` se dispara una vez por cada confirmación y nunca por un borrador cancelado.
 
 ## Texto no aceptado
 
-Como en el [selector de fecha](date-picker.md#texto-no-aceptado), para cada extremo. En Vue, un texto rechazado, un extremo que falta junto a otro escrito (`ispa.timepicker.incomplete`) y un fin escrito anterior al inicio detienen el envío.
-Un valor enlazado en ese orden solo se marca: es el valor, y se envía.
+Como en el [selector de fecha](date-picker.md#texto-no-aceptado), para cada extremo. Un texto rechazado, un extremo que falta junto a otro escrito (`ispa.timepicker.incomplete`) y un fin escrito anterior al inicio detienen el envío.
+Un valor enlazado en ese orden solo se marca: es el valor, y se envía, en todos los paquetes web, hasta que una persona lo cambia.
 
-Un extremo vaciado, un extremo vacío que la página ha deshabilitado y un envío mientras el panel está abierto funcionan como en el [selector de rango](range-picker.md#texto-no-aceptado).
+Un extremo vaciado, un extremo que la página ha deshabilitado (conserva su valor, así que `autoSwap` no lo intercambia) y un envío mientras el panel está abierto funcionan como en el [selector de rango](range-picker.md#texto-no-aceptado).
 
 ## Capa expresiva
 

@@ -60,6 +60,8 @@ Mientras un botón de envío de un formulario está en `loading`, el formulario 
 </IModal>
 ```
 
+Desde la versión 2026.12.25, una fecha u hora que no se puede leer permanece en su campo con el motivo, y el formulario no se envía. Una página que envía mediante un script escucha `ontexterror` y guarda solo mientras el motivo está vacío.
+
 ## Contenido con marcado
 
 Las props tienen los nombres del paquete de React. Una prop que en React admite contenido de React, aquí admite un texto o un snippet. Un solo snippet escribe las celdas de una tabla:

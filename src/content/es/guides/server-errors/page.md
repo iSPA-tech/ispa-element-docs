@@ -7,6 +7,8 @@ Un servidor puede rechazar valores que todas las reglas del navegador habían ac
 
 Esta página trata sobre Vue. React no tiene un componente de formulario: pasa el mensaje a `IFormItem` mediante su prop `error`. En Blade, `x-ispa::form-item` lee por sí mismo la bolsa de errores (error bag).
 
+En Blade, los formularios de una misma página con los mismos nombres de campo necesitan `form-key`, para que solo el formulario que se envió muestre los errores; consulta [Blade](/getting-started/blade#formularios-y-dialogos-que-guardan).
+
 ## Un ejemplo completo
 
 ```vue

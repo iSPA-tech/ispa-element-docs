@@ -22,9 +22,11 @@ Para la cabecera o el pie de un sitio público.
   `system`).
 - La elección se guarda en `localStorage['ispa.theme']` como `light`, `dark` o `system` (valor predeterminado). El componente
   pone el tema resultante en `<html data-theme="light|dark">`; los tokens oscuros responden a `data-theme="dark"`.
-- Con `system`, la página sigue al sistema operativo mientras está abierta, y cambia cuando este cambia.
-- Varios selectores de tema en una misma página (cabecera y pie) se mantienen sincronizados: cada uno sigue a `applyTheme` a
-  través del evento de ventana `ispa-theme`.
+- Con `system`, la página sigue al sistema operativo mientras está abierta, y cambia cuando este cambia. Eso no es una elección de la persona, así que no se guarda nada.
+- Una elección hecha en una pestaña se muestra en las demás pestañas abiertas del sitio, que comparten la elección guardada. `change` se emite solo en la pestaña donde se hizo.
+- Solo sigue a otra pestaña una página con un selector de tema, o una que haya llamado a `watchTheme`. `watchTheme` además muestra la elección; la función callback solo recibe el aviso.
+- Varios selectores de tema en una misma página (cabecera y pie) se mantienen sincronizados: cada uno sigue a `applyTheme` y `showTheme` (que no guarda)
+  a través del evento de ventana `ispa-theme`.
 - El evento `change` (Vue) lleva la elección, y lo mismo hace la prop `onChange` en React. Blade lanza `change` en la raíz
   con la elección en `detail`.
 - Si el almacenamiento está bloqueado, se ignora: el tema cambia igualmente, pero no se recuerda.

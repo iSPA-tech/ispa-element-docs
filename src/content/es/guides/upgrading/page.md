@@ -183,6 +183,57 @@ Novedades de esta versión:
 
 Si proporcionas tus propias traducciones, añade `ispa.datepicker.choose`, `ispa.rangepicker.incomplete` e `ispa.timepicker.incomplete`.
 
+## Cambios en 2026.12.25
+
+No se elimina ninguna prop, evento ni slot. Esta versión trata de lo que envía un formulario, así que cambian varios comportamientos. Lee la lista antes de actualizar, y actualiza juntos todos los paquetes de iSPA Element de un proyecto. Con Blade, eso significa el paquete de Composer `ispa-tech/element-blade` y el script de npm `@ispa-tech/element-alpine`: una vista nueva con un script antiguo, o al revés, conserva los fallos antiguos.
+
+### Selectores de fecha y hora
+
+- **Una pulsación fuera confirma la elección.** Con un selector que necesita **OK** (un rango o una fecha con `show-time`, una hora, un rango de horas), una pulsación en cualquier lugar fuera, también en la página vacía, ahora confirma una elección completa y válida y después hace su propio trabajo. Un par incompleto se rechaza: permanece en los campos con el motivo y el formulario no se envía. Antes, la elección se descartaba. Escape sigue restaurando el valor anterior. Un botón Cancel de tu página solo lo restaura si él mismo vuelve a escribir el valor anterior. Un dedo que desplaza una pantalla táctil no le hace nada al panel abierto.
+- **Una fecha que no se puede leer detiene el envío**, en Vue, React, Svelte, Astro, HTML puro, Alpine y Blade. Un texto como `31/02/2027`, un día bloqueado o un solo extremo de un rango permanece en el campo con el motivo, y el valor antiguo no se envía en su lugar, tampoco con `novalidate`. Una página que envía sin un formulario escucha el motivo: `textError` (Vue), `onTextError` (React), `ontexterror` (Svelte), el evento `ispa:text-error` (HTML y Astro) o `text-error` (Alpine y Blade), y guarda solo mientras el motivo está vacío.
+- Las vistas de Blade publicadas de los cuatro selectores siguen deteniendo el formulario, pero no muestran ningún mensaje. Publícalas de nuevo, y también la vista de upload si la publicaste: sin su nueva línea, muestra el motivo de una subida en curso solo en su región de alerta.
+
+### Otros campos
+
+- **Los tags escritos se conservan.** En un select con `mode="tags"` (Vue y Blade), un texto que se escribió sin pulsar Enter se convierte en un tag cuando la persona sale del campo, y en un envío. Escape lo descarta.
+- **Un campo de color rechaza un texto erróneo.** Un formulario de Vue lee el texto de `IColorInput` e `IInputNumber` cuando se envía. Un texto que no es un color ahora impide el envío, mientras que antes se enviaba el color anterior.
+- **El árbol y el grupo de chips conservan las claves desconocidas.** En Vue, React, Svelte y React Native, una clave marcada cuyo nodo u opción no está cargado permanece en el valor. Por lo tanto, una clave que tu servidor haya eliminado se vuelve a enviar en cada guardado. Si el servidor rechaza claves desconocidas, descártalas cuando todo esté cargado: `checked = checked.filter((key) => allKeys.has(key))`.
+
+- **Un upload en Vue indica los archivos que descarta.** Cuando la página pone otra lista en `fileList` mientras `beforeUpload` todavía revisa un archivo, ese archivo no se añade. Ahora se nombra debajo del control, y `reject` lo recibe con el motivo `replaced`. Si tu página carga su lista tarde, deshabilita el control de subida hasta que la lista esté disponible.
+
+### Formularios en Blade
+
+- **Un formulario se rechaza mientras hay una subida en curso**, cuando el control de subida tiene un `action`. Antes, el formulario se enviaba sin el archivo. Un botón con `formnovalidate` todavía lo envía.
+- **Un restablecimiento (reset) también restaura los valores de Alpine.** Un reset ahora restablece todos los controles, incluido un valor que venía de `x-model`. Un manejador de `reset` de tu página se ejecuta primero, y lo que escribe se queda. Lo que escriba tiene que ser distinto del valor que tiene el control; para vaciar un formulario en todos los casos, usa un botón que no sea de reset.
+
+### Búsqueda en el servidor
+
+Un campo cuyas opciones vienen de un servidor ya no ofrece resultados antiguos como respuesta a un texto nuevo. Pasa `optionsFor` (`options-for` en Vue), el texto al que responden las opciones: solo así el campo reconoce también una respuesta tardía, una petición fallida y el tiempo que pasa antes de que se envíe una petición. Sin él, el campo solo puede comparar los arrays que recibe. Consulta la página de [select](/components/select).
+
+### Tema
+
+Un tema que se elige en una pestaña ahora se muestra en las demás pestañas abiertas del sitio. Un selector que sigue al sistema ya no guarda `system` por encima de la elección hecha en otra pestaña.
+
+### Textos nuevos
+
+Un proyecto con sus propias traducciones, o con archivos de idioma de Blade publicados, añade estas claves, en inglés y en vietnamita: `toast.label`, `datepicker.blocked`, `datepicker.invalid`, `datepicker.choose`, `rangepicker.incomplete`, `timepicker.invalid`, `timepicker.incomplete`, `upload.wait` y `upload.cancel`. En los paquetes web que no son Blade, las claves empiezan por `ispa.`. Vue tiene además `ispa.upload.rejected_replaced`.
+
+### También visible
+
+- En Vue y Blade, una opción con descripción se llama "Binh Tran binh.tran", sin la coma que tenía. Una prueba que busque el nombre exacto tiene que cambiar.
+- Los mensajes de toast de Vue, React y Blade están en una región llamada "Messages" mientras haya alguno.
+- La `ITable` de React vuelve a la página 1 cuando cambia la ordenación.
+
+### Novedades de esta versión
+
+- Blade: [`send-once`, `form-key` y `error-bag`](/getting-started/blade#formularios-y-dialogos-que-guardan) en `x-ispa::form`, `@ispaCell` en una tabla y `opener` en un modal y en un drawer.
+- React: `onSearch`, `filterOption` y `optionsFor` en `ISelect`, y `afterClose` para `confirm()`.
+- Para agentes de programación: la skill tiene guías breves sobre el doble envío, los formularios con los mismos nombres de campo, las celdas de tabla y más, y las encuentra por palabras en inglés o vietnamita.
+
+### Limitaciones conocidas
+
+`form.submit()` en un script y un botón con `formnovalidate` se saltan las comprobaciones anteriores. `send-once` y un botón ocupado le ahorran al servidor la mayoría de los dobles clics, pero no aportan idempotencia: donde un duplicado cause daño, el servidor tiene que rechazarlo.
+
 ## Elementos obsoletos
 
 `variant="danger"` en un botón está obsoleto desde la versión 2026.12.17. Marca una acción destructiva con la prop `danger`: `<i-button danger>`. El valor antiguo sigue funcionando.

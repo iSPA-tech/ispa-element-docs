@@ -16,6 +16,8 @@ Un campo de texto con sugerencias. `v-model` contiene el texto: la persona puede
   Los valores deben ser únicos.
 - `filterOption`: `true` (predeterminado) conserva las sugerencias que contienen el texto escrito; una función
   `(input, option)` decide; `false` las muestra tal como se entregan, para las sugerencias que llegan del servidor al emitirse `search`.
+- `optionsFor`: con `filterOption` en false, el texto al que responden las `options`, como en el [select](select.md#una-busqueda-en-un-servidor). Mientras haya otro
+  texto escrito, las sugerencias están deshabilitadas. Con o sin él, escribir no deja ninguna sugerencia activa, así que Enter envía el texto al formulario.
 - La lista solo se muestra mientras hay algo que sugerir.
 - `allowClear` añade un botón que vacía el campo; no es una parada de tabulación.
 

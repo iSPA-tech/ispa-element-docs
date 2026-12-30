@@ -1,5 +1,5 @@
 ---
-summary: "Anfitrión de los diálogos de confirmación que se lanzan desde el código, con un título, un mensaje y los botones OK y Cancel."
+summary: "Contenedor de los diálogos de confirmación que se lanzan desde el código, con un título, un mensaje y los botones OK y Cancel."
 keyboard:
   - "Cancela y cierra el diálogo"
   - "Pulsa el botón que tiene el foco; el foco empieza en OK, o en Cancel cuando la acción es destructiva"
@@ -40,7 +40,7 @@ botón. Allí los textos y las etiquetas pueden ser cualquier contenido de React
 | `okButtonProps` | `{ danger, disabled }` |
 | `onOk` | Se llama al pulsar OK. Cuando devuelve una promesa, OK muestra un indicador de carga hasta que la promesa se resuelve o se rechaza |
 | `onCancel` | Se llama al pulsar Cancel y con Escape |
-| `afterClose` | Se llama una vez, después de que el diálogo se haya cerrado, sin importar qué lo cerró; consulta Mueve el foco. En Vue |
+| `afterClose` | Se llama una vez, después de que el diálogo se haya cerrado, sin importar qué lo cerró; consulta Mueve el foco. En Vue y React |
 | `okCancel` | `false` omite el botón Cancel |
 | `confirmText` | Un texto que la persona debe escribir antes de que OK se habilite; consulta Escribe para confirmar |
 | `type` | El icono: `confirm` (predeterminado), `info`, `success`, `warning` o `error` |
@@ -49,8 +49,8 @@ botón. Allí los textos y las etiquetas pueden ser cualquier contenido de React
 botón, para un mensaje que la persona debe dar por leído. Escape lo sigue cerrando y llama a `onCancel`.
 
 `confirm()` devuelve `{ destroy, update }`: `destroy()` cierra el diálogo sin llamar a nada, y
-`update(options)` lo modifica mientras está abierto. Un diálogo lanzado antes de que el anfitrión esté montado se abre cuando
-el anfitrión aparece. Un segundo diálogo lanzado mientras hay uno abierto se muestra encima; el primero vuelve cuando aquel se cierra.
+`update(options)` lo modifica mientras está abierto. Un diálogo lanzado antes de que el contenedor esté montado se abre cuando
+el contenedor aparece. Un segundo diálogo lanzado mientras hay uno abierto se muestra encima; el primero vuelve cuando aquel se cierra.
 
 ## Escribe para confirmar
 
@@ -86,7 +86,7 @@ confirm({
 En `onOk` y `onCancel` el diálogo todavía está abierto, así que la página que queda detrás no puede recibir el foco. `afterClose` se ejecuta después de que el diálogo se haya
 cerrado y haya devuelto el foco: tras OK, Cancel, Escape y `destroy()`, y no mientras un `onOk` rechazado mantiene el diálogo abierto.
 Cuando otro diálogo sigue abierto, espera hasta que se cierre el último; las llamadas llegan entonces en el orden en que se cerraron los diálogos.
-Es una opción de `confirm` y `Modal.*` en Vue, con el nombre del evento del [modal](modal.md).
+Es una opción de `confirm` y `Modal.*` en Vue y de `confirm` en React, con el nombre del evento del [modal](modal.md).
 
 ## Comportamiento
 

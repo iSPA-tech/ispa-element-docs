@@ -93,7 +93,8 @@ cuando aparece el contenedor.
 El contenedor mantiene dos regiones dinámicas (live regions) ocultas. Un mensaje nuevo se copia en la de tipo polite, o en la de tipo assertive
 cuando es un error, de modo que un lector de pantalla anuncia los errores de inmediato y todo lo demás cuando está libre.
 Cuando se lanzan varios mensajes a la vez, se escriben uno tras otro, con unos 150ms de separación, para que se anuncie cada uno.
-Los mensajes visibles no son regiones dinámicas; siguen siendo accesibles para leerlos y usar sus botones.
+Los mensajes visibles no son regiones dinámicas; siguen siendo accesibles para leerlos y usar sus botones. Mientras hay alguno, su lista es
+una región de referencia (landmark) (`role="region"`, cuyo nombre es la cadena `ispa.toast.label`), así que una persona a la que se le anuncia un mensaje puede ir hasta su botón. Sin mensajes no hay ninguna.
 
 No pongas en un toast la única forma de hacer algo: desaparece. Un Undo está bien cuando la página también ofrece uno. La
 etiqueta de la acción es texto sin formato; no se anuncia dos veces, porque las regiones dinámicas solo leen el mensaje.

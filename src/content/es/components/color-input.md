@@ -21,6 +21,11 @@ Para un ajuste que es un color: un color de marca, un color de menú, un color d
   y con Enter, no con cada tecla, así que un color a medio escribir nunca hace parpadear el valor.
 - Cualquier otra cosa conserva el último valor válido, pone `aria-invalid="true"` en el cuadro y muestra debajo "Enter a color like
   #1a2b3c". El texto escrito se queda en el cuadro para que se pueda corregir. Un cuadro vacío no es un error: borra el color.
+- Vue: un formulario que se envía mientras el cuadro contiene un texto que no es el valor lee primero ese texto. Un color se envía; cualquier otra cosa
+  rechaza el envío y `validate()`, con el mensaje debajo del cuadro, así que el color anterior nunca se envía en su lugar. Blade envía
+  el texto tal como está, para que lo juzgue el servidor.
+- Vue: un texto rechazado detiene el envío también en una parte oculta de la página, como lo hace un control no válido del navegador. En un
+  `<fieldset>` que la página deshabilita no interviene. Un restablecimiento del formulario devuelve el cuadro al valor que proporciona la página.
 - `update:modelValue` y `change` se disparan cuando se elige la muestra, cuando se elige un ajuste predefinido y cuando el hexadecimal escrito es válido.
   La muestra nativa también emite `update:modelValue` mientras se arrastra en el selector; `change` espera a que el selector se cierre.
   Con un valor vacío, la muestra aparece en negro; confirmar el negro en el selector establece `#000000`.

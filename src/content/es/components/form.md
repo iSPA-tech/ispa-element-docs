@@ -29,6 +29,7 @@ A través de una referencia de plantilla (template ref):
   comprobación, por una persona o por código, está entre ellos y no se ha comprobado. `finish` no tiene valores así, de modo que guarda los de `finish`.
   En Vue, un selector de fecha u hora con [un texto que no ha aceptado](date-picker.md#texto-no-aceptado) hace que se rechace, porque el modelo sigue teniendo el valor anterior. A un selector que está en un elemento sin
   nombre, o fuera de cualquier elemento, solo lo consulta una llamada sin `names`, y su entrada en `errorFields` tiene el nombre `[]`. A un selector que `v-if` ha quitado no se le consulta: llama a `validate()` antes de que un asistente cambie de paso.
+  En Vue, una llamada lee primero el texto de un campo de fecha u hora, también el del que tiene el foco. Deja el texto de un campo numérico o de color que tiene el foco tal como está escrito, y un tag que se está escribiendo en un select, y comprueba el valor que tiene el modelo; un envío también lee antes esos.
 - `resetFields(names?)` devuelve cada campo al valor que tenía cuando se montó y borra su mensaje.
 - `clearValidate(names?)` borra los mensajes, en Vue también los de `setFieldErrors`.
 - `scrollToField(name)` desplaza la vista hasta el campo.
@@ -40,7 +41,10 @@ Un nombre es una cadena o una ruta (`['address', 'city']`); una lista de nombres
 ## Envío
 
 El formulario gestiona su `submit` nativo: emite `submit(event)`, valida todos los campos y después emite `finish(values)`
-o `finishFailed(info)` y mueve el foco al primer campo con error (en Vue, al primero, en el orden de la página, que pueda recibirlo). El foco va al control que tiene el id del campo; si no,
+o `finishFailed(info)` y mueve el foco al primer campo con error (en Vue, al primero, en el orden de la página, que pueda recibirlo). Cuando
+todos ellos están en un panel `collapse` cerrado o en una pestaña inactiva, se muestra el primero, a la manera de los enlaces del resumen de errores, y recibe el foco. El panel o
+la pestaña genera para ello su propio evento de cambio, como si la persona lo hubiera abierto. Cuando la página rechaza ese cambio, el formulario sigue con el siguiente campo con
+error; cuando la página abre el panel más tarde, es ella la que mueve el foco. El foco va al control que tiene el id del campo; si no,
 al primer campo de texto, casilla o slider del elemento; y si no, a su primer botón: un switch y el botón de un upload reciben el foco
 igual que un input.
 
@@ -161,7 +165,7 @@ async function save(values: Record<string, unknown>) {
 - El error se muestra y se anuncia como el de una regla, con `aria-invalid` y `aria-describedby`, y aparece en el resumen de errores. Los valores se conservan. Un elemento con `help` muestra su propio texto en su lugar, y uno con `noStyle` no tiene sitio para un
   mensaje, igual que con los errores de las reglas; el resumen de errores y `getFieldErrors` sí lo tienen.
 - El foco va al primero de estos campos, en el orden de la página, que pueda recibirlo, o al encabezado del resumen de errores. Cuando el formulario está `disabled`, espera hasta que la página lo habilita.
-  El foco se queda donde está cuando la persona ha ido a algo fuera del formulario, ha editado un campo desde el envío o está en un campo que apareció después del envío.
+  El foco se queda donde está cuando la persona ha ido a algo fuera del formulario, ha editado un campo desde el envío o está en un campo que se añadió al formulario después del envío.
 - Ninguna regla ni ningún envío tiene en cuenta ese error: `validate()` se resuelve aunque siga ahí, y el siguiente envío se realiza también con el mismo valor.
 - Mientras un selector del campo conserva un texto que no ha aceptado, el mensaje no se muestra: se refería al valor anterior.
 - Cuando una regla rechaza el mismo campo, se muestra su mensaje en su lugar, porque un servidor a menudo repite lo que dicen las reglas. El otro vuelve a mostrarse cuando la regla se cumple y el valor es el mismo.
@@ -225,6 +229,21 @@ campo de un elemento de formulario dentro del formulario que tenga un mensaje, e
 al id de su control, enfoca el encabezado al cargar y, al hacer clic, muestra y enfoca el campo de la misma manera. El control es el
 campo visible con ese nombre; si no, la parte enfocable del elemento con `data-field="<field name>"`: un elemento de formulario lo escribe en su raíz
 (un switch, un upload), y un select con cuadro de búsqueda, en su input.
+
+## Blade
+
+Tres props que solo tiene el formulario de Blade. La guía `packages/blade/docs/forms.md` tiene un controlador y una vista.
+
+- `sendOnce` (predeterminado `false`): el primer envío se realiza y los siguientes se detienen hasta que la página se sustituye, vengan por donde vengan (un clic, Enter,
+  `requestSubmit()`); `form.submit()` no genera ningún evento y no se detiene. No se deshabilita nada, así que el botón pulsado conserva su nombre y su valor. La validación del
+  navegador y un envío que un listener impide no retienen el formulario, ni tampoco un botón con `formmethod="dialog"`. Una página recuperada de la caché de avance y retroceso puede volver a enviar,
+  y también una de la que la persona al final no salió cuando se le preguntó (`beforeunload`). `1` y `0` significan activado y desactivado. Un número mayor libera el formulario después de esa cantidad de milisegundos, para una respuesta que deja la página donde está; una respuesta en un frame de la página lo libera cuando el frame se ha cargado,
+  y una en otra pestaña, después de un segundo. Una página que envía el formulario ella misma lanza `ispa-send-wait` con su promesa como `detail`: el formulario queda retenido hasta que la promesa termina (se resuelve o se rechaza). `ispa-send-again` lo libera de
+  inmediato. Mientras está retenido tiene `data-sending`. Necesita el plugin de Alpine y no sustituye una comprobación en el servidor.
+- `formKey`: distingue entre sí formularios con los mismos nombres de campo. Un formulario que no es GET la envía como `_ispa_form`; después de una petición rechazada, devuelta con sus datos de entrada, solo el formulario con esa clave
+  muestra los errores, el resumen y los datos de entrada anteriores (old input). Un formulario sin clave no muestra entonces ninguno de ellos. Sin ninguna clave en la página, todo sigue como antes.
+  Un formulario GET ignora la clave. Los campos tienen que renderizarse dentro de la etiqueta HTML del formulario: los que están en el slot de otro componente que pasa ese slot al formulario no conocen la clave.
+- `errorBag`: el nombre de la bolsa de errores que leen los elementos y el resumen (predeterminado `default`). Por sí solo mantiene separados los errores, no los datos de entrada anteriores.
 
 ## Reglas
 

@@ -22,7 +22,7 @@ Cada apartado de esta página es un fallo que puedes encontrar con una versión 
 
 Las rutas se cuentan desde `resources/css/app.css`. Laravel conserva las vistas compiladas, así que una página puede verse bien a partir de una compilación anterior aunque la línea source esté mal. Ejecuta `php artisan view:clear` antes de compilar y vuelve a comprobarlo.
 
-**HTML puro.** Un componente que se usa mediante una clase, como `class="ispa-pagination"`, obtiene sus estilos de `@ispa-tech/element-css/<name>.css`. El script de `@ispa-tech/element-html` solo es necesario para los elementos personalizados, como `<ispa-dialog>`.
+**HTML puro.** Un componente que se usa mediante una clase, como `class="ispa-pagination"`, obtiene sus estilos de `@ispa-tech/element-css/<name>.css`. El script de `@ispa-tech/element-html` es necesario para los elementos personalizados, como `<ispa-dialog>`, y para algunos componentes que se usan mediante una clase: el botón de cerrar de un alert, un tag o un badge, los botones de un campo, el botón de alternancia y el estado ocupado que impide una segunda pulsación.
 
 ## `<i-button>` se muestra como texto plano y la consola dice "Failed to resolve component"
 
@@ -34,7 +34,7 @@ Importa el componente por su nombre en el archivo que lo usa, o instala el plugi
 import { IButton } from '@ispa-tech/element-vue'
 ```
 
-Importar por nombre también mantiene pequeño el bundle. En el ejemplo `vue-admin-list`, pasar del plugin a las importaciones por nombre redujo el JavaScript de 812 kB a 345 kB.
+Importar por nombre también mantiene pequeño el bundle. En el ejemplo `vue-admin-list`, el JavaScript pesa 814 kB con el plugin y 345 kB con las importaciones por nombre, antes de comprimir (250 kB y 110 kB con gzip).
 
 ## Un botón tiene un aspecto incorrecto y nada avisa
 
