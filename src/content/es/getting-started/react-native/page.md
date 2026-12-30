@@ -160,7 +160,7 @@ export function Texts({ children }: { children: ReactNode }) {
 ## En un teléfono
 
 - **Pantalla táctil.** Los tamaños `xs`, `sm`, `base`, `md` y `lg` miden 28, 36, 48, 52 y 56 de alto. Un control más pequeño sigue respondiendo al toque en un área de 48 por 48, salvo un botón pequeño que esté dentro de otro control.
-- **Texto grande.** Las alturas son mínimas, así que un control crece con el tamaño del texto del teléfono y no recorta su texto.
+- **Texto grande.** Las alturas son valores mínimos, así que un control crece con el tamaño del texto del teléfono y no recorta su texto.
 - **Paneles inferiores.** Los selects, las fechas y las horas abren un panel desde la parte inferior. Un tooltip se abre con una pulsación larga.
 - **Tablas.** `ITable` muestra sus filas como tarjetas cuando mide menos de 600 de ancho. Pasa `layout="table"` para conservar las columnas y desplazarte en horizontal.
 

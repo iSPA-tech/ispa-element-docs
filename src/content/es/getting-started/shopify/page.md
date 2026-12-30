@@ -62,7 +62,7 @@ Los bloques escuchan los eventos estándar de la tienda en línea de Shopify (st
 
 | Evento | Qué cambia |
 | --- | --- |
-| `shopify:cart:lines-update`, `shopify:cart:discount-update` | La barra de envío gratuito vuelve a leer el carrito |
-| `shopify:product:select` | La insignia de oferta y las existencias muestran la variante elegida |
+| `shopify:cart:lines-update`, `shopify:cart:discount-update` | El bloque Free shipping bar vuelve a leer el carrito |
+| `shopify:product:select` | Los bloques Sale badge y Stock muestran la variante elegida |
 
-Con un tema que no envía `shopify:product:select`, esos dos bloques leen en su lugar el formulario del producto. Con un tema que no envía ningún evento del carrito, la barra de envío gratuito muestra el nuevo importe en la página siguiente.
+Con un tema que no envía `shopify:product:select`, esos dos bloques leen en su lugar el formulario del producto. Con un tema que no envía ningún evento del carrito, el bloque Free shipping bar muestra el nuevo importe en la página siguiente.

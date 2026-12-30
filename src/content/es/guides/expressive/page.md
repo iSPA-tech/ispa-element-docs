@@ -20,7 +20,7 @@ Ponlos en `<html>`, o en cualquier elemento antecesor para limitar la capa a una
 
 En un elemento antecesor hay una limitación. Los paquetes de Vue y React dibujan los paneles que se abren sobre la página al final de `<body>`, fuera de ese elemento, así que esos paneles siguen siendo discretos.
 
-Los dos son independientes. Puedes usar el movimiento y dejar la profundidad, o al revés. Sin los atributos, `:root` lleva los valores discretos y no se aplica ninguna clase adicional.
+Los dos son independientes. Puedes usar el movimiento y prescindir de la profundidad, o al revés. Sin los atributos, `:root` lleva los valores discretos y no se aplica ninguna clase adicional.
 
 ## Qué cambia
 
@@ -37,8 +37,8 @@ Los dos son independientes. Puedes usar el movimiento y dejar la profundidad, o 
 | tabs | Una sola línea se desliza bajo la pestaña elegida. | |
 | segmented, switch, radio | La marca del valor elegido se mueve con un efecto spring. | |
 | checkbox | La marca de verificación se dibuja. | |
-| table | El tinte de una fila aparece con un fundido y el indicador de ordenación gira. En Vue y Blade, unas filas esqueleto sustituyen al indicador de carga. | |
-| stat tile | El número cuenta hacia arriba una vez cuando entra en la vista, excepto en HTML y Astro. | |
+| table | El tinte de una fila cambia con un fundido y el indicador de ordenación gira. En Vue y Blade, unas filas esqueleto sustituyen al indicador de carga. | |
+| stat tile | El número aumenta de forma animada hasta su valor una sola vez, cuando entra en la zona visible, excepto en HTML y Astro. | |
 | empty | Aparece con un fundido y crece. | |
 
 Los paneles y los diálogos no tienen animación al cerrarse. Desaparecen de inmediato.

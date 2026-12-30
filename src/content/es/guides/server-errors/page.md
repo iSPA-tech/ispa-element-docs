@@ -62,7 +62,7 @@ Los nombres anidados se escriben con puntos, como hace Laravel: `address.city`, 
 
 El segundo argumento es el objeto que entregó `finish`, ese mismo y no una copia como `{ ...values }`. Gracias a él, el formulario reconoce a qué envío se está respondiendo. Si la persona editó un campo entretanto, o volvió a enviar el formulario, no se muestra en el valor nuevo un error referido al valor antiguo.
 
-No se acepta el objeto que devuelve `validate()`. Si tu botón de guardar está fuera del formulario, envía el elemento de formulario y guarda en `finish`:
+No se acepta el objeto que devuelve `validate()`. Si tu botón de guardar está fuera del formulario, envía el formulario HTML y guarda en `finish`:
 
 ```ts
 form.value?.$el.requestSubmit()

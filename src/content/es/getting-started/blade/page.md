@@ -93,7 +93,7 @@ El diálogo se cierra cuando la promesa se cumple y sigue abierto cuando se rech
 
 ## Funciones que reciben un callback en Vue
 
-Las props que reciben una función en Vue tienen una forma en Blade: closures en `cells` en `table`, `load-url` en `tree` y `disabled-dates` en los selectores de fecha. El comentario de cabecera de cada vista de Blade indica cuál. El componente `chart` y el gráfico pequeño de stat tile no están disponibles en Blade.
+Las props que reciben una función en Vue tienen un equivalente en Blade: las closures de `cells` en `table`, `load-url` en `tree` y `disabled-dates` en los selectores de fecha. El comentario de cabecera de cada vista de Blade indica cuál. El componente `chart` y el gráfico pequeño de stat tile no están disponibles en Blade.
 
 ## Contenido incrustado y la imagen de YouTube
 
@@ -127,7 +127,7 @@ php artisan vendor:publish --tag=ispa-element-lang
 
 `count` y `stat-tile` dan formato a los números en el servidor según la configuración regional de la aplicación, con el mismo resultado que `Intl.NumberFormat` en el navegador.
 
-Los iconos son un mapa que asocia cada nombre con una ruta SVG (de 24 por 24). El paquete incluye los iconos que dibujan sus propios componentes. Añade más en `config/ispa-element.php`:
+Los iconos son un mapa que asocia cada nombre con un trazado SVG (de 24 por 24). El paquete incluye los iconos que dibujan sus propios componentes. Añade más en `config/ispa-element.php`:
 
 ```bash
 php artisan vendor:publish --tag=ispa-element-config

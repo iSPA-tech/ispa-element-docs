@@ -1,16 +1,16 @@
 ---
-summary: "Campo para elegir una hora del día con columnas de horas, minutos y segundos, reloj de 12 o 24 horas e intervalos de paso."
+summary: "Campo para elegir una hora del día con columnas de horas, minutos y segundos, reloj de 12 o 24 horas y pasos configurables."
 keyboard:
-  - "en el campo: abre el panel y entra en él, en el día elegido o en el primero habilitado"
-  - "en el campo: confirma el texto escrito o abre el panel"
-  - "cierra el panel, descarta el borrador y el texto escrito y vuelve al campo. En Vue, en el campo con el panel cerrado: descarta el texto escrito que no sea el valor"
-  - "en el campo: cierra el panel y sigue adelante. En el panel: va a la parada siguiente o anterior (cada columna, Now, OK); más allá de la última o de la primera, el panel se cierra y el foco sigue desde el campo"
-  - "en una columna: pasa a la opción anterior o siguiente"
-  - "pasa a la columna anterior o siguiente"
-  - "en una columna: primera y última opción"
-  - "elige la opción que tiene el foco"
+  - "En el campo: abre el panel y entra en él, en el día elegido o en el primero habilitado"
+  - "En el campo: confirma el texto escrito o abre el panel"
+  - "Cierra el panel, descarta el borrador y el texto escrito y vuelve al campo. En Vue, en el campo con el panel cerrado: descarta el texto escrito que no sea el valor"
+  - "En el campo: cierra el panel y pasa al control siguiente. En el panel: va a la parada siguiente o anterior (cada columna, Now, OK); más allá de la última o de la primera, el panel se cierra y el foco sigue desde el campo"
+  - "En una columna: pasa a la opción anterior o siguiente"
+  - "Pasa a la columna anterior o siguiente"
+  - "En una columna: primera y última opción"
+  - "Elige la opción que tiene el foco"
 reduced:
-  - "aparece al instante"
+  - "Aparece al instante"
 ---
 # Time picker
 
@@ -57,4 +57,4 @@ cuando se cerró.
 
 ## Capa expresiva
 
-El panel aparece desde el campo con un efecto de rebote y adopta la superficie esmerilada cuando se activan los interruptores opcionales.
+El panel aparece desde el campo con un efecto de rebote y adopta la superficie esmerilada bajo los atributos opcionales.

@@ -1,5 +1,5 @@
 ---
-summary: "Campo de color con una muestra de color nativa, un cuadro de texto hexadecimal, muestras predefinidas opcionales y una comprobación opcional del contraste contra un fondo."
+summary: "Campo de color con una muestra de color nativa, un cuadro de texto hexadecimal, muestras predefinidas opcionales y una comprobación opcional del contraste con un fondo."
 keyboard:
   - "En el cuadro hexadecimal: toma el color escrito cuando es válido; si no, muestra el error"
   - "Se mueve de la muestra al cuadro hexadecimal y a los ajustes predefinidos (una sola parada de tabulación para todo el grupo de ajustes predefinidos)"
@@ -23,7 +23,7 @@ Para un ajuste que es un color: un color de marca, un color de menú, un color d
   #1a2b3c". El texto escrito se queda en el cuadro para que se pueda corregir. Un cuadro vacío no es un error: borra el color.
 - `update:modelValue` y `change` se disparan cuando se elige la muestra, cuando se elige un ajuste predefinido y cuando el hexadecimal escrito es válido.
   La muestra nativa también emite `update:modelValue` mientras se arrastra en el selector; `change` espera a que el selector se cierre.
-  Un valor vacío muestra una muestra negra; confirmar el negro en el selector establece `#000000`.
+  Con un valor vacío, la muestra aparece en negro; confirmar el negro en el selector establece `#000000`.
 - `name` es el nombre del cuadro hexadecimal, así que un formulario normal envía el valor. La muestra y los ajustes predefinidos no se envían.
 - `status="error"` (o un elemento de formulario en estado de error) dibuja el cuadro con el color de peligro. El mensaje de valor no válido se muestra
   junto con el estado, no en su lugar.
@@ -38,7 +38,7 @@ Para un ajuste que es un color: un color de marca, un color de menú, un color d
 - `contrastWith` es un color de fondo. Cuando es válido y el valor es válido, una línea debajo del campo indica la relación de contraste WCAG 2.x
   del valor sobre ese fondo y si cumple el nivel AA para texto normal (4.5:1), por ejemplo
   "Contrast 8.88:1 · Passes AA". La línea tiene un icono y palabras, así que nunca depende solo del color, y es una región dinámica (live region)
-  cortés (polite), así que un lector de pantalla la oye cambiar. La relación se redondea hacia abajo a 2 decimales, y si cumple o no se determina a partir
+  de tipo polite, así que un lector de pantalla anuncia sus cambios. La relación se redondea hacia abajo a 2 decimales, y si cumple o no se determina a partir
   de ese número, así que un color que queda justo por debajo de un umbral (4.499:1) muestra 4.49:1 y no cumple.
 - Los tamaños siguen las alturas de los controles: `xs` 24px, `sm` 28px, `base` 32px, `md` 36px, `lg` 40px. Un tamaño desconocido es `base`.
 

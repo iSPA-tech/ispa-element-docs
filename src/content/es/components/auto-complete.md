@@ -4,7 +4,7 @@ keyboard:
   - "Abre las sugerencias; se mueve a la siguiente o a la anterior"
   - "Coloca la sugerencia activa en el campo sin enviar el formulario; si no hay ninguna activa o la lista está cerrada, Enter queda para el formulario"
   - "Cierra las sugerencias y conserva el texto"
-  - "Cierra las sugerencias y avanza"
+  - "Cierra las sugerencias y pasa al control siguiente"
 reduced:
   - "Aparece al instante"
 ---

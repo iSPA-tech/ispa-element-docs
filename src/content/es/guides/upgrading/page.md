@@ -11,7 +11,7 @@ Instala con el mismo número los paquetes que uses.
 
 ## Un rango con acento circunflejo termina con el año
 
-Los gestores de paquetes leen la primera parte de una versión como el número mayor. Por eso, un rango como `^2026.12.18` acepta todas las versiones posteriores de 2026 y ninguna de 2027:
+Los gestores de paquetes leen la primera parte de una versión como el número de versión principal (major). Por eso, un rango como `^2026.12.18` acepta todas las versiones posteriores de 2026 y ninguna de 2027:
 
 | Rango | Acepta `2027.1.1` |
 |---|---|
@@ -130,12 +130,12 @@ Estas son adiciones. Un rango de horas sin las opciones nuevas sigue intercambia
 
 ## Novedades en 2026.12.22
 
-En esta versión no cambia ningún componente y no hace falta ningún cambio de código. Las partes nuevas son para agentes de programación y para herramientas que leen los datos de los componentes; consulta [Uso de iSPA Element con agentes de IA](/guides/ai-agents).
+En esta versión no cambia ningún componente y no hace falta ningún cambio de código. Las partes nuevas son para agentes de programación y para herramientas que leen los datos de los componentes; consulta [Usar iSPA Element con agentes de IA](/guides/ai-agents).
 
 - El registro de componentes de `@ispa-tech/element-contracts` abarca todos los contratos de componentes de los seis adaptadores web. Antes abarcaba nueve componentes.
 - `registry/catalog.json` es el archivo que se debe leer primero. `registry/lookup.json` encuentra un componente a partir de uno de sus nombres, y `registry/groups.json` contiene los grupos.
 - Cada entrada indica hasta dónde se comprobaron sus nombres.
-- En el repositorio de la biblioteca hay una skill de agente para Claude Code y Codex.
+- En el repositorio de la biblioteca hay una skill para agentes destinada a Claude Code y Codex.
 
 **Para herramientas que leen el registro.** El número de esquema sigue siendo 1, pero dos cosas pueden detener a un lector estricto: `example` puede ser `null`, y los manejadores nativos, como `onclick` en Svelte, pasaron de `api.events` a `api.native_handlers`. Se corrigieron algunos valores erróneos de las entradas antiguas.
 
@@ -147,7 +147,7 @@ No hace falta ningún cambio de código. Algunas pantallas y pruebas pueden vers
 - En un drawer con `extra` en su cabecera, la última acción ya no queda debajo del botón de cerrar.
 - Las casillas de verificación de fila de la tabla de React están centradas en su fila, y su nombre accesible incluye la fila, como "Select row: Pear".
 - `IFormItem` en Vue vincula su etiqueta con su control también fuera de un `IForm`. Varios controles en un mismo elemento de formulario pasan a ser un grupo que toma el nombre de la etiqueta.
-- En Blade, la etiqueta de un elemento de formulario está conectada con un select simple.
+- En Blade, la etiqueta de un elemento de formulario está conectada con un select nativo.
 
 **Tipos en Vue.** `@ispa-tech/element-vue` exporta `FormRule`, `NamePath`, `TableColumn` y `MenuClick`:
 
@@ -157,7 +157,7 @@ import type { FormRule, TableColumn } from '@ispa-tech/element-vue'
 
 **Para quienes escriben pruebas.** Hay que actualizar una prueba que busque una casilla de verificación de fila de la tabla de React por el nombre exacto "Select row". Actualiza las capturas (snapshots) que contengan una moneda.
 
-**Para agentes de programación.** La skill encuentra un componente a partir de una descripción en inglés o vietnamita, conoce los errores comunes y tiene recetas y 20 patrones de pantalla. El registro compara 30 componentes entre los adaptadores, frente a los 14 anteriores. Consulta [Uso de iSPA Element con agentes de IA](/guides/ai-agents).
+**Para agentes de programación.** La skill encuentra un componente a partir de una descripción en inglés o vietnamita, conoce los errores comunes y tiene recetas y 20 patrones de pantalla. El registro compara 30 componentes entre los adaptadores, frente a los 14 anteriores. Consulta [Usar iSPA Element con agentes de IA](/guides/ai-agents).
 
 ## Cambios en 2026.12.24
 
@@ -169,11 +169,11 @@ No se elimina ninguna prop, evento ni slot. Se pueden apreciar estos cambios de 
 
 **Partes de una fecha que el formato no muestra.** El texto escrito en un selector las conserva a partir del valor, en todos los adaptadores web: `6 May` escrito sobre una fecha de 2024 con el formato `D MMM` se queda en 2024, y una hora escrita conserva su día. Antes, el año o el día de hoy ocupaban su lugar. Sin un valor, siguen siendo los de hoy.
 
-**Tamaño de página en Blade.** Después de un nuevo tamaño de página, la lista va a la página 1. Escribe `keep-on-resize="page"` para conservar el número de la página, o `"item"` para mantener en pantalla el primer elemento. Los valores predeterminados de los demás adaptadores son los mismos que antes, y `keepOnResize` los cambia.
+**Tamaño de página en Blade.** Después de un nuevo tamaño de página, la lista va a la página 1. Escribe `keep-on-resize="page"` para conservar el número de la página, o `"item"` para conservar el primer elemento que se ve en pantalla. Los valores predeterminados de los demás adaptadores son los mismos que antes, y `keepOnResize` los cambia.
 
 **Botones circulares que solo tienen un icono.** Ahora son círculos de verdad, también mientras cargan. Eran más anchos que altos. Puedes quitar un ancho que hayas añadido para corregirlo. En HTML puro, añade la clase `ispa-button--icon-only`.
 
-**`parseDate` del paquete core.** Lee nombres de meses y rechaza un texto en el que caben dos fechas, como `111 2026` con el formato `DM YYYY`.
+**`parseDate` del paquete core.** Lee nombres de meses y rechaza un texto que puede corresponder a dos fechas distintas, como `111 2026` con el formato `DM YYYY`.
 
 Novedades de esta versión:
 

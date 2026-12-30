@@ -16,7 +16,7 @@ Un campo para un solo número. `v-model` contiene un número, o `null` cuando el
 
 - El texto permanece tal como se ha escrito. Todo texto que sea un número comprendido entre `min` y `max` se notifica al instante
   (`update:modelValue` y después `change`, ambos con el número).
-- Al salir del campo, o al pulsar Enter, el valor se asienta: el número se ajusta a `min` y `max` y se redondea según `precision`,
+- Al salir del campo, o al pulsar Enter, el valor queda fijado: el número se ajusta a `min` y `max` y se redondea según `precision`,
   y un texto que no sea un número vuelve al último valor.
 - Un valor que la página establezca mientras el campo tiene el foco (un restablecimiento) sustituye al texto escrito, salvo que el texto ya exprese
   ese número.
@@ -24,7 +24,7 @@ Un campo para un solo número. `v-model` contiene un número, o `null` cuando el
 
 ## Incremento por pasos
 
-Las flechas arriba y abajo avanzan según `step`; con Shift, diez pasos. Los dos botones aparecen al pasar el puntero y al recibir el foco, y hacen
+Las flechas arriba y abajo aumentan o reducen el valor en `step`; con Shift, en diez pasos. Los dos botones aparecen al pasar el puntero y al recibir el foco, y hacen
 lo mismo para el puntero; no son paradas de tabulación. Un paso conserva los decimales de `step` y nunca muestra el ruido binario
 (0.1 + 0.2 es 0.3). Desde un campo vacío, el primer paso se sitúa en `min`, o a un paso de cero si no hay mínimo.
 

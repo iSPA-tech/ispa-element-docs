@@ -113,7 +113,7 @@ Las partes que se abren en el navegador, como el calendario, leen los mismos tex
 <html lang="vi" data-ispa-texts='{"ispa.modal.close": "Đóng", "ispa.datepicker.today": "Hôm nay"}'>
 ```
 
-Los números y las fechas siguen el `locale` del componente o, si no lo tiene, el `lang` de la página. El servidor no conoce ese `lang`, así que da a un número su `locale` cuando la página no esté en inglés. De lo contrario, el número cambia de forma cuando arranca el script.
+Los números y las fechas siguen el `locale` del componente o, si no lo tiene, el `lang` de la página. El servidor no conoce ese `lang`, así que da a un número su `locale` cuando la página no esté en inglés. De lo contrario, el número cambia de formato cuando arranca el script.
 
 ## Modo oscuro y tus colores
 
@@ -121,7 +121,7 @@ Pon `data-theme="dark"` en `<html>`. Consulta [Temas](/guides/theming) para una 
 
 ## Diferencias con el paquete de React
 
-- `IStatStrip` recibe sus mosaicos como `items`.
+- `IStatStrip` recibe sus stat tiles en `items`.
 - `rootId` es el id del elemento que rodea a un selector de fecha u hora; `id` va a su input.
 
 El repositorio tiene [una pequeña aplicación de SvelteKit](https://github.com/iSPA-tech/ispa-element/tree/main/examples/sveltekit) con un formulario, una tabla y un drawer.

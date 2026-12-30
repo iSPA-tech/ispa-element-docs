@@ -1,12 +1,12 @@
 ---
 summary: "Anfitrión de los diálogos de confirmación que se lanzan desde el código, con un título, un mensaje y los botones OK y Cancel."
 keyboard:
-  - "cancela y cierra el diálogo"
-  - "pulsa el botón que tiene el foco; el foco empieza en OK, o en Cancel cuando la acción es destructiva"
-  - "en el campo de un diálogo con confirmText: confirma solo cuando el texto coincide; de lo contrario, no hace nada"
-  - "se desplaza entre Cancel y OK; el foco se mantiene dentro del diálogo"
+  - "Cancela y cierra el diálogo"
+  - "Pulsa el botón que tiene el foco; el foco empieza en OK, o en Cancel cuando la acción es destructiva"
+  - "En el campo de un diálogo con confirmText: confirma solo cuando el texto coincide; de lo contrario, no hace nada"
+  - "Se desplaza entre Cancel y OK; el foco se mantiene dentro del diálogo"
 reduced:
-  - "aparece al instante"
+  - "Aparece al instante"
 ---
 # Confirm
 
@@ -14,7 +14,7 @@ reduced:
 
 Coloca un `<i-confirm />` cerca de la raíz de la aplicación, junto a `<i-toast />`.
 
-## Pregunta
+## Pide confirmación
 
 ```ts
 import { confirm } from '@ispa-tech/element-vue'   // or: import { Modal } ... Modal.confirm(...)
@@ -30,7 +30,7 @@ confirm({
 
 El paquete también exporta `Modal` con `confirm`. En React, las partes son `<IConfirm />` y `confirm` de
 `@ispa-tech/element-react`; no hay objeto `Modal`, y `type` con `okCancel: false` da el mensaje con un solo
-botón. Allí los textos y las etiquetas son cualquier contenido de React, y en un servidor una llamada no hace nada. Las opciones:
+botón. Allí los textos y las etiquetas pueden ser cualquier contenido de React, y en un servidor una llamada no hace nada. Las opciones:
 
 | Opción | Significado |
 |---|---|
@@ -40,7 +40,7 @@ botón. Allí los textos y las etiquetas son cualquier contenido de React, y en 
 | `okButtonProps` | `{ danger, disabled }` |
 | `onOk` | Se llama al pulsar OK. Cuando devuelve una promesa, OK muestra un indicador de carga hasta que la promesa se resuelve o se rechaza |
 | `onCancel` | Se llama al pulsar Cancel y con Escape |
-| `afterClose` | Se llama una vez, después de que el diálogo se haya cerrado, sea lo que sea lo que lo cerró; consulta Mueve el foco. En Vue |
+| `afterClose` | Se llama una vez, después de que el diálogo se haya cerrado, sin importar qué lo cerró; consulta Mueve el foco. En Vue |
 | `okCancel` | `false` omite el botón Cancel |
 | `confirmText` | Un texto que la persona debe escribir antes de que OK se habilite; consulta Escribe para confirmar |
 | `type` | El icono: `confirm` (predeterminado), `info`, `success`, `warning` o `error` |

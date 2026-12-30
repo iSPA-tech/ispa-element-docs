@@ -1,14 +1,14 @@
 ---
-summary: "Conjunto de radios o de segmentos de botón unidos que guarda el único valor elegido."
+summary: "Conjunto de radios o de segmentos de botón unidos que contiene el único valor elegido."
 keyboard:
-  - "va al siguiente radio habilitado y lo elige"
-  - "va al radio habilitado anterior y lo elige"
-  - "entra en el grupo y sale de él: es una sola parada de tabulación"
-  - "elige el radio que tiene el foco"
+  - "Va al siguiente radio habilitado y lo elige"
+  - "Va al radio habilitado anterior y lo elige"
+  - "Entra en el grupo y sale de él: es una sola parada de tabulación"
+  - "Elige el radio que tiene el foco"
 ---
 # Radio group
 
-`v-model` guarda el valor elegido y conserva su tipo: un número sigue siendo un número.
+`v-model` contiene el valor elegido y conserva su tipo: un número sigue siendo un número.
 
 - `options`: valores, o `{ label, value, disabled }`. `optionType="button"` los renderiza como segmentos unidos.
 - O bien coloca elementos `i-radio` o `i-radio-button` en el slot.

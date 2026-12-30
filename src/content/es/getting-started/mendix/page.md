@@ -7,7 +7,7 @@ Para Mendix, iSPA Element es un conjunto de {% component-count platform="mendix"
 
 ## Instalación
 
-1. Descarga `ispa-element-mendix-widgets-<version>.zip` desde las [releases](https://github.com/iSPA-tech/element-mendix-widget/releases) y descomprímelo, o toma solo los archivos `.mpk` que necesites.
+1. Descarga `ispa-element-mendix-widgets-<version>.zip` desde las [versiones publicadas](https://github.com/iSPA-tech/element-mendix-widget/releases) y descomprímelo, o toma solo los archivos `.mpk` que necesites.
 2. Copia los archivos `.mpk` en la carpeta `widgets` de tu aplicación Mendix.
 3. En Studio Pro, elige **App > Synchronize App Directory**.
 4. Busca los widgets en la caja de herramientas, bajo **iSPA Element**.

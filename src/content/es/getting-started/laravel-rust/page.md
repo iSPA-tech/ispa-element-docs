@@ -17,7 +17,7 @@ Una versión anterior a la 1.0 puede cambiar el framework y su starter. El códi
 | [Svelte](#svelte) | {% component-count platform="svelte" /%} | Sí | Sustituir React en el starter |
 | [Vue](#vue) | {% component-count platform="vue" /%} | No | Sustituir React en el starter |
 
-Elige React cuando nada más decida. Elige Vue por los componentes que solo tiene Vue, como un menu, un toast, un upload o un chart.
+Elige React si ningún otro criterio inclina la decisión. Elige Vue por los componentes que solo tiene Vue, como un menu, un toast, un upload o un chart.
 
 ## Un formulario en Rust
 
@@ -64,7 +64,7 @@ route.post("/orders", orders::store);
 ```
 
 - **Los selectores de fecha** envían un día como `2027-01-15`, que Rust lee como un `Date`.
-- **Una casilla de verificación** de un formulario HTML envía `on`, o nada cuando está desactivada. Laravel lee `on` como `true`, y `#[serde(default)]` hace que el campo ausente sea `false`.
+- **Una casilla de verificación** de un formulario HTML envía `on`, o nada cuando está sin marcar. Laravel lee `on` como `true`, y `#[serde(default)]` hace que el campo ausente sea `false`.
 - `#[validate(anyone)]` permite que cualquiera envíe este formulario. Sustitúyelo cuando solo puedan hacerlo algunos usuarios.
 
 ## React

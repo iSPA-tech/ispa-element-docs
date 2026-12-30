@@ -8,9 +8,9 @@ keyboard:
   - "Abre el menú; elige la opción resaltada (una rama se abre, una hoja se elige y se cierra el menú; con changeOnSelect una rama también se elige; con multiple se marca, también si es una rama)"
   - "Igual que Enter cuando no se puede escribir en el campo"
   - "Cierra el menú y conserva el valor"
-  - "Cierra el menú y avanza"
-  - "multiple: quita la última ruta elegida cuando no hay texto escrito"
-  - "single: borra el valor cuando no hay texto escrito, con allowClear"
+  - "Cierra el menú y pasa al control siguiente"
+  - "Con multiple: quita la última ruta elegida cuando no hay texto escrito"
+  - "Un solo valor: borra el valor cuando no hay texto escrito, con allowClear"
 reduced:
   - "Aparece al instante"
   - "Gira al instante"
@@ -22,7 +22,7 @@ reduced:
 ## Opciones
 
 - `options`: `{ label, value, disabled, children }`. `fieldNames` cambia el nombre de los campos (`{ label: 'name', value: 'id', children: 'kids' }`).
-- `change(value, selectedOptions)` informa las opciones tal como las escribió la página, una por cada nivel de cada ruta.
+- `change(value, selectedOptions)` entrega las opciones tal como las escribió la página, una por cada nivel de cada ruta.
 - El campo muestra la ruta elegida con ` / ` entre las etiquetas; una copia oculta describe el input con ella.
 
 ## Cómo se elige
@@ -30,8 +30,8 @@ reduced:
 - Hay una columna por cada nivel abierto. Un clic en una rama la abre; un clic en una hoja elige la ruta y cierra el menú.
 - `changeOnSelect` hace que una rama también sea una opción: al hacer clic en ella se elige y se abre su columna, y el menú sigue abierto hasta que se elige una hoja.
 - Una opción deshabilitada no se puede elegir ni abrir, y tampoco nada de lo que tiene debajo: ni en una búsqueda ni al marcar una opción superior.
-- `multiple`: cada fila tiene una casilla de verificación. Marcar una rama marca todas las hojas habilitadas que tiene debajo. Una rama cuyas hojas están
-  todas marcadas se informa como la propia rama (`[2]`); si se desmarca una de sus hojas, se informan las demás. Las
+- `multiple`: cada fila tiene una casilla de verificación. Marcar una rama marca todas las hojas habilitadas que tiene debajo. Cuando todas las hojas de una rama están
+  marcadas, el valor contiene la propia rama (`[2]`); si se desmarca una de sus hojas, contiene las demás. Las
   rutas elegidas se muestran como tags. Una ruta que no está en `options` (todavía no cargada) no tiene tag y permanece en el valor.
 - Al borrar, el valor queda vacío (`undefined`, `[]` con `multiple`) y se emite `change` sin opciones.
 

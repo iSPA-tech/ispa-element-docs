@@ -166,6 +166,34 @@
             "source": "old input",
             "target": "datos de entrada anteriores",
             "note": "Laravel old input; first use on a page: \"datos de entrada anteriores (old input)\""
+        },
+        {
+            "source": "trigger",
+            "target": "elemento activador",
+            "note": "the element that opens a popover, tooltip, dropdown or popconfirm; not \"disparador\""
+        },
+        {
+            "source": "default slot",
+            "target": "slot predeterminado"
+        },
+        {
+            "source": "move on (Tab key)",
+            "target": "pasa al control siguiente",
+            "note": "keyboard rows: what Tab does when it leaves the component"
+        },
+        {
+            "source": "agent skill",
+            "target": "skill para agentes"
+        },
+        {
+            "source": "plain select, native select",
+            "target": "select nativo",
+            "note": "the HTML select element; \"select simple\" would read as single choice"
+        },
+        {
+            "source": "form element (HTML form)",
+            "target": "formulario",
+            "note": "the HTML <form>; \"elemento de formulario\" is kept for the form item"
         }
     ],
     "keep": "API names (props, events, slots, methods), package names, CSS classes, file names, key names (Escape, Tab, Enter) and string keys stay exactly as in the source, also outside code.",

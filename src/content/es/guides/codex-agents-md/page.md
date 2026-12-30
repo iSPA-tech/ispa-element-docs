@@ -3,7 +3,7 @@ title: Indica a Codex cuándo usar la skill
 description: Añade un párrafo corto a AGENTS.md para que Codex sepa cuándo leer la skill de iSPA Element.
 ---
 
-Añade un párrafo corto al `AGENTS.md` de tu proyecto como un paso normal de la instalación para Codex. A partir de la versión 0.176.0, Codex CLI deja de forma predeterminada las descripciones de las skills fuera de la lista inicial de skills del modelo. En ese caso, Codex ve el nombre `ispa-element` sin el texto que dice cuándo se aplica la skill, y puede escribir la interfaz sin leerla. Codex lee el `AGENTS.md` del proyecto, así que el párrafo le proporciona esa información.
+Añade un párrafo corto al `AGENTS.md` de tu proyecto como un paso normal de la instalación para Codex. A partir de la versión 0.176.0, Codex CLI deja de forma predeterminada las descripciones de las skills fuera de la lista inicial de skills del modelo. En ese caso, Codex ve el nombre `ispa-element` sin el texto que dice cuándo se aplica la skill, y puede escribir la interfaz sin leer la skill. Codex lee el `AGENTS.md` del proyecto, así que el párrafo le proporciona esa información.
 
 ## Instala la skill
 

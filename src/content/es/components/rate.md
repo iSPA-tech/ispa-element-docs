@@ -12,11 +12,11 @@ reduced:
 Las estrellas son tan grandes como el texto que las rodea (`class="text-base"` establece el tamaño) y están separadas por 8px.
 
 - `v-model` contiene la puntuación. Con `allowHalf`, una estrella se puede elegir a la mitad (con el puntero sobre su mitad izquierda, o con las teclas de flecha).
-- Elegir la puntuación que ya está establecida la borra a 0 cuando `allowClear` es true.
+- Elegir la puntuación que ya está establecida la restablece a 0 cuando `allowClear` es true.
 - El puntero previsualiza la puntuación que tiene debajo y emite `hoverChange` (la puntuación previsualizada, o `undefined` cuando sale).
 - Para una persona que puntúa, el componente es un slider: las teclas de flecha lo cambian un paso. `disabled` solo muestra la puntuación: es una imagen
   con la etiqueta "3.5 of 5 stars" y no recibe el foco.
 
 ## Capa expresiva
 
-Con el interruptor expresivo, las estrellas crecen un poco bajo el puntero; sin él no cambia nada.
+Con el atributo opcional de la capa expresiva, las estrellas crecen un poco bajo el puntero; sin él no cambia nada.

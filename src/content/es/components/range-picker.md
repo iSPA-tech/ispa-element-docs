@@ -1,10 +1,10 @@
 ---
-summary: "Par de campos que permiten elegir un día de inicio y un día de fin en un solo calendario, con escritura, valores predefinidos y hora opcional."
+summary: "Par de campos que permiten elegir un día de inicio y un día de fin en un solo calendario, con escritura, ajustes predefinidos y hora opcional."
 keyboard:
   - "En el campo: abre el panel y entra en él, en el día elegido o en el primer día habilitado"
   - "En el campo: confirma el texto escrito o abre el panel"
   - "Cierra el panel, descarta el borrador y el texto escrito y vuelve al campo. En Vue, en el campo con el panel cerrado: descarta el texto escrito que no sea el valor"
-  - "En el campo: cierra el panel y sigue adelante. En el panel: va a la parada siguiente o anterior (los valores predefinidos, los botones de la cabecera, la cuadrícula, cada columna de hora, los botones del pie); más allá de la última o de la primera, el panel se cierra y el foco continúa a partir del campo"
+  - "En el campo: cierra el panel y pasa al control siguiente. En el panel: va a la parada siguiente o anterior (los ajustes predefinidos, los botones de la cabecera, la cuadrícula, cada columna de hora, los botones del pie); más allá de la última o de la primera, el panel se cierra y el foco continúa a partir del campo"
   - "Se mueve un día"
   - "Se mueve una semana"
   - "Se mueve un mes, o un año con Shift"
@@ -24,7 +24,7 @@ Comparte el calendario del selector de fecha, con estas diferencias.
 - Los días entre el inicio y el día que está bajo el puntero o tiene el foco se muestran como el rango mientras el fin está abierto.
 - Se muestra un solo calendario, no dos uno al lado del otro: cabe en un teléfono, y los botones de mes y año llegan a cualquier mes.
   Los rangos rápidos se establecen con `presets`.
-- Se puede escribir en cada campo; enfocar el otro campo cambia qué extremo establece el siguiente día. El texto se lee con Enter y cuando se sale del campo, también mientras el panel está abierto. Un extremo escrito mientras el
+- Se puede escribir en cada campo; enfocar el otro campo cambia el extremo que se establecerá con el próximo día que se elija. El texto se lee con Enter y cuando se sale del campo, también mientras el panel está abierto. Un extremo escrito mientras el
   otro sigue faltando se queda en su campo y todavía no es un valor: no se emite ni se envía nada hasta que se conoce el otro extremo. Cuando el foco sale del control, Vue marca el extremo que falta con `ispa.rangepicker.incomplete`.
   Un extremo escrito que queda desordenado respecto a un extremo que no se ha cambiado espera en su campo hasta que se escribe el otro extremo o el foco sale del control.
 - El texto que no encaja con el formato o que es un día deshabilitado se queda en su campo, marcado como no válido, con el motivo debajo.
@@ -34,7 +34,7 @@ Comparte el calendario del selector de fecha, con estas diferencias.
 
 El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo la elección.
 
-- **Confirmar.** Sin un botón **OK**, el clic que completa la elección (un día, o el segundo día de un rango) la confirma y cierra el panel. Con un botón **OK**, **OK** la confirma, y también Enter en el campo con un valor escrito válido. Un valor predefinido es una elección completa y se confirma al instante. Un rango se confirma una sola vez, con sus dos extremos.
+- **Confirmar.** Sin un botón **OK**, el clic que completa la elección (un día, o el segundo día de un rango) la confirma y cierra el panel. Con un botón **OK**, **OK** la confirma, y también Enter en el campo con un valor escrito válido. Un ajuste predefinido es una elección completa y se confirma al instante. Un rango se confirma una sola vez, con sus dos extremos.
 - **Cancelar.** Escape cierra el panel y descarta el borrador y el texto escrito; el campo vuelve a mostrar el valor confirmado y tiene el foco. Con el panel cerrado, Escape en el campo descarta el texto escrito de la misma forma. Una pulsación fuera cierra el panel y descarta lo que solo se había elegido en él. En React, HTML, Astro, Svelte y Blade, Escape con el panel cerrado no hace nada.
 - **Texto escrito.** Una pulsación fuera no cancela el texto escrito: se lee, como cuando se sale del campo. Una persona que escribe una fecha y pulsa un botón de envío no la ha cancelado.
 - **Salir.** Salir del control con Tab, o salir de su campo, confirma un borrador completo y válido. Moverse entre los dos campos de un rango conserva el borrador.

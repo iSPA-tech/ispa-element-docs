@@ -1,9 +1,9 @@
 ---
 title: Primeros pasos con Astro
-description: Usa los componentes en páginas Astro. Escriben HTML plano en el servidor y traen solo los estilos que una página necesita.
+description: Usa los componentes en páginas Astro. Escriben HTML puro en el servidor y traen solo los estilos que una página necesita.
 ---
 
-El paquete de Astro tiene {% component-count platform="astro" /%} componentes para Astro 5 y posteriores. Escriben HTML plano cuando la página se genera o se solicita, así que la página tiene su contenido sin ningún script. El proyecto no necesita ningún framework de interfaz, ni Tailwind CSS, ni un reset de CSS.
+El paquete de Astro tiene {% component-count platform="astro" /%} componentes para Astro 5 y posteriores. Escriben HTML puro cuando la página se genera o se solicita, así que la página tiene su contenido sin ningún script. El proyecto no necesita ningún framework de interfaz, ni Tailwind CSS, ni un reset de CSS.
 
 ## Instalación
 
@@ -43,7 +43,7 @@ Las props tienen los nombres del paquete de React. Los atributos como `name`, `r
 
 ## Valores y eventos
 
-Un componente de Astro no tiene estado en el navegador. Una vez cargada la página, es el marcado del [paquete de HTML plano](/getting-started/html), y un script tuyo lo lee como lee cualquier formulario:
+Un componente de Astro no tiene estado en el navegador. Una vez cargada la página, es el marcado del [paquete de HTML puro](/getting-started/html), y un script tuyo lo lee como lee cualquier formulario:
 
 ```html
 <script>
@@ -53,7 +53,7 @@ Un componente de Astro no tiene estado en el navegador. Una vez cargada la pági
 ```
 
 - **No existe `onChange`.** Una función en una prop nunca llega al navegador. Escucha los eventos en un `<script>`.
-- **Modales y paneles laterales.** Un botón los abre con `commandfor` y `command="show-modal"`, y un script con `showModal()`. El botón OK cierra un modal con el `returnValue` `ok`.
+- **Modales y drawers.** Un botón los abre con `commandfor` y `command="show-modal"`, y un script con `showModal()`. El botón OK cierra un modal con el `returnValue` `ok`.
 - **Tablas.** La ordenación y la selección de filas ocurren en el navegador. Para las páginas, usa `paginate()` de Astro con `IPagination`, que escribe enlaces. La [aplicación de ejemplo](https://github.com/iSPA-tech/ispa-element/tree/main/examples/astro) lo hace así.
 - **Las transiciones de vista** no necesitan ninguna llamada.
 

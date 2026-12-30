@@ -1,9 +1,9 @@
 ---
-summary: "Una opción de un grupo de radio, dibujada como un segmento de una fila de botones unidos."
+summary: "Una opción de un radio group, dibujada como un segmento de una fila de botones unidos."
 keyboard:
-  - "elige el segmento que tiene el foco"
+  - "Elige el segmento que tiene el foco"
 reduced:
-  - "cambia de estado al instante"
+  - "Cambia de estado al instante"
 ---
 # Radio button
 
@@ -14,4 +14,4 @@ El radio nativo se conserva para el teclado y para las tecnologías de asistenci
 
 ## Capa expresiva
 
-No tiene ningún efecto expresivo propio: bajo `data-motion="expressive"`, su transición de color sigue las duraciones predefinidas más cortas.
+No tiene ningún efecto expresivo propio: bajo `data-motion="expressive"`, su transición de color sigue las duraciones del ajuste predefinido, que son más cortas.
