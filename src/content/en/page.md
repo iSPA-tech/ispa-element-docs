@@ -65,5 +65,5 @@ iSPA Element is an open source (MIT) component library for admin interfaces, web
 - **Accessible by default.** The web components are checked in light and dark, at 375px, with the keyboard only, under reduced motion, and with axe. The native ones have checks of their own. See [Accessibility and motion](/guides/accessibility).
 
 {% callout title="Versions" %}
-Releases use calendar versions: the year, the month and the count of releases in that month, such as `2026.12.23`. All packages of one release have the same number. Update them together.
+Releases use calendar versions: the year, the month and the count of releases in that month, such as `2026.12.24`. All packages of one release have the same number. Update them together.
 {% /callout %}
