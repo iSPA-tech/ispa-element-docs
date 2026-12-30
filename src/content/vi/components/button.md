@@ -32,6 +32,15 @@ Hãy dùng prop `danger` thay thế. Giá trị này vẫn hoạt động và hi
 
 `size` là `xs`, `sm`, `base` (mặc định), `md` hoặc `lg`. Kích thước không hợp lệ được tính là `base`.
 
+## Hình dạng
+
+`shape` là `default` (bo góc), `flat` (không bo góc) hoặc `circle`.
+
+- Nút `circle` chỉ có icon, không có nhãn, là hình tròn đúng nghĩa ở mọi kích thước: rộng bằng cao, icon nằm giữa. Nút vẫn giữ hình tròn khi đang loading. Vì không có chữ, nút cần có tên: `ariaLabel` (hoặc `aria-label`).
+- Nút `circle` có nhãn thì có dạng viên thuốc. Nút `block`, tức nút chiếm toàn bộ chiều rộng, cũng vậy.
+- "Không có nhãn" được xét theo những gì component nhìn thấy: không có gì trong các slot `left`, `default` và `right` (trong React và Svelte là không có children). Icon đặt trong `icon`; icon viết ở vị trí nhãn được tính là nhãn, chữ ẩn đặt bên cạnh cũng vậy. Trong Svelte, một `{#if}` rỗng cũng được tính là nhãn: hãy viết riêng một nút có nhãn và một nút không có nhãn.
+- HTML thuần: CSS không biết được là thiếu chữ, nên trang cần thêm `ispa-button--icon-only` bên cạnh `ispa-button--round`.
+
 ## Biểu tượng
 
 Slot `icon`, hoặc prop `icon` với một VNode hay một component (ví dụ `:icon="h(SaveOutlined)"`), nằm trước nhãn. Khi `loading`, vòng xoay thay vào vị trí của biểu tượng.

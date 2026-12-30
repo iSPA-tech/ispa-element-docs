@@ -15,6 +15,8 @@ reduced:
 
 Đặt một `<i-toast />` gần gốc của ứng dụng. Component không render gì cho đến khi có thông báo được gọi.
 
+React có hai phần tương ứng: một `<IToast />` gần gốc, bên trong `IspaProvider`, và `message` hoặc `useToast()` từ `@ispa-tech/element-react`. Ở đó `content` là nội dung React bất kỳ. Trên server, lời gọi không làm gì, vì tiến trình server phục vụ nhiều người.
+
 ## Gọi một thông báo
 
 ```ts
@@ -66,7 +68,7 @@ Thông báo được gọi trước khi host được mount (ví dụ một rout
 
 ## Khả năng truy cập
 
-Host giữ hai vùng live ẩn. Thông báo mới được sao chép vào vùng polite. Nếu là lỗi, nó được sao chép vào vùng assertive. Nhờ vậy, trình đọc màn hình đọc lỗi ngay lập tức, còn các thông báo khác được đọc khi rảnh. Nhiều thông báo được gọi cùng lúc sẽ được ghi lần lượt, cách nhau khoảng 150ms, để thông báo nào cũng được đọc. Bản thân các thông báo hiển thị không phải vùng live. Chúng vẫn truy cập được để đọc và để dùng các nút của chúng.
+Host giữ hai vùng live ẩn. Thông báo mới được sao chép vào vùng polite. Nếu là lỗi, nó được sao chép vào vùng assertive. Nhờ vậy, trình đọc màn hình đọc lỗi ngay lập tức, còn các thông báo khác được đọc khi rảnh. Nhiều thông báo được gọi cùng lúc sẽ được ghi lần lượt, cách nhau khoảng 150ms, để thông báo nào cũng được đọc. Bản thân các thông báo hiển thị không phải vùng live. Chúng vẫn truy cập được để đọc và để dùng các nút của chúng. Khi còn thông báo, danh sách thông báo là một landmark (`role="region"`, mang tên từ chuỗi `ispa.toast.label`), để người nghe thấy thông báo có thể đi tới nút của nó. Khi không còn thông báo thì không có landmark.
 
 Đừng đặt cách duy nhất để thực hiện một việc vào toast, vì toast sẽ biến mất. Nút Undo thì được, miễn là trang cũng có một cách khác để làm việc đó.
 

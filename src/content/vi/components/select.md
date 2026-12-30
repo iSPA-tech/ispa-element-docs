@@ -4,8 +4,8 @@ keyboard:
   - "mở danh sách; chuyển đến tùy chọn khả dụng kế tiếp hoặc trước đó"
   - "mở danh sách; chọn tùy chọn đang hoạt động. Enter không bao giờ submit form bao quanh trường"
   - "mở danh sách, khi không thể gõ vào trường"
-  - "đóng danh sách và giữ nguyên giá trị"
-  - "đóng danh sách và chuyển focus sang phần tử kế tiếp"
+  - "đóng danh sách, bỏ văn bản đã gõ và giữ nguyên giá trị"
+  - "đóng danh sách và chuyển focus sang phần tử kế tiếp; ở chế độ tags, văn bản đã gõ trở thành một tag"
   - "nhảy nhanh trong danh sách"
   - "chế độ multiple và tags: xóa giá trị được chọn gần nhất khi chưa gõ chữ nào"
   - "chế độ một giá trị có allowClear: xóa giá trị khi danh sách đang đóng"
@@ -30,17 +30,60 @@ Cho người dùng chọn từ một danh sách. `v-model` giữ giá trị đã
 
 Tùy chọn có `description` hoặc `avatar` được vẽ thành một hàng hai dòng, cao 48px. Hàng gồm một ảnh tròn 24px (khi `avatar` là `''`, ảnh là chữ cái đầu của hai từ đầu trong nhãn), nhãn, và dòng `description` màu nhạt bên dưới. Mọi hàng trong danh sách có cùng chiều cao, nên danh sách dài vẫn chỉ vẽ các hàng gần vị trí cuộn. Trong ô chọn, giá trị đã chọn chỉ hiện nhãn. Ở chế độ `multiple` và `tags`, tag có thêm ảnh 16px. Nếu bạn truyền slot `option`, slot đó vẽ cả hàng như trước.
 
-Hàng đang được tô sáng có tên là `label, description` (đây là `aria-label` của tùy chọn, nên `aria-activedescendant` đọc được cả hai). Ảnh chỉ mang tính trang trí. Bộ lọc mặc định cũng tìm theo nhãn và `description` của tùy chọn, nên gõ tên đăng nhập vẫn tìm được người đó. Với bộ chọn người trong admin: nhãn là tên người, còn `description` là tên đăng nhập. Blade `select` nhận các khóa này ở dạng có tìm kiếm và nhiều giá trị. Thẻ `<select>` gốc, khi không có `show-search`, `multiple` hoặc `mode="tags"`, chỉ hiện nhãn.
+Tùy chọn được đặt tên theo hai dòng của nó, nhãn rồi đến mô tả, nên `aria-activedescendant` đọc cả hai; ảnh chỉ để trang trí. Bộ lọc mặc định cũng khớp theo nhãn và mô tả của tùy chọn như vậy, nên gõ username là tìm được người. Với ô chọn người trong trang quản trị: nhãn là tên người, mô tả là username. `select` của Blade nhận các khóa này ở dạng tìm kiếm và dạng nhiều giá trị; thẻ `<select>` gốc mà nó vẽ khi không có `show-search`, `multiple` hay `mode="tags"` chỉ hiện nhãn.
 
 ## Tìm kiếm
 
-`showSearch` cho phép người dùng gõ vào trường. Danh sách được lọc theo `optionFilterProp`. Mặc định đây là `value` của tùy chọn. `label` là lựa chọn thường dùng nhất, còn `children` là văn bản của một `i-select-option`. Nếu cần quy tắc lọc khác, hãy truyền `filterOption` là một hàm `(input, option)`. Truyền `false` để tắt lọc. Khi đó trang của bạn nhận event `search` và trả về các tùy chọn mới, dùng cho tìm kiếm phía server. Việc chọn một tùy chọn hoặc đóng danh sách sẽ xóa nội dung đã gõ mà không phát event `search`, nên khi cần lại danh sách đầy đủ, trang phải đặt lại các tùy chọn ở `dropdownVisibleChange`.
+`showSearch` cho phép người dùng gõ vào trường. Danh sách được lọc theo `optionFilterProp` (mặc định là `value` của tùy chọn; thường chọn `label`, còn `children` là văn bản của một `i-select-option`). `filterOption` nhận một hàm `(input, option)` để dùng quy tắc khác, hoặc `false` để không lọc: khi đó trang trả lời event `search` bằng các tùy chọn mới, cho việc tìm kiếm trên server. Chọn một tùy chọn hoặc đóng danh sách sẽ xóa văn bản đã gõ mà không phát `search`, nên trang đặt lại danh sách ở `dropdownVisibleChange` khi cần danh sách đầy đủ. Giá trị đã chọn giữ nhãn của tùy chọn khi câu trả lời tiếp theo không còn chứa nó.
+
+### Tìm kiếm trên server
+
+```vue
+<script setup>
+const answer = ref({ query: '', people: [] })
+let latest = 0
+async function search(query) {
+  const request = ++latest
+  loading.value = true
+  try {
+    const people = await api.people(query)
+    if (request === latest) answer.value = { query, people }
+  } catch {
+    // The person has to hear of it, and nothing old may look like a result.
+    if (request === latest) answer.value = { query, people: [] }
+  } finally {
+    if (request === latest) loading.value = false
+  }
+}
+</script>
+
+<i-select show-search :filter-option="false" :options="answer.people" :options-for="answer.query" :loading="loading" @search="search" />
+```
+
+`optionsFor` là văn bản mà `options` đang trả lời. Hãy giữ hai thứ trong cùng một giá trị để chúng thay đổi cùng lúc. Trong lúc người dùng đã gõ văn bản khác, các tùy chọn vẫn hiển thị nhưng bị vô hiệu hóa: Enter, phím mũi tên và cú bấm không lấy kết quả của lần tìm cũ làm kết quả của lần tìm mới, và Enter không gửi form. Khi `optionsFor` trùng với văn bản đã gõ, tùy chọn đầu tiên được chọn sẵn: sau mỗi câu trả lời, kể cả khi đó vẫn là mảng cũ, và ngay lập tức khi người dùng sửa lại lỗi gõ. Khoảng trắng quanh văn bản không được tính.
+
+- Câu trả lời đến muộn, khoảng chờ trước khi gửi request và request bị hủy không cần xử lý thêm: các tùy chọn đang thuộc về một văn bản khác.
+- Sau một request thất bại, hãy đặt danh sách rỗng cho văn bản đó và nói rõ trong `notFoundContent` là đã thất bại. Nếu giữ danh sách cũ và văn bản cũ, các tùy chọn vẫn bị vô hiệu hóa cho đến câu trả lời tiếp theo.
+- Trang không tìm khi văn bản ngắn hơn một số ký tự cũng đặt danh sách rỗng cho văn bản đó, và ghi trong `notFoundContent` cần bao nhiêu ký tự. Nếu không, người dùng chỉ thấy các dòng bị vô hiệu hóa.
+- Hàm `filterOption` nhận văn bản đã bỏ khoảng trắng ở hai đầu, và tùy chọn đúng như trang cung cấp.
+- Sau khi chọn, và khi danh sách đóng, trường trống trở lại mà không tìm kiếm. Khi đó chọn được các tùy chọn của lần tìm cuối, và cả các tùy chọn của `''`.
+- Giá trị đã chọn không bị ảnh hưởng, và ở chế độ `tags`, chính văn bản đó, hoặc tùy chọn đúng tên đó, luôn thêm được.
+
+Khi không có `optionsFor`, select chỉ dựa vào những gì nó nhìn thấy. Sau khi người dùng gõ văn bản mới, không tùy chọn nào được chọn sẵn cho đến khi trang truyền mảng `options` mới, nên Enter không chọn gì, trừ văn bản đó ở chế độ `tags`; và khi `loading` là true mà danh sách vẫn như cũ thì các tùy chọn cũng bị vô hiệu hóa. Cách này không bao được trường hợp trang dựng mảng `options` mới ở mỗi lần render mà không đặt `loading` trong lúc chờ gửi request, câu trả lời đến muộn, hoặc request thất bại. Trong những trường hợp đó hãy truyền `optionsFor`. Trang dựng mảng ngay trong template, như `:options="rows.map(…)"`, cũng vậy: mỗi lần vẽ lại tạo ra một mảng mới từ các dòng cũ, trông giống một câu trả lời.
+
+Khi `filterOption` là true hoặc là một hàm, select tự lọc và các quy tắc trên không áp dụng.
+
+React: `onSearch` báo nội dung được gõ và xóa. Không có event cho việc mở và đóng, còn nút xóa và việc chọn làm trống văn bản mà không gọi `onSearch`; trong Vue, nút xóa phát `search` với văn bản rỗng. Trang muốn danh sách đầy đủ trở lại sau khi chọn thì tải trong `onChange`.
 
 Khi không có `showSearch`, người dùng không gõ được vào trường. Nhấn một chữ cái sẽ nhảy đến tùy chọn bắt đầu bằng chữ đó.
+
+Trong Svelte, Astro và HTML, select tự lọc các tùy chọn của mình và không có tìm kiếm trên server.
 
 ## Nhiều giá trị
 
 `mode="multiple"` hiển thị các giá trị đã chọn dưới dạng tag, và danh sách vẫn mở. `mode="tags"` còn nhận nội dung người dùng tự gõ: nhấn Enter để thêm, và mỗi ký tự trong `tokenSeparators` sẽ kết thúc một tag khi đang gõ hoặc dán. `maxTagCount` hiện đúng số tag đó và đếm số còn lại. Slot `tagRender` vẽ một tag (`{ label, value, closable, onClose }`).
+
+Người dùng gõ một tag rồi làm việc khác mà không nhấn Enter là muốn thêm tag đó. Vì vậy văn bản đã gõ, sau khi bỏ khoảng trắng hai đầu, trở thành tag khi focus rời khỏi trường, khi một cú bấm bên ngoài trường đóng danh sách, và khi submit trong lúc focus vẫn ở trong trường, chẳng hạn `requestSubmit()` (Vue và Blade). Văn bản trùng tên một tùy chọn sẽ lấy tùy chọn đó. Tag đã chọn rồi thì giữ nguyên, còn văn bản bị bỏ. Tên của một tùy chọn bị vô hiệu hóa bị bỏ như trước và không có thông báo cho việc này. Escape bỏ văn bản, bấm vào một tùy chọn thì lấy tùy chọn đó, còn việc một cửa sổ khác nổi lên trước không làm thay đổi gì. Với cú bấm rời khỏi trường, giá trị đổi ngay còn tag được vẽ khi cú bấm đã kết thúc, để không nút nào bị đẩy khỏi vị trí con trỏ. Ở chế độ `multiple`, văn bản chỉ dùng để tìm và bị bỏ.
 
 ## Không có gì để chọn
 

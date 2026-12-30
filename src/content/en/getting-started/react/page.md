@@ -82,6 +82,53 @@ While a submit button of a form is `loading`, the form is not sent again: anothe
 
 When the promise rejects, the dialog stays open and works again. Show the error yourself, and give the request a time limit, because a promise that never settles keeps the dialog open.
 
+**Dates that cannot be read.** From the release after 2026.12.24, a date or time picker keeps refused text in the field with the reason and stops the submit of the form. A page without a form gets the reason from `onTextError` and saves only while it is empty.
+
+## Search on a server
+
+From the release after 2026.12.24, `ISelect` reports the typed text with `onSearch`. `filterOption={false}` leaves the filter to the server, and `optionsFor` names the text that `options` answer, so that a result of an older search cannot be chosen. Keep the two in one value. Add a delay before the request if your server needs one.
+
+```tsx
+import { ISelect } from '@ispa-tech/element-react'
+import { useRef, useState } from 'react'
+
+type Person = { value: number; label: string }
+
+export function PersonSelect({ find }: { find: (query: string) => Promise<Person[]> }) {
+  const [answer, setAnswer] = useState<{ query: string; people: Person[] }>({ query: '', people: [] })
+  const [value, setValue] = useState<number | null>(null)
+  const [loading, setLoading] = useState(false)
+  const latest = useRef(0)
+
+  async function search(query: string) {
+    const request = ++latest.current
+    setLoading(true)
+    try {
+      const people = await find(query)
+      if (request === latest.current) setAnswer({ query, people })
+    } catch {
+      if (request === latest.current) setAnswer({ query, people: [] })
+    } finally {
+      if (request === latest.current) setLoading(false)
+    }
+  }
+
+  return (
+    <ISelect<number>
+      aria-label="Person"
+      showSearch
+      filterOption={false}
+      options={answer.people}
+      optionsFor={answer.query}
+      loading={loading}
+      value={value}
+      onSearch={search}
+      onChange={(next) => setValue(next ?? null)}
+    />
+  )
+}
+```
+
 ## Next.js
 
 The package works in the App Router as it is. Import the stylesheet in the root layout:

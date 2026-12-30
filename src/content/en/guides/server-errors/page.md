@@ -7,6 +7,8 @@ A server can refuse values that every rule in the browser accepted, for example 
 
 This page is about Vue. React has no form component: give the message to `IFormItem` through its `error` prop. In Blade, `x-ispa::form-item` reads the error bag by itself.
 
+In Blade, forms with the same field names on one page need `form-key`, so that only the form that was sent shows the errors, see [Blade](/getting-started/blade#forms-and-dialogs-that-save).
+
 ## A complete example
 
 ```vue

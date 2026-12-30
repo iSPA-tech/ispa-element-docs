@@ -131,6 +131,8 @@ The server still has to check what it gets.
 
 While a submit button of a form has `aria-busy="true"`, the script does not let the form be sent again: another submit button, the Enter key in a field and `requestSubmit()` do nothing. Take the attribute away when the work is done. `form.submit()` is not stopped.
 
+From the release after 2026.12.24, a date or time that cannot be read stays in its field with the reason, and the form is not sent. A page that sends by script listens for `ispa:text-error` and saves only while the reason is empty.
+
 ## Dialogs
 
 A button opens a dialog with two attributes, without a script of yours. A browser that does not know them yet gets the same from the element script:

@@ -183,6 +183,55 @@ New in this release:
 
 If you give your own translations, add `ispa.datepicker.choose`, `ispa.rangepicker.incomplete` and `ispa.timepicker.incomplete`.
 
+## Changes in the next release
+
+No prop, event or slot is removed. This release is about what a form sends, so several behaviours change. Read the list before you upgrade, and update all the iSPA Element packages of a project together. With Blade, that means the Composer package `ispa-tech/element-blade` and the npm script `@ispa-tech/element-alpine`: a new view with an old script, or the other way round, keeps the old faults.
+
+### Date and time pickers
+
+- **A press outside commits.** With a picker that needs **OK** (a range or a date with `show-time`, a time, a time range), a press anywhere outside, also on the empty page, now commits a complete and valid choice and then does its own work. Half a pair is refused: it stays in the fields with the reason and the form is not sent. Before, the choice was dropped. Escape still restores the old value. A Cancel button of your page restores it only if it writes the old value back itself. A finger that scrolls a touch screen does nothing to the open panel.
+- **A date that cannot be read stops the submit**, in Vue, React, Svelte, Astro, plain HTML, Alpine and Blade. Text such as `31/02/2027`, a blocked day or one end of a range stays in the field with the reason, and the old value is not sent in its place, also with `novalidate`. A page that sends without a form listens for the reason: `textError` (Vue), `onTextError` (React), `ontexterror` (Svelte), the event `ispa:text-error` (HTML and Astro) or `text-error` (Alpine and Blade), and saves only while it is empty.
+- Published Blade views of the four pickers still stop the form but show no message. Publish them again, and the upload view too if you published it: without its new line it shows the reason for a running upload only in its alert region.
+
+### Other fields
+
+- **Typed tags are kept.** In a select with `mode="tags"` (Vue and Blade), text that was typed and not entered becomes a tag when the person leaves the field, and in a submit. Escape drops it.
+- **A colour field refuses wrong text.** A Vue form reads the text of `IColorInput` and `IInputNumber` when it is submitted. Text that is not a colour now refuses the submit, where the old colour was sent.
+- **Tree and chip group keep unknown keys.** In Vue, React, Svelte and React Native, a checked key whose node or option is not loaded stays in the value. A key that your server has deleted is therefore sent back at each save. If the server refuses unknown keys, drop them when everything is loaded: `checked = checked.filter((key) => allKeys.has(key))`.
+
+### Blade forms
+
+- **A form is refused while an upload runs**, when the upload has an `action`. Before, the form was sent without the file. A button with `formnovalidate` still sends it.
+- **A reset restores Alpine values too.** A reset now puts every control back, including a value that came from `x-model`. A `reset` handler of your page goes first, and what it writes stays. What it writes has to differ from the value the control holds; to clear a form in every case, use a button that is not a reset.
+
+### Server search
+
+A field whose options come from a server no longer offers old results as the answer to new text. Pass `optionsFor` (`options-for` in Vue), the text that the options answer: only then does the field also know a late answer, a failed request and the time before a request is sent. Without it the field can only compare the arrays it gets. See the [select](/components/select) page.
+
+### Theme
+
+A theme that is chosen in one tab is now shown in the other open tabs of the site. A switch that follows the system no longer stores `system` over the choice made in another tab.
+
+### New texts
+
+A project with its own translations, or with published Blade language files, adds these keys, in English and in Vietnamese: `toast.label`, `datepicker.blocked`, `datepicker.invalid`, `datepicker.choose`, `rangepicker.incomplete`, `timepicker.invalid`, `timepicker.incomplete`, `upload.wait` and `upload.cancel`. In the web packages other than Blade the keys start with `ispa.`.
+
+### Also visible
+
+- In Vue and Blade an option with a description is named "Binh Tran binh.tran", without the comma it had. A test that looks for the exact name has to change.
+- The toast messages of Vue, React and Blade are in a region named "Messages" while there are any.
+- The React `ITable` goes back to page 1 when the sorting changes.
+
+### New in this release
+
+- Blade: [`send-once`, `form-key` and `error-bag`](/getting-started/blade#forms-and-dialogs-that-save) on `x-ispa::form`, `@ispaCell` in a table, and `opener` on a modal and a drawer.
+- React: `onSearch`, `filterOption` and `optionsFor` on `ISelect`, and `afterClose` for `confirm()`.
+- For coding agents: the skill has short guides for a double submit, forms with the same field names, table cells and more, and finds them by words in English or Vietnamese.
+
+### Known limits
+
+`form.submit()` in a script and a button with `formnovalidate` skip the checks above. `send-once` and a busy button spare the server most double clicks, but they are no idempotency: where a duplicate does harm, the server has to refuse it.
+
 ## Deprecated
 
 `variant="danger"` on a button is deprecated since 2026.12.17. Mark a destructive action with the `danger` prop: `<i-button danger>`. The old value keeps working.

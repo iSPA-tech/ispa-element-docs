@@ -47,6 +47,10 @@ Component không tự đóng. Khi bạn bấm OK, Cancel, nút đóng, bấm và
 - `fullscreen` làm panel lấp đầy viewport. Panel không còn chiều rộng, khoảng cách phía trên, margin hay bo góc. Panel là một cột flex: phần nội dung chiếm phần chiều cao còn lại và cuộn được, còn phần đầu và phần chân luôn ở vị trí cố định.
 - `bodyStyle` là một object các thuộc tính CSS, được đặt lên phần tử nội dung.
 
+## Blade: hộp thoại đã mở sẵn sau khi tải lại trang
+
+`open` render hộp thoại ở trạng thái mở, ví dụ sau khi form bị từ chối. Không có cú bấm nào mở nó, nên không có điều khiển nào để focus quay về. `opener` là id của điều khiển đó: điều khiển này nhận focus khi hộp thoại đóng, kể cả khi phần tử khác trên trang đã giành focus lúc tải. Hộp thoại được mở bằng một cú bấm vẫn trả focus về nút đã bấm; `opener` chỉ dùng khi không có cú bấm nào.
+
 ## Lớp expressive
 
 Khi `data-motion="expressive"`, panel bật ra (`animate-pop-in`, 220ms, hiệu ứng lò xo). Vùng tối hiện dần trong 200ms. Khi `data-look="expressive"`, không có gì thay đổi. Không có hiệu ứng khi đóng.

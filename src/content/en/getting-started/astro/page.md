@@ -72,6 +72,8 @@ An Astro component has no state in the browser. After the page has loaded it is 
 
 While a submit button of a form is `loading` (`aria-busy="true"`), the form is not sent again: another submit button, the Enter key in a field and `requestSubmit()` do nothing.
 
+From the release after 2026.12.24, a date or time that cannot be read stays in its field with the reason, and the form is not sent. A page that sends by script listens for `ispa:text-error` and saves only while the reason is empty.
+
 ## Content with markup
 
 A prop that takes React content in React takes a text here, or a slot of the same name. The entries of a list take their content from the slot with their `key`:

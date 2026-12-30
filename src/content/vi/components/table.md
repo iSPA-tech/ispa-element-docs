@@ -33,9 +33,13 @@ Cột có `children` là một nhóm tiêu đề. Nó trải rộng qua các c�
 
 Ô hiện slot `bodyCell` khi slot đó có nội dung cho cột này. Nếu không, ô dùng `customRender`. Nếu vẫn không có, ô dùng giá trị tại `dataIndex`.
 
+## Ô trong Blade
+
+`@ispaCell('key') ... @endIspaCell` đặt bên trong thẻ là slot `bodyCell` của một cột: viết được Blade bất kỳ, được vẽ cho từng dòng với `$record`, `$value` và `$index`, cùng các biến của trang. `{{ }}` escape như mọi nơi khác. Đặt ngoài thẻ table là lỗi. Cách này được ưu tiên hơn prop `cells`, gồm các hàm theo khóa cột có kết quả được escape trừ khi là `Htmlable`, chẳng hạn một view.
+
 ## Hành vi
 
-- **Phân trang.** Mỗi trang có mười bản ghi, trừ khi `pagination` là `false`. Khi `total` lớn hơn số bản ghi (phân trang từ server), các bản ghi hiện nguyên trạng. Nếu không, trang được cắt từ danh sách bản ghi. Phân trang bị ẩn khi không có gì để chia trang. Kích thước của nó theo bảng (`xs` cho small và middle).
+- **Phân trang.** Mỗi trang có mười bản ghi, trừ khi `pagination` là `false`. Khi `total` lớn hơn số bản ghi (phân trang từ server), các bản ghi hiện nguyên trạng. Nếu không, trang được cắt từ danh sách bản ghi. Phân trang bị ẩn khi không có gì để chia trang. Kích thước của nó theo bảng (`xs` cho small và middle). `pagination.keepOnResize` quyết định điều gì được giữ sau khi đổi kích thước trang, như ở [pagination](pagination.md).
 - **Event change.** `change(pagination, filters, sorter, { action, currentDataSource })` được phát khi đổi trang, đổi kích thước trang hoặc đổi cách sắp xếp.. Đối tượng `sorter = { column, columnKey, field, order }`. `pagination.onChange(page, pageSize)` cũng được gọi.
 - **Sắp xếp.** Nhấn chuột trên tiêu đề có thể sắp xếp, hoặc nhấn Enter hay Space trên nút sắp xếp của nó, sẽ lần lượt chuyển qua tăng dần, giảm dần, rồi không sắp xếp. Với `sorter: true`, bảng không tự sắp xếp các bản ghi. Server làm việc đó. Sắp xếp khi đang ở trang sau sẽ quay về trang 1.
 - **Chọn hàng.** `rowSelection.selectedRowKeys` giữ key của cả các trang khác, nên lựa chọn vẫn còn khi bạn chuyển trang. `onChange(keys, rows)` trả về các hàng từ mọi trang đã xem. Ô checkbox ở tiêu đề chọn các hàng đang bật của trang hiện tại.

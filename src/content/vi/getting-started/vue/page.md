@@ -156,6 +156,8 @@ Modal cũng hoạt động như vậy. Khi `confirm-loading` là true, nút OK �
 </IModal>
 ```
 
+**Nội dung đang gõ.** Ngày hoặc giờ không đọc được, và từ bản phát hành sau 2026.12.24 là cả nội dung màu sai, chặn lần submit của `IForm` kèm lý do tại trường. Lựa chọn trong picker đang mở được xác nhận khi người dùng bấm nút lưu. Với tùy chọn lấy từ server, hãy truyền `options-for`, xem trang [select](/components/select).
+
 ## Tự động import
 
 Nếu không muốn import trong từng file mà cũng không muốn đăng ký tất cả, hãy dùng resolver với `unplugin-vue-components`:

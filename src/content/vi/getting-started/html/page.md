@@ -131,6 +131,8 @@ Server vẫn phải tự kiểm tra dữ liệu nhận được.
 
 Khi một nút gửi của form có `aria-busy="true"`, script không cho form gửi thêm lần nào: nút gửi khác, phím Enter trong ô nhập và `requestSubmit()` đều không có tác dụng. Hãy gỡ thuộc tính này khi xử lý xong. Riêng `form.submit()` không bị chặn.
 
+Từ bản phát hành sau 2026.12.24, ngày hoặc giờ không đọc được vẫn nằm trong trường kèm lý do, và form không được gửi. Trang gửi dữ liệu bằng script cần lắng nghe `ispa:text-error` và chỉ lưu khi lý do là chuỗi rỗng.
+
 ## Hộp thoại
 
 Button mở hộp thoại bằng hai thuộc tính, không cần bạn viết script. Với trình duyệt chưa hỗ trợ hai thuộc tính này, script của package làm thay:

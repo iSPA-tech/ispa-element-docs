@@ -7,6 +7,8 @@ Server có thể từ chối những giá trị mà mọi rule trên trình duy�
 
 Trang này áp dụng cho Vue. React chưa có component form, vì vậy bạn truyền thông báo vào `IFormItem` qua prop `error`. Trong Blade, `x-ispa::form-item` tự đọc error bag.
 
+Trong Blade, khi một trang có nhiều form trùng tên trường, hãy dùng `form-key` để chỉ form đã gửi hiện lỗi, xem [Blade](/getting-started/blade#form-va-hop-thoai-khi-dang-luu).
+
 ## Ví dụ hoàn chỉnh
 
 ```vue

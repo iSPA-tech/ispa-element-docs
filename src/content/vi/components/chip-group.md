@@ -12,7 +12,10 @@ reduced:
 Dùng cho thanh lọc hoặc danh sách chọn ngắn: danh mục, thẻ, loại địa điểm, buổi trong ngày.
 
 - `options` là danh sách các mục có dạng `{ value, label, count?, disabled? }`. `count` hiện sau nhãn bằng chữ màu nhạt, theo dạng `(12)`.
-- Khi `multiple` tắt (mặc định), nhóm dùng radio và chỉ chọn được một giá trị. `v-model` chính là giá trị đó. Nhóm không có trạng thái "không chọn". Nếu trang cần, hãy thêm một mục "Tất cả". Khi `multiple` bật, nhóm dùng checkbox. `v-model` là một mảng, các phần tử xếp theo đúng thứ tự của `options`.
+- Khi `multiple` tắt (mặc định), nhóm dùng radio và chỉ chọn được một giá trị; `v-model` là giá trị đó. Không có trạng thái "không chọn gì": hãy thêm tùy chọn "All" nếu trang cần. Khi `multiple` bật, nhóm dùng checkbox; `v-model` là một mảng theo thứ tự của `options`.
+  Vue, React, Svelte, React Native và Flutter giữ lại ở đầu danh sách những giá trị chưa có tùy chọn tương ứng (chưa tải xong), và khi có `name`, form gốc gửi cả các giá trị này.
+  Khóa đã bị server xóa sẽ không bao giờ có tùy chọn, và người dùng không bỏ được nó. Nếu server từ chối khóa như vậy, hãy loại chúng sau khi đã tải xong toàn bộ:
+  `value = value.filter((v) => options.some((o) => o.value === v))`.
 - `name` là tên trường của form. Ở chế độ `multiple`, các input có tên `name[]`, nên form GET gửi `type[]=a&type[]=b`. Nhóm một lựa chọn chỉ gửi một giá trị. Cách này vẫn chạy khi tắt script.
 - `label` là bắt buộc và là tên của nhóm. Nó hiện dưới dạng `legend` mà người dùng nhìn thấy, trừ khi bật `hideLabel`. Khi đó, `label` chỉ dành cho trình đọc màn hình.
 - Chip đã chọn có dấu tích đứng trước nhãn. Nhờ vậy trạng thái không chỉ dựa vào màu sắc.

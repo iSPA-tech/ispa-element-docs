@@ -91,6 +91,33 @@ OK of a modal closes the dialog at once. To save first, give the promise of the 
 
 The dialog closes when the promise fulfils and stays open when it rejects, so show the error yourself. `fetch` does not reject on an error status, which is why the sample throws. With `ok-form`, the form is sent when the promise fulfils.
 
+**Send once.** From the release after 2026.12.24, `send-once` on a form lets the first submit pass and stops the next ones until the page is replaced: a double click, Enter after a click, another submit button, `requestSubmit()`. The pressed button keeps its name and value. `send-once="5000"` opens the form again after five seconds, for a download or an answer that leaves the page in place. It does not stop `form.submit()`, and it is no idempotency on the server.
+
+**Forms with the same field names.** Laravel keeps old input in one flat list, so a named error bag does not keep two forms apart. `form-key` does: after a refused request only the form that was sent shows its errors and what was typed. The controller stays as it is, but it has to redirect with the input, as `$request->validate()` does.
+
+```blade
+<x-ispa::form method="post" :action="route('requests.reject', $request)" :form-key="'reject-'.$request->id" send-once>
+    <x-ispa::form-item name="reason" label="Reason">
+        <x-ispa::input name="reason" />
+    </x-ispa::form-item>
+    <x-ispa::button native-type="submit">Reject</x-ispa::button>
+</x-ispa::form>
+```
+
+**Errors, dialogs and uploads.** `error-bag` names the bag that a form reads, for `validateWithBag`. A dialog that is open after a reload takes `opener`, the id of the control that gets the focus when it closes. An upload with an `action` refuses the submit while a file still goes up. The repository has [a guide with a controller and a view](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/forms.md).
+
+## Components in a table cell
+
+`@ispaCell('key')` draws the cells of one column with any Blade, with `$record`, `$value`, `$index` and the variables of the page. `{{ }}` escapes as usual. Blade tags inside a string or a closure are not compiled, so do not write `'<x-ispa::button>'` in `cells`.
+
+```blade
+<x-ispa::table :columns="[['key' => 'name', 'title' => 'Name', 'dataIndex' => 'name'], ['key' => 'actions', 'title' => 'Actions']]" :data-source="$people">
+    @ispaCell('actions')
+        <x-ispa::button href="{{ route('people.edit', $record['id']) }}">Edit {{ $record['name'] }}</x-ispa::button>
+    @endIspaCell
+</x-ispa::table>
+```
+
 ## Functions that take a callback in Vue
 
 Props that take a function in Vue have a Blade form: `cells` closures on `table`, `load-url` on `tree`, `disabled-dates` on the date pickers. The header comment of each Blade view says which. The `chart` component and the small chart of the stat tile are not available in Blade.

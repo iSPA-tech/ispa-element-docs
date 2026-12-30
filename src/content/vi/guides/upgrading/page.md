@@ -183,6 +183,55 @@ Các tính năng mới trong bản này:
 
 Nếu bạn dùng bản dịch riêng, hãy bổ sung `ispa.datepicker.choose`, `ispa.rangepicker.incomplete` và `ispa.timepicker.incomplete`.
 
+## Thay đổi trong bản phát hành tiếp theo
+
+Không có prop, event hay slot nào bị gỡ bỏ. Bản này tập trung vào dữ liệu mà form gửi đi, nên có một số hành vi thay đổi. Hãy đọc danh sách trước khi nâng cấp, và nâng cấp đồng thời mọi package iSPA Element của dự án. Với Blade, đó là package Composer `ispa-tech/element-blade` và script npm `@ispa-tech/element-alpine`: view mới đi với script cũ, hoặc ngược lại, vẫn giữ lỗi cũ.
+
+### Date picker và time picker
+
+- **Bấm ra ngoài sẽ xác nhận lựa chọn.** Với picker cần bấm **OK** (khoảng ngày hoặc ngày có `show-time`, giờ, khoảng giờ), cú bấm ở bất kỳ đâu bên ngoài, kể cả vùng trống của trang, nay xác nhận lựa chọn đầy đủ và hợp lệ, sau đó mới thực hiện việc của nó. Nửa cặp bị từ chối: nội dung ở lại trong trường kèm lý do và form không được gửi. Trước đây lựa chọn này bị bỏ. Phím Escape vẫn trả lại giá trị cũ. Nút Cancel của trang chỉ trả lại giá trị cũ khi chính nó ghi lại giá trị đó. Thao tác cuộn trang trên màn hình cảm ứng không ảnh hưởng đến panel đang mở.
+- **Ngày không đọc được sẽ chặn lần submit**, ở Vue, React, Svelte, Astro, HTML thuần, Alpine và Blade. Nội dung như `31/02/2027`, ngày bị chặn hoặc khoảng chỉ có một đầu vẫn nằm trong trường kèm lý do, và giá trị cũ không được gửi thay, kể cả khi form có `novalidate`. Trang gửi dữ liệu mà không dùng form cần lắng nghe lý do: `textError` (Vue), `onTextError` (React), `ontexterror` (Svelte), event `ispa:text-error` (HTML và Astro) hoặc `text-error` (Alpine và Blade), và chỉ lưu khi lý do là chuỗi rỗng.
+- View Blade đã publish của bốn picker vẫn chặn được form nhưng không hiện thông báo. Hãy publish lại các view này, và cả view upload nếu bạn đã publish: thiếu dòng mới, view này chỉ hiện lý do đang tải tệp trong vùng thông báo lỗi của nó.
+
+### Các trường khác
+
+- **Tag đã gõ được giữ lại.** Trong select có `mode="tags"` (Vue và Blade), văn bản đã gõ mà chưa nhấn Enter trở thành tag khi người dùng rời khỏi trường, và khi submit. Escape bỏ văn bản đó.
+- **Trường màu từ chối nội dung sai.** Form Vue đọc nội dung đang gõ của `IColorInput` và `IInputNumber` khi submit. Nội dung không phải là màu nay chặn lần submit, trước đây màu cũ được gửi đi.
+- **Tree và chip group giữ lại khóa lạ.** Trong Vue, React, Svelte và React Native, khóa đã chọn mà nút hoặc tùy chọn chưa được tải vẫn nằm trong giá trị. Vì vậy khóa mà server đã xóa sẽ được gửi lại ở mỗi lần lưu. Nếu server từ chối khóa lạ, hãy loại chúng sau khi đã tải xong toàn bộ: `checked = checked.filter((key) => allKeys.has(key))`.
+
+### Form trong Blade
+
+- **Form bị từ chối khi tệp còn đang tải lên**, với upload có `action`. Trước đây form được gửi mà không kèm tệp. Nút có `formnovalidate` vẫn gửi được.
+- **Reset khôi phục cả giá trị của Alpine.** Reset nay đưa mọi điều khiển về giá trị ban đầu, kể cả giá trị đến từ `x-model`. Handler `reset` của trang chạy trước, và những gì nó ghi được giữ lại. Giá trị nó ghi phải khác giá trị mà điều khiển đang giữ; muốn xóa form trong mọi trường hợp, hãy dùng một nút không phải là nút reset.
+
+### Tìm kiếm trên server
+
+Trường lấy tùy chọn từ server không còn đưa kết quả cũ ra như câu trả lời cho văn bản mới. Hãy truyền `optionsFor` (`options-for` trong Vue), là văn bản mà các tùy chọn đang trả lời: chỉ khi đó trường mới nhận biết được cả câu trả lời đến muộn, request thất bại và khoảng chờ trước khi gửi request. Khi không có prop này, trường chỉ so sánh được các mảng nhận vào. Xem trang [select](/components/select).
+
+### Giao diện sáng và tối
+
+Giao diện được chọn ở một tab nay hiển thị ở các tab khác đang mở của trang web. Công tắc đang theo hệ điều hành không còn ghi `system` đè lên lựa chọn đã thực hiện ở tab khác.
+
+### Chuỗi mới
+
+Dự án có bản dịch riêng, hoặc đã publish file ngôn ngữ của Blade, cần bổ sung các khóa sau bằng tiếng Anh và tiếng Việt: `toast.label`, `datepicker.blocked`, `datepicker.invalid`, `datepicker.choose`, `rangepicker.incomplete`, `timepicker.invalid`, `timepicker.incomplete`, `upload.wait` và `upload.cancel`. Ở các package web ngoài Blade, khóa có thêm tiền tố `ispa.`.
+
+### Thay đổi khác có thể nhận thấy
+
+- Trong Vue và Blade, tùy chọn có mô tả được đặt tên là "Binh Tran binh.tran", không còn dấu phẩy. Test tìm đúng tên cũ cần được sửa.
+- Thông báo toast của Vue, React và Blade nằm trong một vùng tên "Thông báo" (tiếng Anh là "Messages") khi còn thông báo.
+- `ITable` của React quay về trang 1 khi cách sắp xếp thay đổi.
+
+### Tính năng mới trong bản này
+
+- Blade: [`send-once`, `form-key` và `error-bag`](/getting-started/blade#form-va-hop-thoai-khi-dang-luu) trên `x-ispa::form`, `@ispaCell` trong table, và `opener` trên modal và drawer.
+- React: `onSearch`, `filterOption` và `optionsFor` trên `ISelect`, và `afterClose` cho `confirm()`.
+- Đối với agent lập trình: skill có thêm các hướng dẫn ngắn cho trường hợp gửi hai lần, form trùng tên trường, component trong ô của bảng và một số trường hợp khác, tìm được bằng từ khóa tiếng Anh hoặc tiếng Việt.
+
+### Giới hạn đã biết
+
+`form.submit()` trong script và nút có `formnovalidate` bỏ qua các bước kiểm tra nói trên. `send-once` và nút đang loading giúp server tránh được phần lớn các cú bấm đúp, nhưng không phải là idempotency: ở nơi một yêu cầu trùng gây thiệt hại, server phải tự từ chối.
+
 ## Ngừng khuyến nghị
 
 `variant="danger"` trên button đã ngừng được khuyến nghị từ bản 2026.12.17. Hãy đánh dấu thao tác có tính phá hủy bằng prop `danger`: `<i-button danger>`. Giá trị cũ vẫn hoạt động.

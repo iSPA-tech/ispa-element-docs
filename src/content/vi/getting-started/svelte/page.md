@@ -60,6 +60,8 @@ Khi một nút gửi của form đang ở trạng thái `loading`, form không �
 </IModal>
 ```
 
+Từ bản phát hành sau 2026.12.24, ngày hoặc giờ không đọc được vẫn nằm trong trường kèm lý do, và form không được gửi. Trang gửi dữ liệu bằng script cần lắng nghe `ontexterror` và chỉ lưu khi lý do là chuỗi rỗng.
+
 ## Nội dung có markup
 
 Prop có tên giống package React. Prop nào nhận nội dung React trong package React thì ở đây nhận một chuỗi hoặc một snippet. Với table, một snippet viết nội dung của các ô:

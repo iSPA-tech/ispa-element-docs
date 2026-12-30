@@ -14,6 +14,7 @@ reduced:
 Dùng cho danh sách có thứ tự mà người dùng tự sắp xếp: các dòng của một repeater, các bước của form, menu, bảng xếp hạng. Mọi thao tác đều làm được bằng bàn phím, nên kéo thả không phải là cách duy nhất.
 
 - `modelValue` là danh sách. Component không tự đổi danh sách này. Khi người dùng thả một mục, component phát ra mảng mới (`v-model`).
+- Thay đổi của trang được hiển thị, kể cả thay đổi tại chỗ (`push`, `splice`). Trong lúc một mục đang được giữ hoặc đang kéo, thay đổi chờ: khi thả, thứ tự mới được giữ cho những dòng còn tồn tại, cùng các dòng mới và dòng đã đổi của trang; Escape hiện lại danh sách của trang.
 - `itemKey` là tên trường xác định từng mục (mặc định `id`). `itemLabel` là tên trường chứa chữ được đọc trong thông báo và trong tên của tay nắm (mặc định `label`). Bạn cũng có thể truyền một hàm trả về chữ đó.
 - Slot `item` vẽ nội dung của từng dòng (`{ item, index }`). Nếu không có slot này, dòng chỉ hiện nhãn.
 - `disabled` bỏ tay nắm khỏi thứ tự Tab và bỏ qua thao tác chuột.
