@@ -43,14 +43,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     // HTML alternates are written only for a page that has a Spanish version; a fallback page has none.
     const languages =
         real && alternates.includes('es')
-            ? Object.fromEntries(alternates.map((item) => [item, siteUrl + withLocale(pathname, item)]))
+            ? {
+                  ...Object.fromEntries(alternates.map((item) => [item, siteUrl + withLocale(pathname, item)])),
+                  // The page a reader of any other language gets.
+                  'x-default': siteUrl + withLocale(pathname, defaultSiteLocale),
+              }
             : undefined
 
     return {
         title: page.frontmatter.title,
         description: page.frontmatter.description,
         alternates: {
-            canonical: withLocale(pathname, real ? locale : defaultSiteLocale),
+            // A full address, like the alternates: a fallback page names the page whose text it shows.
+            canonical: siteUrl + withLocale(pathname, real ? locale : defaultSiteLocale),
             languages,
             // The plain Markdown twin (scripts/build-ai.mjs) is English only.
             types: locale === 'en' ? { 'text/markdown': `/en/${slug.join('/') || 'index'}.md` } : undefined,
