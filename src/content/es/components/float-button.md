@@ -10,7 +10,7 @@ reduced:
 Para los botones de llamada, chat y correo electrónico que acompañan al visitante mientras baja por la página. Colócalo una sola vez en el layout.
 
 - `items`: una lista de `{ label, href?, icon?, path?, tone? }`. `label` es el nombre del botón. `icon` es un nombre del
-  registro de iconos; `path` es una ruta de icono sin procesar de 24px y tiene prioridad sobre `icon`. `tone` es `primary`, `neutral` (valor predeterminado) o
+  registro de iconos; `path` es el trazado SVG sin procesar de un icono de 24px y tiene prioridad sobre `icon`. `tone` es `primary`, `neutral` (valor predeterminado) o
   `success`. Un elemento con `href` es un enlace (`tel:`, `mailto:`, `https:` o una ruta); `safeHref` (core) descarta un valor que ejecutaría
   código (`javascript:`, `vbscript:`, `data:`, también con espacios o caracteres de control). Un elemento sin `href` es un botón: Vue emite `select` con el índice y el elemento, y la
   vista de Blade dispara `ispa-float-button-select` con `detail: { index }`.
@@ -28,7 +28,7 @@ Para los botones de llamada, chat y correo electrónico que acompañan al visita
   altura de la pila más 12px, y el `back-to-top` del mismo lado suma ese valor a su distancia desde abajo. Los dos
   se apilan en lugar de solaparse, y sin un float button el desplazamiento es 0. La variable se elimina cuando se elimina el
   componente.
-- Haz que sea corta: a 320px, una pila alta solo deja sin tapar los botones propios de la página cuando la pila tiene como máximo
+- Procura que la pila sea corta: a 320px, una pila alta solo deja sin tapar los botones propios de la página cuando la pila tiene como máximo
   tres botones o usa `group`.
 
 ## Capa expresiva

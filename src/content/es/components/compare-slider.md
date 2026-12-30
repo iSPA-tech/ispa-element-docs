@@ -1,5 +1,5 @@
 ---
-summary: "Dos imágenes del mismo tamaño superpuestas, con un tirador que la persona visitante arrastra o mueve con las teclas de flecha para ver el antes y el después."
+summary: "Dos imágenes del mismo tamaño superpuestas, con un tirador que el visitante arrastra o mueve con las teclas de flecha para ver el antes y el después."
 keyboard:
   - "Mueve el divisor un 1%"
   - "Mueve el divisor un 10%"
@@ -15,7 +15,7 @@ Para una foto retocada, un rediseño o una reparación. Las dos imágenes deben 
   lleguen los archivos. Sin él, Vue avisa en desarrollo y Blade lanza una `InvalidArgumentException`. Las dos imágenes tienen
   `loading="lazy"` con `decoding="async"`, y llevan `width` y `height` tomados de la proporción.
 - `modelValue`: la posición del divisor, de 0 a 100 (50 de forma predeterminada). Un valor fuera del rango se ajusta al límite; cualquier
-  cosa que no sea un número equivale a 50. Funciona con `v-model` en Vue; `change` se emite cuando la persona visitante suelta el control.
+  cosa que no sea un número equivale a 50. Funciona con `v-model` en Vue; `change` se emite cuando el visitante suelta el control.
 - La posición del divisor es el input de tipo range nativo colocado sobre toda la caja, de forma invisible: arrastrar en cualquier punto o usar las
   teclas es algo que proporciona el navegador, y un lector de pantalla lo anuncia como un slider cuyo nombre es `label` (texto predeterminado
   `ispa.compare-slider.label`) y cuyo valor se lee como la proporción de la imagen del antes ("50% Before").

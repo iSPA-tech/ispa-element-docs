@@ -9,7 +9,7 @@ reduced:
 Un indicador de carga.
 
 - Solo: un anillo, con `tip` debajo cuando se proporciona.
-- Alrededor de un contenido (slot default): mientras `spinning` es true, el contenido se atenúa y no se puede usar (`inert`), y el
+- Alrededor de un contenido (slot predeterminado): mientras `spinning` es true, el contenido se atenúa y no se puede usar (`inert`), y el
   anillo se sitúa en su centro. Cuando `spinning` es false solo se muestra el contenido. En Vue, el control que tenía el foco lo
   recupera cuando termina la carga, salvo que la persona ya se haya movido a otro sitio.
 - `indicator` (un VNode, o el slot `indicator`) sustituye el anillo.

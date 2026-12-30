@@ -47,7 +47,7 @@ aplicación las proporciona, como `label` o como traducción.
 ## Enlaces
 
 La misma regla que en el botón. Con la opción `router: true` del plugin y vue-router instalado, la acción es un
-`RouterLink` a `{ name: route, query }`, o al objeto de ruta con las query combinadas. En caso contrario, es un
+`RouterLink` a `{ name: route, query }`, o al objeto de ruta con los parámetros de consulta de ambos combinados. En caso contrario, es un
 enlace normal cuyo `href` es `route` cuando `route` es una cadena que no ejecuta código (`javascript:`).
 
 ## Accesibilidad

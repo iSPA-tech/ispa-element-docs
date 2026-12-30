@@ -14,7 +14,7 @@ reduced:
 # Segmented
 
 Una única elección entre unas pocas opciones que están todas a la vista. Para más de cinco opciones, o para opciones con
-textos largos, usa un select o una lista de radio.
+textos largos, usa un select o una lista de radios.
 
 ## Opciones
 
@@ -50,10 +50,10 @@ El indicador se mide, no se calcula: toma la posición y el ancho de la opción 
 longitud. Se vuelve a medir cuando el grupo cambia de tamaño (una traducción más larga, una fuente que se carga tarde, un
 contenedor más estrecho). La primera colocación no tiene transición.
 
-Un movimiento solo anima `translate` y `scale`: el indicador adopta el nuevo ancho al instante, escalado de vuelta al anterior
+Un movimiento solo anima `translate` y `scale`: el indicador adopta el nuevo ancho al instante, pero con una escala que le devuelve el ancho anterior
 desde su borde izquierdo, y la escala avanza hasta 1 (`moveIndicator` en core). En reposo la escala es 1.
 
-La curva es el token `--ease-selection`: standard en el ajuste predefinido calmado y spring en el expresivo.
+La curva es el token `--ease-selection`: standard en el ajuste predefinido sereno y spring en el expresivo.
 
 ## Nombre
 

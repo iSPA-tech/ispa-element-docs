@@ -13,7 +13,7 @@ reduced:
 ---
 # Tree
 
-Un treeview de WAI-ARIA: una sola parada de tabulación, las teclas de flecha se mueven entre los nodos y las filas tienen
+Un treeview de WAI-ARIA: una sola parada de tabulación, las teclas de flecha mueven el foco entre los nodos y las filas tienen
 `aria-level`, `aria-setsize` y `aria-posinset`.
 
 ## Datos
@@ -55,4 +55,4 @@ El árbol lee las teclas solo mientras un nodo tiene el foco. Un campo o un bot�
 
 ## Capa expresiva
 
-No tiene ningún efecto expresivo propio: el conmutador sigue las duraciones predefinidas más cortas bajo `data-motion="expressive"`.
+No tiene ningún efecto expresivo propio: el conmutador sigue las duraciones del ajuste predefinido, que son más cortas, bajo `data-motion="expressive"`.

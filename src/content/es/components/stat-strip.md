@@ -1,10 +1,10 @@
 ---
-summary: "Una sola banda con borde de stat tiles separadas por líneas finas, para páginas de resumen."
+summary: "Una sola banda con borde de stat tiles separados por líneas finas, para páginas de resumen."
 ---
 # Stat strip
 
 Una cuadrícula de celdas `i-stat-tile` en un único contenedor. Cada celda dibuja su borde derecho e inferior; la tira recorta los
-exteriores. Las tiles del interior prescinden de su propio borde y radio.
+exteriores. Los tiles del interior prescinden de su propio borde y radio.
 
 ## Columnas
 
@@ -20,6 +20,6 @@ Un valor desconocido se comporta como 6.
 | 5 | 2 | 3 | 3 | 5 |
 | 6 | 2 | 3 | 3 | 6 |
 
-En el diseño de dos columnas del teléfono, una última tile impar ocupa las dos columnas.
+En el diseño de dos columnas del teléfono, si el número de tiles es impar, el último ocupa las dos columnas.
 
-Los ejemplos están junto a la stat tile: `stat-tile/strip`.
+Los ejemplos están junto al stat tile: `stat-tile/strip`.

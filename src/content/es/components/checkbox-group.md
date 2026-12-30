@@ -11,7 +11,7 @@ keyboard:
 - `options`: valores, o `{ label, value, disabled }`. Un valor sin más es su propia etiqueta.
 - O bien coloca elementos `i-checkbox` con un `value` en el slot, para usar tu propia disposición.
 - `look="chip"` dibuja cada opción como una píldora: una píldora elegida se rellena con el color primario y muestra una marca de verificación. La casilla
-  nativa permanece en la página, oculta solo a la vista, así que las etiquetas, los formularios y el teclado funcionan como con las casillas normales.
+  nativa permanece en la página, oculta solo visualmente, así que las etiquetas, los formularios y el teclado funcionan como con las casillas normales.
   Las casillas colocadas en el slot adoptan también este aspecto.
 - `max` es el número máximo de casillas que se pueden elegir. Cuando ya se han elegido tantas, las que no están marcadas se deshabilitan, y un
   texto en una región dinámica (live region) de tipo polite, debajo del grupo, explica por qué. La fila del texto está reservada desde el principio, así que nada se mueve cuando

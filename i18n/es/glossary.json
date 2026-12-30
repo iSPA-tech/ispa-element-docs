@@ -194,10 +194,47 @@
             "source": "form element (HTML form)",
             "target": "formulario",
             "note": "the HTML <form>; \"elemento de formulario\" is kept for the form item"
+        },
+        {
+            "source": "calm (motion preset)",
+            "target": "sereno",
+            "note": "the calm motion preset: \"el ajuste predefinido sereno\"; not \"calmado\""
+        },
+        {
+            "source": "video",
+            "target": "video",
+            "note": "without accent (neutral Spanish); not \"vídeo\""
+        },
+        {
+            "source": "leave the field (Tab or Shift+Tab)",
+            "target": "sale del campo",
+            "note": "when the row covers both Tab and Shift+Tab; \"pasa al control siguiente\" only for Tab alone"
+        },
+        {
+            "source": "path (SVG icon path)",
+            "target": "trazado",
+            "note": "the SVG path data of an icon: \"trazado SVG\"; \"ruta\" only for a URL or file path"
+        },
+        {
+            "source": "visually hidden",
+            "target": "oculto visualmente",
+            "note": "text that only assistive technology reads; not \"oculto a la vista\""
+        },
+        {
+            "source": "spring (easing)",
+            "target": "de rebote",
+            "note": "\"efecto de rebote\", \"curva de rebote\"; not \"de resorte\" or \"muelle\"; the token name `spring` stays as code"
+        },
+        {
+            "source": "dashboard",
+            "target": "panel de control",
+            "note": "an application screen of figures; not \"tablero\" or \"dashboard\""
         }
     ],
     "keep": "API names (props, events, slots, methods), package names, CSS classes, file names, key names (Escape, Tab, Enter) and string keys stay exactly as in the source, also outside code.",
-    "doNotTranslate": ["iSPA Element"],
+    "doNotTranslate": [
+        "iSPA Element"
+    ],
     "forbidden": [
         {
             "term": "vosotros",
@@ -221,7 +258,10 @@
         {
             "concept": "Dropdown and Select",
             "rule": "Two components. Select is a form field that chooses options; Dropdown is a menu or panel that opens beside an element. As component names both stay in English (\"un select\", \"el dropdown\"). The Spanish words in \"terms\" are only for a sentence that describes what the thing is. \"lista desplegable\" would be read as a select field: do not use it for Dropdown.",
-            "registry": ["components/select", "components/dropdown"],
+            "registry": [
+                "components/select",
+                "components/dropdown"
+            ],
             "terms": [
                 {
                     "source": "Select (described, not named)",
@@ -236,7 +276,10 @@
         {
             "concept": "Modal and Drawer",
             "rule": "Two components on a native modal dialog element. Modal is a dialog over the page; Drawer is a panel that slides in from an edge. As component names both stay in English. \"diálogo\" is the dialog role or the Modal; never call a Drawer a \"modal\" or a Modal a \"panel lateral\".",
-            "registry": ["components/modal", "components/drawer"],
+            "registry": [
+                "components/modal",
+                "components/drawer"
+            ],
             "terms": [
                 {
                     "source": "Modal (described, not named)",

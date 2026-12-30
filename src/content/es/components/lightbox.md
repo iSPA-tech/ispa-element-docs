@@ -2,7 +2,7 @@
 summary: "Cuadrícula de miniaturas de imágenes que abren la imagen completa en un diálogo con botones de anterior y siguiente, un contador, un pie de foto, deslizamiento y zoom."
 keyboard:
   - "Abre la miniatura que tiene el foco"
-  - "Imagen anterior o siguiente, volviendo al principio al llegar a los extremos"
+  - "Imagen anterior o siguiente; pasa de la última a la primera y de la primera a la última"
   - "Activa o desactiva el zoom"
   - "Cierra y devuelve el foco a la miniatura"
 reduced:
@@ -23,7 +23,7 @@ enlace (`javascript:`, `vbscript:`, `data:`) produce una miniatura sin `href`, e
 - `modelValue` es el índice de la imagen abierta, o `null` cuando está cerrado (`v-model` funciona).
 - El diálogo es un `<dialog>` nativo: la página que queda detrás está inerte, Escape lo cierra y el foco vuelve a la miniatura
   que lo abrió. Cuando se abre desde dentro de un modal, Escape cierra solo el lightbox. El archivo de la imagen completa se pide únicamente cuando se abre; las miniaturas se cargan de forma diferida.
-- Left y Right (o un deslizamiento) cambian la imagen y vuelven al principio al llegar a los extremos. Una pulsación sobre la imagen, o `+` y `-`, activa o desactiva
+- Left y Right (o un deslizamiento) cambian la imagen y pasan de la última a la primera y de la primera a la última. Una pulsación sobre la imagen, o `+` y `-`, activa o desactiva
   el zoom (2x), y la imagen sigue al puntero mientras está ampliada; en una pantalla táctil, se desplaza arrastrándola.
 - Una foto que se está cargando muestra un indicador de carga; una que está dañada muestra `ispa.lightbox.error`. El contador y el pie de foto son una región dinámica (live region)
   de tipo polite.

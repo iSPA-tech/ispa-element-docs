@@ -84,10 +84,10 @@ app.provide(ISPA_ELEMENT_CONFIG, { locale: () => 'en-US' })
 | --- | --- |
 | `locale` | Una función que devuelve la etiqueta de la configuración regional actual. Se usa para dar formato a números y fechas en `count`, `stat-tile` y `chart`. |
 | `t` | Una función `(key, fallback) => string` para las cadenas predeterminadas de los componentes. Consulta [Textos e idioma](#textos-e-idioma). |
-| `icons` | Un mapa de nombre de icono a ruta SVG. El paquete no incluye ningún mapa de iconos; registra los iconos que use tu aplicación. |
+| `icons` | Un mapa de nombre de icono a trazado SVG. El paquete no incluye ningún mapa de iconos; registra los iconos que use tu aplicación. |
 | `router` | Ponla en `true` para renderizar `RouterLink` con la prop `to` de `button` cuando vue-router esté instalado. |
 
-Las rutas SVG de este ejemplo provienen de `@mdi/js`. Instálalo con `npm install @mdi/js`.
+Los trazados SVG de este ejemplo provienen de `@mdi/js`. Instálalo con `npm install @mdi/js`.
 
 ```ts
 import { mdiCheck, mdiHome } from '@mdi/js'

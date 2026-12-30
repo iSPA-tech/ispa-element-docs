@@ -7,7 +7,7 @@ reduced:
 ---
 # Back to top
 
-Una comodidad para las páginas largas (artículos, políticas, listas de productos). Está fijado en la esquina inferior, y la
+Una comodidad para las páginas largas (artículos, políticas, listas de productos). El botón está fijado en la esquina inferior, y la
 página funciona igual sin él.
 
 - `threshold`: cuántos píxeles se desplaza el visitante antes de que aparezca el botón (de forma predeterminada, 400).

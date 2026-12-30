@@ -22,7 +22,7 @@ slot `title` cuando la card sea una sección de la página.
 ## Tamaño
 
 `default` y `small` son los dos tamaños. Determinan la altura de la barra, los rellenos y el tamaño del título indicados
-en footprint.
+en el campo footprint del contrato.
 
 ## Carga
 
@@ -32,11 +32,11 @@ hasta que termina la carga. `bodyStyle` no se admite: dale al contenido su propi
 ## Spotlight
 
 Con `spotlight`, una luz suave sigue al ratón sobre la card: un círculo difuminado del color de marca detrás del contenido
-y un realce fino en el interior del borde que brilla más cerca del puntero. Aparece con un fundido mientras el puntero está sobre
+y un realce fino en el interior del borde, que alcanza su mayor brillo cerca del puntero. Aparece con un fundido mientras el puntero está sobre
 la card. Una card con spotlight recorta lo que dibuja a su borde redondeado.
 
 El spotlight solo se muestra bajo `data-motion="expressive"`, en un dispositivo con ratón o panel táctil (`hover: hover` y
-`pointer: fine`), y nunca con movimiento reducido. En una pantalla táctil, y sin el interruptor de movimiento, la card se ve
+`pointer: fine`), y nunca con movimiento reducido. En una pantalla táctil, y sin el atributo de movimiento, la card se ve
 exactamente igual que sin la opción. La posición del puntero se guarda en `--x` y `--y` en la card.
 
 ## Flutter
@@ -46,4 +46,4 @@ exactamente igual que sin la opción. La posición del puntero se guarda en `--x
 
 ## Capa expresiva
 
-Bajo `data-motion="expressive"`, la card se eleva 2px al pasar el puntero por encima (`translate`, 100ms). Bajo `data-look="expressive"` adopta una sombra suave y un radio de 12px (`--radius-card-x`). Ninguno de los dos efectos se aplica sin su interruptor.
+Bajo `data-motion="expressive"`, la card se eleva 2px al pasar el puntero por encima (`translate`, 100ms). Bajo `data-look="expressive"` adopta una sombra suave y un radio de 12px (`--radius-card-x`). Ninguno de los dos efectos se aplica sin su atributo.

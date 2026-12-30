@@ -27,4 +27,4 @@ Para un "me gusta", un guardado o un favorito: una pulsación lo activa y la sig
 ## Capa expresiva
 
 Bajo `data-motion="expressive"`, pulsar el botón escala el icono de 1 a 1.25 y de vuelta durante 300ms y lanza seis
-puntos pequeños hacia fuera desde él durante 400ms. Al soltarlo no hay estallido, y con movimiento reducido tampoco.
+puntos pequeños hacia fuera desde él durante 400ms. Al desactivarlo no hay estallido, y con movimiento reducido tampoco.

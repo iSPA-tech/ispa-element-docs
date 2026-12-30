@@ -18,11 +18,11 @@ el puntero y queda oculto para las tecnologías de asistencia (`aria-hidden="tru
 
 - `variant`: `grid` dibuja líneas finas cada 48px, `dots` dibuja un punto cada 20px y `aurora` dibuja tres manchas de color
   difuminadas. Un valor desconocido equivale a `grid`.
-- `fade`: `radial` mantiene despejado el centro, para que el texto situado allí se lea con claridad; `bottom` lo desvanece hacia el borde inferior; `none` lo deja
+- `fade`: `radial` mantiene despejado el centro, para que el texto situado allí se lea con claridad; `bottom` desvanece el patrón hacia el borde inferior; `none` deja el patrón
   con toda su intensidad. Un valor desconocido equivale a `radial`.
 - `color`: `neutral` usa el color del borde y `primary` el color de la marca. Un valor desconocido equivale a `neutral`.
 
-La versión en reposo es el patrón quieto. Se dibuja solo con CSS: sin script, canvas ni imagen.
+La versión serena es el patrón quieto. Se dibuja solo con CSS: sin script, canvas ni imagen.
 
 ## Capa expresiva
 

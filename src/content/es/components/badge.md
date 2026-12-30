@@ -29,7 +29,7 @@ de pantalla dice, para cada uno, la etiqueta y después "Remove". Su área de pu
 
 En los adaptadores de componentes (Vue, React), `click` es un evento exclusivo del botón de eliminar: un clic en la etiqueta no lo
 emite, y un listener de `click` en un badge sin `dismissible` nunca se ejecuta, como en 0.x. Un badge es una etiqueta, no un botón. En
-Blade no hay eventos de componente: el botón dispara un `dismiss` que se propaga (bubbling), y un listener de `click` en la etiqueta HTML es el
+Blade no hay eventos de componente: el botón dispara un `dismiss` que se propaga (bubbling), y un listener de `click` en la etiqueta del componente es el
 propio del navegador, así que recibe un clic en cualquier punto del badge. Usa `dismiss` para el botón en todos los adaptadores.
 
 ## Tamaños

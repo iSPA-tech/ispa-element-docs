@@ -14,4 +14,4 @@ La línea baja desde el punto hasta el elemento siguiente y se omite después de
 
 No tiene ningún efecto expresivo propio.
 
-Dentro de una línea de tiempo con `progress`, el elemento lleva `data-state` (`lit` o `idle`) y su línea tiene un relleno; consulta la línea de tiempo (timeline).
+Dentro de un timeline con `progress`, el elemento lleva `data-state` (`lit` o `idle`) y su línea tiene un relleno; consulta la página del componente Timeline.

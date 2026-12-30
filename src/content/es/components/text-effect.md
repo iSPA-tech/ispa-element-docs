@@ -49,8 +49,8 @@ Efectos:
   un punto, repetido para llenar el círculo cuando el texto es corto, y con un tamaño de letra menor cuando es largo. `size` es el
   ancho en px (120 de forma predeterminada; el anillo nunca se hace más ancho que su contenedor). `speed` indica la rapidez con la que gira el anillo:
   `slow` (4 segundos por vuelta, predeterminado), `normal` (2 segundos) o `none`. El anillo gira dentro de su caja (la caja
-  nunca crece, así que la página no gana ninguna barra de desplazamiento), **solo con el ajuste de movimiento expresivo** y nunca con movimiento reducido;
-  la versión calmada es un anillo quieto. Gira sin fin, así que limítalo
+  nunca crece, así que la página no gana ninguna barra de desplazamiento), **solo con el ajuste predefinido de movimiento expresivo** y nunca con movimiento reducido;
+  la versión serena es un anillo quieto. Gira sin fin, así que limítalo
   a una insignia junto al contenido y no pongas en él información que la página no incluya también. Un texto vacío
   no dibuja nada.
 

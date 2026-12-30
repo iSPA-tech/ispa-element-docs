@@ -16,8 +16,8 @@ de la unidad debajo.
   de la lista absorbe el resto, así que con `['hours', 'minutes']` dos días y tres horas se muestran como 51 horas.
 - `label`: el nombre accesible. Si falta, se usa el texto `ispa.countdown.label`.
 - `showDate`: una línea atenuada bajo las cajas con la fecha y la hora objetivo, un `<time datetime>` formateado por
-  `Intl.DateTimeFormat` en la zona horaria de la persona visitante con `locale` (si está vacío, toma la configuración regional de la aplicación). Sin JavaScript, esta
-  línea es todo lo que ve la persona visitante.
+  `Intl.DateTimeFormat` en la zona horaria del visitante con `locale` (si está vacío, toma la configuración regional de la aplicación). Sin JavaScript, esta
+  línea es todo lo que ve el visitante.
 - Cada actualización se calcula a partir del reloj, nunca restando un segundo, así que una pestaña que haya quedado en segundo plano durante horas muestra
   el tiempo correcto en cuanto vuelve a estar visible.
 - Un objetivo que sea el momento actual, esté en el pasado o no sea válido muestra de inmediato el estado finalizado, nunca un número negativo ni `NaN`: las cajas
@@ -39,8 +39,8 @@ finalizado. El texto accesible no cambia: las tarjetas tienen `aria-hidden` y el
 ## Capa expresiva
 
 Bajo `data-motion="expressive"`, un número que cambia entra deslizándose desde abajo con un fundido. En el aspecto flip, solo la
-cifra que ha cambiado entra girando, con `rotateX` y una perspectiva, durante 300ms (solo transform y opacity). Con el ajuste
-calm y con movimiento reducido, todos los números cambian al instante.
+cifra que ha cambiado entra girando, con `rotateX` y una perspectiva, durante 300ms (solo transform y opacity). Tanto con el ajuste
+predefinido sereno como con movimiento reducido, todos los números cambian al instante.
 
 Una cadena es una fecha ISO 8601 o una cadena de dígitos (milisegundos desde la época Unix). Indica siempre en una fecha con hora su desplazamiento horario o `Z`: sin
-él, la vista de Blade la lee en la zona horaria de la aplicación y el navegador en la de cada persona visitante, así que pueden no coincidir.
+él, la vista de Blade la lee en la zona horaria de la aplicación y el navegador en la de cada visitante, así que pueden no coincidir.

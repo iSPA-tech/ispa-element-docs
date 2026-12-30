@@ -22,7 +22,7 @@ incluye cada plan.
 - `differencesOnly` oculta las filas en las que todos los planes tienen el mismo valor, de modo que destaquen las diferencias reales entre los planes.
   Sin JavaScript se muestran todas las filas. Quien las oculta es el componente, no el servidor.
 - `seats`: `null` oculta la calculadora. Un número muestra un campo de puestos y una fila de total: `price + seatPrice × seats` para
-  cada plan, con el formato de `currency` y `locale` (por defecto: el locale de la aplicación). Un plan sin `price` muestra su
+  cada plan, con el formato de `currency` y `locale` (por defecto: la configuración regional de la aplicación). Un plan sin `price` muestra su
   `priceLabel`; un plan sin `seatPrice` no suma nada por los puestos. Un número de puestos inferior a 1 se eleva a 1.
 - Mientras se cuentan puestos, la cabecera de cada plan muestra su precio por puesto y la fila de total indica para cuántos puestos es.
 - Por debajo del breakpoint `sm`, una vez que se ejecuta el script, se compara un plan cada vez, elegido en un select "Plan".

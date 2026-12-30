@@ -1,13 +1,13 @@
 ---
-summary: "Icono SVG de un solo trazado, que se busca por su nombre en el registro de iconos o se dibuja a partir de un path sin procesar."
+summary: "Icono SVG de un solo trazado, que se busca por su nombre en el registro de iconos o se dibuja a partir de un trazado sin procesar."
 ---
 # Icon
 
-Renderiza un `svg` con un único path y la clase `cms-icon`. El icono toma el color de texto actual.
+Renderiza un `svg` con un único trazado y la clase `cms-icon`. El icono toma el color de texto actual.
 
 ## Cómo se resuelve el trazado
 
-1. `path` tiene prioridad cuando está establecido: un path SVG sin procesar para un view box de 24 por 24.
+1. `path` tiene prioridad cuando está establecido: un trazado SVG sin procesar para un view box de 24 por 24.
 2. Si no, `icon` se busca en el registro que se pasa al plugin: `app.use(IspaElement, { icons })`.
    El paquete no incluye ningún mapa de iconos.
 3. Un nombre desconocido recurre a la entrada `reload-alert` del registro cuando la aplicación ha registrado una.

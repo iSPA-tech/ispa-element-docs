@@ -22,11 +22,11 @@ formulario.
 - Se recortan los espacios del texto. Un texto igual al anterior cierra el campo sin ningún `save`. Un texto vacío con `required` (predeterminado)
   muestra `ispa.editable-text.required` debajo del campo y este sigue abierto; con `required` desactivado, el texto vacío se guarda.
 - Guardado: Vue emite `save(value, done)` y la vista de Blade dispara `ispa-editable-text-save` con `detail: { value, done }`.
-  Cuando algo lo controla, el campo muestra un indicador de carga, queda en modo de solo lectura y permanece en su sitio hasta que se llama a `done()`; entonces
+  Cuando algo gestiona el evento, el campo muestra un indicador de carga, queda en modo de solo lectura y permanece en su sitio hasta que se llama a `done()`; entonces
   se muestra el texto nuevo y el foco vuelve al lápiz. `done('message')` mantiene el campo abierto con el texto escrito
   y muestra el mensaje debajo (`role="alert"`, vinculado con `aria-describedby`, y `aria-invalid` en el campo), y el
   foco vuelve al campo. Un guardado fallido nunca cierra el campo ni vuelve a poner el texto anterior.
-- Nada lo controla: en Vue no hay ningún listener de `save`; en Blade, la página no llama a `event.preventDefault()` sobre el
+- Nada gestiona el evento: en Vue no hay ningún listener de `save`; en Blade, la página no llama a `event.preventDefault()` sobre el
   evento. Entonces el texto se acepta al instante y el campo se cierra. `update:modelValue` se emite cuando se acepta el texto.
 - Mientras se guarda, Save y Cancel están inactivos (`aria-disabled`), se anuncia "Saving…" y no puede empezar un segundo guardado.
 - `cancel` se dispara cuando la persona cancela con Escape o con el botón Cancel, nunca después de un guardado.

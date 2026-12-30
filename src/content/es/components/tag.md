@@ -7,7 +7,7 @@ reduced:
 ---
 # Tag
 
-Se dibuja con los tokens de element. No tiene margen propio: el contenedor establece el espacio entre los tags con `gap`.
+Se dibuja con los tokens de Element. No tiene margen propio: el contenedor establece el espacio entre los tags con `gap`.
 
 ## Color
 
@@ -31,4 +31,4 @@ Usa `i-badge` para una píldora de estado con un punto; usa `i-tag` para una eti
 
 ## Capa expresiva
 
-No tiene ningún efecto expresivo propio: la transición de color del botón de cerrar sigue las duraciones predefinidas más cortas bajo `data-motion="expressive"`.
+No tiene ningún efecto expresivo propio: la transición de color del botón de cerrar sigue las duraciones del ajuste predefinido, que son más cortas, bajo `data-motion="expressive"`.

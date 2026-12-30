@@ -28,8 +28,8 @@ No se carga ningún script, SDK ni seguimiento de ningún servicio.
   enlace (el foco vuelve al botón). Permanece abierto después de copiar, para que la persona vea "Link copied".
 - Las teclas de flecha mueven el foco entre las opciones; Tab también funciona. Un enlace es un enlace normal, así que no hay ningún rol de menú que
   anunciar.
-- El menú se abre debajo del botón, desde su borde inicial, y nunca es más ancho que la pantalla menos 32px. Cuando fuera a sobresalir
-  por el lateral de la ventana, se abre desde el borde final (`data-side="end"`).
+- El menú se abre debajo del botón, desde su borde inicial, y nunca es más ancho que la pantalla menos 32px. Si va a sobresalir
+  por el lateral de la ventana, se abre en cambio desde el borde final (`data-side="end"`).
 
 ## Capa expresiva
 

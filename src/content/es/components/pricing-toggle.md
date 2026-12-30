@@ -39,7 +39,7 @@ genera uno.
   script.
 - La tarjeta de un plan muestra al instante su selección con un anillo. Un resalte suave se desliza hasta la tarjeta elegida. Adopta de inmediato la altura de la nueva tarjeta y representa el cambio con `scale` desde su borde superior, de modo que solo se animan `translate` y `scale`.
 - Los precios son `count` en modo odómetro: al cambiar, solo ruedan las cifras que varían.
-- La etiqueta junto al conmutador se menea una vez cuando se elige la facturación anual.
+- La etiqueta junto al conmutador se balancea una vez cuando se elige la facturación anual.
 - Cada plan tiene su propia lista de características; solo se muestra la lista del plan elegido. Las líneas entran una tras otra cuando
   cambia el plan, no cuando se carga la página.
 - El slot `action` se sitúa debajo de las características. En Vue recibe `plan` (el objeto del plan elegido), `index` y
@@ -57,4 +57,4 @@ formateado, nunca como columnas de cifras. El resalte es decorativo y está ocul
 
 ## Movimiento reducido
 
-Nada se desliza, rueda ni se menea: cada parte muestra al instante su estado final.
+Nada se desliza, rueda ni se balancea: cada parte muestra al instante su estado final.

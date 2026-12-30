@@ -2,7 +2,7 @@
 summary: "Elige archivos con un botón o una zona para soltar, los envía a un servidor mostrando el progreso y los lista con su estado."
 keyboard:
   - "En la zona para soltar: abre el diálogo de archivos"
-  - "En el botón del slot default: su propio clic abre el diálogo de archivos"
+  - "En el botón del slot predeterminado: su propio clic abre el diálogo de archivos"
   - "La zona y después el botón de quitar de cada archivo"
 reduced:
   - "Cambia al instante"
@@ -10,7 +10,7 @@ reduced:
 ---
 # Upload
 
-El slot default es lo que abre el diálogo de archivos: un botón o, con `dragger`, el contenido de la zona para soltar.
+El slot predeterminado es lo que abre el diálogo de archivos: un botón o, con `dragger`, el contenido de la zona para soltar.
 
 ## Archivos
 

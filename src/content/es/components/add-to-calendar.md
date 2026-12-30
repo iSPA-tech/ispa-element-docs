@@ -45,8 +45,8 @@ El botón abre el menú `dropdown` con hasta tres enlaces:
 
 Se escribe según la RFC 5545: las líneas terminan en CRLF; una línea se divide al llegar a 75 octetos (octetos, no
 caracteres, así que el texto en vietnamita se divide antes, y un carácter de varios bytes nunca se parte); `\`, `;`, `,` y
-los saltos de línea se escapan. `PRODID` es `-//iSPA//Element//EN`. `UID` es un hash del título y del inicio, en
-`ispa-element`, así que el mismo evento conserva la misma identidad. `DTSTAMP` es el inicio en UTC (un inicio flotante se
+los saltos de línea se escapan. `PRODID` es `-//iSPA//Element//EN`. `UID` es un hash del título y del inicio, con
+`ispa-element` como dominio después de la arroba, así que el mismo evento conserva la misma identidad. `DTSTAMP` es el inicio en UTC (un inicio flotante se
 escribe como si fuera UTC), así que el archivo de un evento nunca cambia entre dos renderizados. Un evento que se repite
 lleva `RRULE:FREQ=…`, con `;UNTIL=…` cuando `until` está definido.
 

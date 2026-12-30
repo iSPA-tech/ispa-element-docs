@@ -1,6 +1,6 @@
 ---
 title: Usar iSPA Element con agentes de IA
-description: Instala la skill de agente de iSPA Element, o entrega a un agente los datos legibles por máquina, para que consulte la API de la versión que usa tu proyecto.
+description: Instala la skill para agentes de iSPA Element, o entrega a un agente los datos legibles por máquina, para que consulte la API de la versión que usa tu proyecto.
 ---
 
 Cuando uses Claude Code, Codex u otro agente de IA para crear una interfaz, puedes dejar que el agente consulte directamente la API de iSPA Element para el framework y la versión que estás usando. Así el agente tiene una base para elegir componentes, props, eventos y la forma de integrarlos. Todos los archivos para agentes están en inglés.

@@ -60,7 +60,7 @@ etiqueta. Mientras `loading` está activo, el indicador de carga ocupa su lugar.
 `done` marca la acción como terminada. Una marca de verificación ocupa el lugar del icono (o del indicador de carga), el botón recibe
 `data-state="done"` y adopta el tono de éxito de su variante: verde con relleno para `primary` y `solid-*`, borde y texto
 verdes para `default`, `dashed`, texto verde para `ghost`, `text` y `link`, y el relleno verde suave para todas las demás
-variantes. La etiqueta se mantiene, y después de ella se añade un "Done" oculto a la vista para que el nuevo estado forme parte del nombre del botón. Un
+variantes. La etiqueta se mantiene, y después de ella se añade un "Done" oculto visualmente para que el nuevo estado forme parte del nombre del botón. Un
 botón deshabilitado conserva su aspecto deshabilitado.
 
 - La página establece `done` y después lo quita. `doneFor` (en milisegundos, `0` de forma predeterminada) hace que el botón lo pida
@@ -70,7 +70,7 @@ botón deshabilitado conserva su aspecto deshabilitado.
   icono propio mantiene el mismo ancho en reposo, durante la carga y al completarse, porque el indicador de carga y la marca se dibujan en el lugar del icono.
 - Esto se aplica cuando la página pasa `done` (incluso como `false`) o `doneFor`. Sin ninguna de las dos props, el botón se renderiza exactamente
   como antes, y el indicador de carga aparece al instante.
-- La marca crece desde el 60% durante 150ms con el preset de movimiento expresivo; si no, aparece al instante.
+- La marca crece desde el 60% durante 150ms con el ajuste predefinido de movimiento expresivo; si no, aparece al instante.
 
 ## Elemento renderizado
 

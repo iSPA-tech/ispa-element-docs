@@ -250,10 +250,10 @@ página las traduce como cualquier otra cadena; `${label}`, `${min}`, `${max}`, 
 Fuera de un elemento de formulario, `validateValue` del core toma los textos de `messages` y dice "field" cuando no recibe ninguna etiqueta.
 
 `labelSpacing` establece el espacio bajo las etiquetas de la disposición vertical: `default` 8px, `tight`
-4px (el `.cms-form` de la administración), `none`. El `labelSpacing` propio de un elemento tiene prioridad.
+4px (el `.cms-form` del panel de administración), `none`. El `labelSpacing` propio de un elemento tiene prioridad.
 
 `disabled` deshabilita todos los controles nativos del interior mediante un `<fieldset>` con `display: contents`; un campo con su propia
-caja adopta además el aspecto deshabilitado. Un slider, un rate y la zona de arrastre
+caja adopta además el aspecto deshabilitado. Un slider, un rate y la zona para soltar
 de un upload no son controles nativos: leen el estado del formulario.
 
 `Form.useForm(model, rules)` se exporta para las páginas que mantienen un objeto de estado fuera de un formulario: `resetFields()` restaura

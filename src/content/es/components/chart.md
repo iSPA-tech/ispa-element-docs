@@ -1,9 +1,9 @@
 ---
-summary: "Gráfico ApexCharts adaptado al tema para paneles (tendencia, barras, anillo y minigráfico) que toma sus colores de los tokens de gráficos."
+summary: "Gráfico ApexCharts adaptado al tema para paneles de control (tendencia, barras, anillo y minigráfico) que toma sus colores de los tokens de gráficos."
 keyboard:
   - "Enfoca el gráfico y después cada entrada de la leyenda"
   - "Se desplaza entre los puntos de datos"
-  - "Muestra u oculta la entrada de la leyenda que tiene el foco; en Retry: emite retry y vuelve a dibujar"
+  - "Activa o desactiva la entrada de la leyenda que tiene el foco; en Retry: emite retry y vuelve a dibujar"
 reduced:
   - "Se dibuja en su estado final, sin animación"
 ---

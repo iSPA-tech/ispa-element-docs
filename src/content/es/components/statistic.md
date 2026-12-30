@@ -5,7 +5,7 @@ reduced:
 ---
 # Statistic
 
-Para una cifra de un panel con una tendencia, un medidor o un enlace, usa `i-stat-tile`.
+Para una cifra de un panel de control con una tendencia, un medidor o un enlace, usa `i-stat-tile`.
 
 - Un `value` numérico se formatea con la configuración regional del plugin; `precision` fija el número de decimales. Un valor que
   no es un número se muestra tal cual.

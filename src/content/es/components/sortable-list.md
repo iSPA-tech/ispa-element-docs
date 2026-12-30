@@ -35,7 +35,7 @@ empezó no emiten nada.
 
 ## Una sola pulsación
 
-Un asa activada sin movimiento (un toque, un clic, el doble toque de un lector de pantalla, el control por voz o un conmutador) toma el
+Un asa activada sin movimiento (un toque, un clic, el doble toque de un lector de pantalla, el control por voz o un pulsador de accesibilidad) toma el
 elemento. Mientras un elemento está tomado, pulsar un asa lo mueve a la posición de esa asa y lo suelta; pulsar su propia asa lo suelta
 donde está. De este modo, para reordenar no hacen falta ni el teclado ni el arrastre. Mientras un elemento está tomado, la línea
 `ispa.sortable-list.hint` se muestra debajo de la lista.

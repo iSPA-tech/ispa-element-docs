@@ -16,7 +16,7 @@ seleccionadas (`bulk`). La página decide cuándo está abierta y aporta los bot
   los botones de la propia página.
 - El mensaje es una región dinámica (live region) de tipo polite. `unsaved` dice "You have unsaved changes"; `bulk` dice "{n} selected" a partir de
   `count` (con `0` se lee "0 selected"). `message` o el slot predeterminado sustituyen el texto.
-- Mientras se muestra, define `--ispa-action-bar-offset`, de modo que la barra sin conexión, los botones flotantes y los mensajes se apilan por encima
+- Mientras se muestra, define `--ispa-action-bar-offset`, de modo que la barra que avisa de la falta de conexión, los botones flotantes y los mensajes se apilan por encima
   de ella. Cuando se cierra con el foco dentro, el foco vuelve al lugar de donde venía.
 - Nunca toma el foco y no reacciona a Escape: la página decide cómo salir de ese estado, con sus propios botones.
 - Está fijada en la parte inferior de la ventana, así que nunca desplaza la página. Añade un relleno inferior a la página mientras la barra esté

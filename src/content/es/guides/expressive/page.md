@@ -3,13 +3,13 @@ title: Capa expresiva
 description: Activa de forma opcional más movimiento y profundidad con data-motion y data-look en la web, y con una sola opción en React Native y Flutter.
 ---
 
-De forma predeterminada, los componentes son discretos: transiciones cortas y superficies planas, adecuadas para un panel de administración con muchos datos. La capa expresiva añade encima movimiento y profundidad bien medidos. Es opcional, y el interruptor es el mismo en todos los paquetes web. [React Native y Flutter](#react-native-y-flutter) tienen la parte de movimiento. Con los interruptores desactivados, todos los componentes se renderizan exactamente como antes.
+De forma predeterminada, los componentes son serenos: transiciones cortas y superficies planas, adecuadas para un panel de administración con muchos datos. La capa expresiva añade encima movimiento y profundidad bien medidos. Es opcional, y el interruptor es el mismo en todos los paquetes web. [React Native y Flutter](#react-native-y-flutter) tienen la parte de movimiento. Con los interruptores desactivados, todos los componentes se renderizan exactamente como antes.
 
 ## Los dos interruptores
 
 | Atributo | Valor | Qué activa |
 | --- | --- | --- |
-| `data-motion` | `expressive` | La parte de movimiento: duraciones más largas, una curva spring para la selección y animaciones cuando algo se pulsa o aparece. |
+| `data-motion` | `expressive` | La parte de movimiento: duraciones más largas, una curva de rebote para la selección y animaciones cuando algo se pulsa o aparece. |
 | `data-look` | `expressive` | La parte de profundidad: paneles de vidrio y sombras suaves. |
 
 Ponlos en `<html>`, o en cualquier elemento antecesor para limitar la capa a una zona:
@@ -18,9 +18,9 @@ Ponlos en `<html>`, o en cualquier elemento antecesor para limitar la capa a una
 <html data-motion="expressive" data-look="expressive">
 ```
 
-En un elemento antecesor hay una limitación. Los paquetes de Vue y React dibujan los paneles que se abren sobre la página al final de `<body>`, fuera de ese elemento, así que esos paneles siguen siendo discretos.
+En un elemento antecesor hay una limitación. Los paquetes de Vue y React dibujan los paneles que se abren sobre la página al final de `<body>`, fuera de ese elemento, así que esos paneles siguen siendo serenos.
 
-Los dos son independientes. Puedes usar el movimiento y prescindir de la profundidad, o al revés. Sin los atributos, `:root` lleva los valores discretos y no se aplica ninguna clase adicional.
+Los dos son independientes. Puedes usar el movimiento y prescindir de la profundidad, o al revés. Sin los atributos, `:root` lleva los valores del ajuste predefinido sereno y no se aplica ninguna clase adicional.
 
 ## Qué cambia
 
@@ -31,11 +31,11 @@ Los dos son independientes. Puedes usar el movimiento y prescindir de la profund
 | input, textarea | El contorno de foco aparece creciendo. | |
 | select, dropdown, popover, popconfirm, date picker | El panel aparece con un fundido y crece desde su ancla. | Panel de vidrio, sombra más grande. |
 | tooltip | Aparece con un fundido y crece desde su ancla. | |
-| modal | Aparece con un fundido y crece con un efecto spring. | |
-| confirm | Aparece con un fundido y crece con un efecto spring. | Panel de vidrio. |
+| modal | Aparece con un fundido y crece con un efecto de rebote. | |
+| confirm | Aparece con un fundido y crece con un efecto de rebote. | Panel de vidrio. |
 | notification, toast | Entran deslizándose durante 280ms. | Tarjeta de vidrio. |
 | tabs | Una sola línea se desliza bajo la pestaña elegida. | |
-| segmented, switch, radio | La marca del valor elegido se mueve con un efecto spring. | |
+| segmented, switch, radio | La marca del valor elegido se mueve con un efecto de rebote. | |
 | checkbox | La marca de verificación se dibuja. | |
 | table | El tinte de una fila cambia con un fundido y el indicador de ordenación gira. En Vue y Blade, unas filas esqueleto sustituyen al indicador de carga. | |
 | stat tile | El número aumenta de forma animada hasta su valor una sola vez, cuando entra en la zona visible, excepto en HTML y Astro. | |
@@ -47,7 +47,7 @@ Estos son los más usados. Un componente que reacciona a la capa lo describe en 
 
 ## React Native y Flutter
 
-Una aplicación para teléfono tiene la parte de movimiento de la capa, sin el vidrio ni las sombras. Los movimientos duran más y las selecciones tienen efecto spring. Actívala en el tema:
+Una aplicación para teléfono tiene la parte de movimiento de la capa, sin el vidrio ni las sombras. Los movimientos duran más y las selecciones tienen efecto de rebote. Actívala en el tema:
 
 ```tsx
 <IspaProvider theme={{ expressive: true }}>
@@ -81,7 +81,7 @@ En las páginas de componentes, los ejemplos de los paquetes web tienen un inter
 | `--shadow-soft`, `--shadow-lift` | La sombra de un botón o una tarjeta, y la sombra más grande al pasar el puntero por encima y bajo un panel |
 | `--color-glass`, `--color-glass-line` | La superficie y el borde de un panel de vidrio |
 | `--transition-duration-fast`, `--transition-duration-base`, `--transition-duration-slow` | Las duraciones |
-| `--ease-selection` | La curva de una selección. La capa le asigna un efecto spring. |
+| `--ease-selection` | La curva de una selección. La capa le asigna una curva de rebote. |
 
 Para ajustar la capa en un sitio, define los colores del vidrio en `:root`, con sus valores oscuros en `.dark`. Las duraciones y la curva tienen valores propios mientras la capa está activa, así que defínelas en el atributo, después de la importación:
 

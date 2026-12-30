@@ -173,7 +173,7 @@ Un diálogo con estado propio es un `IModal` dentro de un widget tuyo. Abre ese 
 
 Los componentes siguen la configuración clara u oscura del teléfono. Cuando la aplicación tenga su propio selector, o un solo tema, pasa `brightness` a `IspaTheme`.
 
-A partir de `primary`, el paquete genera el texto sobre el color, el texto en ese color y su relleno suave, cada uno con contraste suficiente en su tema. `IspaThemeData` también tiene `fontFamily`, `radius`, `cardRadius`, los `colors` individuales y `motion`: `IspaMotion.expressive` tiene movimientos más largos y una selección con efecto de resorte. Tus propios widgets pueden leer los mismos valores con `IspaTheme.of(context)`.
+A partir de `primary`, el paquete genera el texto sobre el color, el texto en ese color y su relleno suave, cada uno con contraste suficiente en su tema. `IspaThemeData` también tiene `fontFamily`, `radius`, `cardRadius`, los `colors` individuales y `motion`: `IspaMotion.expressive` tiene movimientos más largos y una selección con efecto de rebote. Tus propios widgets pueden leer los mismos valores con `IspaTheme.of(context)`.
 
 ## Textos e idioma
 

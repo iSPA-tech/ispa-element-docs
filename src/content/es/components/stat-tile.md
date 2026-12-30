@@ -1,5 +1,5 @@
 ---
-summary: "Cifra de un panel de control con una etiqueta en formato de oración, un valor con una unidad atenuada y, opcionalmente, una píldora de tendencia, un medidor, un badge y un gráfico pequeño."
+summary: "Cifra de un panel de control con una etiqueta con mayúscula solo al principio, un valor con una unidad atenuada y, opcionalmente, una píldora de tendencia, un medidor, un badge y un gráfico pequeño."
 keyboard:
   - "Activa el mosaico cuando es un botón"
   - "Sigue el enlace cuando el mosaico tiene un destino"
@@ -27,7 +27,7 @@ punto ni el color del valor.
 
 - Los números reciben el formato de la configuración regional del plugin (`locale()`).
 - `format="currency"` usa `currency`; `format="percent"` muestra como máximo un decimal y la unidad `%`.
-- `fractionDigits` solo se aplica a los números simples.
+- `fractionDigits` solo se aplica a los números sin formato de moneda ni de porcentaje.
 - Con `compact`, los valores a partir de un millón usan la notación compacta, y `title` contiene el valor completo.
 - El símbolo de moneda o `%` se separa como una unidad atenuada, delante de la cifra cuando la configuración regional lo escribe ahí.
 - El `tone` `error` se interpreta como `danger` y `processing` como `info`. Un mosaico que es un enlace o un botón muestra un chevron.

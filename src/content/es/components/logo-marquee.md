@@ -1,13 +1,13 @@
 ---
-summary: "Una fila de logotipos de clientes o socios, que de forma predeterminada es una cuadrícula estática que pasa a otra línea y, con autoplay activado, un bucle lento sin fin, siempre con un control para pausarlo."
+summary: "Una fila de logotipos de clientes o socios, que de forma predeterminada es una cuadrícula estática de varias filas y, con autoplay activado, un bucle lento sin fin, siempre con un control para pausarlo."
 keyboard:
   - "Pausa o reanuda el bucle"
 reduced:
-  - "El bucle está desactivado y los logotipos se muestran como una cuadrícula que pasa a otra línea"
+  - "El bucle está desactivado y los logotipos se muestran como una cuadrícula de varias filas"
 ---
 # Logo marquee
 
-Logotipos de clientes y socios en una fila. El comportamiento predeterminado es sobrio: una cuadrícula centrada que pasa a otra línea, sin ningún movimiento.
+Logotipos de clientes y socios en una fila. El comportamiento predeterminado es sobrio: una cuadrícula centrada que reparte los logotipos en varias filas, sin ningún movimiento.
 
 - El botón de pausa cambia de nombre (pausar o reproducir); no tiene `aria-pressed`.
 - `autoplay` activa el bucle. Está desactivado de forma predeterminada; cuando está activado, siempre se muestra un botón de pausa, y el bucle también

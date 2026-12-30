@@ -68,7 +68,7 @@ Un diálogo abierto con el ratón, o mediante un clic enviado por un script, aho
 
 **Select deshabilitado en React.** Un `ISelect` deshabilitado ahora se ve deshabilitado, y su caja tiene `aria-disabled`.
 
-**Resumen de valoraciones.** En inglés ahora dice "1 star" y "1 review" en React, React Native, Svelte, Astro y Blade. Una prueba que busque "1 stars" debe cambiar. Una página que proporcione sus propios textos debe añadir las claves `ispa.rating-summary.star` y `ispa.rating-summary.review`.
+**Resumen de valoraciones.** En inglés ahora dice "1 star" y "1 review" en React, React Native, Svelte, Astro y Blade. Una prueba que busque "1 stars" debe cambiar. Una página que proporcione sus propios textos debe añadir las claves `ispa.rating-summary.star` e `ispa.rating-summary.review`.
 
 **Archivos de idioma de Blade.** Las claves `tree.empty`, `timepicker.next_day`, `timepicker.swapped`, `timepicker.end_before_start`, `rating_summary.review` y `rating_summary.star` son nuevas. Una página que haya publicado estos archivos debe añadirlas.
 
@@ -116,7 +116,7 @@ Estas son adiciones. Un rango de horas sin las opciones nuevas sigue intercambia
 - `ITimeRangePicker` en React e `ispaTimePicker` con `range` en Alpine admiten `allowOvernight`, que conserva un final anterior al inicio y muestra "Next day", y `autoSwap`: `true` intercambia las dos horas y muestra "Swapped", `false` rechaza el par.
 - `ISwitch` en Svelte y Astro admite `textOff`. El tag `ispa-popconfirm` toma una pregunta con marcado de `<template data-part="title">` y `<template data-part="description">`.
 - Los selectores de fecha, hora y rango en React admiten un `ref`, que entrega el primer campo.
-- `<x-ispa::embed :youtube-poster="false">` en Blade no carga la imagen del vídeo desde i.ytimg.com. La opción de configuración `ispa-element.embed.youtube_poster` hace lo mismo para todo el sitio. El comportamiento predeterminado no cambia: la imagen se muestra.
+- `<x-ispa::embed :youtube-poster="false">` en Blade no carga la imagen del video desde i.ytimg.com. La opción de configuración `ispa-element.embed.youtube_poster` hace lo mismo para todo el sitio. El comportamiento predeterminado no cambia: la imagen se muestra.
 - En un servidor de desarrollo (`NODE_ENV` es `development`), `IButton` en Vue y React escribe una advertencia en la consola cuando recibe un `variant` o un `size` que no conoce. Las pruebas y las compilaciones de producción no muestran nada.
 - Con los colores forzados de Windows (alto contraste), los botones, campos de texto, selects, diálogos, casillas de verificación, radios, switches, deslizadores, líneas de progreso, pestañas y controles segmentados mantienen visibles sus bordes y estados en Vue, React, HTML puro y el CSS compilado. Con los colores normales no cambia nada.
 
@@ -181,7 +181,7 @@ Novedades de esta versión:
 - React: `IToast` con `message`, `IConfirm` con `confirm()`, `IThemeSwitch`, `okType` para `IModal`, y `sortOrder` y `defaultSortOrder` para las columnas de `ITable`.
 - Para agentes de programación: el registro compara 53 componentes entre los adaptadores, y la skill tiene 23 patrones de pantalla.
 
-Si proporcionas tus propias traducciones, añade `ispa.datepicker.choose`, `ispa.rangepicker.incomplete` y `ispa.timepicker.incomplete`.
+Si proporcionas tus propias traducciones, añade `ispa.datepicker.choose`, `ispa.rangepicker.incomplete` e `ispa.timepicker.incomplete`.
 
 ## Elementos obsoletos
 

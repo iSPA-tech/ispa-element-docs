@@ -16,7 +16,7 @@ se muestran las estrellas vacías y "No reviews yet".
   `{ 5: 120, 4: 40, 3: 9, 2: 2, 1: 1 }`; un nivel que falta cuenta como 0. A los números se les da formato con `locale`
   (de forma predeterminada, la configuración regional de la aplicación), y a la media con un decimal. Un texto numérico ("70") cuenta como su número.
 - `max` establece las estrellas, la mejor puntuación y el número de filas (100 como máximo).
-- Una barra es `count of that level / count`, limitado entre 0 y 1. Se admite una
+- El valor de una barra es `count of that level / count`, limitado al rango de 0 a 1. Se admite una
   distribución cuya suma no coincide con `count`: se muestra tal como se recibe y nunca desborda la pista.
 - **No** usa `progress`: las barras son un adorno junto a un número, y cada fila toma su nombre de su etiqueta y
   su recuento.

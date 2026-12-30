@@ -33,4 +33,4 @@ La línea de noticias de una barra superior: uno o dos titulares fechados en una
 
 ## Capa expresiva
 
-No cambia nada: el bucle es el movimiento, y lo controla `autoplay`, no el ajuste expresivo.
+No cambia nada: el bucle es el movimiento, y lo controla `autoplay`, no el ajuste predefinido expresivo.

@@ -19,4 +19,4 @@ Colócalo encima del titular de un hero: `<i-announcement-pill href="/releases/2
 ## Capa expresiva
 
 Bajo `data-motion="expressive"`, un destello de luz cruza la píldora dos veces (1.2s cada una) cuando la píldora se muestra por primera vez y después se detiene
-definitivamente. No es un bucle, así que no necesita un control de pausa. Con el ajuste calm y con movimiento reducido no hay destello.
+definitivamente. No es un bucle, así que no necesita un control de pausa. No hay destello ni con el ajuste predefinido sereno ni con movimiento reducido.

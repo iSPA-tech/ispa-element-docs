@@ -26,7 +26,7 @@ opciones de `format`. Un valor que no es un número finito (`null`, `NaN`) muest
 
 ## Duración
 
-`duration` es el nombre de un token: `base` lee `--transition-duration-base`. El ajuste predefinido calm del panel de
+`duration` es el nombre de un token: `base` lee `--transition-duration-base`. El ajuste predefinido sereno del panel de
 administración da 200ms; `[data-motion="expressive"]` da 320ms.
 
 ## Accesibilidad
@@ -49,12 +49,12 @@ El valor final se muestra al instante en ambos modos.
 
 El componente de Blade renderiza el número final en el servidor, y la directiva `x-ispa-count` lo mueve. Una regla difiere
 del componente de Vue: un número que está por debajo de la parte visible cuando la página se inicia cuenta desde cero cuando
-entra en la vista al desplazarse. Un número que ya está en pantalla al principio no cuenta, porque eso reemplazaría por cero
-un valor que el visitante está leyendo. Con movimiento reducido no cuenta nada.
+entra en la vista al desplazarse. Un número que ya está en pantalla al principio no se anima, porque eso reemplazaría por cero
+un valor que el visitante está leyendo. Con movimiento reducido no se anima ningún número.
 
 ## Capa expresiva
 
 Bajo `data-motion="expressive"`, el número espera en cero y cuenta una sola vez, durante 600ms, cuando entra por primera vez
-en la vista al desplazarse (IntersectionObserver). Nunca vuelve a contar en las apariciones posteriores, ni nunca con
-movimiento reducido o sin ese atributo activado. Mientras cuenta, las cifras en pantalla están ocultas para las tecnologías
+en la vista al desplazarse (IntersectionObserver). No vuelve a contar en las apariciones posteriores, y nunca cuenta con
+movimiento reducido ni sin ese atributo activado. Mientras cuenta, las cifras en pantalla están ocultas para las tecnologías
 de asistencia y el valor final se lee desde una copia oculta visualmente.

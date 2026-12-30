@@ -1,10 +1,10 @@
 ---
-summary: "Campo que permite elegir un día, una semana, un mes, un trimestre o un año en un calendario, con escritura, valores predefinidos y hora opcional."
+summary: "Campo que permite elegir un día, una semana, un mes, un trimestre o un año en un calendario, con escritura, ajustes predefinidos y hora opcional."
 keyboard:
   - "En el campo: abre el panel y entra en él, en el día elegido o en el primer día habilitado"
   - "En el campo: confirma el texto escrito o abre el panel"
   - "Cierra el panel, descarta el borrador y el texto escrito y vuelve al campo. En Vue, en el campo con el panel cerrado: descarta el texto escrito que no sea el valor"
-  - "En el campo: cierra el panel y sigue adelante. En el panel: va a la parada siguiente o anterior (los valores predefinidos, los botones de la cabecera, la cuadrícula, cada columna de hora, los botones del pie); más allá de la última o de la primera, el panel se cierra y el foco continúa a partir del campo"
+  - "En el campo: cierra el panel y sale del campo. En el panel: va a la parada siguiente o anterior (los ajustes predefinidos, los botones de la cabecera, la cuadrícula, cada columna de hora, los botones del pie); más allá de la última o de la primera, el panel se cierra y el foco continúa a partir del campo"
   - "Se mueve un día"
   - "Se mueve una semana"
   - "Se mueve un mes, o un año con Shift"
@@ -34,7 +34,7 @@ misma capa flotante que la de un select, así que se voltea y se desplaza dentro
 
 El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo la elección.
 
-- **Confirmar.** Sin un botón **OK**, el clic que completa la elección (un día, o el segundo día de un rango) la confirma y cierra el panel. Con un botón **OK**, **OK** la confirma, y también Enter en el campo con un valor escrito válido. Un valor predefinido es una elección completa y se confirma al instante. Un rango se confirma una sola vez, con sus dos extremos.
+- **Confirmar.** Sin un botón **OK**, el clic que completa la elección (un día, o el segundo día de un rango) la confirma y cierra el panel. Con un botón **OK**, **OK** la confirma, y también Enter en el campo con un valor escrito válido. Un ajuste predefinido es una elección completa y se confirma al instante. Un rango se confirma una sola vez, con sus dos extremos.
 - **Cancelar.** Escape cierra el panel y descarta el borrador y el texto escrito; el campo vuelve a mostrar el valor confirmado y tiene el foco. Con el panel cerrado, Escape en el campo descarta el texto escrito de la misma forma. Una pulsación fuera cierra el panel y descarta lo que solo se había elegido en él. En React, HTML, Astro, Svelte y Blade, Escape con el panel cerrado no hace nada.
 - **Texto escrito.** Una pulsación fuera no cancela el texto escrito: se lee, como cuando se sale del campo. Una persona que escribe una fecha y pulsa un botón de envío no la ha cancelado.
 - **Salir.** Salir del control con Tab, o salir de su campo, confirma un borrador completo y válido. Moverse entre los dos campos de un rango conserva el borrador.
@@ -52,7 +52,7 @@ El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo 
 - `presets`: `[{ label, value }]`; un clic establece el valor. Después de la cuadrícula hay un botón **Today**.
 - Escritura: Enter o salir del campo leen el texto con `format`; un texto que no encaja, una hora que no existe (`10:75`)
   o un día deshabilitado se quedan en el campo, marcado como no válido, con el motivo debajo. El texto escrito con el panel abierto se lee de la misma forma cuando Tab o una pulsación fuera cierran el panel.
-  Un texto en el que encajan dos fechas se rechaza, no se adivina.
+  Un texto que puede corresponder a dos fechas distintas se rechaza, no se adivina.
 
 ## Texto no aceptado
 
