@@ -28,6 +28,17 @@ export const siteLocales: SiteLocale[] = ['en', 'vi', 'es']
 // English first: the Vietnamese and Spanish pages fall back to the English content until they are translated.
 export const defaultSiteLocale: SiteLocale = 'en'
 
+/** Shown under the pages of a language that was translated and reviewed by AI agents. No person reviewed the text. */
+export const translationNotes: Partial<
+    Record<SiteLocale, { text: string; linkLabel: string; href: string }>
+> = {
+    es: {
+        text: 'Esta página se ha traducido con inteligencia artificial y se ha revisado de forma automática. Si encuentras algún error,',
+        linkLabel: 'puedes informarnos en GitHub',
+        href: 'https://github.com/iSPA-tech/ispa-element-docs/issues',
+    },
+}
+
 const siteLocaleSet = new Set(siteLocales)
 
 // Sidebar titles that differ per language. A title that is not listed here is shown as written.

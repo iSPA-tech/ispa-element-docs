@@ -15,13 +15,14 @@ const nodes = {
         transform(node, config) {
             documentSlugifyMap.set(config, slugifyWithCounter())
             // Set only when the body is in another language than the page around it.
-            const contentLang = config.variables?.contentLang
+            const { locale, contentLang } = config.variables ?? {}
 
             return new Tag(
                 this.render,
                 {
                     frontmatter: yaml.load(node.attributes.frontmatter),
                     nodes: node.children,
+                    ...(locale && { locale }),
                     ...(contentLang && { contentLang }),
                 },
                 node.transformChildren(config)

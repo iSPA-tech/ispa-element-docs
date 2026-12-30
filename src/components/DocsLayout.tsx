@@ -4,17 +4,22 @@ import { DocsHeader } from '@/components/DocsHeader'
 import { PrevNextLinks } from '@/components/PrevNextLinks'
 import { Prose } from '@/components/Prose'
 import { TableOfContents } from '@/components/TableOfContents'
+import { TranslationNote } from '@/components/TranslationNote'
 import { collectSections } from '@/lib/sections'
+import { type SiteLocale } from '@/lib/site-locale'
 
 export function DocsLayout({
     children,
     frontmatter: { title },
     nodes,
+    locale,
     contentLang,
 }: {
     children: React.ReactNode
     frontmatter: { title?: string }
     nodes: Array<Node>
+    locale?: SiteLocale
+    /** Language of the text when the page has no translation in the reader's language. */
     contentLang?: string
 }) {
     const tableOfContents = collectSections(nodes)
@@ -27,6 +32,7 @@ export function DocsLayout({
                     <Prose lang={contentLang}>{children}</Prose>
                 </article>
                 <PrevNextLinks />
+                {locale && !contentLang && <TranslationNote locale={locale} />}
             </div>
             <TableOfContents tableOfContents={tableOfContents} contentLang={contentLang} />
         </>
