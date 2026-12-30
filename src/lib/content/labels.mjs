@@ -118,7 +118,7 @@ export const labels = {
     keyboard: 'Teclado',
     keys: 'Teclas',
     action: 'Acción',
-    wraps: ' (al llegar al final vuelve al principio)',
+    wraps: ' (al llegar a un extremo, continúa por el otro)',
     accessibility: 'Accesibilidad',
     role: 'Rol',
     itemRole: 'Rol de cada elemento',
@@ -144,7 +144,7 @@ export const labels = {
     alias: 'alias',
     groups: {
       General: 'General',
-      Layout: 'Diseño',
+      Layout: 'Disposición',
       Navigation: 'Navegación',
       'Data entry': 'Entrada de datos',
       'Data display': 'Visualización de datos',

@@ -111,7 +111,7 @@ const texts = {
     head: ['Ruta en `node_modules/@ispa-tech/element-contracts`', 'Qué es'],
     contract: 'El contrato de comportamiento de un componente.',
     catalog: 'El punto de entrada del registro: los adaptadores con su configuración y los componentes por grupo. Léelo primero.',
-    lookup: 'Lleva de un nombre, como una etiqueta o una exportación, a su componente.',
+    lookup: 'Lleva de un nombre, como el de una etiqueta de marcado o el de una exportación, a su componente.',
     groups: 'Los grupos de componentes. Este sitio agrupa sus páginas de la misma forma.',
     index: 'El punto de entrada del registro en esta versión: sus componentes y el comando de instalación de cada adaptador. Todavía no tiene `registry/catalog.json`.',
     entry: 'Los nombres, la línea de importación y un ejemplo de un componente en un adaptador.',

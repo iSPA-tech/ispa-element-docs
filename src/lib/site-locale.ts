@@ -64,7 +64,7 @@ const navigationTitleMap: Record<string, Record<SiteLocale, string>> = {
     'All components': { en: 'All components', vi: 'Tất cả component', es: 'Todos los componentes' },
     'Components · Overview': { en: 'Components · Overview', vi: 'Component · Tổng quan', es: 'Componentes · Descripción general' },
     'Components · General': { en: 'Components · General', vi: 'Component · Chung', es: 'Componentes · General' },
-    'Components · Layout': { en: 'Components · Layout', vi: 'Component · Bố cục', es: 'Componentes · Diseño' },
+    'Components · Layout': { en: 'Components · Layout', vi: 'Component · Bố cục', es: 'Componentes · Disposición' },
     'Components · Navigation': { en: 'Components · Navigation', vi: 'Component · Điều hướng', es: 'Componentes · Navegación' },
     'Components · Data entry': { en: 'Components · Data entry', vi: 'Component · Nhập liệu', es: 'Componentes · Entrada de datos' },
     'Components · Data display': { en: 'Components · Data display', vi: 'Component · Hiển thị dữ liệu', es: 'Componentes · Visualización de datos' },

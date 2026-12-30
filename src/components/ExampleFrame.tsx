@@ -15,20 +15,20 @@ import { resolveLocaleFromPathname } from '@/lib/site-locale'
 const ui = {
     en: {
         view: 'View', preview: 'Preview', code: 'Code', theme: 'Theme', light: 'Light', dark: 'Dark',
-        layer: 'Expressive layer', calm: 'Calm', expressive: 'Expressive', width: 'Width', full: 'Full', source: 'source',
+        layer: 'Expressive layer', calm: 'Calm', expressive: 'Expressive', width: 'Width', full: 'Full', source: (platform: string) => `${platform} source`,
         unavailable: 'The live example is not available because the example host is not configured. Set',
         unavailableTail: 'to the address of the example harness.',
     },
     vi: {
         view: 'Chế độ xem', preview: 'Xem trước', code: 'Mã nguồn', theme: 'Giao diện', light: 'Sáng', dark: 'Tối',
-        layer: 'Lớp expressive', calm: 'Calm', expressive: 'Expressive', width: 'Chiều rộng', full: 'Đầy đủ', source: 'mã nguồn',
+        layer: 'Lớp expressive', calm: 'Calm', expressive: 'Expressive', width: 'Chiều rộng', full: 'Đầy đủ', source: (platform: string) => `Mã nguồn ${platform}`,
         unavailable: 'Không hiển thị được ví dụ trực tiếp vì chưa cấu hình địa chỉ máy chủ ví dụ. Hãy đặt',
         unavailableTail: 'thành địa chỉ của example harness.',
     },
     es: {
         view: 'Vista', preview: 'Vista previa', code: 'Código', theme: 'Tema', light: 'Claro', dark: 'Oscuro',
-        layer: 'Capa expresiva', calm: 'Sobrio', expressive: 'Expresivo', width: 'Ancho', full: 'Completo', source: 'código fuente',
-        unavailable: 'El ejemplo interactivo no está disponible porque el servidor de ejemplos no está configurado. Define',
+        layer: 'Capa expresiva', calm: 'Sobria', expressive: 'Expresiva', width: 'Ancho', full: 'Completo', source: (platform: string) => `Código fuente de ${platform}`,
+        unavailable: 'El ejemplo en vivo no está disponible porque el servidor de ejemplos no está configurado. Define',
         unavailableTail: 'con la dirección del servidor de ejemplos.',
     },
 }
@@ -188,7 +188,7 @@ export function ExampleFrame({
                     {({ className, style, tokens, getTokenProps }) => (
                         <pre
                             tabIndex={0}
-                            aria-label={`${platforms[platform].label} ${t.source}`}
+                            aria-label={t.source(platforms[platform].label)}
                             className={clsx(className, 'm-0 max-h-96 overflow-auto bg-slate-900 p-4 text-sm leading-6 dark:bg-slate-800/60')}
                             style={style}
                         >
