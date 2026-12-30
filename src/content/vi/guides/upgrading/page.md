@@ -159,6 +159,28 @@ import type { FormRule, TableColumn } from '@ispa-tech/element-vue'
 
 **Đối với agent lập trình.** Skill tìm được component từ mô tả bằng tiếng Anh hoặc tiếng Việt, nhận biết các lỗi thường gặp, và có sẵn quy trình cùng 20 mẫu màn hình. Registry đối chiếu 30 component giữa các adapter, trước đây là 14. Xem trang [Sử dụng iSPA Element với AI Agent](/guides/ai-agents).
 
+## Thay đổi trong bản 2026.12.24
+
+Không có prop, event hay slot nào bị gỡ bỏ. Bạn có thể nhận thấy các thay đổi về hành vi sau:
+
+**Ngày và giờ gõ tay trong Vue.** Form không còn gửi ngày cũ khi trường đang hiển thị nội dung không phải là ngày, ví dụ `31/02/2027`. `IForm` từ chối lần gửi và `validate()`, `finishFailed` cho biết trường nào bị từ chối kèm lý do, và trường đó nhận focus. Form gửi theo cách mặc định của trình duyệt cũng được chặn tương tự. Khoảng ngày để trống một đầu cũng bị từ chối. Quy tắc này áp dụng cả khi mục đó không có rule nào. Trang lưu dữ liệu mà không dùng form có thể lắng nghe event mới `textError`.
+
+**Bấm ra ngoài picker trong Vue.** Nội dung đã gõ nay được đọc và ghi nhận. Trước đây nội dung này bị bỏ và giá trị cũ được trả lại. Phím Escape vẫn trả lại giá trị cũ. Lựa chọn trong bảng cần bấm **OK** vẫn bị bỏ nếu chưa bấm OK.
+
+**Số dòng mỗi trang trong Blade.** Sau khi chọn số dòng mới, danh sách chuyển về trang 1. Dùng `keep-on-resize="page"` để giữ số trang, hoặc `"item"` để giữ mục đầu tiên đang hiển thị. Mặc định của các adapter khác không đổi và có thể điều chỉnh bằng `keepOnResize`.
+
+**Nút tròn chỉ có icon.** Nút nay là hình tròn đúng nghĩa, kể cả khi đang loading. Trước đây chiều rộng lớn hơn chiều cao. Nếu bạn từng đặt chiều rộng để khắc phục, bạn có thể bỏ phần đó. Trong HTML thuần, hãy thêm class `ispa-button--icon-only`.
+
+**`parseDate` của package core.** Hàm đọc được tên tháng và từ chối nội dung có thể hiểu thành hai ngày khác nhau, ví dụ `111 2026` với định dạng `DM YYYY`.
+
+Các tính năng mới trong bản này:
+
+- Vue: hiển thị [lỗi từ server](/guides/server-errors) tại các trường của form, `afterClose` cho `confirm()` và `headingLevel` cho `IResult`.
+- React: `IToast` cùng `message`, `IConfirm` cùng `confirm()`, `IThemeSwitch`, `okType` cho `IModal`, `sortOrder` và `defaultSortOrder` cho các cột của `ITable`.
+- Đối với agent lập trình: registry đối chiếu 53 component giữa các adapter và skill có 23 mẫu màn hình.
+
+Nếu bạn dùng bản dịch riêng, hãy bổ sung `ispa.datepicker.choose`, `ispa.rangepicker.incomplete` và `ispa.timepicker.incomplete`.
+
 ## Ngừng khuyến nghị
 
 `variant="danger"` trên button đã ngừng được khuyến nghị từ bản 2026.12.17. Hãy đánh dấu thao tác có tính phá hủy bằng prop `danger`: `<i-button danger>`. Giá trị cũ vẫn hoạt động.

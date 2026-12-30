@@ -45,6 +45,13 @@ const navigationTitleMap: Record<string, Record<SiteLocale, string>> = {
     Theming: { en: 'Theming', vi: 'Theming' },
     'Expressive layer': { en: 'Expressive layer', vi: 'Lớp expressive' },
     'Accessibility and motion': { en: 'Accessibility and motion', vi: 'Khả năng truy cập và chuyển động' },
+    'Server errors in a Vue form': { en: 'Server errors in a Vue form', vi: 'Lỗi từ server trong form Vue' },
+    'Check prop names in Vue': { en: 'Check prop names in Vue', vi: 'Kiểm tra tên prop trong Vue' },
+    'Check Blade views': { en: 'Check Blade views', vi: 'Kiểm tra view Blade' },
+    'Tell Codex when to use the skill': {
+        en: 'Tell Codex when to use the skill',
+        vi: 'Hướng dẫn Codex khi nào cần dùng skill',
+    },
     Troubleshooting: { en: 'Troubleshooting', vi: 'Xử lý sự cố' },
     Upgrading: { en: 'Upgrading', vi: 'Nâng cấp' },
     'Using iSPA Element with AI agents': {

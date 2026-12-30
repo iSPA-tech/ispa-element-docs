@@ -72,6 +72,8 @@ mkdir -p .agents/skills
 cp -R /tmp/ispa-element/agent-skills/codex/ispa-element/skills/ispa-element .agents/skills/
 ```
 
+Then add a short paragraph to `AGENTS.md`, because Codex may not see when the skill applies: see [Tell Codex when to use the skill](/guides/codex-agents-md).
+
 A copied folder does not update itself. To update it, delete the old folder and `/tmp/ispa-element`, fetch the repository again and copy the new one. To remove the skill, delete the folder. The version of a copy is written at the top of its `SKILL.md`.
 
 ## Use the data without the skill
@@ -118,7 +120,7 @@ Name the page or the file, the framework, and ask the agent to say what it could
 - An `example` can be `null`. Code is given only when a test in the package runs it.
 - Names with the state `extracted`, `partial` or `unknown` were not compared with a second source.
 - Native DOM handlers, such as `onclick` in Svelte, are listed in `api.native_handlers`, not in `api.events`.
-- The mapping of names between adapters exists for thirty components only: alert, breadcrumb, button, checkbox, date picker, drawer, dropdown, form, form item, input, input number, menu, menu item, modal, pagination, popconfirm, radio, radio group, range picker, select, switch, table, tabs, tag, textarea, time picker, time range picker, tooltip, tree and upload.
+- The mapping of names between adapters exists for 53 components only: action bar, alert, auto-complete, avatar, back to top, badge, breadcrumb, button, card, checkbox, checkbox group, chip group, collapse, date picker, descriptions, drawer, dropdown, empty, form, form item, input, input number, menu, menu item, modal, pagination, popconfirm, popover, progress, radio, radio group, range picker, rate, result, segmented, select, skeleton, slider, spin, stat strip, stat tile, steps, switch, table, tabs, tag, textarea, time picker, time range picker, timeline, tooltip, tree and upload.
 - Column fields and other nested option objects are not listed.
 - The `check` command of the skill reports ERROR only when it has evidence, and UNKNOWN otherwise. It therefore misses some wrong names.
 
@@ -134,4 +136,4 @@ An agent that works without the skill gets no warning, so compare the two number
 
 ## Check what the agent writes
 
-In a TypeScript project, such as one with React, the type check reports many names that do not exist. It is not a full check: a Vue template can accept an unknown attribute without an error, and Blade views and plain HTML have no type check at all. Open the page, and compare the names with the reference.
+In a TypeScript project, such as one with React, the type check reports many names that do not exist. It is not a full check: a Vue template can accept an unknown attribute without an error, and Blade views and plain HTML have no type check at all. You can narrow both gaps: see [Check prop names in Vue templates](/guides/vue-type-check) and [Check Blade views during development](/guides/blade-check). Open the page, and compare the names with the reference.

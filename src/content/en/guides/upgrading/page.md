@@ -159,6 +159,28 @@ import type { FormRule, TableColumn } from '@ispa-tech/element-vue'
 
 **For coding agents.** The skill finds a component from a description in English or Vietnamese, knows common mistakes, and has recipes and 20 screen patterns. The registry compares 30 components between the adapters, up from 14. See [Using iSPA Element with AI agents](/guides/ai-agents).
 
+## Changes in 2026.12.24
+
+No prop, event or slot is removed. These changes of behaviour can be seen:
+
+**Typed dates and times in Vue.** A form no longer sends the old date while the field shows text that is no date, such as `31/02/2027`. `IForm` refuses the submit and `validate()`, `finishFailed` names the field with the reason, and the field gets the focus. A native form is stopped in the same way. A range with one empty end is refused too. This holds without any rule on the item. A page that saves without a form can listen to the new event `textError`.
+
+**A press outside a Vue picker reads the typed text.** It used to drop the text and put the old value back. Escape still brings the old value back. A choice in the panel that needs **OK** is still dropped without it.
+
+**Page size in Blade.** After a new page size the list goes to page 1. Write `keep-on-resize="page"` to keep the number of the page, or `"item"` to keep the first item on screen. The defaults of the other adapters are the same as before, and `keepOnResize` changes them.
+
+**Circle buttons with only an icon.** They are now real circles, also while they load. They were wider than high. A width that you added to correct this can go. In plain HTML, add the class `ispa-button--icon-only`.
+
+**`parseDate` of the core package.** It reads month names, and refuses a text that two dates fit, such as `111 2026` in the format `DM YYYY`.
+
+New in this release:
+
+- Vue: [errors from the server](/guides/server-errors) at the fields of a form, `afterClose` for `confirm()`, and `headingLevel` for `IResult`.
+- React: `IToast` with `message`, `IConfirm` with `confirm()`, `IThemeSwitch`, `okType` for `IModal`, and `sortOrder` and `defaultSortOrder` for the columns of `ITable`.
+- For coding agents: the registry compares 53 components between the adapters, and the skill has 23 screen patterns.
+
+If you give your own translations, add `ispa.datepicker.choose`, `ispa.rangepicker.incomplete` and `ispa.timepicker.incomplete`.
+
 ## Deprecated
 
 `variant="danger"` on a button is deprecated since 2026.12.17. Mark a destructive action with the `danger` prop: `<i-button danger>`. The old value keeps working.

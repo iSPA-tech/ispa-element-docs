@@ -72,6 +72,8 @@ mkdir -p .agents/skills
 cp -R /tmp/ispa-element/agent-skills/codex/ispa-element/skills/ispa-element .agents/skills/
 ```
 
+Tiếp theo, hãy thêm một đoạn ngắn vào `AGENTS.md`, vì Codex có thể không biết khi nào cần dùng skill. Xem trang [Hướng dẫn Codex khi nào cần dùng skill](/guides/codex-agents-md).
+
 Bản sao chép không tự cập nhật. Để cập nhật, bạn xóa thư mục cũ và thư mục `/tmp/ispa-element`, tải lại repository rồi sao chép thư mục mới. Để gỡ skill, bạn chỉ cần xóa thư mục. Số phiên bản của bản sao được ghi ở đầu file `SKILL.md`.
 
 ## Dùng dữ liệu mà không cần skill
@@ -118,7 +120,7 @@ Trong yêu cầu, bạn nên nêu rõ trang hoặc file cần làm, framework đ
 - Trường `example` có thể là `null`. Mã ví dụ chỉ được đưa vào khi có test trong package chạy đoạn mã đó.
 - Những tên có trạng thái `extracted`, `partial` hoặc `unknown` chưa được đối chiếu với nguồn thứ hai.
 - Các handler DOM gốc, chẳng hạn `onclick` của Svelte, được liệt kê trong `api.native_handlers`, không nằm trong `api.events`.
-- Bảng ánh xạ tên giữa các adapter mới có cho ba mươi component: alert, breadcrumb, button, checkbox, date picker, drawer, dropdown, form, form item, input, input number, menu, menu item, modal, pagination, popconfirm, radio, radio group, range picker, select, switch, table, tabs, tag, textarea, time picker, time range picker, tooltip, tree và upload.
+- Bảng ánh xạ tên giữa các adapter mới có cho 53 component: action bar, alert, auto-complete, avatar, back to top, badge, breadcrumb, button, card, checkbox, checkbox group, chip group, collapse, date picker, descriptions, drawer, dropdown, empty, form, form item, input, input number, menu, menu item, modal, pagination, popconfirm, popover, progress, radio, radio group, range picker, rate, result, segmented, select, skeleton, slider, spin, stat strip, stat tile, steps, switch, table, tabs, tag, textarea, time picker, time range picker, timeline, tooltip, tree và upload.
 - Các trường của cột và những object tùy chọn lồng nhau khác chưa được liệt kê.
 - Lệnh `check` của skill chỉ báo ERROR khi có bằng chứng, còn lại báo UNKNOWN. Vì vậy, lệnh này có thể bỏ sót một số tên sai.
 
@@ -134,4 +136,4 @@ Agent làm việc không có skill sẽ không nhận được cảnh báo này,
 
 ## Kiểm tra mã do agent viết
 
-Với dự án TypeScript, chẳng hạn dự án React, bước kiểm tra kiểu có thể phát hiện nhiều tên không tồn tại. Tuy nhiên, bước này không phát hiện được hết: template Vue có thể chấp nhận một thuộc tính lạ mà không báo lỗi, còn view Blade và HTML thuần thì không được kiểm tra kiểu. Bạn nên mở trang lên chạy thử và đối chiếu các tên với tài liệu tham chiếu.
+Với dự án TypeScript, chẳng hạn dự án React, bước kiểm tra kiểu có thể phát hiện nhiều tên không tồn tại. Tuy nhiên, bước này không phát hiện được hết: template Vue có thể chấp nhận một thuộc tính lạ mà không báo lỗi, còn view Blade và HTML thuần thì không được kiểm tra kiểu. Hai trang [Kiểm tra tên prop trong template Vue](/guides/vue-type-check) và [Kiểm tra view Blade trong quá trình phát triển](/guides/blade-check) giúp bạn thu hẹp các khoảng trống này. Bạn nên mở trang lên chạy thử và đối chiếu các tên với tài liệu tham chiếu.
