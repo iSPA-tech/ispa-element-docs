@@ -174,7 +174,7 @@ Los tokens definen sus valores oscuros en `.dark` y `[data-theme="dark"]`. Añad
 
 Algunos componentes, como la tabla y el tag, también usan la variante `dark:` de Tailwind. De forma predeterminada, esa variante sigue al sistema operativo, no a tu clase o atributo. La importación anterior de `@ispa-tech/element-tokens/dark-variant.css` lo corrige. Sin ella, una página oscura en un equipo configurado en modo claro conserva líneas de tabla blancas y tags claros.
 
-Para seguir la configuración del sistema operativo, define el atributo con el script de [Temas](/guides/theming#dark-mode). Una página sin selector de tema puede prescindir del script: importa `@ispa-tech/element-tokens/system-dark.css` en lugar de `dark-variant.css`. No importes ambos, porque entonces las líneas de tabla y los tags siguen claros cuando el sistema operativo está en modo oscuro.
+Para seguir la configuración del sistema operativo, define el atributo con el script de [Temas](/guides/theming#modo-oscuro). Una página sin selector de tema puede prescindir del script: importa `@ispa-tech/element-tokens/system-dark.css` en lugar de `dark-variant.css`. No importes ambos, porque entonces las líneas de tabla y los tags siguen claros cuando el sistema operativo está en modo oscuro.
 
 ## Pruebas unitarias con Vitest
 

@@ -123,6 +123,49 @@
             "source": "OK, Cancel (default button strings)",
             "target": "OK, Cancel",
             "note": "default strings of components stay in English"
+        },
+        {
+            "source": "form item",
+            "target": "elemento de formulario",
+            "note": "in prose; the component name and the title of its page stay in English"
+        },
+        {
+            "source": "range",
+            "target": "rango",
+            "note": "a range of dates, times or values; not \"intervalo\""
+        },
+        {
+            "source": "preset",
+            "target": "ajuste predefinido"
+        },
+        {
+            "source": "slate",
+            "target": "slate",
+            "note": "the name of the color scale stays in English"
+        },
+        {
+            "source": "admin",
+            "target": "panel de administración",
+            "note": "the administration interface of a site; not \"la administración\""
+        },
+        {
+            "source": "not supported",
+            "target": "no se admite",
+            "note": "for a feature, value or platform that the component does not handle"
+        },
+        {
+            "source": "assistive technology",
+            "target": "tecnologías de asistencia"
+        },
+        {
+            "source": "live region",
+            "target": "región dinámica",
+            "note": "first use on a page: \"región dinámica (live region)\""
+        },
+        {
+            "source": "old input",
+            "target": "datos de entrada anteriores",
+            "note": "Laravel old input; first use on a page: \"datos de entrada anteriores (old input)\""
         }
     ],
     "keep": "API names (props, events, slots, methods), package names, CSS classes, file names, key names (Escape, Tab, Enter) and string keys stay exactly as in the source, also outside code.",

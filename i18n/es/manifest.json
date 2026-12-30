@@ -1,5 +1,47 @@
 {
   "entries": {
+    "components/alert": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "b2ccc1d01eb24b0a961be1319f6493681e9380cd254941699c13f14b7cb93827",
+        "glossaryVersion": 2,
+        "sourceHash": "b63d920454785a78b2ac94bda6b7b2b37fc9ff91ca1befa51d4c9d320d024d53",
+        "structureHash": "b8be90646fc2b2f0fc45e4787224bc9a91ba69d4a118375a2532dcfd211ca3b6",
+        "targetHash": "976d7780039adcf0b9c1ca01d1a8f01d711de9ac7ac02160b7505f3d019a5782"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "b63d920454785a78b2ac94bda6b7b2b37fc9ff91ca1befa51d4c9d320d024d53",
+      "sourceLocale": "en",
+      "sourceRevision": "fee9a58596c5c04b980b9e752f17025150522f6e",
+      "structureHash": "b8be90646fc2b2f0fc45e4787224bc9a91ba69d4a118375a2532dcfd211ca3b6",
+      "targetHash": "976d7780039adcf0b9c1ca01d1a8f01d711de9ac7ac02160b7505f3d019a5782"
+    },
+    "components/auto-complete": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "d6e3a933fe5860c3a873c7fb0b77ded32d3fe1335fb99e83908972eb1ef016e1",
+      "sourceLocale": "en",
+      "sourceRevision": "49f8f699f1a6750e1fa10f87f3bc09ae04458ce6",
+      "structureHash": "83ad88b9562a837d52920ba8d854c9987bc61e3692bd7a4721505578d95aa23d",
+      "targetHash": "1a3e331e37def1cc9bff0e0c288da1b2b08a9926d8dee7532316662e0f260185"
+    },
+    "components/breadcrumb": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "110937b12fd2ccd0646a17583c534a228e0e98595fa166de95eca0dd2509eeea",
+        "glossaryVersion": 2,
+        "sourceHash": "ae45d5fb8cb5c7a448d17639a75295dc77b81e8b101cd5ecc228a150b662a600",
+        "structureHash": "3eb131e00ef1351202160d1e792f9f54279a2a793f295870f4626a4ae313de1d",
+        "targetHash": "b80dd57112a7e7c2ccd9cd07e21030f4558d8e7a9997597873471e43bec5867f"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "ae45d5fb8cb5c7a448d17639a75295dc77b81e8b101cd5ecc228a150b662a600",
+      "sourceLocale": "en",
+      "sourceRevision": "49e53b77782ad16701234e3ac9ec9b0f38dd56b2",
+      "structureHash": "3eb131e00ef1351202160d1e792f9f54279a2a793f295870f4626a4ae313de1d",
+      "targetHash": "b80dd57112a7e7c2ccd9cd07e21030f4558d8e7a9997597873471e43bec5867f"
+    },
     "components/button": {
       "glossaryVersion": 2,
       "review": {
@@ -15,6 +57,62 @@
       "sourceRevision": "522692090a642e226e50e79687145332d0bd9fb6",
       "structureHash": "1ada202c999eea26b1b59edf0b5e1654556f32aeb616ac4010d7be4e8e95c21b",
       "targetHash": "1c059285dbe049a7d663b60759aaef6c207d6dabb1f2405a9f7cb26486d7e49b"
+    },
+    "components/cascader": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "83e977f46c551c637f289d3173ef97720941e7b21561409fb017fa768c3196d2",
+      "sourceLocale": "en",
+      "sourceRevision": "fab9b25b5d6beb216e94e859f3887eb5aea00ed9",
+      "structureHash": "5eba88c3903995f805d57020d8b5621c073e2a751233b388bbc2dfd3a391c64a",
+      "targetHash": "b7f7d7c009678dd02f772de5aaa04497158815315c6858f6d2d6414bf09c7a6c"
+    },
+    "components/checkbox": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "b2ccc1d01eb24b0a961be1319f6493681e9380cd254941699c13f14b7cb93827",
+        "glossaryVersion": 2,
+        "sourceHash": "82ac4c71bd90572565e135e2c17a11c7efa94f5d1ba0e02a4773bbda9cd48fba",
+        "structureHash": "99d4e18e0c76765477f4fc5ed584a8d4ab015ad45dede56c6d134ba80d5f3c37",
+        "targetHash": "7da454fcb1382d2ce1ac4d7c95de3f583616c74cb3f95c9b6563adbe8d94d578"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "82ac4c71bd90572565e135e2c17a11c7efa94f5d1ba0e02a4773bbda9cd48fba",
+      "sourceLocale": "en",
+      "sourceRevision": "654a44e5b1f37b8ed3d147a2f0c6a085059a5a19",
+      "structureHash": "99d4e18e0c76765477f4fc5ed584a8d4ab015ad45dede56c6d134ba80d5f3c37",
+      "targetHash": "7da454fcb1382d2ce1ac4d7c95de3f583616c74cb3f95c9b6563adbe8d94d578"
+    },
+    "components/checkbox-group": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "cd27f6f9839a181ebfd1590af9d7e4519ba66ab2fca67d73ceae69e2ed113337",
+      "sourceLocale": "en",
+      "sourceRevision": "8c5707b684f968a7ff884e4acbab5421787b70d9",
+      "structureHash": "325bf719024c57614b2af3db671849b1ef88bef16429e99253caf592145a7131",
+      "targetHash": "ca5a40a153331d6467223346642ac44adf1e19883d7b684f62e8497fc2c25f31"
+    },
+    "components/color-input": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "9294d0c2b4769e0301c6956fbf0f5ad97f54d686818b4338f81ca810bee6bba0",
+      "sourceLocale": "en",
+      "sourceRevision": "58eeb8447b188c885d4937dd8a34dc796846900a",
+      "structureHash": "326bf2e9601aef142754e3b217393dd9c78ce47b77e91d6c51ad345b729efa67",
+      "targetHash": "c91bbb127b62f60692647a904e81580003f176f4ac42d7540ec0f2675bd46210"
+    },
+    "components/confirm": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "5fc4f46b8bcd96811cdd525cdf4cdb5fa9fcd158dc87a47a3461c5a46bcb5fd9",
+      "sourceLocale": "en",
+      "sourceRevision": "f3a8efd9d13b50387e3812b9a24804ae444d46b2",
+      "structureHash": "f345045d1f6b45522961ef71bc74af51a48a22e64574a3e7bc45464439533bb9",
+      "targetHash": "8a33731904d6a102ee05a6011af7e5c7cb3c3f265e6d1d38ab1c0d05e8f49078"
     },
     "components/date-picker": {
       "glossaryVersion": 2,
@@ -32,6 +130,42 @@
       "structureHash": "5949457380a82ba46841c16db84d007ace8475f7143f5a9c883d4c392ddc424f",
       "targetHash": "a5dedd4fe4e25d5070b44231985e9dcc982b110864acd7e508d7b53a1a0d0915"
     },
+    "components/drawer": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "110937b12fd2ccd0646a17583c534a228e0e98595fa166de95eca0dd2509eeea",
+        "glossaryVersion": 2,
+        "sourceHash": "32fde5d488b4675350e058f98e1ac196af07b97786070f84407f9fabc4f2f2a5",
+        "structureHash": "80df3afebc171fb4f57746d82e35ce93f14b9c6ccd3ca1a6f3f0cbcd4e979d9a",
+        "targetHash": "c52f9ea3a7fb5643bdfa8e861c3b56dd742c015d80d589b015a77db4580e75cd"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "32fde5d488b4675350e058f98e1ac196af07b97786070f84407f9fabc4f2f2a5",
+      "sourceLocale": "en",
+      "sourceRevision": "81c932128dbcd5e950ef05de466dd383906d7d71",
+      "structureHash": "80df3afebc171fb4f57746d82e35ce93f14b9c6ccd3ca1a6f3f0cbcd4e979d9a",
+      "targetHash": "c52f9ea3a7fb5643bdfa8e861c3b56dd742c015d80d589b015a77db4580e75cd"
+    },
+    "components/dropdown": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "6194133a6d17bbc55e6c3c922121a9c24c3ddf18a8be3c86f5ebe0519677c005",
+      "sourceLocale": "en",
+      "sourceRevision": "3da67382c5eacb9e8d20c29c37854493dcea98fd",
+      "structureHash": "7efcb5e7d3aefcdbf35cb37e4c4b1a174c8e84efba93882a67ab905f069e4a66",
+      "targetHash": "cb4f0066c8cbf10b744b63f98f219bf7de2b0761f966cc39d0362d94cd49748b"
+    },
+    "components/empty": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "206cf2f789c0ce56b48b2f067df2efbadff93e2f3abc51f7358da0427abc8980",
+      "sourceLocale": "en",
+      "sourceRevision": "57d0b83629c876aef0e14dbf7db1c8531d06674f",
+      "structureHash": "4be3f7e44966440bc8d31c2e5c291687d89271ddad1a11c1bd888f521e144519",
+      "targetHash": "c5f6cc53bab1485fb5b861f60746145b77f449041096c52d4528b3b3be9156a2"
+    },
     "components/form": {
       "glossaryVersion": 2,
       "review": {
@@ -47,6 +181,84 @@
       "sourceRevision": "0623b79852d477fb0dcd8fa76740c5e32152011a",
       "structureHash": "229a6f7c820ac2fd0f8ae3611d4fc59e9e0f23b9ce5ce2c62a3bfba85e3561da",
       "targetHash": "de3e1f836e336d10f30c14dcb6a7fb36fc5931a7b90ed19a6b5b3c45e093a279"
+    },
+    "components/form-item": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "c6127083bb4a3df15721d5b56ad295f16b40256bbfbfc6beffc6b3c9efb2ad45",
+        "glossaryVersion": 2,
+        "sourceHash": "fc466757f36e5fef4b999be1f84e90ffeaf3c2351c230c8dd50d0b12ec1c241a",
+        "structureHash": "41ccfb3684b6c74c56d547f19ea3de1a83c725788d4c958dba6ef5154c4addfc",
+        "targetHash": "aae2c29c99a5efdb7629305ce665a0a31fc65e5c247c6f2b2ff7ae663dc86efa"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "fc466757f36e5fef4b999be1f84e90ffeaf3c2351c230c8dd50d0b12ec1c241a",
+      "sourceLocale": "en",
+      "sourceRevision": "da61f0fa802d459558ba165662b4e7bb4a2be6ed",
+      "structureHash": "41ccfb3684b6c74c56d547f19ea3de1a83c725788d4c958dba6ef5154c4addfc",
+      "targetHash": "aae2c29c99a5efdb7629305ce665a0a31fc65e5c247c6f2b2ff7ae663dc86efa"
+    },
+    "components/input": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "b2ccc1d01eb24b0a961be1319f6493681e9380cd254941699c13f14b7cb93827",
+        "glossaryVersion": 2,
+        "sourceHash": "421d2c216c7fbbb7b04cb80fa1b2017ac4a2557ee9f5b1073e98511a7f3bea6b",
+        "structureHash": "dd25379d9bff7b71289787ba08273a386ee701c22d31544c6f8e6bffadf87e1e",
+        "targetHash": "991128ceb88c599e29b621225e40cde444e6c9729bd91852577d1e85b1347c73"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "421d2c216c7fbbb7b04cb80fa1b2017ac4a2557ee9f5b1073e98511a7f3bea6b",
+      "sourceLocale": "en",
+      "sourceRevision": "459d8b2d52c59ca30bad31bd9a3bab9aa7f3b2bd",
+      "structureHash": "dd25379d9bff7b71289787ba08273a386ee701c22d31544c6f8e6bffadf87e1e",
+      "targetHash": "991128ceb88c599e29b621225e40cde444e6c9729bd91852577d1e85b1347c73"
+    },
+    "components/input-number": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "8803128be9a8a59ad7bac8cfe3c65e4b7db7c710fb2143185f1501b13de88f76",
+      "sourceLocale": "en",
+      "sourceRevision": "4a37e32ba3d44ae62b976d994c66fd76c3d76694",
+      "structureHash": "e4b281402a654b0267aab2b71c561a117b72d1e990f9259ec661b0569bdaf137",
+      "targetHash": "f17cc29680e348d1b3915249ca16e5b1919f563e64ab282b2c1a8ecdaa2a9ee4"
+    },
+    "components/menu": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "b2ccc1d01eb24b0a961be1319f6493681e9380cd254941699c13f14b7cb93827",
+        "glossaryVersion": 2,
+        "sourceHash": "814fe057db242fd4d8a60aa6fa320db0eeceb228e2af609af2432359c3c322ce",
+        "structureHash": "97f016984fe2f514c48468dd45240f12e8e114b0b739c18ba2a229b9f06f008b",
+        "targetHash": "070c4645d3e9436c8afb7d889d2d5ac4a9f1f3e62c68484c27abd6ee77399b13"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "814fe057db242fd4d8a60aa6fa320db0eeceb228e2af609af2432359c3c322ce",
+      "sourceLocale": "en",
+      "sourceRevision": "cd383b6c7aaedef642d0b999a73e057b044fccde",
+      "structureHash": "97f016984fe2f514c48468dd45240f12e8e114b0b739c18ba2a229b9f06f008b",
+      "targetHash": "070c4645d3e9436c8afb7d889d2d5ac4a9f1f3e62c68484c27abd6ee77399b13"
+    },
+    "components/menu-divider": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "def15d1c6f0ca046b724a3528409d449d97a6131efd0afb3bb295b512f167125",
+      "sourceLocale": "en",
+      "sourceRevision": "cd99d59722931ccb6795cd0666446266709ef67f",
+      "structureHash": "ac95d89cebf3e8647815958cd8b1e597dd20b4a97572710814b8115bb2460d61",
+      "targetHash": "e07f03aadb2e5ecefedb71b32bcc0f4d261c730cde75a20cf2a8c9fa44384c0f"
+    },
+    "components/menu-item": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "286f9f29ae39361eadbe0dc411f414a0af78f989dd531b1da4dbdb15d7ac20bf",
+      "sourceLocale": "en",
+      "sourceRevision": "1d912f935f6744f7fe010be5bc482f420185c54e",
+      "structureHash": "f4e8f949935e9f153a944317f714d5d6eb3a331f6046654ce22e0daab787b625",
+      "targetHash": "bacfcba42f3ff2e80ead82f4a804da4688583e0396b3d6e7553a3d1e28d035e8"
     },
     "components/modal": {
       "glossaryVersion": 2,
@@ -64,6 +276,246 @@
       "structureHash": "87490c18a1ec49e8c2d617ca903367cea8f0db50c68f334b200b1febccdc97f9",
       "targetHash": "82634889ec08dd7d2fd82b8564f43d4c436e1055585847b5c925c7a551d038ed"
     },
+    "components/notification": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "b2ccc1d01eb24b0a961be1319f6493681e9380cd254941699c13f14b7cb93827",
+        "glossaryVersion": 2,
+        "sourceHash": "b693b6f05368c65ef0add469c9a8ebebcdbad234b9b042e22c88fb8f6c5557f7",
+        "structureHash": "db3f12be1759621f62e1a32ada56adfd6cd19c81a60c643375d209da2869608d",
+        "targetHash": "bbe3dc3aa6811a38b6acbb9c8ca2c13c7ea1054d95219a493ef7e67b6482b128"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "b693b6f05368c65ef0add469c9a8ebebcdbad234b9b042e22c88fb8f6c5557f7",
+      "sourceLocale": "en",
+      "sourceRevision": "d8bc427f9ac757527cd56261febc93d14bee0edb",
+      "structureHash": "db3f12be1759621f62e1a32ada56adfd6cd19c81a60c643375d209da2869608d",
+      "targetHash": "bbe3dc3aa6811a38b6acbb9c8ca2c13c7ea1054d95219a493ef7e67b6482b128"
+    },
+    "components/otp-input": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "1c866afb5e8a07ef3d02480eb4ab683c0aba8c5a64c9bdeb2db49e33211e370c",
+      "sourceLocale": "en",
+      "sourceRevision": "400cb857c1b223cf22db99980c52f08bf5b51859",
+      "structureHash": "46c6e7d45e5e61036c2d6b2b40097143ffcd95e2fe114c69b4d8c1856a880d63",
+      "targetHash": "231313e5ae778af54d1e8332260899503b3640d0b5d4cb91936d29a8d35b6861"
+    },
+    "components/pagination": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "b2ccc1d01eb24b0a961be1319f6493681e9380cd254941699c13f14b7cb93827",
+        "glossaryVersion": 2,
+        "sourceHash": "f94cbd4dcc091615b269b88dc92fb1a47589b027e4816080daf2a113168b75c9",
+        "structureHash": "74f7c467e3ee93bbfa23a322b0b17c8862a41c9a503da8c5a4a09a96dee3b757",
+        "targetHash": "b43c2a5fbdf904264997c56539365b34ac78c9dd6f0625867229fc6e428ee427"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "f94cbd4dcc091615b269b88dc92fb1a47589b027e4816080daf2a113168b75c9",
+      "sourceLocale": "en",
+      "sourceRevision": "bad36bba286b2b9f3842358449219f2e25476eaa",
+      "structureHash": "74f7c467e3ee93bbfa23a322b0b17c8862a41c9a503da8c5a4a09a96dee3b757",
+      "targetHash": "b43c2a5fbdf904264997c56539365b34ac78c9dd6f0625867229fc6e428ee427"
+    },
+    "components/popconfirm": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "29e47a2bb3769744373e438b2eb8f78bad1ecd6e14fe34cde91a71f5175842f5",
+      "sourceLocale": "en",
+      "sourceRevision": "7df579ae45e8963347f1ab7a453c77496ad4d8c7",
+      "structureHash": "73bbddb50ac27956f76dbbed6261bbac302b7ae5584a4cea10bdfc1534e30e68",
+      "targetHash": "11acb897b49eb0ce57165323d9c3be46e985a79bfb8347bf1f07c781d29674e4"
+    },
+    "components/popover": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "5f98457d7e716ec9a75c503dfadb1848ec69a9c2b08b3b31bc72d1ecc7daebd2",
+      "sourceLocale": "en",
+      "sourceRevision": "4f2146094e831ab5f42f9777428715d9d13a81e2",
+      "structureHash": "154a6996f19af8875d9389870690bcb16d5e9c05f238b1012c6e1f0b623bd903",
+      "targetHash": "f1d9e58245b374309be6255fefae90fda5ef4236d06c31f77891fffb383af9de"
+    },
+    "components/progress": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "6fe47620c4de1ed19ce8ada3aadf312a425370e88bddd62dd4525e4ee6cf93d0",
+      "sourceLocale": "en",
+      "sourceRevision": "7e6f49835d3ccbd814407142d8e8c48f17b80e38",
+      "structureHash": "b1e13aacae55a2ca228c0188b213f1d361d89a0e1032ab36fb44a4f7a9aa06c3",
+      "targetHash": "0ece48b0d84eb873f80b5698f930d5416c61ee604f245d1b8bf225e1200afdb1"
+    },
+    "components/radio": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "b2ccc1d01eb24b0a961be1319f6493681e9380cd254941699c13f14b7cb93827",
+        "glossaryVersion": 2,
+        "sourceHash": "09405adaa3c587a77584fe82d7723a622898a8230e42f55a12e63bd49668df4c",
+        "structureHash": "e6651ae79c7b2eff62bdf63a4e7ec17269db622f0a3b79c7914df7cdde070e09",
+        "targetHash": "0fd8aba27159a36795c71d98d4f3dcbb12d779c452a8bf6c4e28506b43a566e0"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "09405adaa3c587a77584fe82d7723a622898a8230e42f55a12e63bd49668df4c",
+      "sourceLocale": "en",
+      "sourceRevision": "5597e1d3a5ce13ec27fd9bb9e529e2f2a0e6a3d6",
+      "structureHash": "e6651ae79c7b2eff62bdf63a4e7ec17269db622f0a3b79c7914df7cdde070e09",
+      "targetHash": "0fd8aba27159a36795c71d98d4f3dcbb12d779c452a8bf6c4e28506b43a566e0"
+    },
+    "components/radio-button": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "4bc8e2255f853d3e474a8c000fc4f193f00b57658e44c8d5c9e46fd7b3022bc9",
+      "sourceLocale": "en",
+      "sourceRevision": "20cef3ab991fbd9f9dd886eb8be724e70e1c60d7",
+      "structureHash": "4777f82c5f4931054404cde723611e856e6ef14be993c3170e0c0753e334299b",
+      "targetHash": "81e949423247fe0667891cefe179d8b93c1fe0b1a37c9023b4aebd388b1ec124"
+    },
+    "components/radio-group": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "6a2e661bbd17e3ee8d78ce2f3a7cbf93dd145d80ae87c65153213428c58c3fe2",
+      "sourceLocale": "en",
+      "sourceRevision": "aaf0f9f022ea7d9d6b1aa3d8a078482e27824cbf",
+      "structureHash": "c828f231f2cf96751b3e1058fb97b469c208d3d811b164e874cfad00d3886088",
+      "targetHash": "4538cb5062c9ca210c8078dc408dcc32ad27fcb7e0e2424f1d30e8cb50c68b00"
+    },
+    "components/range-picker": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "d0223edaeaa70d98597638cdf0d692906e02a5d802e1fc512d4529a939e82e90",
+      "sourceLocale": "en",
+      "sourceRevision": "5fc686159282d4a1252ac5b5a6ba111bb75bb80b",
+      "structureHash": "7e276cbb3cd898173ae9cbe6b039b372ae131cf0e1b692ee9a732c2e385fd610",
+      "targetHash": "7be6961d3fffbc4489223ea71f0b4f685eaf756a5bc98c1c02b9a0e7223f5c54"
+    },
+    "components/rate": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "9b8a3f31b0e27587c1028d055493c86dbedf3dac64c6233571939e2c6073489f",
+      "sourceLocale": "en",
+      "sourceRevision": "202917bfbc63a4817630073cc085ea8747388a26",
+      "structureHash": "c42adc50351715c3efb50271a93beb2212db52ec6528ac3a1e77c0c57faccf92",
+      "targetHash": "333054a22cce9c940f6c3a0256fc2d674396f0378bb3b744bbb69bdf54563264"
+    },
+    "components/result": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "2ce9a47b9767d7506014d701b2d1280c9a803a99acb522a223af6dbbe376719e",
+      "sourceLocale": "en",
+      "sourceRevision": "55d1589c2f1e37064e1ff10044d0dda5d5274521",
+      "structureHash": "b117fe0934550093a97ab54ac3cc2349c6586ada3614c8391d8e97dd2c710aa6",
+      "targetHash": "19439685faf3ebb5b235f33706875aa4c5bc7c802313989c39e2720a90c51588"
+    },
+    "components/select": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "b2ccc1d01eb24b0a961be1319f6493681e9380cd254941699c13f14b7cb93827",
+        "glossaryVersion": 2,
+        "sourceHash": "9d265f912fe7de66c0481165fe4f136a15e0cac49676a847043cab66766f1c37",
+        "structureHash": "e9f87139de4695787e8a06fc67de0711bbe7c3cc29649816be94ad9fb781eb13",
+        "targetHash": "d0918aa9942355d7dcf630316d2056c32ace65138d1324322cd258ace91baf47"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "9d265f912fe7de66c0481165fe4f136a15e0cac49676a847043cab66766f1c37",
+      "sourceLocale": "en",
+      "sourceRevision": "7c7a44de0c228d4b2c52700644096850a62e7e8a",
+      "structureHash": "e9f87139de4695787e8a06fc67de0711bbe7c3cc29649816be94ad9fb781eb13",
+      "targetHash": "d0918aa9942355d7dcf630316d2056c32ace65138d1324322cd258ace91baf47"
+    },
+    "components/select-opt-group": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "b7979bfedf137f77d9c8090633f00e99ee7b962d9083f9763fa1480e9be6b5ce",
+      "sourceLocale": "en",
+      "sourceRevision": "ea99676fbd98e124f232a9d8d9c0857dbf22f2c0",
+      "structureHash": "084cb5136ede5336f3b6fed2b256bcf8e89dce11e007cc0dfde8128c78ab0100",
+      "targetHash": "0acd2c630ba9f45611b3c6e0c6e6e112f33c29306e6cb268087ca09519979139"
+    },
+    "components/select-option": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "9d32a3577be9ed6985830fadb2a61d57892eaa07b09094506938109ab76209a1",
+      "sourceLocale": "en",
+      "sourceRevision": "394c41e9d156b124938364881b80141b9b5ccef4",
+      "structureHash": "72520d9b680be01b510f95ac0a703fb050aadbe39fec8f8f9fc5051e8e46d723",
+      "targetHash": "f625032f7bb6ff2c36aa58d0a2c990020c5b01288af0fa9f0913696db576fc73"
+    },
+    "components/skeleton": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "99973fbe0189886c9174846bb89bcf8c64d4ab2e358b8f4155dd3f594f4afaf2",
+      "sourceLocale": "en",
+      "sourceRevision": "c6b48e8f958f5e3db91d2af131b236766dc1b9b3",
+      "structureHash": "10d5babf785d25f6f4e51b524af0c4edbd06e68df89aa2b4c0555c8e578c2679",
+      "targetHash": "ff3888a1f5b01654192c1eb862a4de6eb21c2115d4e820262bcb1619216563b8"
+    },
+    "components/slider": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "637eeb2c41d31ccf7f44b1218656f45dcba155a2d8db71e418beb0cb3c4cf4a4",
+      "sourceLocale": "en",
+      "sourceRevision": "7fe9186eb2da09e280349619f29363af7a32969b",
+      "structureHash": "a27480cb82363ebf4abdc5ee32962169703a51cce3dd6ad7725c7130eeaef3a0",
+      "targetHash": "d80d3399d1401ec48e7b6103e215610fcc2e0e71cfe73d8ee2ec28fe9c441790"
+    },
+    "components/spin": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "734513adc94027372ebdf7a5d02a51b9f05f0362850aadf665c0217726c5228f",
+      "sourceLocale": "en",
+      "sourceRevision": "9e26de2373b5d43bb394ed41415699c21d5f1290",
+      "structureHash": "d51e08f97519f5122293374639b373916513cbba59385a8803993c3ed4251ee7",
+      "targetHash": "4ed8fd81fd47692bc32347f2f1c975c5c5e2f29ae85c0529d54087dc7172fbcd"
+    },
+    "components/steps": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "59a25b1520b7f2eb6647a1cfbbe49e4cfea8ee12a0736adb9a12d5d3aa4d12b5",
+      "sourceLocale": "en",
+      "sourceRevision": "e367951c67461b56281008bbf339a5017d37a450",
+      "structureHash": "b7a26aa1b1da769b7a41789b8ed6722e0c43cd746822712c950414e6f2192ffb",
+      "targetHash": "b83f6d58b74542bc48ed777db6e9d3c784843358e755763d7d408432883159bb"
+    },
+    "components/switch": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "d952afe0ba59bc38c6656d894c2dff85089107bf01fcc0351ea216e93564db94",
+        "glossaryVersion": 2,
+        "sourceHash": "387d6f7c07f43fafee38082fae7b2e1640b68dbfde9e101aa85c23797e9822a6",
+        "structureHash": "08d5914dafe6a5c590ae815aab0e3403c3f4ecd7e75571d0bfe5bf78cc72ca23",
+        "targetHash": "2d7cf7bd1eadd69072b0b97630cad8c8c3a93768861ed6e361a1ae2a7f50d8eb"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "387d6f7c07f43fafee38082fae7b2e1640b68dbfde9e101aa85c23797e9822a6",
+      "sourceLocale": "en",
+      "sourceRevision": "98f30e09dd6b53aa2b69c3a7ca73fa8352dd75e1",
+      "structureHash": "08d5914dafe6a5c590ae815aab0e3403c3f4ecd7e75571d0bfe5bf78cc72ca23",
+      "targetHash": "2d7cf7bd1eadd69072b0b97630cad8c8c3a93768861ed6e361a1ae2a7f50d8eb"
+    },
+    "components/tab-panel": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "170bb7f998126ac6dc089c286809d0d6281c1e4eec9476783ab8d135cd30e173",
+      "sourceLocale": "en",
+      "sourceRevision": "b278c288b7fab42e6f2572cf6f7786dee2903fcf",
+      "structureHash": "d5a1a01e8217096b3f0a4e1c707a2354313bf2606dfc0dbe8efaecd3db2b4b03",
+      "targetHash": "41d4e635516d3e9f6018dd654197b4f8716bedd204c91e49c037d12f7e74401d"
+    },
     "components/table": {
       "glossaryVersion": 2,
       "review": {
@@ -79,6 +531,48 @@
       "sourceRevision": "2a67e0c64e5d27ef76dd50ee87687e505a32db6f",
       "structureHash": "4680d2b1b8a28d6e4d196b7bf9b732cc86c6663913db5fa5ed18b5869b657716",
       "targetHash": "e31b6266de1c2670d5ba4562fd959c048c9d553fab61784a683af524b523cf1e"
+    },
+    "components/tabs": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "d952afe0ba59bc38c6656d894c2dff85089107bf01fcc0351ea216e93564db94",
+        "glossaryVersion": 2,
+        "sourceHash": "3cc44d8cb0ccd74e1f8067f7906d6ec6f8850cf60f8dcbf0e21f4dc21d036441",
+        "structureHash": "8cefab020cdd515860fb66838d995e30515bb8f8906d48cf63924f4fafe2a10c",
+        "targetHash": "5682533129e6c99a900f689d8915edb61e79de321fa378be907a2c384e9ad960"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "3cc44d8cb0ccd74e1f8067f7906d6ec6f8850cf60f8dcbf0e21f4dc21d036441",
+      "sourceLocale": "en",
+      "sourceRevision": "515b50eebf5a5d89a8151e10be79f0c2eb8b5fea",
+      "structureHash": "8cefab020cdd515860fb66838d995e30515bb8f8906d48cf63924f4fafe2a10c",
+      "targetHash": "5682533129e6c99a900f689d8915edb61e79de321fa378be907a2c384e9ad960"
+    },
+    "components/textarea": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "d952afe0ba59bc38c6656d894c2dff85089107bf01fcc0351ea216e93564db94",
+        "glossaryVersion": 2,
+        "sourceHash": "aefea8867951d9a82bea7e75c6d04fd9aa64bc70ce999f1a2fafa6be3688489a",
+        "structureHash": "ebf0b1068ff55eeebb1315d7be29bbc8673d3ff17b0fe8a74f0fdb87a67c5981",
+        "targetHash": "ad818556e4b9ce3110951ef54283b8ed1f7dae5f4092d4558395f7ef37a6bf09"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "aefea8867951d9a82bea7e75c6d04fd9aa64bc70ce999f1a2fafa6be3688489a",
+      "sourceLocale": "en",
+      "sourceRevision": "c81a98cb5669673b9ea96ce7f7bc145a52edfa52",
+      "structureHash": "ebf0b1068ff55eeebb1315d7be29bbc8673d3ff17b0fe8a74f0fdb87a67c5981",
+      "targetHash": "ad818556e4b9ce3110951ef54283b8ed1f7dae5f4092d4558395f7ef37a6bf09"
+    },
+    "components/time-picker": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "e4a9467f30568d717088c2910366172e0d3a6f8fa90b14818b7cd8700ba5ba52",
+      "sourceLocale": "en",
+      "sourceRevision": "04dd26312ca1945d81e7870ec3ef4e1c468bc286",
+      "structureHash": "bdbebad9539f16bdb0db27df7784dd58d40e41ed131e5d9393cfd6d7f9f96e67",
+      "targetHash": "c3adf6b497e214c4910c60ea7779a0a4abb5f2eb349a44bdc992b1a5e20aedfa"
     },
     "components/toast": {
       "glossaryVersion": 2,
@@ -96,6 +590,68 @@
       "structureHash": "8b7a4a802f771df2eae2a45a3873ba2e1726ef58cb6928fc3cfd89dfdc80d645",
       "targetHash": "b433421c05cb192d6725ff4a86ecb0922ff18286363b0ea18eb75442624376b4"
     },
+    "components/tooltip": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "d952afe0ba59bc38c6656d894c2dff85089107bf01fcc0351ea216e93564db94",
+        "glossaryVersion": 2,
+        "sourceHash": "48a18d74c8f370f3211392dc1f072482a6a50b023bf492940bf1ba7039684d83",
+        "structureHash": "c843733608bc9fb00c5a2f7742cd0ecfbf5142f81964e8da6050aab0ce8819f2",
+        "targetHash": "418b419c4aaf66b5f3b121723a2a0a053cddf72d499288d47e486111739542cb"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "48a18d74c8f370f3211392dc1f072482a6a50b023bf492940bf1ba7039684d83",
+      "sourceLocale": "en",
+      "sourceRevision": "a4f706747f8c2d8e35baef010c09f77bc0c51734",
+      "structureHash": "c843733608bc9fb00c5a2f7742cd0ecfbf5142f81964e8da6050aab0ce8819f2",
+      "targetHash": "418b419c4aaf66b5f3b121723a2a0a053cddf72d499288d47e486111739542cb"
+    },
+    "components/upload": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "a3331f23387d1409245727423d04a8181f675b54a55e8b9c50c744d8ef46367c",
+      "sourceLocale": "en",
+      "sourceRevision": "f9228f5e1cd3dc199e6e3a44210ec3e162237cfe",
+      "structureHash": "4d5e95706bf0c4422e176c8d07a0d0c4c450e5cb1b21debdee459aefe7fda20a",
+      "targetHash": "9021af5f512cca426150834073bc1cccab7466b2fbf36ea937a2fdcbf439a800"
+    },
+    "getting-started/astro": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "a7d6a1963502bad5f86bdbeb8c7fd2ce28854e50c0bcc136e92c38d67cedde3b",
+      "sourceLocale": "en",
+      "sourceRevision": "6e6bbd576d88d9a28ca8768d7ccb8d472073fcad",
+      "structureHash": "73f73e7d7c9c0c1f20fdeeee9050a283763a6bbf9568cbfd855d25ef23237053",
+      "targetHash": "025ef223a5b9c1f8834ba171686fec6af6aa34179fabddf3ab9737986472a7d0"
+    },
+    "getting-started/blade": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "c12264543abb02297c4a3997b7ad8e37c47505edb49b5dd5106f5e392c9e4a8f",
+      "sourceLocale": "en",
+      "sourceRevision": "3b7c9bb25bc1db9c5790f1081e0bc3ac2e55b4cc",
+      "structureHash": "32fd2e61ea4ce9ba7d0ebc5ff41285167f9be531c2a54bd0f299a18d9205868c",
+      "targetHash": "5fcdc2eabc1d52faeb4f8ea544d98e541c03ddf983f036bc23913705010899a3"
+    },
+    "getting-started/css": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "d952afe0ba59bc38c6656d894c2dff85089107bf01fcc0351ea216e93564db94",
+        "glossaryVersion": 2,
+        "sourceHash": "ab97470a0eb7231fa5683bb92d1cc502b2b753a30b1278baf04a6d1b0f9179c7",
+        "structureHash": "8de55f2b3dacd1e7b8b324a1eee5c4b1cedf49ff6fe8e193944034a699c4cd0e",
+        "targetHash": "bbf636f698a6c1a74bcfc2dd715e04ee0d9fdefcd7777053688c39ea175fd3f9"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "ab97470a0eb7231fa5683bb92d1cc502b2b753a30b1278baf04a6d1b0f9179c7",
+      "sourceLocale": "en",
+      "sourceRevision": "415d4b9cb76907931f0f4f10e729fee83a077aa3",
+      "structureHash": "8de55f2b3dacd1e7b8b324a1eee5c4b1cedf49ff6fe8e193944034a699c4cd0e",
+      "targetHash": "bbf636f698a6c1a74bcfc2dd715e04ee0d9fdefcd7777053688c39ea175fd3f9"
+    },
     "getting-started/flutter": {
       "glossaryVersion": 2,
       "review": {
@@ -111,6 +667,42 @@
       "sourceRevision": "22e0bfb625a5ba8cd7ed6fdc4f3751a494e91073",
       "structureHash": "17673c3812c8b568c1e0b60e4c944d48ce3d35da4d2d26587a95348f32b692fa",
       "targetHash": "67dcc19de6102c00b628ddfe91706b4312522130035f5e60be368b898d09d962"
+    },
+    "getting-started/html": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "d952afe0ba59bc38c6656d894c2dff85089107bf01fcc0351ea216e93564db94",
+        "glossaryVersion": 2,
+        "sourceHash": "be2c0f055254f6fd014cb28e9103b08356724bc412902630087141e81aec2c86",
+        "structureHash": "c2baf8db4a1d3afaeaa7ada66801a27206c153f6e85957b64d7d9475ea9c5e37",
+        "targetHash": "ca72818d85766c3279f6bfcaaac978b26e48dcaa3e7f3efa4f3e7d8319d53db4"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "be2c0f055254f6fd014cb28e9103b08356724bc412902630087141e81aec2c86",
+      "sourceLocale": "en",
+      "sourceRevision": "ad7edddba0bf67dff475271a3f56ec54d229e219",
+      "structureHash": "c2baf8db4a1d3afaeaa7ada66801a27206c153f6e85957b64d7d9475ea9c5e37",
+      "targetHash": "ca72818d85766c3279f6bfcaaac978b26e48dcaa3e7f3efa4f3e7d8319d53db4"
+    },
+    "getting-started/laravel-rust": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "8ba2ac14ad019d820c2eb12739852dc3185c7d86822f315619f598b54d8e55f9",
+      "sourceLocale": "en",
+      "sourceRevision": "b618032a0c3e30bcf9c26410168964a09d177012",
+      "structureHash": "caa557f713558ee7f2a4e9b5b22fac018580bf0b3f21518c48c49dc476dc454f",
+      "targetHash": "b55a8285d0ece62d9dd3d1f69059d2b4368b45b94c6d5abbd59fed94b1d8fd8f"
+    },
+    "getting-started/mendix": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "0a927a28c8ea80bab5b096e8f1f21c1bdafb5ed87dbf7bfffe6c8ae3216bcc2c",
+      "sourceLocale": "en",
+      "sourceRevision": "cfe1d74fb6cb0992199f1533496366d5f3d270b3",
+      "structureHash": "8b6c4149c2c4123f8671d326ee6482627dfe2eebc203d449543317b80d04bdcc",
+      "targetHash": "6aeb2d944cbc6826297e1846d549207d6063f3c6e9e0707a28291dc16577475a"
     },
     "getting-started/packages": {
       "glossaryVersion": 2,
@@ -128,21 +720,83 @@
       "structureHash": "acf8308e3bfb8ac66c4fb509275fc20e708eceb08440f21ebba52c2795019358",
       "targetHash": "6f77a6fe523f1d302478d85a57500bcd74e728f52bf1f49485de19b60f7cc244"
     },
+    "getting-started/react": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "d952afe0ba59bc38c6656d894c2dff85089107bf01fcc0351ea216e93564db94",
+        "glossaryVersion": 2,
+        "sourceHash": "8bc467db675539a5aef7822a5467bd4f7831190c3602721cf191b7f7e5c5d41c",
+        "structureHash": "16cb86457250a012e20c3223db63c47c019030cb5d2a0994efa535322f580b5c",
+        "targetHash": "406e2136b17c9fda7f37711e9aa741d9ca8a31fda46141a751788755d99dbc9f"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "8bc467db675539a5aef7822a5467bd4f7831190c3602721cf191b7f7e5c5d41c",
+      "sourceLocale": "en",
+      "sourceRevision": "9b3b9ed776a80004dc6c970a82014842bb36b7bd",
+      "structureHash": "16cb86457250a012e20c3223db63c47c019030cb5d2a0994efa535322f580b5c",
+      "targetHash": "406e2136b17c9fda7f37711e9aa741d9ca8a31fda46141a751788755d99dbc9f"
+    },
+    "getting-started/react-native": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "c04bdf1651f0dae92a93ecf06ee4c0eb855146c7af7e61ad42021f8151d45a85",
+      "sourceLocale": "en",
+      "sourceRevision": "47e9dbbbadce991fc324df61feb74d3314d9aaf5",
+      "structureHash": "585f56e1f636da7a29f983ccdd7b8c7adf4ff70626f27c4089f3013612a6c206",
+      "targetHash": "69b58de1467fe26e2cf19c3db1cf623d2ac5fef381eb12535b2d5e3a5c95ffeb"
+    },
+    "getting-started/shopify": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "44edef5441175fd3550ab29f62361d49ed87ce954418fc73a8b9ebcbc1bad9ca",
+      "sourceLocale": "en",
+      "sourceRevision": "f80f8b512151a11eaf305415df64145ae1f986a9",
+      "structureHash": "b1e7fc432f9e82844c1ebb485696cc6ad0d343f54d2e9d5b8008756f64be607e",
+      "targetHash": "c4b2229ef6357ccb6c0bc73e3d62883156f36f183f2d06dc13f6b799a2386357"
+    },
+    "getting-started/svelte": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "668760419105ae6865066867c59afa8e53930bf45ac3d82297a51c2306525387",
+      "sourceLocale": "en",
+      "sourceRevision": "89c0d1b734a3dc8f5b609cb84e88b0c25bc547f4",
+      "structureHash": "03d6a09deedc3d279e0be2322063d2af2aa13da732c4bae825ea42c7c0fd5cfd",
+      "targetHash": "e83d42c89aee64a9f6a21e6ffe1f4512464e35bbe1e594770a85f822a7c52aa1"
+    },
+    "getting-started/tokens": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "d952afe0ba59bc38c6656d894c2dff85089107bf01fcc0351ea216e93564db94",
+        "glossaryVersion": 2,
+        "sourceHash": "afa8d9f326f9ddc9d262489e7c5e35747991d075a864e909d7538c81e41995c5",
+        "structureHash": "f0d1d743d8b3bbb28c3808be620b5ddb4411622498e811a690e2dad511038a30",
+        "targetHash": "9d12c65f575dd1a18a8490776f3c27df1a19d11debc83351dfe25492fa606d9d"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "afa8d9f326f9ddc9d262489e7c5e35747991d075a864e909d7538c81e41995c5",
+      "sourceLocale": "en",
+      "sourceRevision": "4eef2db5c6ef6028575234787abaf0967ae361e9",
+      "structureHash": "f0d1d743d8b3bbb28c3808be620b5ddb4411622498e811a690e2dad511038a30",
+      "targetHash": "9d12c65f575dd1a18a8490776f3c27df1a19d11debc83351dfe25492fa606d9d"
+    },
     "getting-started/vue": {
       "glossaryVersion": 2,
       "review": {
-        "evidenceHash": "2416c685138ec1eda76ef3c0c6a7258488c52a0e144b314fa77c79b5c82792f4",
+        "evidenceHash": "15dedd8e091790e373ec2e5ee94e607c609eb6a5a1a45d71415bf4f90797332f",
         "glossaryVersion": 2,
         "sourceHash": "ea189768f04edf0b31c329bad83185a2aeb459cf642a3bc5171f6f2e74292a7a",
         "structureHash": "07f3ac84d13174388244e2535d8b76d61d531f8e872b260dea71bdd3c7be60e4",
-        "targetHash": "6fe2359eebd70ce33cc2d0742e89ae916e825e809379b6203dcf929a97dd2a24"
+        "targetHash": "42c29457858b451c73b1e7c4c7a311d15fc2b6c089a18f998031ddb7f37d968a"
       },
       "reviewStatus": "agent-reviewed",
       "sourceHash": "ea189768f04edf0b31c329bad83185a2aeb459cf642a3bc5171f6f2e74292a7a",
       "sourceLocale": "en",
       "sourceRevision": "d8bbd4b11860b5c04ff661266b6b474773b931b7",
       "structureHash": "07f3ac84d13174388244e2535d8b76d61d531f8e872b260dea71bdd3c7be60e4",
-      "targetHash": "6fe2359eebd70ce33cc2d0742e89ae916e825e809379b6203dcf929a97dd2a24"
+      "targetHash": "42c29457858b451c73b1e7c4c7a311d15fc2b6c089a18f998031ddb7f37d968a"
     },
     "guides/accessibility": {
       "glossaryVersion": 2,
@@ -175,6 +829,98 @@
       "sourceRevision": "4c442a201d622a462e8a42a9fba06cbc4ce56e52",
       "structureHash": "254401ea75bd297d08d0d840519e79fdc8a3ac4afe49df4c3f7f640f8e4b40f0",
       "targetHash": "4ca14a3ef4a1af24d3ecd1a7eb200d1e3985289a3f560d6b6afadd554735fa84"
+    },
+    "guides/blade-check": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "509a0b4a3f21d1c6cc16cc1e8f8d4babbaeaba54a47d2e739d717cfdbce84b4b",
+      "sourceLocale": "en",
+      "sourceRevision": "34fa088a7f14a541196cb3f4b4b2186d8c86e8b7",
+      "structureHash": "3b08064bf4227d3c0abcad1c76712e4bf01726230b8f912e96ab5501a9197034",
+      "targetHash": "2ee49e9274678adeecee8521d58146f5036ccc19e248843e3a738e9e9befcd03"
+    },
+    "guides/codex-agents-md": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "c22fdaeea25d6d7f17b98a1314922552c805bf8a9e84983efc06f44239352ffe",
+      "sourceLocale": "en",
+      "sourceRevision": "791f4643180eabcc766771620377a34f581e0206",
+      "structureHash": "a14592f4cffd11163f3f27d470f21296fdb5e5c8e2e6bd0ad357bceb96927e0b",
+      "targetHash": "48de771586fc6b433ebba0ab32e4e09891ed5407b8ac5a51effb80773b4d1371"
+    },
+    "guides/expressive": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "80d03e899385bca8be7bb83e22d5cfcbbd272e0119e268a8aec3ae6dea059fa5",
+      "sourceLocale": "en",
+      "sourceRevision": "a04b9ba320cfba10af632321ec3c2d715bfc2e59",
+      "structureHash": "cc070b86ed387559f4ba92563c85e2992823a73bfcf4460ea39a3e7ee2248eb3",
+      "targetHash": "182c5d2b4656f0adb5d6dac8a0113a26e3a98db5b912e30ce176e9a445a42ea0"
+    },
+    "guides/server-errors": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "d0b977fee907103309796522a0a986373475eaa5122809c00b9df507eebe9179",
+      "sourceLocale": "en",
+      "sourceRevision": "9524ec3b7d46cc11a1990a0cfed11cfe8c9ec340",
+      "structureHash": "ab2f299812441e8fb6176cc479bdb3a7ab8bf1e02cab90c62f7b5ba1052481eb",
+      "targetHash": "64f215a2f6cef7cd19c0263c8b0ed0be56f81e9a05bd891de3b82ea642cf06c6"
+    },
+    "guides/theming": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "d952afe0ba59bc38c6656d894c2dff85089107bf01fcc0351ea216e93564db94",
+        "glossaryVersion": 2,
+        "sourceHash": "609bbea02b5f9b4793d1dcb3ff77a6949ca8f5465c7be377d67e9838035696a9",
+        "structureHash": "96f1bc6bd3e2dd6618e401c8174769a49f9c658864a5a2756416af3f3939d4e1",
+        "targetHash": "6dadf81a5cdea4301aa89e4edd84854afd1f3285f611fd467a9b1e1f049c1ecf"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "609bbea02b5f9b4793d1dcb3ff77a6949ca8f5465c7be377d67e9838035696a9",
+      "sourceLocale": "en",
+      "sourceRevision": "b1cecfb7ab1a91b48eebc61c15baad6dc8ca9ccd",
+      "structureHash": "96f1bc6bd3e2dd6618e401c8174769a49f9c658864a5a2756416af3f3939d4e1",
+      "targetHash": "6dadf81a5cdea4301aa89e4edd84854afd1f3285f611fd467a9b1e1f049c1ecf"
+    },
+    "guides/troubleshooting": {
+      "glossaryVersion": 2,
+      "review": {
+        "evidenceHash": "d952afe0ba59bc38c6656d894c2dff85089107bf01fcc0351ea216e93564db94",
+        "glossaryVersion": 2,
+        "sourceHash": "1010bc0d5f560ae31df583e96f0a98c86c5c8bcf865da15c4e76b58f49cc4b0a",
+        "structureHash": "5972c3de94d1cf7e94671cd013d3e3aeb5b976043aabb94b81b9d7d6ad8fed4b",
+        "targetHash": "3f5519fea9586a5afd43860b136cf056089c1eb05ed5c636ba2b9e8c9fbe12c8"
+      },
+      "reviewStatus": "agent-reviewed",
+      "sourceHash": "1010bc0d5f560ae31df583e96f0a98c86c5c8bcf865da15c4e76b58f49cc4b0a",
+      "sourceLocale": "en",
+      "sourceRevision": "06c769753ae8240e427402541d2add20677cabc4",
+      "structureHash": "5972c3de94d1cf7e94671cd013d3e3aeb5b976043aabb94b81b9d7d6ad8fed4b",
+      "targetHash": "3f5519fea9586a5afd43860b136cf056089c1eb05ed5c636ba2b9e8c9fbe12c8"
+    },
+    "guides/upgrading": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "3035163f2e172756b3acda13000d7ad289241779feb998d6edc45d189ca120f0",
+      "sourceLocale": "en",
+      "sourceRevision": "5061b448b2c33821665c9244f1b174126decdb95",
+      "structureHash": "16f35b209db17674ebd7c632edec99ae71423276def36428a42de852ac13917f",
+      "targetHash": "321a30a47ac74375fb1fbc705746f9060ad7b2983b0ad9badad65886a5858637"
+    },
+    "guides/vue-type-check": {
+      "glossaryVersion": 2,
+      "review": null,
+      "reviewStatus": "machine-translated",
+      "sourceHash": "87bbc613cfae1e8d563a294e0c1a3ce27749005468ee135c0620fe008eb9b3df",
+      "sourceLocale": "en",
+      "sourceRevision": "359900216f7f5314bc6b0d70a838dfec3b687be9",
+      "structureHash": "a5f7c1f8546ce111de5453b6e55e3aa33a5b43315a499cf2e2a16b145725cafc",
+      "targetHash": "32c978d60dc27a9feda749d9458015d825ff9bbdd1346c5ecbda334a1046c116"
     },
     "index": {
       "glossaryVersion": 2,
