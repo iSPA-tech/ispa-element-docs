@@ -65,5 +65,5 @@ iSPA Element là thư viện component mã nguồn mở (MIT) dành cho giao di�
 - **Mặc định hỗ trợ truy cập.** Các component web được kiểm tra ở chế độ sáng và tối, ở 375px, chỉ bằng bàn phím, khi giảm chuyển động và bằng axe. Các component native có bài kiểm tra riêng. Xem [Khả năng truy cập và chuyển động](/guides/accessibility).
 
 {% callout title="Phiên bản" %}
-Số phiên bản đi theo lịch, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.22`. Các package của một bản phát hành có cùng số. Hãy cập nhật chúng cùng lúc.
+Số phiên bản đi theo lịch, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.23`. Các package của một bản phát hành có cùng số. Hãy cập nhật chúng cùng lúc.
 {% /callout %}

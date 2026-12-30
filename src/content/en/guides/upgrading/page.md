@@ -139,6 +139,26 @@ No component changes in this release, and no code change is needed. The new part
 
 **For tools that read the registry.** The schema number is still 1, but two things can stop a strict reader: `example` can be `null`, and native handlers such as `onclick` in Svelte moved from `api.events` to `api.native_handlers`. Some wrong values of the older entries were corrected.
 
+## New in 2026.12.23
+
+No code change is needed. Some screens and tests can look different:
+
+- A stat tile draws the currency sign on the side the locale writes it, such as `$187,268`, in every adapter. A negative amount reads `-$187,268`.
+- In a drawer with `extra` in its header, the last action no longer lies under the close button.
+- Row checkboxes of the React table are centred on their row, and their accessible name is the row, such as "Select row: Pear".
+- `IFormItem` in Vue ties its label to its control outside an `IForm` too. Several controls in one item become a group named by the label.
+- In Blade, the label of a form item is connected to a plain select.
+
+**Types in Vue.** `@ispa-tech/element-vue` exports `FormRule`, `NamePath`, `TableColumn` and `MenuClick`:
+
+```ts
+import type { FormRule, TableColumn } from '@ispa-tech/element-vue'
+```
+
+**For test authors.** A test that finds a row checkbox of the React table by the exact name "Select row" has to be updated. Update snapshots that hold a currency.
+
+**For coding agents.** The skill finds a component from a description in English or Vietnamese, knows common mistakes, and has recipes and 20 screen patterns. The registry compares 30 components between the adapters, up from 14. See [Using iSPA Element with AI agents](/guides/ai-agents).
+
 ## Deprecated
 
 `variant="danger"` on a button is deprecated since 2026.12.17. Mark a destructive action with the `danger` prop: `<i-button danger>`. The old value keeps working.

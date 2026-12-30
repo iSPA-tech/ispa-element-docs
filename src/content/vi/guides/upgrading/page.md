@@ -139,6 +139,26 @@ Bản này không thay đổi component nào và bạn không cần sửa mã. C
 
 **Đối với công cụ đọc registry.** Số schema vẫn là 1, nhưng có hai điểm có thể khiến công cụ kiểm tra chặt bị lỗi: `example` có thể là `null`, và các handler gốc như `onclick` của Svelte đã chuyển từ `api.events` sang `api.native_handlers`. Một số giá trị sai trong các mục cũ đã được sửa.
 
+## Bổ sung trong bản 2026.12.23
+
+Bạn không cần sửa mã. Một số màn hình và test có thể khác trước:
+
+- Stat tile đặt ký hiệu tiền tệ đúng bên theo cách viết của từng ngôn ngữ, ví dụ `$187,268`, trên mọi adapter. Số âm được viết là `-$187,268`.
+- Trong drawer có `extra` ở phần đầu, nút cuối cùng không còn nằm dưới nút đóng.
+- Checkbox chọn dòng của bảng React được căn giữa theo dòng và có tên truy cập là chính dòng đó, ví dụ "Select row: Pear".
+- `IFormItem` trong Vue gắn nhãn với ô nhập cả khi nằm ngoài `IForm`. Nếu một mục có nhiều ô nhập, chúng trở thành một nhóm mang tên của nhãn.
+- Trong Blade, nhãn của form item được nối với thẻ select thường.
+
+**Kiểu dữ liệu trong Vue.** `@ispa-tech/element-vue` export thêm `FormRule`, `NamePath`, `TableColumn` và `MenuClick`:
+
+```ts
+import type { FormRule, TableColumn } from '@ispa-tech/element-vue'
+```
+
+**Lưu ý cho người viết test.** Test tìm checkbox chọn dòng của bảng React bằng đúng tên "Select row" cần được cập nhật. Hãy cập nhật cả các snapshot có số tiền.
+
+**Đối với agent lập trình.** Skill tìm được component từ mô tả bằng tiếng Anh hoặc tiếng Việt, nhận biết các lỗi thường gặp, và có sẵn quy trình cùng 20 mẫu màn hình. Registry đối chiếu 30 component giữa các adapter, trước đây là 14. Xem trang [Sử dụng iSPA Element với AI Agent](/guides/ai-agents).
+
 ## Ngừng khuyến nghị
 
 `variant="danger"` trên button đã ngừng được khuyến nghị từ bản 2026.12.17. Hãy đánh dấu thao tác có tính phá hủy bằng prop `danger`: `<i-button danger>`. Giá trị cũ vẫn hoạt động.

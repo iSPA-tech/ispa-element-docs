@@ -118,7 +118,7 @@ Name the page or the file, the framework, and ask the agent to say what it could
 - An `example` can be `null`. Code is given only when a test in the package runs it.
 - Names with the state `extracted`, `partial` or `unknown` were not compared with a second source.
 - Native DOM handlers, such as `onclick` in Svelte, are listed in `api.native_handlers`, not in `api.events`.
-- The mapping of names between adapters exists for fourteen components only: button, checkbox, date picker, drawer, form, form item, input, modal, pagination, popconfirm, range picker, select, switch and table.
+- The mapping of names between adapters exists for thirty components only: alert, breadcrumb, button, checkbox, date picker, drawer, dropdown, form, form item, input, input number, menu, menu item, modal, pagination, popconfirm, radio, radio group, range picker, select, switch, table, tabs, tag, textarea, time picker, time range picker, tooltip, tree and upload.
 - Column fields and other nested option objects are not listed.
 - The `check` command of the skill reports ERROR only when it has evidence, and UNKNOWN otherwise. It therefore misses some wrong names.
 

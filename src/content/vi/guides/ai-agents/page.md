@@ -118,7 +118,7 @@ Trong yêu cầu, bạn nên nêu rõ trang hoặc file cần làm, framework đ
 - Trường `example` có thể là `null`. Mã ví dụ chỉ được đưa vào khi có test trong package chạy đoạn mã đó.
 - Những tên có trạng thái `extracted`, `partial` hoặc `unknown` chưa được đối chiếu với nguồn thứ hai.
 - Các handler DOM gốc, chẳng hạn `onclick` của Svelte, được liệt kê trong `api.native_handlers`, không nằm trong `api.events`.
-- Bảng ánh xạ tên giữa các adapter mới có cho mười bốn component: button, checkbox, date picker, drawer, form, form item, input, modal, pagination, popconfirm, range picker, select, switch và table.
+- Bảng ánh xạ tên giữa các adapter mới có cho ba mươi component: alert, breadcrumb, button, checkbox, date picker, drawer, dropdown, form, form item, input, input number, menu, menu item, modal, pagination, popconfirm, radio, radio group, range picker, select, switch, table, tabs, tag, textarea, time picker, time range picker, tooltip, tree và upload.
 - Các trường của cột và những object tùy chọn lồng nhau khác chưa được liệt kê.
 - Lệnh `check` của skill chỉ báo ERROR khi có bằng chứng, còn lại báo UNKNOWN. Vì vậy, lệnh này có thể bỏ sót một số tên sai.
 
