@@ -167,6 +167,8 @@ No prop, event or slot is removed. These changes of behaviour can be seen:
 
 **A press outside a Vue picker reads the typed text.** It used to drop the text and put the old value back. Escape still brings the old value back. A choice in the panel that needs **OK** is still dropped without it.
 
+**Parts of a date that the format does not show.** Text typed into a picker keeps them from the value, in every web adapter: `6 May` typed over a date in 2024 in the format `D MMM` stays in 2024, and a typed time keeps its day. Before, the year or the day of today took their place. Without a value they are still those of today.
+
 **Page size in Blade.** After a new page size the list goes to page 1. Write `keep-on-resize="page"` to keep the number of the page, or `"item"` to keep the first item on screen. The defaults of the other adapters are the same as before, and `keepOnResize` changes them.
 
 **Circle buttons with only an icon.** They are now real circles, also while they load. They were wider than high. A width that you added to correct this can go. In plain HTML, add the class `ispa-button--icon-only`.

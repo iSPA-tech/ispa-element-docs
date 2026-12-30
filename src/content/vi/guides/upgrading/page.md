@@ -167,6 +167,8 @@ Không có prop, event hay slot nào bị gỡ bỏ. Bạn có thể nhận th�
 
 **Bấm ra ngoài picker trong Vue.** Nội dung đã gõ nay được đọc và ghi nhận. Trước đây nội dung này bị bỏ và giá trị cũ được trả lại. Phím Escape vẫn trả lại giá trị cũ. Lựa chọn trong bảng cần bấm **OK** vẫn bị bỏ nếu chưa bấm OK.
 
+**Phần của ngày mà định dạng không hiển thị.** Khi người dùng gõ vào picker, phần này nay được giữ theo giá trị hiện có, ở mọi adapter web: gõ `6 May` trên một ngày của năm 2024 với định dạng `D MMM` thì ngày vẫn thuộc năm 2024, và giờ gõ tay vẫn giữ nguyên ngày. Trước đây, năm hoặc ngày hôm nay được dùng thay vào. Khi chưa có giá trị, picker vẫn dùng ngày hôm nay.
+
 **Số dòng mỗi trang trong Blade.** Sau khi chọn số dòng mới, danh sách chuyển về trang 1. Dùng `keep-on-resize="page"` để giữ số trang, hoặc `"item"` để giữ mục đầu tiên đang hiển thị. Mặc định của các adapter khác không đổi và có thể điều chỉnh bằng `keepOnResize`.
 
 **Nút tròn chỉ có icon.** Nút nay là hình tròn đúng nghĩa, kể cả khi đang loading. Trước đây chiều rộng lớn hơn chiều cao. Nếu bạn từng đặt chiều rộng để khắc phục, bạn có thể bỏ phần đó. Trong HTML thuần, hãy thêm class `ispa-button--icon-only`.
