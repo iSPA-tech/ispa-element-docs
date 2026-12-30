@@ -9,6 +9,20 @@ Documentation site of [iSPA Element](https://github.com/iSPA-tech/ispa-element),
 - **Live examples** are iframes to the example harness (`ispa-element/apps/docs`, built as a static site). The source of each example is shown in a Code tab, read from `src/generated/examples.json`, for Vue, Blade, React, HTML, Astro, Svelte, React Native and Flutter. A browser cannot run the last two, so they show pictures from `public/examples` instead.
 - **Platforms.** `src/generated/platforms.json` says which package has which component. The component pages, the switch above the examples and the counts in the guides (`{% component-count platform="react" /%}`) read it. The names and links of the platforms are in `src/lib/content/platforms.mjs`.
 
+## Spanish pages
+
+The Spanish text is a translation of the English pages, made and reviewed by AI agents. `i18n/es/manifest.json` records for every page which version of the source and of the translation was accepted and reviewed. Do not edit the manifest or a Spanish page by hand: the next check would report it as `MODIFIED`.
+
+```bash
+npm run check:i18n           # daily work: wrong structure, code, links or anchors fail; a missing or outdated page does not
+npm run check:i18n:release   # before a release: every page translated, current and reviewed
+```
+
+- **A changed or new source page** does not stop the daily check. The release check names it as `OUTDATED` or `MISSING`, and it stays so until the translation is updated and reviewed.
+- **A page without a Spanish version** shows the English text with `lang="en"`, and its canonical address is the English page.
+- **To withdraw a translation**, delete its Spanish file and its entry in `i18n/es/manifest.json` together. The page then shows the English text. The release check names it as `MISSING` until it is translated again.
+- **A page that is left out on purpose** is in two lists of `i18n/config.json`: `exclude`, with the reason, and `release.es.excludedPages`, by name.
+
 ## Develop
 
 ```bash
