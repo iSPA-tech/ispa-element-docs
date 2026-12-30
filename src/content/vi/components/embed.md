@@ -1,5 +1,5 @@
 ---
-summary: "Video, bản đồ hoặc trang khác được nhúng trong một khung giữ nguyên kích thước. Video và bản đồ hiện ảnh poster và một nút trước, nên không có gì của bên thứ ba tải cho đến khi khách bấm (trừ khi trang đặt poster từ xa hoặc youtubePoster)."
+summary: "Video, bản đồ hoặc trang khác được nhúng trong một khung giữ nguyên kích thước. Video và bản đồ hiện ảnh poster và một nút trước, nên không có gì của bên thứ ba tải cho đến khi khách bấm (trừ khi trang đặt poster từ xa hoặc youtubePoster; riêng Blade mặc định tải sẵn ảnh của video YouTube từ Google)."
 keyboard:
   - "ở facade: tải khung và chuyển focus vào trong khung"
 reduced:
@@ -7,7 +7,7 @@ reduced:
 ---
 # Embed
 
-Dùng để nhúng video YouTube hoặc Vimeo, bản đồ Google Maps, hoặc bất kỳ trang nào khác. Khung là phần duy nhất kết nối đến bên thứ ba. Khi có facade, khung chỉ được tạo sau khi khách bấm nút.
+Dùng để nhúng video YouTube hoặc Vimeo, bản đồ Google Maps, hoặc bất kỳ trang nào khác. Ngoài ảnh hiện trên facade, khung là phần duy nhất kết nối đến bên thứ ba. Khi có facade, khung chỉ được tạo sau khi khách bấm nút.
 
 - `src`: địa chỉ cần nhúng. Địa chỉ YouTube ở bất kỳ dạng nào (`watch?v=`, `youtu.be/`, `/live/`, `/shorts/`, `/embed/`) sẽ được đổi thành địa chỉ embed không dùng cookie. Địa chỉ trang Vimeo được đổi thành địa chỉ trình phát của Vimeo. Địa chỉ `google.com/maps/embed` được giữ nguyên. Mọi địa chỉ `https:` khác cũng được giữ nguyên. Địa chỉ dùng giao thức khác, hoặc chuỗi không phải là địa chỉ, sẽ không hiện gì cả. Blade còn từ chối địa chỉ có ký tự điều khiển, có khoảng trắng trong host hoặc có dấu gạch chéo ngược trước phần query, vì PHP đọc những địa chỉ này khác với trình duyệt.
 - Khi `src` thay đổi, khung quay lại facade: không có gì từ địa chỉ mới được tải cho đến khi khách bấm. Mọi khung video, cả YouTube lẫn Vimeo, đều được phép tự phát.

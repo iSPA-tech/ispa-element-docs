@@ -71,7 +71,7 @@ You write the markup, so the content is on the page before the script runs. Ther
 
 | Kind | Components | Without the script |
 | --- | --- | --- |
-| Classes only | Button, badge, tag, card, steps, timeline, progress, statistic, pagination, checkbox, radio, switch, rating and others | The same |
+| Classes only | Button, badge, tag, card, steps, timeline, progress, statistic, pagination, checkbox, radio, switch, rating and others | The same, but the close button of a tag or a badge does nothing, and a busy button still answers a press |
 | A native element with some help | Modal and drawer (`<dialog>`), popover, collapse (`<details>`), text field, number field | They open and send their value. The dark area, the scroll lock and the buttons in a field are missing. |
 | A tag around native elements | Select with a search, date and time pickers, slider, tabs, table, tree, lightbox, popconfirm | The native elements work: the select and the calendar of the browser, a plain list, links to the pictures |
 | A tag that draws itself | Copy button, tooltip, QR code, count, countdown | Not drawn. A QR code, a count and a countdown show what you wrote inside the tag. |
