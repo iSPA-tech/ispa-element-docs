@@ -16,7 +16,7 @@ reduced:
 
 - Văn bản được giữ nguyên như bạn đã gõ. Khi văn bản là một số nằm trong `min` và `max`, component báo ngay cho trang (`update:modelValue`, rồi `change`). Cả hai event đều mang theo số đó.
 - Khi rời khỏi ô, hoặc nhấn Enter, giá trị được chốt. Số sẽ được kéo vào khoảng từ `min` đến `max`, rồi làm tròn theo `precision`. Nếu văn bản không phải là số, ô quay về giá trị trước đó.
-- Vue: khi submit form trong lúc người dùng vẫn đang ở trong ô, giá trị được chốt trước theo cùng cách, nên dữ liệu gửi đi đúng bằng những gì ô đang hiển thị.
+- Vue và React: khi submit form trong lúc người dùng vẫn đang ở trong ô, giá trị được chốt trước theo cùng cách, nên dữ liệu gửi đi đúng bằng những gì ô đang hiển thị. Khi trang chỉ có số mới ở lần render sau, lần submit được thực hiện lại sau lần render đó: trang chỉ nhận một `submit`. Trang React không nhận số mới sẽ nhận lần submit sau một giây.
 - Nếu trang đặt giá trị mới trong lúc ô đang có focus (ví dụ khi reset), giá trị đó thay thế văn bản đã gõ, trừ khi văn bản đang biểu diễn đúng số đó.
 - Dấu thập phân là dấu chấm.
 

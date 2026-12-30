@@ -43,7 +43,7 @@ Panel làm việc trên một bản nháp: không có gì được phát ra tron
 - Xóa trống một đầu không làm ngày cũ quay lại: đầu đó bị coi là thiếu (`ispa.rangepicker.incomplete`) cho đến khi được nhập, cả hai đầu được xóa, hoặc Escape bỏ thay đổi. Xóa trống cả hai sẽ xóa khoảng, còn khi tắt `allow-clear` thì khoảng được trả lại.
 - Đầu bị trang vô hiệu hóa (`:disabled="[false, true]"`) và đang trống không bị coi là thiếu: cặp được xác nhận với `null` ở đầu đó.
 - Trang cố định giá trị của đầu mà nó vô hiệu hóa, và `readonly` trên một input gốc trong HTML, Astro và Svelte cũng vậy. Việc chọn đầu kia không xóa giá trị này, panel không chuyển tiếp sang đầu đó, và hai đầu không đổi chỗ: thứ tự sai bị từ chối (`ispa.timepicker.end_before_start`).
-- Submit hoặc `validate()` khi panel đang mở tính theo những gì các trường đang hiển thị: cặp đã chọn được gửi, còn ngày bắt đầu mới chưa có ngày kết thúc bị từ chối. Điều này gồm cả lựa chọn chưa được **OK** xác nhận. Đầu còn thiếu khi mở lại sẽ hiện tháng của đầu kia.
+- Submit, hoặc `validate()` của `IForm` (Vue), khi panel đang mở tính theo những gì các trường đang hiển thị: cặp đã chọn được gửi, còn ngày bắt đầu mới chưa có ngày kết thúc bị từ chối. Điều này gồm cả lựa chọn chưa được **OK** xác nhận. Đầu còn thiếu khi mở lại sẽ hiện tháng của đầu kia.
 - HTML, Astro và Svelte có cặp để ngỏ một đầu: hai input gốc, trong đó một input có thể trống. Ở đó, cặp được gõ hoặc xóa còn một đầu, hoặc được xác nhận bằng **OK**, là một giá trị. Lựa chọn dở trong panel thì không, và chặn lần submit.
 
 ## Lớp expressive

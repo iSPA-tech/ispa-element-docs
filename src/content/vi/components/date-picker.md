@@ -52,7 +52,8 @@ Quy tắc này áp dụng cho mọi package web. Trong lúc người dùng đang
 - **Khi trang không dùng form**, `textError` đưa lý do khi văn bản bị từ chối, và chuỗi rỗng khi việc đó kết thúc. Chỉ lưu khi chuỗi này rỗng. Trong React là `onTextError`, trong Svelte là `ontexterror`, trong HTML và Astro là event `ispa:text-error` của thẻ, trong Alpine và Blade là `text-error` của phần tử gốc, cả hai mang lý do trong `detail`.
 - **Trang tự đặt custom validity** trên input thì giá trị đó được giữ: picker chỉ gỡ những gì chính nó đặt.
 - **Văn bản do server ghi lại** (Blade, `old()`) mà không phải là ngày được coi như văn bản đã gõ: nó ở lại trong trường, và form không được gửi với một giá trị rỗng thay vào.
-- Picker bị trang vô hiệu hóa không tham gia. `IForm` đang disabled vẫn hỏi các picker của nó, vì form bị disabled trong lúc đang lưu.
+- Picker bị trang vô hiệu hóa không tham gia, và picker có các trường nằm trong một `<fieldset>` mà trang đã disabled cũng vậy. `IForm` đang `disabled` vẫn hỏi các picker của nó, vì form bị disabled trong lúc đang lưu.
+- **Picker đang bị ẩn** mà còn giữ văn bản bị từ chối vẫn chặn lần submit, giống như một control không hợp lệ của trình duyệt. Lý do chỉ hiện ở nơi picker hiện, vì vậy hãy cho phần đó hiện lại, vô hiệu hóa nó bằng một `<fieldset>`, hoặc gỡ nó bằng `v-if`.
 
 ## Panel
 
