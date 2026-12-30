@@ -71,7 +71,7 @@ escrito quien lo haya escrito: la persona que sigue escribiendo, la página, un 
   y no una por cada tecla. Un valor que cambia mientras el formulario espera no lo ha escrito una regla, y las rondas que provoca no cuentan para el límite.
 - Un envío siempre termina cuando sus reglas responden. Repite sus reglas en 10 rondas más como máximo, sin contar las debidas a la escritura, y espera en total 60 segundos a que los valores
   se estabilicen; el tiempo que tarden las reglas se suma a eso. Después se rinde y emite `finishFailed` con `outOfDate: true`. Por eso, una regla puede escribir un valor cuando difiere del que hay, pero no un valor nuevo cada
-  vez (un contador, la hora), ni cambiar un campo durante su comprobación en cada ronda (`status = 'checking'`): mantén un estado así fuera de los campos.
+  vez (un contador, el instante actual), ni cambiar un campo durante su comprobación en cada ronda (`status = 'checking'`): mantén un estado así fuera de los campos.
 - **La página debe gestionar `outOfDate: true` en `finishFailed`.** Indica que el formulario se ha rendido, no que una regla haya rechazado los valores. `errorFields` es `[]`, o contiene lo que las reglas
   hubieran rechazado hasta entonces. Con `[]`, el formulario no muestra ningún mensaje, el resumen de errores queda vacío y el foco no se mueve, así que sin la página la persona no ve nada. Termina el estado de carga y di, por ejemplo, "The form was changing while it was checked. Please save again."
 - Cuando un valor no se puede leer o comparar, porque un getter o un `format()` que contiene lanza una excepción, o porque un getter crea objetos nuevos sin fin, el envío termina de la misma forma, y la consola indica el error.
@@ -108,7 +108,7 @@ una y otra vez. Todo lo que provoca un envío o un `validate()` hasta que ya no 
 - después de que un campo se haya validado 1000 veces sin que cambie ningún valor, o 100 veces cuando las llamadas se desencadenan unas a otras o nombran muchos campos (al menos 20 veces).
   Por cada campo que una llamada deja fuera se permiten hasta diez validaciones más, porque esos campos pueden hacer la llamada sin que la validación vuelva al mismo campo;
 - después de 100 llamadas que las reglas hacen de inmediato unas dentro de otras y que vuelven a un mismo campo;
-- después de 1000 llamadas a `validate()` en total, o más del mismo modo cuando nombran pocos campos de un formulario grande; menos cuando una llamada nombra más de 50 campos
+- después de 1000 llamadas a `validate()` en total, o más, según el mismo criterio, cuando nombran pocos campos de un formulario grande; menos cuando una llamada nombra más de 50 campos
   (100 llamadas a partir de 500 campos), que es también el límite para las llamadas que aportan un valor nuevo a un envío en espera; y después de 1000 envíos o restablecimientos mientras esperan comprobaciones anteriores.
 
 El envío emite entonces `finishFailed` con `outOfDate: true`, que un envío solo tiene por un ciclo detenido, por los límites de las rondas y por un valor que no se puede leer (consulta lo anterior); todos los `validate()` que estén esperando se rechazan con
@@ -149,7 +149,7 @@ async function save(values: Record<string, unknown>) {
 ```
 
 - `errors` tiene un mensaje o una lista de mensajes para cada nombre. Un nombre anidado se escribe con puntos, como una clave de `rules`. La llamada sustituye lo que una anterior
-  asignó a los mismos campos y deja los demás campos. Una lista vacía limpia un campo; también lo hace `clearValidate(names?)`, que sin nombres limpia todos.
+  asignó a los mismos campos y no modifica los demás campos. Una lista vacía limpia un campo; también lo hace `clearValidate(names?)`, que sin nombres limpia todos.
   `null` o `undefined` (una respuesta sin `errors`) no muestra nada; una compilación de desarrollo lo advierte.
 - **Pasa como `values` el objeto que dio `finish`**, ese mismo y no una copia (`{ ...values }`). Así el formulario sabe a qué envío se está respondiendo. Sin `values`, todos los errores se
   consideran referidos a los valores actuales, así que hazlo solo cuando nada pueda cambiar mientras se ejecuta la petición.

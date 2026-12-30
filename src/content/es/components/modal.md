@@ -60,8 +60,8 @@ el modal.
   - en los demás casos (cargando, deshabilitado, oculto o eliminado), el foco espera en el elemento más cercano que lo rodea y pasa al control
     en cuanto este pueda recibirlo, salvo que la persona ya se haya movido a otro sitio.
 - El foco nunca entra en un diálogo que se ha cerrado y nunca sale del diálogo que está encima: uno que se cierra por debajo de él, o
-  en el momento de abrirse, deja el foco donde está.
-- Solo se puede usar el modal, drawer, confirm, lightbox o paleta de comandos que está encima. Cada uno de los que quedan debajo tiene el atributo
+  mientras el de encima se está abriendo, deja el foco donde está.
+- Solo se puede usar el modal, drawer, confirm, lightbox o command palette que está encima. Cada uno de los que quedan debajo tiene el atributo
   `inert` hasta que vuelve a estar encima: Tab, Enter, una pulsación y un lector de pantalla no llegan a él. Un `inert` que la página
   haya puesto antes de que el diálogo quedara debajo de otro se mantiene como estaba; uno que la página ponga cuando el diálogo ya está
   debajo de otro se quita cuando el diálogo vuelve a estar encima. Los paneles del diálogo que está encima (un popover, un select, un selector de fecha u hora) se dibujan

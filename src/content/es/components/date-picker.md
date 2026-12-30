@@ -26,7 +26,7 @@ misma capa flotante que la de un select, así que se voltea y se desplaza dentro
   se devuelve como `Date`. Cuando todavía no hay valor, con `valueFormat` establecido se obtiene una cadena y, si no, un valor dayjs. `dayjs` es una dependencia peer opcional: solo se carga cuando se necesita un valor dayjs.
 - `format` es lo que muestra el campo (`YYYY-MM-DD`, con hora `YYYY-MM-DD HH:mm:ss`, `YYYY-MM` para `month`,
   `YYYY-[Q]Q` para `quarter`, `YYYY` para `year`, `GGGG-[W]WW` para `week`). Tokens: `YYYY YY MM M DD D HH H hh h mm m ss s A a Q WW W GGGG` y `[text]`.
-  Los nombres de mes (`MMMM`, `MMM`) se vuelven a leer tal como los escribe el campo, en el locale del plugin y en mayúsculas o minúsculas. Las semanas se muestran, pero no se pueden escribir: en ese caso, el campo indica que se use el calendario. `GGGG` es el año al que pertenece una semana ISO: la semana del 2025-12-29 es `2026-W01`.
+  Los nombres de mes (`MMMM`, `MMM`) se vuelven a leer tal como los escribe el campo, en la configuración regional del plugin y en mayúsculas o minúsculas. Las semanas se muestran, pero no se pueden escribir: en ese caso, el campo indica que se use el calendario. `GGGG` es el año al que pertenece una semana ISO: la semana del 2025-12-29 es `2026-W01`.
 - Un valor `week`, `month`, `quarter` o `year` es el primer día de ese periodo.
 - Al elegir un día se conserva la hora del valor actual, o medianoche cuando no hay ninguno.
 
@@ -38,7 +38,7 @@ El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo 
 - **Cancelar.** Escape cierra el panel y descarta el borrador y el texto escrito; el campo vuelve a mostrar el valor confirmado y tiene el foco. Con el panel cerrado, Escape en el campo descarta el texto escrito de la misma forma. Una pulsación fuera cierra el panel y descarta lo que solo se había elegido en él. En React, HTML, Astro, Svelte y Blade, Escape con el panel cerrado no hace nada.
 - **Texto escrito.** Una pulsación fuera no cancela el texto escrito: se lee, como cuando se sale del campo. Una persona que escribe una fecha y pulsa un botón de envío no la ha cancelado.
 - **Salir.** Salir del control con Tab, o salir de su campo, confirma un borrador completo y válido. Moverse entre los dos campos de un rango conserva el borrador.
-- **Borrar** confirma un valor vacío al instante. `change` se dispara una vez por cada confirmación y nunca por un borrador cancelado.
+- **Clear** confirma un valor vacío al instante. `change` se dispara una vez por cada confirmación y nunca por un borrador cancelado.
 
 ## Panel
 

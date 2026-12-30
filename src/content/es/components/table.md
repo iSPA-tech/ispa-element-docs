@@ -2,7 +2,7 @@
 summary: "Una tabla de datos con una API de columnas para ordenación, selección de filas, filas expandibles y en árbol, columnas fijas y paginación."
 keyboard:
   - "Llega al botón de ordenación de cada cabecera ordenable y después a las casillas y los botones de las filas"
-  - "En un botón de ordenación, ordena de forma ascendente, después descendente y después sin orden"
+  - "En un botón de ordenación, ordena de forma ascendente, después de forma descendente y después quita la ordenación"
   - "En la casilla de una fila, selecciona la fila"
 ---
 # Table

@@ -66,7 +66,7 @@ botón deshabilitado conserva su aspecto deshabilitado.
 - La página establece `done` y después lo quita. `doneFor` (en milisegundos, `0` de forma predeterminada) hace que el botón lo pida
   emitiendo `update:done` con `false` pasado ese tiempo, de modo que `v-model:done` con `done-for="2000"` es una confirmación fugaz.
 - Un botón sin icono es tan ancho como su etiqueta. Para mostrar el indicador de carga o la marca, crece lo que miden el icono y la separación (22px)
-  durante la duración base, y después vuelve a encogerse, así que lo que está a su lado se desplaza esa misma distancia. Un botón con
+  a lo largo de la duración base, y después vuelve a encogerse, así que lo que está a su lado se desplaza esa misma distancia. Un botón con
   icono propio mantiene el mismo ancho en reposo, durante la carga y al completarse, porque el indicador de carga y la marca se dibujan en el lugar del icono.
 - Esto se aplica cuando la página pasa `done` (incluso como `false`) o `doneFor`. Sin ninguna de las dos props, el botón se renderiza exactamente
   como antes, y el indicador de carga aparece al instante.
