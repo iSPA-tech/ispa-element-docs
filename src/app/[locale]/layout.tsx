@@ -1,4 +1,8 @@
 import { type Metadata } from 'next'
+import { notFound } from 'next/navigation'
+
+import { SiteDocument } from '@/components/SiteDocument'
+import { isSiteLocale } from '@/lib/site-locale'
 
 type LayoutProps = {
     children: React.ReactNode
@@ -23,6 +27,12 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     }
 }
 
-export default function LocaleLayout({ children }: LayoutProps) {
-    return children
+export default async function LocaleLayout({ children, params }: LayoutProps) {
+    const { locale } = await params
+
+    if (!isSiteLocale(locale)) {
+        notFound()
+    }
+
+    return <SiteDocument locale={locale}>{children}</SiteDocument>
 }
