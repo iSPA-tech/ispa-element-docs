@@ -2,6 +2,19 @@
 // limit of a search can never be used up by pages of another language. Kept apart from the webpack loader in
 // src/markdoc/search.mjs so that it runs in a test with plain data.
 
+// Words as the index and a query see them: lower case, without accents, split at anything that is not a letter or a
+// digit of any script. The default encoder of FlexSearch splits at every accented letter, so "paginación" became
+// "paginaci" + "n" and "paginacion" found nothing.
+export function encode(text) {
+    return String(text)
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .split(/[^\p{L}\p{N}]+/u)
+        .filter(Boolean)
+}
+
 /**
  * @param FlexSearch the flexsearch module
  * @param {{ url: string, locale: string, sections: [string, string|null, string[]][] }[]} data one entry per page
@@ -15,6 +28,7 @@ export function createSearch(FlexSearch, data) {
             indexes[locale] ||
             new FlexSearch.Document({
                 tokenize: 'full',
+                encode,
                 document: {
                     id: 'url',
                     index: 'content',

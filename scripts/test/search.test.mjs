@@ -53,3 +53,30 @@ test('a language without pages gives nothing, and no language gives every langua
     const all = search('button', { limit: 15 })
     assert.deepEqual([...new Set(all.map((item) => item.locale))].sort(), ['en', 'es', 'vi'])
 })
+
+test('a word is found with or without its accents, in Spanish and in Vietnamese', () => {
+    const accents = createSearch(FlexSearch, [
+        page('es', 'components/pagination', 'Pagination', 'La paginación divide una lista larga.'),
+        page('es', 'components/table', 'Table', 'Una tabla con filas.'),
+        page(
+            'vi',
+            'components/pagination',
+            'Pagination',
+            'Phân trang cho danh sách dài, cài đặt nhanh.'
+        ),
+    ])
+    for (const query of ['paginación', 'paginacion', 'PAGINACIÓN']) {
+        assert.deepEqual(
+            accents(query, { limit: 15, localeScope: 'es' }).map((item) => item.url),
+            ['/es/components/pagination'],
+            query
+        )
+    }
+    for (const query of ['cài đặt', 'cai dat', 'phân trang']) {
+        assert.deepEqual(
+            accents(query, { limit: 15, localeScope: 'vi' }).map((item) => item.url),
+            ['/vi/components/pagination'],
+            query
+        )
+    }
+})
