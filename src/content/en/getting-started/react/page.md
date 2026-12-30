@@ -8,8 +8,10 @@ The React package has {% component-count platform="react" /%} components for Rea
 ## Install
 
 ```bash
-npm install @ispa-tech/element-react @ispa-tech/element-css
+npm install --save-exact @ispa-tech/element-react @ispa-tech/element-css
 ```
+
+In an application, `--save-exact` writes the exact version into `package.json`; commit the lockfile too. Versions are calendar dates, not semantic versions: a `^` range takes every later release of the year, including releases that change behaviour. The adapter also asks for exactly its own version of `@ispa-tech/element-css`. Upgrade both together, on purpose, after reading [Upgrading](/guides/upgrading).
 
 ## Load the styles
 
@@ -24,6 +26,13 @@ Without a stylesheet the components work, but they have no look.
 {% callout title="Only the styles you use" %}
 For a smaller page, import `tokens.css` once, and the files of the components you use, such as `button.css`. Some components need more than one file: a modal, for example, also needs `button.css`. The [readme of the package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) lists the files of each component.
 {% /callout %}
+
+If your own page uses Tailwind CSS 4 and you want utilities such as `bg-surface` and `text-ink`, install `@ispa-tech/element-tokens` at the same version and add it after Tailwind:
+
+```css
+@import "tailwindcss";
+@import "@ispa-tech/element-tokens";
+```
 
 ## Use a component
 
@@ -59,6 +68,45 @@ export function Profile() {
 - A modal and a drawer do not close by themselves. Change `open` in `onClose`.
 - Give the tree and the table a new array when their data changes. The tree does not see a change inside the old one.
 - There is no form component that checks the fields. `IFormItem` shows the label, the hint and the `error` you give it, so any form library works with it.
+
+## Messages, questions and the theme
+
+`message` and `confirm` are functions that you call from anywhere. Each needs its host once, near the root of the application. Without a host nothing is shown, and the console says nothing.
+
+```tsx
+import { IConfirm, IThemeSwitch, IToast } from '@ispa-tech/element-react'
+
+export function Hosts() {
+  return (
+    <>
+      <IToast />
+      <IConfirm />
+      <IThemeSwitch />
+    </>
+  )
+}
+```
+
+The theme switch remembers the choice. In an application that is drawn in the browser, apply it in the entry, before `createRoot(…).render(…)`:
+
+```ts
+import { applyTheme, readTheme } from '@ispa-tech/element-react'
+
+applyTheme(readTheme())
+```
+
+The adapter exports these two functions from the release after 2026.12.25. In an earlier release, import them from `@ispa-tech/element-core` and add that package to your own dependencies at the same version. A page that a server draws needs a script in `<head>` instead, see [Theming](/guides/theming#dark-mode).
+
+The components do not colour the page. Give it the colours of the tokens in your CSS:
+
+```css
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+```
+
+In TypeScript, type a column list that is written on its own as `ITableColumn<Row>[]`, where `Row` is the type of your records.
 
 ## Forms and dialogs that save
 

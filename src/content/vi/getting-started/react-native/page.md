@@ -18,7 +18,7 @@ Trong ứng dụng dùng Expo:
 
 ```bash
 npx expo install react-native-svg react-native-safe-area-context
-npm install @ispa-tech/element-react-native
+npm install --save-exact @ispa-tech/element-react-native
 ```
 
 Trong ứng dụng không dùng Expo, cài cả ba package bằng `npm install`, rồi chạy `pod install` trong thư mục `ios`.

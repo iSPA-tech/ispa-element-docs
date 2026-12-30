@@ -8,7 +8,7 @@ Package Astro có {% component-count platform="astro" /%} component cho Astro 5 
 ## Cài đặt
 
 ```bash
-npm install @ispa-tech/element-astro
+npm install --save-exact @ispa-tech/element-astro
 ```
 
 Bạn không phải thiết lập gì thêm. Mỗi component mang theo file CSS của nó, và Astro chỉ đưa vào trang phần CSS của những component có trên trang. Phần script nặng 48 kB sau khi nén gzip, được nạp một lần và chỉ ở những trang có component cần tới.

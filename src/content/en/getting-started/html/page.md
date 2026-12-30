@@ -52,7 +52,7 @@ Keep the version in the address, so that a new release does not change your page
 **With a bundler:**
 
 ```bash
-npm install @ispa-tech/element-html
+npm install --save-exact @ispa-tech/element-html
 ```
 
 ```js

@@ -10,9 +10,11 @@ You need PHP 8.3 with `ext-intl`, Laravel 12 or 13, Tailwind CSS 4 with `@ispa-t
 ## Install
 
 ```bash
-composer require ispa-tech/element-blade
-npm install alpinejs @ispa-tech/element-alpine @ispa-tech/element-tokens
+composer require ispa-tech/element-blade:<version>
+npm install --save-exact alpinejs @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
 ```
+
+Replace `<version>` with one number for the three packages, the newest [release](https://github.com/iSPA-tech/ispa-element/releases), and commit `composer.lock` and the npm lockfile. Versions are calendar dates, not semantic versions: a `^` range takes every later release of the year, and the views of one release are written for the script of that release. Upgrade them together, after reading [Upgrading](/guides/upgrading).
 
 The service provider is discovered automatically.
 
@@ -51,6 +53,26 @@ If you load Alpine as a static script instead, load the IIFE file of the plugin 
 ```
 
 Put `<x-ispa::strings />` once in the layout. It writes the texts that JavaScript-built interface needs (the OK and Cancel of `$ispaConfirm`, the dismiss button of `$ispaNotify`) in the application language. Without it those texts are English.
+
+## Set up the layout
+
+```blade
+<head>
+    <x-ispa::theme-head />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-bg text-ink">
+    <x-ispa::theme-switch />
+    {{ $slot }}
+    <x-ispa::strings />
+    <x-ispa::toast />
+    @if (session('status'))
+        <div x-data x-init="$ispaToast.success(@js(session('status')))"></div>
+    @endif
+</body>
+```
+
+`theme-head` applies the stored theme before the first paint, and `bg-bg text-ink` colour the page for both themes. The last block shows the flash message of a redirect, such as `->with('status', 'Saved.')`, as a toast.
 
 ## Use a component
 
@@ -91,6 +113,20 @@ OK of a modal closes the dialog at once. To save first, give the promise of the 
 
 The dialog closes when the promise fulfils and stays open when it rejects, so show the error yourself. `fetch` does not reject on an error status, which is why the sample throws. With `ok-form`, the form is sent when the promise fulfils.
 
+**A form that Laravel validates.** Send it with OK, and open the dialog again after a refusal. Here `posts.store` is your own route:
+
+```blade
+<x-ispa::button id="add-button" x-data x-on:click="$dispatch('ispa-dialog-open', { id: 'add' })">Add a post</x-ispa::button>
+
+<x-ispa::modal id="add" title="Add a post" ok-text="Save" ok-form="add-form" opener="add-button" :open="$errors->any()">
+    <x-ispa::form id="add-form" method="post" :action="route('posts.store')" send-once>
+        <x-ispa::form-item name="title" label="Title" html-for="title">
+            <x-ispa::input id="title" name="title" :value="old('title')" />
+        </x-ispa::form-item>
+    </x-ispa::form>
+</x-ispa::modal>
+```
+
 **Send once.** Since 2026.12.25, `send-once` on a form lets the first submit pass and stops the next ones until the page is replaced: a double click, Enter after a click, another submit button, `requestSubmit()`. The pressed button keeps its name and value. `send-once="5000"` opens the form again after five seconds, for a download or an answer that leaves the page in place. It does not stop `form.submit()`, and it is no idempotency on the server.
 
 **Forms with the same field names.** Laravel keeps old input in one flat list, so a named error bag does not keep two forms apart. `form-key` does: after a refused request only the form that was sent shows its errors and what was typed. The controller stays as it is, but it has to redirect with the input, as `$request->validate()` does.
@@ -105,6 +141,34 @@ The dialog closes when the promise fulfils and stays open when it rejects, so sh
 ```
 
 **Errors, dialogs and uploads.** `error-bag` names the bag that a form reads, for `validateWithBag`. A dialog that is open after a reload takes `opener`, the id of the control that gets the focus when it closes. An upload with an `action` refuses the submit while a file still goes up. The repository has [a guide with a controller and a view](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/forms.md).
+
+## Ask before an action
+
+Blade has no `confirm` tag; the Alpine plugin gives the dialog. Put `x-ispa-confirm` on a submit button or a link. The click asks first: Cancel stops it, and OK lets it through. Add `.danger` for a red OK button. The element must be inside an Alpine component, so add `x-data` when it is not: without one the click goes through and nothing is asked.
+
+```blade
+<x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="'Delete this post?'">Delete</x-ispa::button>
+```
+
+In script, `$ispaConfirm` returns a promise that resolves `true` on OK and `false` on Cancel or Escape:
+
+```html
+<button type="button" x-data x-on:click="await $ispaConfirm({ title: 'Publish now?', content: 'Readers see it at once.', okText: 'Publish' }) && publish()">Publish</button>
+```
+
+The options are `title`, `content`, `okText`, `cancelText`, `danger` and `confirmText`. They are not the options of the Vue `confirm()`: there is no `okType`, `onOk` or `onCancel`. The focus starts on OK, also with `.danger`, so Enter confirms. For a small question beside one button, or a delete where Enter must not confirm, use `popconfirm`, which starts on Cancel with `ok-type="danger"`.
+
+## A page of records from Eloquent
+
+`data-source` of a table takes a paginator as it is:
+
+```blade
+<x-ispa::table row-key="id" :columns="[['key' => 'title', 'title' => 'Title', 'dataIndex' => 'title']]" :data-source="$posts" />
+```
+
+With `$posts = Post::paginate(10)` the total, the page size and the page parameter come from the paginator, and the links keep the other query parameters. A `pagination` key that you give wins. `simplePaginate()` and `cursorPaginate()` have no total: the table draws the rows and no page numbers, so put `{{ $posts->links() }}` under it.
+
+This starts with the release after 2026.12.25. In an earlier release a paginator draws ten empty rows: pass `$posts->items()` with `:pagination="['total' => $posts->total(), 'pageSize' => $posts->perPage()]"`.
 
 ## Components in a table cell
 

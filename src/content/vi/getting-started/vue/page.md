@@ -8,10 +8,12 @@ Package Vue có đủ mọi component: {% component-count platform="vue" /%}. Pa
 ## Cài đặt
 
 ```bash
-npm install @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
+npm install --save-exact @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 ```
 
 Các ô chọn ngày cần `dayjs`.
+
+Với ứng dụng, `--save-exact` ghi đúng một phiên bản vào `package.json`; hãy commit cả lockfile. Số phiên bản được đặt theo ngày tháng, không phải semantic version: khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi hành vi. Khi nâng cấp, hãy nâng tất cả package iSPA Element cùng lúc, sau khi đã đọc [Nâng cấp](/guides/upgrading).
 
 ## Thiết lập Tailwind
 
@@ -50,6 +52,16 @@ const saving = ref(false)
 ```
 
 Trong template, `<IButton>` và `<i-button>` là cùng một component. Các trang component viết theo dạng thứ hai.
+
+Mọi ô nhập liệu đều gắn giá trị bằng `v-model`, kể cả select. Nếu bạn quen Ant Design Vue, hãy lưu ý: mặc định, `v-model:value` không gây lỗi và cũng không có cảnh báo, nhưng giá trị không bao giờ được ghi lại. Khi bật [`checkUnknownProps`](/guides/vue-type-check), `vue-tsc` sẽ báo lỗi này.
+
+Danh sách cột khai báo riêng cần được ghi kiểu. Nếu không, `align` và `fixed` trở thành chuỗi thường và bước kiểm tra kiểu sẽ báo lỗi:
+
+```ts
+import { type TableColumn } from '@ispa-tech/element-vue'
+
+const columns: TableColumn[] = [{ title: 'Stock', dataIndex: 'stock', align: 'right' }]
+```
 
 Props, slot và event của từng component nằm trên trang riêng của component, trong mục [Component](/components). Các ví dụ chạy trực tiếp trên trang đó chính là những file mà cổng kiểm tra chất lượng chạy.
 
@@ -142,6 +154,43 @@ app.provide(ISPA_ELEMENT_CONFIG, {
   locale: () => (language.value === 'vi' ? 'vi-VN' : 'en-US'),
   t: (key, fallback) => textsOf(packs[language.value])(key, fallback),
 })
+```
+
+## Thông báo, hộp thoại xác nhận và theme
+
+`message` và `confirm` là các hàm gọi được từ bất kỳ đâu. Mỗi hàm cần một component hiển thị, đặt một lần ở gần gốc của ứng dụng. Nếu thiếu, màn hình không hiện gì và console cũng không báo gì.
+
+```html
+<script setup lang="ts">
+import { IConfirm, IThemeSwitch, IToast } from '@ispa-tech/element-vue'
+</script>
+
+<template>
+  <IToast />
+  <IConfirm />
+  <IThemeSwitch />
+</template>
+```
+
+Khi dùng plugin, bạn viết `<i-toast />`, `<i-confirm />` và `<i-theme-switch />` mà không cần import.
+
+Nút đổi theme ghi nhớ lựa chọn của người dùng. Hãy áp dụng lựa chọn đó trong file khởi động, trước khi mount ứng dụng:
+
+```ts
+import { applyTheme, readTheme } from '@ispa-tech/element-vue'
+
+applyTheme(readTheme())
+```
+
+Adapter export hai hàm này từ bản phát hành sau 2026.12.25. Với bản cũ hơn, hãy import từ `@ispa-tech/element-core` và thêm package đó vào dependencies của bạn, cùng số phiên bản.
+
+Component không tô màu nền cho trang. Hãy lấy màu từ token trong CSS của bạn:
+
+```css
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
 ```
 
 ## Form và hộp thoại khi đang lưu

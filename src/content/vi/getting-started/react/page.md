@@ -8,8 +8,10 @@ Package React có {% component-count platform="react" /%} component cho React 18
 ## Cài đặt
 
 ```bash
-npm install @ispa-tech/element-react @ispa-tech/element-css
+npm install --save-exact @ispa-tech/element-react @ispa-tech/element-css
 ```
+
+Với ứng dụng, `--save-exact` ghi đúng một phiên bản vào `package.json`; hãy commit cả lockfile. Số phiên bản được đặt theo ngày tháng, không phải semantic version: khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi hành vi. Adapter cũng yêu cầu `@ispa-tech/element-css` đúng cùng phiên bản. Khi nâng cấp, hãy nâng cả hai, sau khi đã đọc [Nâng cấp](/guides/upgrading).
 
 ## Nạp CSS
 
@@ -24,6 +26,13 @@ Khi chưa nạp CSS, component vẫn hoạt động nhưng không có kiểu dá
 {% callout title="Chỉ lấy phần CSS cần dùng" %}
 Để trang nhẹ hơn, hãy import `tokens.css` một lần, rồi import file của những component bạn dùng, như `button.css`. Một số component cần nhiều hơn một file, ví dụ modal cần thêm `button.css`. [README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) liệt kê các file mà từng component cần.
 {% /callout %}
+
+Nếu trang của bạn dùng Tailwind CSS 4 và bạn muốn có các utility như `bg-surface` và `text-ink`, hãy cài `@ispa-tech/element-tokens` cùng phiên bản và import sau Tailwind:
+
+```css
+@import "tailwindcss";
+@import "@ispa-tech/element-tokens";
+```
 
 ## Dùng component
 
@@ -59,6 +68,45 @@ export function Profile() {
 - Modal và drawer không tự đóng. Hãy đổi `open` trong `onClose`.
 - Khi dữ liệu của tree và table thay đổi, hãy truyền vào một mảng mới. Tree không nhận ra thay đổi nằm bên trong mảng cũ.
 - Package không có component form để kiểm tra dữ liệu. `IFormItem` hiện nhãn, gợi ý và `error` bạn truyền vào, nên dùng được với mọi thư viện form.
+
+## Thông báo, hộp thoại xác nhận và theme
+
+`message` và `confirm` là các hàm gọi được từ bất kỳ đâu. Mỗi hàm cần một component hiển thị, đặt một lần ở gần gốc của ứng dụng. Nếu thiếu, màn hình không hiện gì và console cũng không báo gì.
+
+```tsx
+import { IConfirm, IThemeSwitch, IToast } from '@ispa-tech/element-react'
+
+export function Hosts() {
+  return (
+    <>
+      <IToast />
+      <IConfirm />
+      <IThemeSwitch />
+    </>
+  )
+}
+```
+
+Nút đổi theme ghi nhớ lựa chọn của người dùng. Với ứng dụng render trên trình duyệt, hãy áp dụng lựa chọn đó trong file khởi động, trước `createRoot(…).render(…)`:
+
+```ts
+import { applyTheme, readTheme } from '@ispa-tech/element-react'
+
+applyTheme(readTheme())
+```
+
+Adapter export hai hàm này từ bản phát hành sau 2026.12.25. Với bản cũ hơn, hãy import từ `@ispa-tech/element-core` và thêm package đó vào dependencies của bạn, cùng số phiên bản. Trang do server render thì cần một đoạn script trong `<head>`, xem [Theming](/guides/theming#dark-mode).
+
+Component không tô màu nền cho trang. Hãy lấy màu từ token trong CSS của bạn:
+
+```css
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+```
+
+Với TypeScript, danh sách cột khai báo riêng được ghi kiểu `ITableColumn<Row>[]`, trong đó `Row` là kiểu của bản ghi.
 
 ## Form và hộp thoại khi đang lưu
 

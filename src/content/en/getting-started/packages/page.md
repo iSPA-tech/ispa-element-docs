@@ -123,8 +123,10 @@ The two packages for phone apps:
 All npm packages, the Blade package and the Flutter package have the same version number: the year, the month and the count of releases in that month, such as `2026.12.25`. Update them together. `@ispa-tech/element-react` asks for exactly its own version of `@ispa-tech/element-css`, and npm stops with `ERESOLVE` when the versions in your project disagree. Name both in one command:
 
 ```bash
-npm install @ispa-tech/element-react@latest @ispa-tech/element-css@latest
+npm install --save-exact @ispa-tech/element-react@latest @ispa-tech/element-css@latest
 ```
+
+An application pins the exact version and commits its lockfile. The number is a date, not a semantic version: a `^` range takes every later release of the same year, including releases that change behaviour, and none of the next year. `--save-exact` writes the number without a range; for Composer, name the number, as in `composer require ispa-tech/element-blade:<version>`.
 
 The Flutter package is updated with `flutter pub upgrade ispa_element`. The Shopify extension carries the number of the release it belongs to. The Mendix widgets have a version number of their own.
 

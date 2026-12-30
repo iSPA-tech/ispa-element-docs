@@ -18,7 +18,7 @@ In an app with Expo:
 
 ```bash
 npx expo install react-native-svg react-native-safe-area-context
-npm install @ispa-tech/element-react-native
+npm install --save-exact @ispa-tech/element-react-native
 ```
 
 In an app without Expo, install the three packages with `npm install`, then run `pod install` in the `ios` folder.

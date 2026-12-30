@@ -8,10 +8,12 @@ The Vue package has every component: {% component-count platform="vue" /%}. It n
 ## Install
 
 ```bash
-npm install @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
+npm install --save-exact @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 ```
 
 The date pickers use `dayjs`.
+
+In an application, `--save-exact` writes the exact version into `package.json`; commit the lockfile too. Versions are calendar dates, not semantic versions: a `^` range takes every later release of the year, including releases that change behaviour. Upgrade on purpose, all iSPA Element packages together, after reading [Upgrading](/guides/upgrading).
 
 ## Set up Tailwind
 
@@ -50,6 +52,16 @@ const saving = ref(false)
 ```
 
 In a template, `<IButton>` and `<i-button>` are the same component. The component pages write the second form.
+
+Every field binds with `v-model`, the select included. If you come from Ant Design Vue, note that `v-model:value` is neither an error nor a warning by default: the value is simply never written. With [`checkUnknownProps`](/guides/vue-type-check), `vue-tsc` reports it.
+
+A column list that is written on its own needs its type. Without it, `align` and `fixed` become plain strings and the type check fails:
+
+```ts
+import { type TableColumn } from '@ispa-tech/element-vue'
+
+const columns: TableColumn[] = [{ title: 'Stock', dataIndex: 'stock', align: 'right' }]
+```
 
 Props, slots and events of every component are on its page under [Components](/components). The live examples there are the same files the quality gate runs.
 
@@ -142,6 +154,43 @@ app.provide(ISPA_ELEMENT_CONFIG, {
   locale: () => (language.value === 'vi' ? 'vi-VN' : 'en-US'),
   t: (key, fallback) => textsOf(packs[language.value])(key, fallback),
 })
+```
+
+## Messages, questions and the theme
+
+`message` and `confirm` are functions that you call from anywhere. Each needs its host once, near the root of the application. Without a host nothing is shown, and the console says nothing.
+
+```html
+<script setup lang="ts">
+import { IConfirm, IThemeSwitch, IToast } from '@ispa-tech/element-vue'
+</script>
+
+<template>
+  <IToast />
+  <IConfirm />
+  <IThemeSwitch />
+</template>
+```
+
+With the plugin, the tags are `<i-toast />`, `<i-confirm />` and `<i-theme-switch />` without the import.
+
+The theme switch remembers the choice. Apply it in the entry, before the application mounts:
+
+```ts
+import { applyTheme, readTheme } from '@ispa-tech/element-vue'
+
+applyTheme(readTheme())
+```
+
+The adapter exports these two functions from the release after 2026.12.25. In an earlier release, import them from `@ispa-tech/element-core` and add that package to your own dependencies at the same version.
+
+The components do not colour the page. Give it the colours of the tokens in your CSS:
+
+```css
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
 ```
 
 ## Forms and dialogs that save

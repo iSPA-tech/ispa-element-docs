@@ -52,7 +52,7 @@ Hãy giữ số phiên bản trong địa chỉ. Nhờ vậy, bản phát hành 
 **Dùng với bundler:**
 
 ```bash
-npm install @ispa-tech/element-html
+npm install --save-exact @ispa-tech/element-html
 ```
 
 ```js

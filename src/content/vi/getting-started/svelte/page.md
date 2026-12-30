@@ -8,7 +8,7 @@ Package Svelte có {% component-count platform="svelte" /%} component cho Svelte
 ## Cài đặt
 
 ```bash
-npm install @ispa-tech/element-svelte
+npm install --save-exact @ispa-tech/element-svelte
 ```
 
 Bạn không phải thiết lập gì thêm. Mỗi component mang theo file CSS của nó, và Vite chỉ đưa vào trang phần CSS của những component có trên trang. Phần script nặng 48 kB sau khi nén gzip. Script này được tải sau khi trang đã hiện, và chỉ khi trang có component cần tới.

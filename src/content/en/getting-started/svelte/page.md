@@ -8,7 +8,7 @@ The Svelte package has {% component-count platform="svelte" /%} components for S
 ## Install
 
 ```bash
-npm install @ispa-tech/element-svelte
+npm install --save-exact @ispa-tech/element-svelte
 ```
 
 There is nothing else to set up. Each component brings its own stylesheet, and Vite puts on a page only those of the components it shows. A script of 48 kB with gzip loads after the page is there, and only when the page has a component which needs it.

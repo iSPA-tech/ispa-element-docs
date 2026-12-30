@@ -10,9 +10,11 @@ Bạn cần PHP 8.3 có `ext-intl`, Laravel 12 hoặc 13, Tailwind CSS 4 cùng `
 ## Cài đặt
 
 ```bash
-composer require ispa-tech/element-blade
-npm install alpinejs @ispa-tech/element-alpine @ispa-tech/element-tokens
+composer require ispa-tech/element-blade:<version>
+npm install --save-exact alpinejs @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
 ```
+
+Thay `<version>` bằng cùng một số cho cả ba package, là [bản phát hành](https://github.com/iSPA-tech/ispa-element/releases) mới nhất, rồi commit `composer.lock` và lockfile của npm. Số phiên bản được đặt theo ngày tháng, không phải semantic version: khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, và view của bản nào được viết cho script của bản đó. Khi nâng cấp, hãy nâng cả ba cùng lúc, sau khi đã đọc [Nâng cấp](/guides/upgrading).
 
 Service provider được tự động phát hiện.
 
@@ -51,6 +53,26 @@ Nếu bạn nạp Alpine bằng script tĩnh, hãy nạp file IIFE của plugin 
 ```
 
 Đặt `<x-ispa::strings />` một lần trong layout. Thẻ này ghi ra các chuỗi mà phần giao diện do JavaScript dựng cần, như nút OK và Cancel của `$ispaConfirm`, và nút đóng của `$ispaNotify`. Các chuỗi này theo ngôn ngữ của ứng dụng. Nếu thiếu thẻ này, chúng sẽ hiện bằng tiếng Anh.
+
+## Dựng layout
+
+```blade
+<head>
+    <x-ispa::theme-head />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-bg text-ink">
+    <x-ispa::theme-switch />
+    {{ $slot }}
+    <x-ispa::strings />
+    <x-ispa::toast />
+    @if (session('status'))
+        <div x-data x-init="$ispaToast.success(@js(session('status')))"></div>
+    @endif
+</body>
+```
+
+`theme-head` áp dụng theme đã lưu trước khi trang được vẽ lần đầu, còn `bg-bg text-ink` tô màu trang theo cả hai theme. Khối cuối hiện flash message của một lần chuyển hướng, chẳng hạn `->with('status', 'Saved.')`, dưới dạng toast.
 
 ## Dùng một component
 
@@ -91,6 +113,20 @@ Nút OK của modal đóng hộp thoại ngay khi bấm. Muốn lưu trước r�
 
 Hộp thoại đóng khi promise thành công và vẫn mở khi promise bị từ chối (reject), nên bạn cần tự hiện lỗi. `fetch` không reject khi server trả về mã lỗi, vì vậy ví dụ trên có lệnh throw. Nếu dùng `ok-form`, form được gửi khi promise thành công.
 
+**Form do Laravel kiểm tra dữ liệu.** Hãy gửi form bằng nút OK, rồi mở lại hộp thoại khi dữ liệu bị từ chối. Trong ví dụ, `posts.store` là route của bạn:
+
+```blade
+<x-ispa::button id="add-button" x-data x-on:click="$dispatch('ispa-dialog-open', { id: 'add' })">Add a post</x-ispa::button>
+
+<x-ispa::modal id="add" title="Add a post" ok-text="Save" ok-form="add-form" opener="add-button" :open="$errors->any()">
+    <x-ispa::form id="add-form" method="post" :action="route('posts.store')" send-once>
+        <x-ispa::form-item name="title" label="Title" html-for="title">
+            <x-ispa::input id="title" name="title" :value="old('title')" />
+        </x-ispa::form-item>
+    </x-ispa::form>
+</x-ispa::modal>
+```
+
 **Chặn gửi hai lần.** Từ bản 2026.12.25, `send-once` trên form cho lần submit đầu đi qua và chặn các lần sau cho đến khi trang được thay: cú bấm đúp, phím Enter sau khi bấm, một nút gửi khác, `requestSubmit()`. Nút đã bấm giữ nguyên name và value. `send-once="5000"` mở lại form sau năm giây, dành cho việc tải tệp xuống hoặc câu trả lời giữ nguyên trang. Tính năng này không chặn `form.submit()` và không phải là idempotency trên server.
 
 **Nhiều form trùng tên trường.** Laravel giữ dữ liệu cũ (old input) trong một danh sách chung, nên đặt tên error bag không tách được hai form. `form-key` làm được việc đó: sau một request bị từ chối, chỉ form đã gửi hiện lỗi và nội dung người dùng đã nhập. Controller giữ nguyên, nhưng phải chuyển hướng kèm theo input, như `$request->validate()` vẫn làm.
@@ -105,6 +141,34 @@ Hộp thoại đóng khi promise thành công và vẫn mở khi promise bị t�
 ```
 
 **Lỗi, hộp thoại và upload.** `error-bag` chỉ định bag mà form đọc, dùng cùng `validateWithBag`. Hộp thoại mở sẵn sau khi tải lại trang nhận `opener`, là id của điều khiển sẽ nhận focus khi hộp thoại đóng. Upload có `action` từ chối lần submit khi tệp còn đang tải lên. Repository có [hướng dẫn kèm controller và view](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/forms.md) (tiếng Anh).
+
+## Hỏi trước khi thực hiện
+
+Blade không có thẻ `confirm`; hộp thoại này do plugin Alpine cung cấp. Gắn `x-ispa-confirm` vào nút submit hoặc liên kết. Khi người dùng bấm, hộp thoại hỏi trước: Cancel thì dừng, OK thì tiếp tục. Thêm `.danger` để nút OK có màu đỏ. Phần tử phải nằm trong một component Alpine, nên nếu chưa có thì thêm `x-data`: thiếu nó, thao tác vẫn chạy mà không hỏi gì.
+
+```blade
+<x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="'Delete this post?'">Delete</x-ispa::button>
+```
+
+Trong script, `$ispaConfirm` trả về một promise, resolve `true` khi bấm OK và `false` khi bấm Cancel hoặc Escape:
+
+```html
+<button type="button" x-data x-on:click="await $ispaConfirm({ title: 'Publish now?', content: 'Readers see it at once.', okText: 'Publish' }) && publish()">Publish</button>
+```
+
+Các tùy chọn gồm `title`, `content`, `okText`, `cancelText`, `danger` và `confirmText`. Chúng khác với tùy chọn của `confirm()` bên Vue: ở đây không có `okType`, `onOk` hay `onCancel`. Focus nằm sẵn ở nút OK, kể cả khi dùng `.danger`, nên nhấn Enter là xác nhận. Với câu hỏi ngắn ngay cạnh một nút, hoặc thao tác xóa mà bạn không muốn Enter xác nhận, hãy dùng `popconfirm`: khi đặt `ok-type="danger"`, focus nằm sẵn ở nút Cancel.
+
+## Hiển thị một trang bản ghi từ Eloquent
+
+`data-source` của bảng nhận trực tiếp một paginator:
+
+```blade
+<x-ispa::table row-key="id" :columns="[['key' => 'title', 'title' => 'Title', 'dataIndex' => 'title']]" :data-source="$posts" />
+```
+
+Với `$posts = Post::paginate(10)`, tổng số bản ghi, số dòng mỗi trang và tham số trang được lấy từ paginator, còn các liên kết giữ nguyên những tham số khác trên địa chỉ. Khóa nào bạn khai báo trong `pagination` thì được ưu tiên. `simplePaginate()` và `cursorPaginate()` không có tổng số bản ghi: bảng hiển thị các dòng mà không có số trang, nên hãy đặt `{{ $posts->links() }}` bên dưới bảng.
+
+Tính năng này có từ bản phát hành sau 2026.12.25. Với bản cũ hơn, truyền paginator vào sẽ ra mười dòng trống: hãy truyền `$posts->items()` kèm `:pagination="['total' => $posts->total(), 'pageSize' => $posts->perPage()]"`.
 
 ## Component trong ô của bảng
 

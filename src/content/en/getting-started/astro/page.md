@@ -8,7 +8,7 @@ The Astro package has {% component-count platform="astro" /%} components for Ast
 ## Install
 
 ```bash
-npm install @ispa-tech/element-astro
+npm install --save-exact @ispa-tech/element-astro
 ```
 
 There is nothing else to set up. Each component brings its own stylesheet, and Astro puts on a page only those of the components it shows. The script, 48 kB with gzip, comes once to the pages that have a component which needs it.

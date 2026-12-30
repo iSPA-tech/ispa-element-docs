@@ -123,8 +123,10 @@ Hai package cho ứng dụng điện thoại viết như sau:
 Các package npm, package Blade và package Flutter có cùng số phiên bản, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.25`. Hãy cập nhật chúng cùng lúc. `@ispa-tech/element-react` cần đúng phiên bản `@ispa-tech/element-css` trùng với nó. Nếu hai phiên bản trong dự án lệch nhau, npm dừng và báo lỗi `ERESOLVE`. Hãy ghi cả hai trong một lệnh:
 
 ```bash
-npm install @ispa-tech/element-react@latest @ispa-tech/element-css@latest
+npm install --save-exact @ispa-tech/element-react@latest @ispa-tech/element-css@latest
 ```
+
+Ứng dụng nên ghim đúng một phiên bản và commit lockfile. Số phiên bản được đặt theo ngày tháng, không phải semantic version: khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi hành vi, và không nhận bản nào của năm sau. `--save-exact` ghi số phiên bản không kèm khoảng; với Composer, hãy ghi rõ số trong lệnh, ví dụ `composer require ispa-tech/element-blade:<version>`.
 
 Package Flutter được cập nhật bằng `flutter pub upgrade ispa_element`. Extension cho Shopify mang số của bản phát hành chứa nó. Widget Mendix có số phiên bản riêng.
 
