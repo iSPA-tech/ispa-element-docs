@@ -2,32 +2,150 @@
     "version": 1,
     "register": "Neutral Spanish for an international reader. Instructions address the reader as \"tú\" with the imperative (\"instala\", \"importa\"). No regional words, no \"vosotros\".",
     "terms": [
-        { "source": "component", "target": "componente" },
-        { "source": "form", "target": "formulario" },
-        { "source": "loading state", "target": "estado de carga" },
-        { "source": "permissions", "target": "permisos" },
-        { "source": "workflow", "target": "flujo de trabajo" },
-        { "source": "approval", "target": "aprobación" },
-        { "source": "draft", "target": "borrador" },
-        { "source": "screen reader", "target": "lector de pantalla" },
-        { "source": "focus", "target": "foco", "note": "keyboard focus: \"el foco\"; verb \"enfocar\" or \"recibir el foco\"" },
-        { "source": "reduced motion", "target": "movimiento reducido" },
-        { "source": "dialog", "target": "diálogo" },
-        { "source": "button", "target": "botón" },
-        { "source": "table", "target": "tabla" },
-        { "source": "row", "target": "fila" },
-        { "source": "theme", "target": "tema" },
-        { "source": "design token", "target": "token de diseño" },
-        { "source": "package", "target": "paquete" },
-        { "source": "page (of results)", "target": "página" },
-        { "source": "date picker", "target": "selector de fecha" }
+        {
+            "source": "component",
+            "target": "componente"
+        },
+        {
+            "source": "form",
+            "target": "formulario"
+        },
+        {
+            "source": "loading state",
+            "target": "estado de carga"
+        },
+        {
+            "source": "permissions",
+            "target": "permisos"
+        },
+        {
+            "source": "workflow",
+            "target": "flujo de trabajo"
+        },
+        {
+            "source": "approval",
+            "target": "aprobación"
+        },
+        {
+            "source": "draft",
+            "target": "borrador"
+        },
+        {
+            "source": "screen reader",
+            "target": "lector de pantalla"
+        },
+        {
+            "source": "focus",
+            "target": "foco",
+            "note": "keyboard focus: \"el foco\"; verb \"enfocar\" or \"recibir el foco\""
+        },
+        {
+            "source": "reduced motion",
+            "target": "movimiento reducido"
+        },
+        {
+            "source": "dialog",
+            "target": "diálogo"
+        },
+        {
+            "source": "button",
+            "target": "botón"
+        },
+        {
+            "source": "table",
+            "target": "tabla"
+        },
+        {
+            "source": "row",
+            "target": "fila"
+        },
+        {
+            "source": "theme",
+            "target": "tema"
+        },
+        {
+            "source": "design token",
+            "target": "token de diseño"
+        },
+        {
+            "source": "package",
+            "target": "paquete"
+        },
+        {
+            "source": "page (of results)",
+            "target": "página"
+        },
+        {
+            "source": "date picker",
+            "target": "selector de fecha"
+        },
+        {
+            "source": "Strings (section of a component page)",
+            "target": "Textos",
+            "note": "the label the site shows"
+        },
+        {
+            "source": "spinner",
+            "target": "indicador de carga"
+        },
+        {
+            "source": "flag (in code)",
+            "target": "variable de control"
+        },
+        {
+            "source": "label",
+            "target": "etiqueta"
+        },
+        {
+            "source": "request (HTTP)",
+            "target": "petición",
+            "note": "\"solicitud de cierre\" stays for a close request"
+        },
+        {
+            "source": "expandable rows",
+            "target": "filas expandibles"
+        },
+        {
+            "source": "Expressive (layer, section heading)",
+            "target": "Capa expresiva"
+        },
+        {
+            "source": "time (timestamp)",
+            "target": "instante",
+            "note": "\"hora\" only for the time of day"
+        },
+        {
+            "source": "select, dropdown, tag (component names)",
+            "target": "select, dropdown, tag",
+            "note": "component names stay in English"
+        },
+        {
+            "source": "OK, Cancel (default button strings)",
+            "target": "OK, Cancel",
+            "note": "default strings of components stay in English"
+        }
     ],
     "keep": "API names (props, events, slots, methods), package names, CSS classes, file names, key names (Escape, Tab, Enter) and string keys stay exactly as in the source, also outside code.",
-    "doNotTranslate": ["iSPA Element"],
+    "doNotTranslate": [
+        "iSPA Element"
+    ],
     "forbidden": [
-        { "term": "vosotros", "reason": "regional form" },
-        { "term": "vuestro", "reason": "regional form" },
-        { "term": "vuestra", "reason": "regional form" },
-        { "term": "ordenador", "reason": "regional: write \"equipo\" or \"computadora\"" }
-    ]
+        {
+            "term": "vosotros",
+            "reason": "regional form"
+        },
+        {
+            "term": "vuestro",
+            "reason": "regional form"
+        },
+        {
+            "term": "vuestra",
+            "reason": "regional form"
+        },
+        {
+            "term": "ordenador",
+            "reason": "regional: write \"equipo\" or \"computadora\""
+        }
+    ],
+    "punctuation": "Straight double quotes \" \" in prose."
 }
