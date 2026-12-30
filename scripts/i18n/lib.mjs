@@ -405,6 +405,52 @@ export function checkProblems(status) {
     return problems
 }
 
+/**
+ * What a release of a locale fails on. Development may be partial; a release may not: every page is CURRENT with a
+ * review that approved this version, or it is one of the pages that `release.<locale>.excludedPages` of
+ * i18n/config.json names. The list names pages, not prefixes, so a new page never leaves the release unseen.
+ * @param status the result of collectStatus with the scope "all"
+ * @returns {string[]} one line per problem
+ */
+export function releaseProblems(status, config) {
+    const problems = []
+    const accepted = config.release?.[status.locale]?.excludedPages
+    if (!Array.isArray(accepted))
+        return [`i18n/config.json: release.${status.locale}.excludedPages must be a list of pages`]
+    if (!status.rows.length) problems.push('the site has no page')
+    const excluded = new Set()
+
+    for (const row of status.rows) {
+        if (row.state === 'EXCLUDED') {
+            excluded.add(row.slug)
+            if (!accepted.includes(row.slug))
+                problems.push(
+                    `${row.slug}: EXCLUDED, and the page is not in release.${status.locale}.excludedPages`
+                )
+            if (row.targetHash) problems.push(`${row.slug}: EXCLUDED, and a translated file exists`)
+            if (row.entry) problems.push(`${row.slug}: EXCLUDED, and the manifest has an entry`)
+            continue
+        }
+        if (row.state !== 'CURRENT') {
+            const details = [...row.reasons, ...row.errors]
+            problems.push(
+                `${row.slug}: ${row.state}${details.length ? `, ${details.join('; ')}` : ''}`
+            )
+            continue
+        }
+        if (row.entry.sourceLocale !== row.sourceLocale)
+            problems.push(`${row.slug}: the manifest names another source language`)
+        if (row.reviewStatus === UNREVIEWED) problems.push(`${row.slug}: not reviewed`)
+    }
+    for (const slug of accepted) {
+        if (!excluded.has(slug))
+            problems.push(
+                `${slug}: listed in release.${status.locale}.excludedPages, and not excluded`
+            )
+    }
+    return problems
+}
+
 export function coverage(status) {
     const counted = status.rows.filter(
         (row) => row.state !== 'EXCLUDED' && row.state !== 'ORPHANED'

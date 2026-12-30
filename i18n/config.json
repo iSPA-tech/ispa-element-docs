@@ -18,6 +18,7 @@
         "components/modal"
     ],
     "exclude": [],
+    "release": { "es": { "excludedPages": [] } },
     "identicalFrontmatter": [],
     "tags": {
         "callout": { "translate": ["title"], "control": ["type"] },

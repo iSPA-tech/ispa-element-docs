@@ -3,6 +3,7 @@
 //
 //   node scripts/check-locale.mjs <locale> [id ...]   every component override of the locale against the contracts
 //   node scripts/check-locale.mjs <locale> --missing  lists the components without an override
+//   node scripts/check-locale.mjs <locale> --release  every page translated, current and reviewed (check:i18n:release)
 //
 // For every locale: same structure as the contract, nothing lost. For a locale that is translated through the manifest
 // (i18n/config.json, `targetLocales`) the guides and overrides are checked against it as well: a pilot page without a
@@ -15,7 +16,7 @@ import yaml from 'js-yaml'
 
 import { loadContracts } from '../src/lib/content/contracts.mjs'
 import { createAdapter } from './i18n/adapter.mjs'
-import { checkProblems, collectStatus, coverage } from './i18n/lib.mjs'
+import { checkProblems, collectStatus, coverage, releaseProblems } from './i18n/lib.mjs'
 
 const fences = (text) => (text.match(/^\s*```/gm) ?? []).length
 const codeSpans = (text) => new Set(text.match(/`[^`\n]+`/g) ?? [])
@@ -54,7 +55,7 @@ export function checkOverrides(locale, ids = []) {
 
 export function main(locale, args) {
   if (!/^[a-z]{2}$/.test(locale ?? '')) {
-    console.log('Usage: node scripts/check-locale.mjs <locale> [id ...] [--missing]')
+    console.log('Usage: node scripts/check-locale.mjs <locale> [id ...] [--missing | --release]')
     process.exit(2)
   }
   const dir = path.resolve('src/content', locale, 'components')
@@ -65,18 +66,24 @@ export function main(locale, args) {
   }
 
   const ids = args.filter((a) => !a.startsWith('--'))
+  const release = args.includes('--release')
+  if (release && ids.length) {
+    console.log('--release checks the whole site: name no component')
+    process.exit(2)
+  }
   const errors = checkOverrides(locale, ids)
 
   const adapter = createAdapter()
+  if (release && !adapter.config.targetLocales.includes(locale)) errors.push(`${locale} is not a target language of i18n/config.json`)
   if (adapter.config.targetLocales.includes(locale) && ids.length === 0) {
     const status = collectStatus(adapter, locale, 'all')
     const numbers = coverage(status)
-    for (const problem of checkProblems(status)) errors.push(problem)
+    for (const problem of release ? releaseProblems(status, adapter.config) : checkProblems(status)) errors.push(problem)
     console.log(`${locale}: ${numbers.translated} of ${numbers.pages} pages translated`)
   }
 
   if (errors.length) { console.log(errors.join('\n')); process.exit(1) }
-  console.log(`${locale} overrides ok`)
+  console.log(release ? `${locale} translations ready for a release` : `${locale} overrides ok`)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv[2], process.argv.slice(3))
