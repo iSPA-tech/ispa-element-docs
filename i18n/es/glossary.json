@@ -1,0 +1,33 @@
+{
+    "version": 1,
+    "register": "Neutral Spanish for an international reader. Instructions address the reader as \"tú\" with the imperative (\"instala\", \"importa\"). No regional words, no \"vosotros\".",
+    "terms": [
+        { "source": "component", "target": "componente" },
+        { "source": "form", "target": "formulario" },
+        { "source": "loading state", "target": "estado de carga" },
+        { "source": "permissions", "target": "permisos" },
+        { "source": "workflow", "target": "flujo de trabajo" },
+        { "source": "approval", "target": "aprobación" },
+        { "source": "draft", "target": "borrador" },
+        { "source": "screen reader", "target": "lector de pantalla" },
+        { "source": "focus", "target": "foco", "note": "keyboard focus: \"el foco\"; verb \"enfocar\" or \"recibir el foco\"" },
+        { "source": "reduced motion", "target": "movimiento reducido" },
+        { "source": "dialog", "target": "diálogo" },
+        { "source": "button", "target": "botón" },
+        { "source": "table", "target": "tabla" },
+        { "source": "row", "target": "fila" },
+        { "source": "theme", "target": "tema" },
+        { "source": "design token", "target": "token de diseño" },
+        { "source": "package", "target": "paquete" },
+        { "source": "page (of results)", "target": "página" },
+        { "source": "date picker", "target": "selector de fecha" }
+    ],
+    "keep": "API names (props, events, slots, methods), package names, CSS classes, file names, key names (Escape, Tab, Enter) and string keys stay exactly as in the source, also outside code.",
+    "doNotTranslate": ["iSPA Element"],
+    "forbidden": [
+        { "term": "vosotros", "reason": "regional form" },
+        { "term": "vuestro", "reason": "regional form" },
+        { "term": "vuestra", "reason": "regional form" },
+        { "term": "ordenador", "reason": "regional: write \"equipo\" or \"computadora\"" }
+    ]
+}
