@@ -68,7 +68,15 @@ Also: the Astro tree now sends a checked key whose node is not in `items`, where
 
 ### Back, reload and autofill
 
-BACK_RELOAD_AUTOFILL_PLACEHOLDER
+A browser that opens a page again puts the old values into the fields of server HTML and sends no event for it. A field could then show one value and send another. Now the side that holds the value decides:
+
+- In HTML, Astro, Svelte, Blade without `x-model`, and Vue and React with only a default value, the restored value is taken over.
+- In Vue with `v-model`, React with `value` and Blade with `x-model`, the field shows the value of the page again.
+- A Blade switch, select or picker, and every other control that posts through a hidden input, starts with the value of the server.
+
+No `input` or `change` is raised for it, so do not wait for one after Back. A page that opens in the ordinary way behaves as before.
+
+In Blade, text that a password manager or a fast person enters before the scripts have started is now counted and can be cleared. In Vue with `v-model` and React with `value`, the value of the page still replaces such text, as these frameworks do with a native field.
 
 ## Version numbers
 

@@ -68,7 +68,15 @@ Ngoài ra, tree của Astro nay gửi cả key được chọn mà node không c
 
 ### Quay lại trang, tải lại và tự động điền
 
-BACK_RELOAD_AUTOFILL_PLACEHOLDER
+Khi mở lại một trang, trình duyệt điền các giá trị cũ vào ô nhập của HTML do máy chủ tạo ra nhưng không phát sự kiện nào. Vì vậy, một ô có thể hiển thị giá trị này nhưng lại gửi giá trị khác. Từ bản này, bên đang giữ giá trị sẽ quyết định:
+
+- Với HTML, Astro, Svelte, Blade không dùng `x-model`, và Vue hoặc React chỉ dùng giá trị mặc định, component nhận giá trị mà trình duyệt đã điền lại.
+- Với Vue dùng `v-model`, React dùng `value` và Blade dùng `x-model`, ô nhập hiển thị lại giá trị của trang.
+- Trong Blade, switch, select, picker và các control gửi dữ liệu qua input ẩn bắt đầu bằng giá trị của máy chủ.
+
+Component không phát `input` hay `change` trong trường hợp này, nên trang không nên chờ sự kiện sau khi người dùng bấm Back. Trang được mở theo cách thông thường vẫn hoạt động như trước.
+
+Trong Blade, nội dung do trình quản lý mật khẩu điền hoặc người dùng gõ trước khi script khởi động nay được tính vào bộ đếm và có thể xóa bằng nút xóa. Với Vue dùng `v-model` và React dùng `value`, giá trị của trang vẫn thay thế nội dung đó, giống cách hai framework này xử lý ô nhập thuần.
 
 ## Số phiên bản
 
