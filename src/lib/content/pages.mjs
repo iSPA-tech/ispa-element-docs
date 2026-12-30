@@ -11,7 +11,7 @@ import { groupOf, groupOrder } from './groups.mjs'
 import { labels } from './labels.mjs'
 import { registryReference } from './registry.mjs'
 
-export const locales = ['en', 'vi']
+export const locales = ['en', 'vi', 'es']
 export const defaultLocale = 'en'
 
 const contentRoot = path.join(process.cwd(), 'src', 'content')
@@ -76,11 +76,39 @@ function readOverride(locale, id) {
   return { summary: data.summary, keyboard: data.keyboard, reduced: data.reduced, body: match[2].trim() }
 }
 
-const vietnameseNotice =
-  '{% callout title="Bản tiếng Việt đang được biên soạn" %}\nTrang này chưa có bản tiếng Việt, nên bạn đang xem bản tiếng Anh.\n{% /callout %}\n\n'
+// Shown above the English text of a page that has no translation yet. `lang` marks the notice itself on a page
+// whose body is marked as English (see isRealPage).
+const notices = {
+  vi: {
+    title: 'Bản tiếng Việt đang được biên soạn',
+    text: 'Trang này chưa có bản tiếng Việt, nên bạn đang xem bản tiếng Anh.',
+  },
+  es: {
+    title: 'Traducción al español en preparación',
+    text: 'Esta página aún no está disponible en español, así que estás viendo la versión en inglés.',
+    lang: 'es',
+  },
+}
 
-function withNotice(markdown) {
-  return markdown.replace(/^(---\s*\n[\s\S]*?\n---\s*\n?)/, `$1\n${vietnameseNotice}`)
+function withNotice(markdown, locale) {
+  const { title, text, lang } = notices[locale]
+  const callout = `{% callout title="${title}"${lang ? ` lang="${lang}"` : ''} %}\n${text}\n{% /callout %}\n\n`
+  return markdown.replace(/^(---\s*\n[\s\S]*?\n---\s*\n?)/, `$1\n${callout}`)
+}
+
+// Locales whose fallback pages are left out of search engines and of the search. Vietnamese is not one of them:
+// its pages stay listed and self-canonical even when they show the English text.
+const translatedOnly = new Set(['es'])
+
+/** Whether the page counts as a page of this locale: canonical, hreflang, sitemap and search all ask here.
+ *  In a `translatedOnly` locale that takes a guide file, a component override, or the generated components index,
+ *  whose texts are all in labels.mjs. */
+export function isRealPage(locale, slug) {
+  if (!translatedOnly.has(locale)) return true
+  if (fs.existsSync(path.join(contentRoot, locale, ...slug, 'page.md'))) return true
+  if (slug[0] !== 'components') return false
+  if (slug.length === 1) return true
+  return slug.length === 2 && fs.existsSync(path.join(contentRoot, locale, 'components', `${slug[1]}.md`))
 }
 
 /** All slugs, each one served in every locale. */
@@ -104,7 +132,7 @@ export function getPage(locale, slug) {
   let markdown = read(locale)
   if (!markdown && locale !== defaultLocale) {
     const fallback = read(defaultLocale)
-    markdown = fallback && withNotice(fallback)
+    markdown = fallback && withNotice(fallback, locale)
   }
 
   if (!markdown && slug[0] === 'components') {
@@ -122,12 +150,14 @@ export function getPage(locale, slug) {
           override,
         )
         // Without a translated override the page is the English one, with the notice.
-        if (locale !== defaultLocale && !override) markdown = withNotice(markdown)
+        if (locale !== defaultLocale && !override) markdown = withNotice(markdown, locale)
       }
     }
   }
 
-  markdown = markdown?.replace('{% registry-reference /%}', () => registryReference(locale))
+  // An English fallback keeps its generated tables in English too.
+  const textLocale = isRealPage(locale, slug) ? locale : defaultLocale
+  markdown = markdown?.replace('{% registry-reference /%}', () => registryReference(textLocale))
 
   return markdown ? { markdown, frontmatter: parseFrontmatter(markdown) } : null
 }

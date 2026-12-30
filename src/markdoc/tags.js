@@ -23,6 +23,7 @@ const tags = {
                 matches: ['note', 'warning'],
                 errorLevel: 'critical',
             },
+            lang: { type: String },
         },
         render: Callout,
     },

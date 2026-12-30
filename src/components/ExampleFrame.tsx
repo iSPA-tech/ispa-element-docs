@@ -25,6 +25,12 @@ const ui = {
         unavailable: 'Không hiển thị được ví dụ trực tiếp vì chưa cấu hình địa chỉ máy chủ ví dụ. Hãy đặt',
         unavailableTail: 'thành địa chỉ của example harness.',
     },
+    es: {
+        view: 'Vista', preview: 'Vista previa', code: 'Código', theme: 'Tema', light: 'Claro', dark: 'Oscuro',
+        layer: 'Capa expresiva', calm: 'Sobrio', expressive: 'Expresivo', width: 'Ancho', full: 'Completo', source: 'código fuente',
+        unavailable: 'El ejemplo interactivo no está disponible porque el servidor de ejemplos no está configurado. Define',
+        unavailableTail: 'con la dirección del servidor de ejemplos.',
+    },
 }
 
 // Where the example harness (ispa-element/apps/docs, built as a static site) is served. Empty means not configured.
@@ -70,7 +76,8 @@ export function ExampleFrame({
     const [expressive, setExpressive] = useState(false)
     const [narrow, setNarrow] = useState(false)
     const headingId = useId()
-    const t = ui[resolveLocaleFromPathname(usePathname() ?? '/').locale === 'vi' ? 'vi' : 'en']
+    const { locale } = resolveLocaleFromPathname(usePathname() ?? '/')
+    const t = ui[locale]
 
     // Start from the theme of the site; the toggle overrides it for this example only.
     useEffect(() => {
@@ -89,6 +96,8 @@ export function ExampleFrame({
     return (
         <figure
             aria-labelledby={headingId}
+            // Spanish controls also sit inside English fallback bodies.
+            lang={locale === 'es' ? locale : undefined}
             className="not-prose my-6 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700"
         >
             <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900">

@@ -4,7 +4,7 @@ import { createLoader } from 'simple-functional-loader'
 import * as path from 'path'
 import * as url from 'url'
 
-import { getPage, listSlugs, locales } from '../lib/content/pages.mjs'
+import { getPage, isRealPage, listSlugs, locales } from '../lib/content/pages.mjs'
 
 const __filename = url.fileURLToPath(import.meta.url)
 const slugify = slugifyWithCounter()
@@ -56,6 +56,7 @@ export default function withSearch(nextConfig = {}) {
             let slugs = listSlugs()
             let data = locales.flatMap((locale) =>
               slugs.flatMap((slug) => {
+                if (!isRealPage(locale, slug)) return []
                 let page = getPage(locale, slug)
                 if (!page) return []
                 let ast = Markdoc.parse(page.markdown)

@@ -3,8 +3,9 @@ import Markdoc from '@markdoc/markdoc'
 import { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { getPage, listSlugs } from '@/lib/content/pages.mjs'
-import { isSiteLocale, siteLocales, withLocale } from '@/lib/site-locale'
+import { getPage, isRealPage, listSlugs } from '@/lib/content/pages.mjs'
+import { siteUrl } from '@/lib/content/site.mjs'
+import { defaultSiteLocale, isSiteLocale, siteLocales, withLocale } from '@/lib/site-locale'
 import nodes from '@/markdoc/nodes'
 import tags from '@/markdoc/tags'
 
@@ -36,11 +37,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         return {}
     }
 
+    const pathname = `/${slug.join('/')}`
+    const real = isRealPage(locale, slug)
+    const alternates = siteLocales.filter((item) => isRealPage(item, slug))
+    // HTML alternates are written only for a page that has a Spanish version; a fallback page has none.
+    const languages =
+        real && alternates.includes('es')
+            ? Object.fromEntries(alternates.map((item) => [item, siteUrl + withLocale(pathname, item)]))
+            : undefined
+
     return {
         title: page.frontmatter.title,
         description: page.frontmatter.description,
         alternates: {
-            canonical: withLocale(`/${slug.join('/')}`, locale),
+            canonical: withLocale(pathname, real ? locale : defaultSiteLocale),
+            languages,
             // The plain Markdown twin (scripts/build-ai.mjs) is English only.
             types: locale === 'en' ? { 'text/markdown': `/en/${slug.join('/') || 'index'}.md` } : undefined,
         },
@@ -66,6 +77,8 @@ export default async function Page({ params }: PageProps) {
         tags,
         variables: {
             locale,
+            // An English fallback body is marked as such.
+            ...(!isRealPage(locale, slug) && { contentLang: defaultSiteLocale }),
         },
     } as any)
 

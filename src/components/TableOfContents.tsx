@@ -8,7 +8,13 @@ import clsx from 'clsx'
 import { type Section, type Subsection } from '@/lib/sections'
 import { getLocaleMessages, resolveLocaleFromPathname } from '@/lib/site-locale'
 
-export function TableOfContents({ tableOfContents }: { tableOfContents: Array<Section> }) {
+export function TableOfContents({
+    tableOfContents,
+    contentLang,
+}: {
+    tableOfContents: Array<Section>
+    contentLang?: string
+}) {
     const [currentSection, setCurrentSection] = useState(tableOfContents[0]?.id)
     const pathname = usePathname()
     const { locale } = resolveLocaleFromPathname(pathname)
@@ -73,7 +79,7 @@ export function TableOfContents({ tableOfContents }: { tableOfContents: Array<Se
                         >
                             {messages.tableOfContentsLabel}
                         </h2>
-                        <ol role="list" className="mt-4 space-y-3 text-sm">
+                        <ol role="list" lang={contentLang} className="mt-4 space-y-3 text-sm">
                             {tableOfContents.map((section) => (
                                 <li key={section.id}>
                                     <h3>

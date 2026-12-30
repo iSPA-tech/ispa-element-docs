@@ -107,6 +107,35 @@ const texts = {
       'Không có ví dụ thuộc ba loại trên.',
     ],
   },
+  es: {
+    head: ['Ruta en `node_modules/@ispa-tech/element-contracts`', 'Qué es'],
+    contract: 'El contrato de comportamiento de un componente.',
+    catalog: 'El punto de entrada del registro: los adaptadores con su configuración y los componentes por grupo. Léelo primero.',
+    lookup: 'Lleva de un nombre, como una etiqueta o una exportación, a su componente.',
+    groups: 'Los grupos de componentes. Este sitio agrupa sus páginas de la misma forma.',
+    index: 'El punto de entrada del registro en esta versión: sus componentes y el comando de instalación de cada adaptador. Todavía no tiene `registry/catalog.json`.',
+    entry: 'Los nombres, la línea de importación y un ejemplo de un componente en un adaptador.',
+    status: 'El grado de avance de cada adaptador de un componente.',
+    partialCover: 'El registro de esta versión no incluye todos los componentes.',
+    statesIntro: 'Cada entrada indica, para cada grupo de nombres (`states`), hasta qué punto se puede confiar en él:',
+    stateHead: ['Estado', 'Significado'],
+    states: [
+      'Leído y comparado con una fuente que el generador no lee.',
+      'Leído del código fuente y no comprobado de otra forma. Puedes usarlo, con una comprobación de tipos después.',
+      'Solo se leyó una parte; `reason` indica cuál falta. Lee las declaraciones o el código fuente antes de usar un nombre que no aparece en la lista.',
+      'No se afirma nada, ni siquiera con una lista vacía. Lee el código fuente.',
+      'El adaptador no lo tiene.',
+      'La cuestión no se plantea en este adaptador.',
+    ],
+    examplesIntro: 'Los `examples` de una entrada son de cuatro tipos, según hasta qué punto está probado el código:',
+    exampleHead: ['Tipo', 'Significado'],
+    examples: [
+      'Una prueba del paquete lo ejecuta. El código está en `example`.',
+      'Páginas que abren las comprobaciones en el navegador. Están en el repositorio, no en el paquete.',
+      'Código que aparece en un texto de un paquete. Ninguna prueba lo ejecuta y puede omitir lo que lo rodea.',
+      'No hay ninguno de los otros tres.',
+    ],
+  },
 }
 const kinds = ['tested', 'gate', 'documentation', 'missing']
 const table = (head, rows) => [head, head.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`).join('\n')

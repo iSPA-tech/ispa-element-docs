@@ -6,7 +6,7 @@ import { useNavigation } from '@/app/providers'
 import { findClosestNavigationLink, findSectionTitleForPath } from '@/lib/navigation'
 import { resolveLocaleFromPathname } from '@/lib/site-locale'
 
-export function DocsHeader({ title }: { title?: string }) {
+export function DocsHeader({ title, titleLang }: { title?: string; titleLang?: string }) {
     const pathname = usePathname()
     const { locale } = resolveLocaleFromPathname(pathname)
     const navigation = useNavigation(locale)
@@ -23,7 +23,7 @@ export function DocsHeader({ title }: { title?: string }) {
                 <p className="font-display text-sm font-medium text-sky-500">{section}</p>
             )}
             {title && (
-                <h1 className="font-display text-3xl tracking-tight text-slate-900 dark:text-white">
+                <h1 lang={titleLang} className="font-display text-3xl tracking-tight text-slate-900 dark:text-white">
                     {title}
                 </h1>
             )}
