@@ -95,7 +95,7 @@ import { applyTheme, readTheme } from '@ispa-tech/element-react'
 applyTheme(readTheme())
 ```
 
-Adapter export hai hàm này từ bản phát hành sau 2026.12.25. Với bản cũ hơn, hãy import từ `@ispa-tech/element-core` và thêm package đó vào dependencies của bạn, cùng số phiên bản. Trang do server render thì cần một đoạn script trong `<head>`, xem [Theming](/guides/theming#dark-mode).
+Adapter export hai hàm này từ bản NEXT_RELEASE. Với bản cũ hơn, hãy import từ `@ispa-tech/element-core` và thêm package đó vào dependencies của bạn, cùng số phiên bản. Trang do server render thì cần một đoạn script trong `<head>`, xem [Theming](/guides/theming#dark-mode).
 
 Component không tô màu nền cho trang. Hãy lấy màu từ token trong CSS của bạn:
 

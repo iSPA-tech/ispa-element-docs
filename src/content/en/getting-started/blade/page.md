@@ -168,7 +168,7 @@ The options are `title`, `content`, `okText`, `cancelText`, `danger` and `confir
 
 With `$posts = Post::paginate(10)` the total, the page size and the page parameter come from the paginator, and the links keep the other query parameters. A `pagination` key that you give wins. `simplePaginate()` and `cursorPaginate()` have no total: the table draws the rows and no page numbers, so put `{{ $posts->links() }}` under it.
 
-This starts with the release after 2026.12.25. In an earlier release a paginator draws ten empty rows: pass `$posts->items()` with `:pagination="['total' => $posts->total(), 'pageSize' => $posts->perPage()]"`.
+This starts with NEXT_RELEASE. In an earlier release a paginator draws ten empty rows: pass `$posts->items()` with `:pagination="['total' => $posts->total(), 'pageSize' => $posts->perPage()]"`.
 
 ## Components in a table cell
 

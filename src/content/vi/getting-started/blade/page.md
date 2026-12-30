@@ -168,7 +168,7 @@ Các tùy chọn gồm `title`, `content`, `okText`, `cancelText`, `danger` và 
 
 Với `$posts = Post::paginate(10)`, tổng số bản ghi, số dòng mỗi trang và tham số trang được lấy từ paginator, còn các liên kết giữ nguyên những tham số khác trên địa chỉ. Khóa nào bạn khai báo trong `pagination` thì được ưu tiên. `simplePaginate()` và `cursorPaginate()` không có tổng số bản ghi: bảng hiển thị các dòng mà không có số trang, nên hãy đặt `{{ $posts->links() }}` bên dưới bảng.
 
-Tính năng này có từ bản phát hành sau 2026.12.25. Với bản cũ hơn, truyền paginator vào sẽ ra mười dòng trống: hãy truyền `$posts->items()` kèm `:pagination="['total' => $posts->total(), 'pageSize' => $posts->perPage()]"`.
+Tính năng này có từ bản NEXT_RELEASE. Với bản cũ hơn, truyền paginator vào sẽ ra mười dòng trống: hãy truyền `$posts->items()` kèm `:pagination="['total' => $posts->total(), 'pageSize' => $posts->perPage()]"`.
 
 ## Component trong ô của bảng
 

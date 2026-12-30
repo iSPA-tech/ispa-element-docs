@@ -3,6 +3,73 @@ title: Upgrading
 description: How iSPA Element versions are numbered, what a version range accepts, and what changes after 2026.12.18.
 ---
 
+## Upgrade with the tool
+
+From NEXT_RELEASE, `@ispa-tech/element-codemod` keeps the iSPA Element version of a project and its workspaces in step. Run it in the project folder:
+
+```bash
+npx @ispa-tech/element-codemod check                            # what the project has, and where the numbers disagree
+npx @ispa-tech/element-codemod upgrade --version 2027.1.1 --dry-run   # what would change, and what to act on; nothing is written
+npx @ispa-tech/element-codemod upgrade --version 2027.1.1       # writes package.json and prints the install command
+# run the printed install command yourself: it writes the lock file
+npx @ispa-tech/element-codemod verify
+git diff                                                        # review, test, commit: the tool commits nothing
+```
+
+`2027.1.1` stands for the version you move to. Write it without leading zeros: `2027.01.01` is refused.
+
+- The upgrade pins `dependencies`, `devDependencies` and `optionalDependencies` to the exact number. It changes `package.json` files only and runs no install. Until you have run the printed command, `check` reports the lock file as stale.
+- `undo` puts the `package.json` files back. The lock file is yours to restore, with git or with another install.
+- Only reported, never changed: `peerDependencies`; `workspace:`, `file:`, `link:`, git, URL, alias and `catalog:` entries; `overrides` and `resolutions`; the Composer package `ispa-tech/element-blade`; the Flutter package `ispa_element`; lock files.
+- Uncommitted changes of a manifest or a lock file, or a folder without git, stop the upgrade. `--allow-dirty` goes on.
+- Exit code `0` means fine, `1` that something does not match, `2` that the tool refused or failed.
+
+The [readme of the package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) has the other options, such as `--offline`, `--json` and `--report`.
+
+## Changes in NEXT_RELEASE
+
+### Input methods
+
+This is about text that an input method composes before it is final, such as Vietnamese Telex or pinyin.
+
+- **Enter and Escape that only end a word do nothing else**, also in Safari, which sends that key after the word has ended. Before, such a key could choose an option, add a tag, take a suggestion, save an edited text, confirm a dialog, search, change the page of a pagination, or close a list, a picker, a popover, a tooltip or a dialog. This holds for Vue, React, Svelte, plain HTML, Astro and Blade with Alpine.
+- **Search waits for the word.** In Vue, React and Blade, a select, an auto-complete and a cascader no longer call `search` (`onSearch`) at each step. It comes when the word is finished, or when the text has stayed the same for 400 ms, once for each text. An answer to the earlier text is not taken with Enter.
+- In Vue, the text of an input or a textarea is no longer lost when a person leaves the field in the middle of a word and the browser does not end the composition first.
+- A name is found by its letters, however their marks are stored: "Đặng" finds a name that is stored with its marks apart (NFD). `confirmText` and `optionsFor` compare the same way. The text is passed on as it was typed.
+
+One limit stays in Vue: a submit by script, such as `requestSubmit()`, while a word is still being composed in the focused field sends the text from before it.
+
+### Forms
+
+**`validate()` of a Vue form no longer resolves with the value before** while the focused field holds text that stands for another one: a number out of its limits, a text that is no number, a colour that was not taken yet, or a tag that was not entered. It rejects with an entry for the field, "Finish typing in this field first", and leaves the text as it is. A submit reads such text first, as before.
+
+### Confirm in Blade and Alpine
+
+`$ispaConfirm({ danger: true })` and `x-ispa-confirm.danger` start with the focus on Cancel, as `confirm` in Vue and React does. Before, the focus was on OK, so Enter confirmed the destructive action. A test or a script that presses Enter to confirm has to press OK.
+
+### Trees whose children load later
+
+A saved key whose node is not loaded stays checked when its parent is cleared, unless the tree knows where it stands. The new `parentKeys` (`parent-keys` in Blade) gives the parent of each such key: the parent then shows as half checked, and clearing it takes the key away. `data-unplaced` on the tree is the number of checked keys that the tree cannot place. See the [tree](/components/tree) page.
+
+Also: the Astro tree now sends a checked key whose node is not in `items`, where it left it out before, and the trees of plain HTML, Astro and Svelte draw their rows again when the form is reset.
+
+### Tables
+
+- In Vue and Blade, a control that gets the focus is no longer hidden behind a fixed column. A `scroll-padding` that you added for this is not needed any more.
+- In Blade, `data-source` takes a Laravel paginator. Before, it drew ten empty rows. See [Getting started with Blade](/getting-started/blade#a-page-of-records-from-eloquent).
+
+### Theme at start-up
+
+`element-vue` and `element-react` export `applyTheme` and `readTheme`, so the start-up line needs no import from `@ispa-tech/element-core`. The old import keeps working.
+
+### Code and password fields in Alpine
+
+`ispaOtp` and `ispaPasswordStrength` follow a reset of their form.
+
+### Back, reload and autofill
+
+BACK_RELOAD_AUTOFILL_PLACEHOLDER
+
 ## Version numbers
 
 Every package carries the same number, `YYYY.M.N`: the year, the month, and a counter that grows with each release in that month. The month and the counter have no leading zero. `2027.1.1` is a version; `2027.01.01` is not, and npm rejects it.

@@ -95,7 +95,7 @@ import { applyTheme, readTheme } from '@ispa-tech/element-react'
 applyTheme(readTheme())
 ```
 
-The adapter exports these two functions from the release after 2026.12.25. In an earlier release, import them from `@ispa-tech/element-core` and add that package to your own dependencies at the same version. A page that a server draws needs a script in `<head>` instead, see [Theming](/guides/theming#dark-mode).
+The adapter exports these two functions from NEXT_RELEASE. In an earlier release, import them from `@ispa-tech/element-core` and add that package to your own dependencies at the same version. A page that a server draws needs a script in `<head>` instead, see [Theming](/guides/theming#dark-mode).
 
 The components do not colour the page. Give it the colours of the tokens in your CSS:
 

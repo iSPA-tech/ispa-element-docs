@@ -119,3 +119,51 @@ Lỗi này xảy ra ở các phiên bản đến 2026.12.17. Hãy nâng cấp l�
 ```ts
 test: { server: { deps: { inline: [/@ispa-tech/] } } }
 ```
+
+## Phím Enter chọn hoặc lưu ngay khi đang gõ tiếng Việt
+
+**Nguyên nhân.** Với Telex, pinyin và các bộ gõ tương tự, Enter có thể là phím kết thúc một từ. Các bản đến 2026.12.25 có thể hiểu đó là phím Enter dành cho trang: chọn một mục, thêm tag, lưu hoặc tìm kiếm.
+
+**Cách sửa.** Cập nhật lên bản NEXT_RELEASE trở lên. Trong hàm xử lý phím do bạn viết, hãy bỏ qua phím này. Safari gửi phím sau khi từ đã kết thúc, nên cần kiểm tra cả key code:
+
+```ts
+if (event.isComposing || event.keyCode === 229) return
+```
+
+## Tìm kiếm bắt đầu chậm, hoặc không bắt đầu, trên điện thoại
+
+**Nguyên nhân.** Nhiều bàn phím điện thoại ghép chữ cho mọi từ, kể cả tiếng Anh, nên trong lúc gõ, đoạn chữ được coi là chưa hoàn chỉnh. Từ bản NEXT_RELEASE, select, auto-complete và cascader của Vue, React và Blade gọi `search` khi từ đã gõ xong, hoặc khi chữ giữ nguyên trong 400 ms. Vì vậy, độ trễ ngắn là bình thường.
+
+`IInput` của Vue không phát giá trị, `input` hay `change` cho đến khi từ được gõ xong. Tìm kiếm gắn với ô này chỉ bắt đầu từ lúc đó.
+
+**Cách sửa.** Với danh sách lựa chọn lấy từ server, hãy dùng event `search` của [select](/components/select) hoặc [auto-complete](/components/auto-complete) thay cho phần tìm kiếm tự viết. Nếu hàm tự viết chỉ đợi `compositionend`, người dùng dừng giữa chừng một từ sẽ không thấy kết quả nào: hãy tìm cả khi chữ không đổi trong một lúc.
+
+## `await form.validate()` reject với thông báo "Vui lòng nhập xong ô này trước"
+
+**Nguyên nhân.** Từ bản NEXT_RELEASE, hàm reject khi ô đang focus của form Vue chứa chữ chưa trở thành giá trị: số ngoài giới hạn, chuỗi không phải là số, màu chưa được nhận, hoặc tag chưa nhập xong. Nếu resolve, bạn sẽ nhận giá trị cũ. Chữ trong ô được giữ nguyên và ô không hiện lỗi. Thông báo tiếng Anh là "Finish typing in this field first".
+
+**Cách sửa.** Coi lần reject này là "chưa xong" và chưa lưu gì. Mục tương ứng nằm trong `errorFields`:
+
+```ts
+try {
+  const values = await form.value.validate()
+  await save(values)
+} catch {
+  // Chưa có gì để lưu.
+}
+```
+
+Nếu muốn lưu đúng nội dung người dùng đã gõ, hãy gửi form: khi gửi, nội dung này được đọc trước. Thông báo dùng khóa chuỗi `ispa.form.unfinished`.
+
+## Hai package iSPA Element khác số phiên bản
+
+**Nguyên nhân.** Một package đã được cập nhật riêng. Các package của một bản phát hành mang cùng số và được viết để đi cùng nhau: `@ispa-tech/element-react` yêu cầu đúng phiên bản `@ispa-tech/element-css` trùng với nó, nên npm dừng và báo `ERESOLVE`; còn view Blade của bản này chạy với script của bản khác có thể vẫn giữ các lỗi cũ.
+
+**Cách sửa.** Đưa mọi package về cùng một số. Từ bản NEXT_RELEASE, công cụ chỉ ra chỗ lệch và ghim lại, xem [Nâng cấp](/guides/upgrading):
+
+```bash
+npx @ispa-tech/element-codemod check
+```
+
+Với package Composer `ispa-tech/element-blade`, công cụ chỉ báo cáo. Hãy đổi bằng lệnh `composer require ispa-tech/element-blade:<version>`.
+

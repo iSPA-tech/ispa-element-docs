@@ -3,6 +3,73 @@ title: Nâng cấp
 description: Cách đánh số phiên bản của iSPA Element, phạm vi phiên bản chấp nhận những bản nào, và các thay đổi sau bản 2026.12.18.
 ---
 
+## Nâng cấp bằng công cụ
+
+Từ bản NEXT_RELEASE, `@ispa-tech/element-codemod` giữ cho phiên bản iSPA Element trong một dự án và các workspace của dự án khớp nhau. Hãy chạy công cụ trong thư mục dự án:
+
+```bash
+npx @ispa-tech/element-codemod check                            # dự án đang dùng gì, số phiên bản lệch ở đâu
+npx @ispa-tech/element-codemod upgrade --version 2027.1.1 --dry-run   # những gì sẽ đổi và cần xử lý; chưa ghi gì
+npx @ispa-tech/element-codemod upgrade --version 2027.1.1       # ghi package.json và in ra lệnh cài đặt
+# tự chạy lệnh cài đặt vừa được in ra: lệnh này ghi lockfile
+npx @ispa-tech/element-codemod verify
+git diff                                                        # xem lại, kiểm thử rồi commit: công cụ không commit
+```
+
+`2027.1.1` là phiên bản bạn muốn chuyển đến. Hãy viết không có số 0 đứng đầu: `2027.01.01` bị từ chối.
+
+- Lệnh `upgrade` ghim `dependencies`, `devDependencies` và `optionalDependencies` vào đúng số phiên bản. Công cụ chỉ sửa file `package.json` và không tự cài đặt. Khi bạn chưa chạy lệnh được in ra, `check` sẽ báo lockfile đã cũ.
+- `undo` khôi phục các file `package.json`. Lockfile do bạn tự khôi phục, bằng git hoặc bằng một lần cài đặt khác.
+- Những mục chỉ được báo cáo, không bị sửa: `peerDependencies`; các mục `workspace:`, `file:`, `link:`, git, URL, alias và `catalog:`; `overrides` và `resolutions`; package Composer `ispa-tech/element-blade`; package Flutter `ispa_element`; lockfile.
+- Lệnh `upgrade` dừng lại nếu file khai báo package hoặc lockfile có thay đổi chưa commit, hoặc thư mục không dùng git. Thêm `--allow-dirty` để vẫn chạy tiếp.
+- Exit code `0` là ổn, `1` là có chỗ không khớp, `2` là công cụ từ chối hoặc chạy lỗi.
+
+[README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) mô tả các tùy chọn khác, như `--offline`, `--json` và `--report`.
+
+## Thay đổi trong bản NEXT_RELEASE
+
+### Bộ gõ
+
+Phần này nói về chữ mà bộ gõ còn đang ghép, chưa hoàn chỉnh, chẳng hạn khi gõ tiếng Việt kiểu Telex hoặc gõ pinyin.
+
+- **Phím Enter và Escape chỉ dùng để kết thúc một từ thì không kích hoạt thao tác nào khác**, kể cả trên Safari, vốn gửi phím đó sau khi từ đã kết thúc. Trước đây, phím này có thể chọn một mục, thêm một tag, nhận một gợi ý, lưu đoạn chữ đang sửa, xác nhận hộp thoại, tìm kiếm, chuyển trang của phân trang, hoặc đóng danh sách, bộ chọn, popover, tooltip hay hộp thoại. Thay đổi áp dụng cho Vue, React, Svelte, HTML thuần, Astro và Blade dùng Alpine.
+- **Tìm kiếm đợi gõ xong từ.** Trong Vue, React và Blade, select, auto-complete và cascader không còn gọi `search` (`onSearch`) ở từng bước. Sự kiện đến khi từ đã gõ xong, hoặc khi chữ giữ nguyên trong 400 ms, và mỗi đoạn chữ chỉ được báo một lần. Kết quả của đoạn chữ trước đó không được chọn bằng phím Enter.
+- Trong Vue, chữ trong input hoặc textarea không còn bị mất khi người dùng rời ô giữa chừng một từ mà trình duyệt không kết thúc việc ghép chữ trước đó.
+- Tên được tìm theo chữ cái, không phụ thuộc cách lưu dấu: "Đặng" tìm được tên được lưu với dấu tách rời (NFD). `confirmText` và `optionsFor` cũng so sánh theo cách này. Chữ được truyền đi đúng như đã gõ.
+
+Trong Vue còn một giới hạn: nếu script gửi form, chẳng hạn bằng `requestSubmit()`, trong lúc ô đang focus còn đang ghép một từ, form sẽ gửi nội dung trước từ đó.
+
+### Form
+
+**`validate()` của form Vue không còn resolve với giá trị cũ** khi ô đang focus chứa nội dung ứng với một giá trị khác: số ngoài giới hạn, chuỗi không phải là số, màu chưa được nhận, hoặc tag chưa nhập xong. Hàm reject kèm một mục cho trường đó, với thông báo "Vui lòng nhập xong ô này trước", và giữ nguyên chữ trong ô. Khi gửi form, nội dung này vẫn được đọc trước như trước đây.
+
+### Hộp thoại xác nhận trong Blade và Alpine
+
+`$ispaConfirm({ danger: true })` và `x-ispa-confirm.danger` đặt focus sẵn ở nút Cancel, giống `confirm` trong Vue và React. Trước đây focus nằm ở nút OK, nên nhấn Enter là thực hiện luôn thao tác nguy hiểm. Test hoặc script đang nhấn Enter để xác nhận cần chuyển sang bấm nút OK.
+
+### Tree tải node con sau
+
+Một key đã lưu mà node chưa được tải vẫn ở trạng thái được chọn khi bỏ chọn node cha, trừ khi tree biết key đó nằm ở đâu. Prop mới `parentKeys` (`parent-keys` trong Blade) cho biết node cha của từng key như vậy: node cha hiển thị ở trạng thái chọn một phần, và bỏ chọn node cha sẽ bỏ luôn key đó. Thuộc tính `data-unplaced` trên tree là số key được chọn mà tree không xác định được vị trí. Xem trang [tree](/components/tree).
+
+Ngoài ra, tree của Astro nay gửi cả key được chọn mà node không có trong `items`, thay vì bỏ qua như trước. Tree của HTML thuần, Astro và Svelte vẽ lại các dòng khi form được reset.
+
+### Bảng
+
+- Trong Vue và Blade, control nhận focus không còn bị cột cố định che khuất. Nếu bạn đã tự thêm `scroll-padding` cho việc này thì nay không cần nữa.
+- Trong Blade, `data-source` nhận paginator của Laravel. Trước đây bảng hiển thị mười dòng trống. Xem [Bắt đầu với Blade](/getting-started/blade).
+
+### Theme khi khởi động
+
+`element-vue` và `element-react` export `applyTheme` và `readTheme`, nên dòng lệnh lúc khởi động không cần import từ `@ispa-tech/element-core`. Cách import cũ vẫn chạy.
+
+### Ô nhập mã và mật khẩu trong Alpine
+
+`ispaOtp` và `ispaPasswordStrength` cập nhật theo khi form được reset.
+
+### Quay lại trang, tải lại và tự động điền
+
+BACK_RELOAD_AUTOFILL_PLACEHOLDER
+
 ## Số phiên bản
 
 Mọi package dùng chung một số phiên bản theo dạng `YYYY.M.N`: năm, tháng và số thứ tự tăng dần theo từng bản phát hành trong tháng. Tháng và số thứ tự không có số 0 đứng đầu. `2027.1.1` là một phiên bản hợp lệ; `2027.01.01` thì không, và npm sẽ từ chối.
