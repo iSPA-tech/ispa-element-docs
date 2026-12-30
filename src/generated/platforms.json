@@ -222,7 +222,8 @@
     "blade"
   ],
   "confirm": [
-    "vue"
+    "vue",
+    "react"
   ],
   "copy-button": [
     "vue",
@@ -789,7 +790,8 @@
   ],
   "theme-switch": [
     "vue",
-    "blade"
+    "blade",
+    "react"
   ],
   "ticker": [
     "vue",
@@ -841,6 +843,7 @@
   "toast": [
     "vue",
     "blade",
+    "react",
     "react-native",
     "flutter"
   ],
