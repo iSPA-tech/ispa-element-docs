@@ -156,7 +156,7 @@ Trong script, `$ispaConfirm` trả về một promise, resolve `true` khi bấm 
 <button type="button" x-data x-on:click="await $ispaConfirm({ title: 'Publish now?', content: 'Readers see it at once.', okText: 'Publish' }) && publish()">Publish</button>
 ```
 
-Các tùy chọn gồm `title`, `content`, `okText`, `cancelText`, `danger` và `confirmText`. Chúng khác với tùy chọn của `confirm()` bên Vue: ở đây không có `okType`, `onOk` hay `onCancel`. Focus nằm sẵn ở nút OK, kể cả khi dùng `.danger`, nên nhấn Enter là xác nhận. Với câu hỏi ngắn ngay cạnh một nút, hoặc thao tác xóa mà bạn không muốn Enter xác nhận, hãy dùng `popconfirm`: khi đặt `ok-type="danger"`, focus nằm sẵn ở nút Cancel.
+Các tùy chọn gồm `title`, `content`, `okText`, `cancelText`, `danger` và `confirmText`. Chúng khác với tùy chọn của `confirm()` bên Vue: ở đây không có `okType`, `onOk` hay `onCancel`. Focus nằm sẵn ở nút OK; khi dùng `danger`, focus nằm ở nút Cancel để phím Enter không xóa nhầm. Với câu hỏi ngắn ngay cạnh một nút, hãy dùng `popconfirm`.
 
 ## Hiển thị một trang bản ghi từ Eloquent
 
