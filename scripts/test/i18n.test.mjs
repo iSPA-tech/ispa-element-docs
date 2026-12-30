@@ -17,6 +17,7 @@ const entry = {
     targetHash: 't1',
     glossaryVersion: 1,
     reviewStatus: 'machine-translated',
+    review: null,
 }
 const state = (input) => computeState({ excluded: null, source, targetHash: 't1', entry, glossaryVersion: 1, errors: [], ...input }).state
 
@@ -49,7 +50,7 @@ test('a hand edit wins over every other reason, and every reason is kept', () =>
 })
 
 test('the manifest is written with sorted keys and accepts only its own fields', () => {
-    const manifest = { schemaVersion: 1, locale: 'es', entries: { 'docs/b': entry, 'docs/a': entry } }
+    const manifest = { schemaVersion: 2, locale: 'es', entries: { 'docs/b': entry, 'docs/a': entry } }
     const text = serializeManifest(manifest)
     assert.ok(text.indexOf('"docs/a"') < text.indexOf('"docs/b"'))
     assert.equal(text, serializeManifest(JSON.parse(text)))
@@ -57,6 +58,17 @@ test('the manifest is written with sorted keys and accepts only its own fields',
     assert.equal(validateManifest({ ...manifest, entries: { 'docs/a': { ...entry, acceptedAt: 'today' } } }, 'es').length, 1)
     assert.equal(validateManifest({ ...manifest, entries: { '../a': entry } }, 'es').length, 1)
     assert.equal(validateManifest(manifest, 'fr').length, 1)
+    // A review status counts only with the record of the version it approved, and only for that version.
+    const record = { evidenceHash: 'e'.repeat(64), glossaryVersion: 1, sourceHash: 's1', structureHash: 'x1', targetHash: 't1' }
+    const reviewed = (change) => validateManifest({ ...manifest, entries: { 'docs/a': { ...entry, reviewStatus: 'agent-reviewed', review: record, ...change } } }, 'es')
+    assert.deepEqual(reviewed({}), [])
+    assert.equal(reviewed({ review: null }).length, 1)
+    assert.equal(reviewed({ targetHash: 't2' }).length, 1)
+    assert.equal(reviewed({ sourceHash: 's2' }).length, 1)
+    assert.equal(reviewed({ structureHash: 'x2' }).length, 1)
+    assert.equal(reviewed({ glossaryVersion: 2 }).length, 1)
+    assert.equal(reviewed({ review: { ...record, reviewedAt: 'today' } }).length, 1)
+    assert.equal(reviewed({ reviewStatus: 'machine-translated' }).length, 1)
 })
 
 test('slugs and paths cannot leave the folder of the translations', () => {

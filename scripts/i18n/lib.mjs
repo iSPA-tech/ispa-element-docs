@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 export const STATES = [
     'MISSING',
     'CURRENT',
@@ -112,7 +112,39 @@ export function emptyManifest(locale) {
     return { schemaVersion: SCHEMA_VERSION, locale, entries: {} }
 }
 
-const ENTRY_KEYS = ['glossaryVersion', 'reviewStatus', 'sourceHash', 'sourceLocale', 'sourceRevision', 'structureHash', 'targetHash']
+const ENTRY_KEYS = ['glossaryVersion', 'review', 'reviewStatus', 'sourceHash', 'sourceLocale', 'sourceRevision', 'structureHash', 'targetHash']
+const REVIEW_KEYS = ['evidenceHash', 'glossaryVersion', 'sourceHash', 'structureHash', 'targetHash']
+const UNREVIEWED = REVIEW_STATUSES[0]
+
+/** The version of a page that a review approval is tied to: what was read, against what, with which glossary. */
+export function reviewBinding(entry) {
+    return {
+        glossaryVersion: entry.glossaryVersion,
+        sourceHash: entry.sourceHash,
+        structureHash: entry.structureHash,
+        targetHash: entry.targetHash,
+    }
+}
+
+/**
+ * The line a reviewer copies into the written review. It names the exact version that was read; `review` accepts
+ * the file as evidence only while this line still describes the page.
+ */
+export function reviewTicket(locale, slug, binding) {
+    return `docs-i18n-review ${locale} ${slug} source=${binding.sourceHash} structure=${binding.structureHash} target=${binding.targetHash} glossary=${binding.glossaryVersion}`
+}
+
+/** A review status above machine-translated counts only with a record of the version it approved, and only for that version. */
+function reviewErrors(entry) {
+    if (entry.reviewStatus === UNREVIEWED) return entry.review === null ? [] : ['"review" must be null while the page is machine-translated']
+    const review = entry.review
+    if (!review || typeof review !== 'object' || Array.isArray(review)) return [`"${entry.reviewStatus}" needs the record of the version that was reviewed`]
+    if (Object.keys(review).sort().join() !== REVIEW_KEYS.join()) return [`"review" keys must be ${REVIEW_KEYS.join(', ')}`]
+    if (!/^[0-9a-f]{64}$/.test(review.evidenceHash)) return ['"review.evidenceHash" is not a hash']
+    const binding = reviewBinding(entry)
+    const moved = Object.keys(binding).filter((key) => review[key] !== binding[key])
+    return moved.length ? [`the review approved another version (${moved.join(', ')} differ): it is no evidence for this one`] : []
+}
 
 export function validateManifest(manifest, locale) {
     const errors = []
@@ -128,6 +160,7 @@ export function validateManifest(manifest, locale) {
         const keys = Object.keys(entry ?? {}).sort()
         if (keys.join() !== ENTRY_KEYS.join()) errors.push(`entry "${slug}": keys must be ${ENTRY_KEYS.join(', ')}`)
         else if (!REVIEW_STATUSES.includes(entry.reviewStatus)) errors.push(`entry "${slug}": reviewStatus not accepted`)
+        else for (const error of reviewErrors(entry)) errors.push(`entry "${slug}": ${error}`)
     }
     return errors
 }
@@ -140,6 +173,15 @@ export function readManifest(root, locale) {
         manifest = JSON.parse(fs.readFileSync(file, 'utf8'))
     } catch (error) {
         throw new Error(`${manifestRel(locale)} is not JSON: ${error.message}`)
+    }
+    // Schema 1 kept a review status that was tied to no version. Such an approval proves nothing about the text that
+    // is in the repository now, so it is read as machine-translated; the next write stores schema 2.
+    if (manifest && manifest.schemaVersion === 1 && manifest.entries && typeof manifest.entries === 'object') {
+        manifest = {
+            ...manifest,
+            schemaVersion: SCHEMA_VERSION,
+            entries: Object.fromEntries(Object.entries(manifest.entries).map(([slug, entry]) => [slug, { ...entry, reviewStatus: UNREVIEWED, review: null }])),
+        }
     }
     const errors = validateManifest(manifest, locale)
     if (errors.length) throw new Error(`${manifestRel(locale)}: ${errors.join('; ')}`)
@@ -243,6 +285,9 @@ export function collectStatus(adapter, locale, scope = 'all') {
             glossaryVersion: glossary.version,
             errors: validation.errors,
         })
+        if (entry && entry.reviewStatus !== UNREVIEWED && state !== 'CURRENT') {
+            reasons.push(`the "${entry.reviewStatus}" approval covered the version before this change`)
+        }
         rows.push({
             slug,
             pilot: pilot.has(slug),
@@ -258,7 +303,8 @@ export function collectStatus(adapter, locale, scope = 'all') {
             targetHash,
             entry,
             words: source?.words ?? 0,
-            reviewStatus: entry?.reviewStatus ?? null,
+            // An approval belongs to the version it read. While the page is in any other state it does not count.
+            reviewStatus: entry ? (state === 'CURRENT' ? entry.reviewStatus : UNREVIEWED) : null,
             errors: validation.errors,
             warnings: validation.warnings,
         })
