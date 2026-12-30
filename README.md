@@ -20,7 +20,7 @@ npm run check:i18n:release   # before a release: every page translated, current 
 
 - **A changed or new source page** does not stop the daily check. The release check names it as `OUTDATED` or `MISSING`, and it stays so until the translation is updated and reviewed.
 - **A page without a Spanish version** shows the English text with `lang="en"`, and its canonical address is the English page.
-- **To withdraw a translation**, delete its Spanish file and its entry in `i18n/es/manifest.json` together. The page then shows the English text. The release check names it as `MISSING` until it is translated again.
+- **To withdraw a translation**, delete its Spanish file and its entry in `i18n/es/manifest.json` together. The page then shows the English text. The release check names it as `MISSING` until it is translated again. If the page is in the `pilot` list of `i18n/config.json`, take it out of that list too, or the daily check fails.
 - **A page that is left out on purpose** is in two lists of `i18n/config.json`: `exclude`, with the reason, and `release.es.excludedPages`, by name.
 
 ## Develop
