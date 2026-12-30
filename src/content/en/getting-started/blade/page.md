@@ -91,7 +91,7 @@ OK of a modal closes the dialog at once. To save first, give the promise of the 
 
 The dialog closes when the promise fulfils and stays open when it rejects, so show the error yourself. `fetch` does not reject on an error status, which is why the sample throws. With `ok-form`, the form is sent when the promise fulfils.
 
-**Send once.** From the release after 2026.12.24, `send-once` on a form lets the first submit pass and stops the next ones until the page is replaced: a double click, Enter after a click, another submit button, `requestSubmit()`. The pressed button keeps its name and value. `send-once="5000"` opens the form again after five seconds, for a download or an answer that leaves the page in place. It does not stop `form.submit()`, and it is no idempotency on the server.
+**Send once.** Since 2026.12.25, `send-once` on a form lets the first submit pass and stops the next ones until the page is replaced: a double click, Enter after a click, another submit button, `requestSubmit()`. The pressed button keeps its name and value. `send-once="5000"` opens the form again after five seconds, for a download or an answer that leaves the page in place. It does not stop `form.submit()`, and it is no idempotency on the server.
 
 **Forms with the same field names.** Laravel keeps old input in one flat list, so a named error bag does not keep two forms apart. `form-key` does: after a refused request only the form that was sent shows its errors and what was typed. The controller stays as it is, but it has to redirect with the input, as `$request->validate()` does.
 

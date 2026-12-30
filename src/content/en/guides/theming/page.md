@@ -145,7 +145,7 @@ With Tailwind CSS there are two more files:
 - **Without a script.** Import `@ispa-tech/element-tokens/system-dark.css` to get the dark values under `prefers-color-scheme: dark`, unless the page chooses light with `.light` or `data-theme="light"`.
 - **The `dark:` variant.** The package does not declare a `dark:` variant, so it never changes the meaning of `dark:` in your project. If your project has none, import `@ispa-tech/element-tokens/dark-variant.css`.
 
-**Other tabs.** From the release after 2026.12.24, a choice made with a theme switch is also shown in the other open tabs of the site. Only a page with a theme switch, or one that called `watchTheme` of `@ispa-tech/element-core`, follows another tab.
+**Other tabs.** Since 2026.12.25, a choice made with a theme switch is also shown in the other open tabs of the site. Only a page with a theme switch, or one that called `watchTheme` of `@ispa-tech/element-core`, follows another tab.
 
 ## Tailwind names
 

@@ -16,8 +16,8 @@ Save this as a file and open it in a browser:
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>iSPA Element</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.24/dist/element.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.24/dist/element.iife.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.25/dist/element.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.25/dist/element.iife.js" defer></script>
   </head>
   <body>
     <span class="ispa-badge ispa-badge--success ispa-badge--md">Paid</span>
@@ -131,7 +131,7 @@ The server still has to check what it gets.
 
 While a submit button of a form has `aria-busy="true"`, the script does not let the form be sent again: another submit button, the Enter key in a field and `requestSubmit()` do nothing. Take the attribute away when the work is done. `form.submit()` is not stopped.
 
-From the release after 2026.12.24, a date or time that cannot be read stays in its field with the reason, and the form is not sent. A page that sends by script listens for `ispa:text-error` and saves only while the reason is empty.
+Since 2026.12.25, a date or time that cannot be read stays in its field with the reason, and the form is not sent. A page that sends by script listens for `ispa:text-error` and saves only while the reason is empty.
 
 ## Dialogs
 

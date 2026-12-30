@@ -82,11 +82,11 @@ Khi một nút gửi của form đang ở trạng thái `loading`, form không �
 
 Khi promise bị từ chối (reject), hộp thoại vẫn mở và dùng lại được. Bạn cần tự hiện lỗi. Hãy đặt giới hạn thời gian cho yêu cầu, vì hộp thoại sẽ không đóng được nếu promise không bao giờ kết thúc.
 
-**Ngày không đọc được.** Từ bản phát hành sau 2026.12.24, date picker và time picker giữ nội dung bị từ chối trong trường kèm lý do, và chặn lần submit của form. Trang không dùng form nhận lý do qua `onTextError` và chỉ lưu khi chuỗi này rỗng.
+**Ngày không đọc được.** Từ bản 2026.12.25, date picker và time picker giữ nội dung bị từ chối trong trường kèm lý do, và chặn lần submit của form. Trang không dùng form nhận lý do qua `onTextError` và chỉ lưu khi chuỗi này rỗng.
 
 ## Tìm kiếm trên server
 
-Từ bản phát hành sau 2026.12.24, `ISelect` báo nội dung đã gõ qua `onSearch`. `filterOption={false}` để server tự lọc, còn `optionsFor` cho biết `options` đang trả lời văn bản nào, nhờ đó người dùng không chọn nhầm kết quả của lần tìm cũ. Hãy giữ hai thứ trong cùng một giá trị. Nếu server cần, hãy thêm một khoảng chờ trước khi gửi request.
+Từ bản 2026.12.25, `ISelect` báo nội dung đã gõ qua `onSearch`. `filterOption={false}` để server tự lọc, còn `optionsFor` cho biết `options` đang trả lời văn bản nào, nhờ đó người dùng không chọn nhầm kết quả của lần tìm cũ. Hãy giữ hai thứ trong cùng một giá trị. Nếu server cần, hãy thêm một khoảng chờ trước khi gửi request.
 
 ```tsx
 import { ISelect } from '@ispa-tech/element-react'

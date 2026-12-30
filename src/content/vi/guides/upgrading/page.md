@@ -183,7 +183,7 @@ Các tính năng mới trong bản này:
 
 Nếu bạn dùng bản dịch riêng, hãy bổ sung `ispa.datepicker.choose`, `ispa.rangepicker.incomplete` và `ispa.timepicker.incomplete`.
 
-## Thay đổi trong bản phát hành tiếp theo
+## Thay đổi trong bản 2026.12.25
 
 Không có prop, event hay slot nào bị gỡ bỏ. Bản này tập trung vào dữ liệu mà form gửi đi, nên có một số hành vi thay đổi. Hãy đọc danh sách trước khi nâng cấp, và nâng cấp đồng thời mọi package iSPA Element của dự án. Với Blade, đó là package Composer `ispa-tech/element-blade` và script npm `@ispa-tech/element-alpine`: view mới đi với script cũ, hoặc ngược lại, vẫn giữ lỗi cũ.
 
@@ -198,6 +198,8 @@ Không có prop, event hay slot nào bị gỡ bỏ. Bản này tập trung vào
 - **Tag đã gõ được giữ lại.** Trong select có `mode="tags"` (Vue và Blade), văn bản đã gõ mà chưa nhấn Enter trở thành tag khi người dùng rời khỏi trường, và khi submit. Escape bỏ văn bản đó.
 - **Trường màu từ chối nội dung sai.** Form Vue đọc nội dung đang gõ của `IColorInput` và `IInputNumber` khi submit. Nội dung không phải là màu nay chặn lần submit, trước đây màu cũ được gửi đi.
 - **Tree và chip group giữ lại khóa lạ.** Trong Vue, React, Svelte và React Native, khóa đã chọn mà nút hoặc tùy chọn chưa được tải vẫn nằm trong giá trị. Vì vậy khóa mà server đã xóa sẽ được gửi lại ở mỗi lần lưu. Nếu server từ chối khóa lạ, hãy loại chúng sau khi đã tải xong toàn bộ: `checked = checked.filter((key) => allKeys.has(key))`.
+
+- **Upload trong Vue nêu tên những tệp bị bỏ.** Khi trang thay `fileList` bằng một danh sách khác trong lúc `beforeUpload` còn kiểm tra tệp, tệp đó không được thêm vào. Tên tệp nay hiện dưới điều khiển, và `reject` nhận tệp đó với lý do `replaced`. Nếu trang tải danh sách tệp muộn, hãy đặt upload ở trạng thái disabled cho đến khi có danh sách.
 
 ### Form trong Blade
 
@@ -214,7 +216,7 @@ Giao diện được chọn ở một tab nay hiển thị ở các tab khác đ
 
 ### Chuỗi mới
 
-Dự án có bản dịch riêng, hoặc đã publish file ngôn ngữ của Blade, cần bổ sung các khóa sau bằng tiếng Anh và tiếng Việt: `toast.label`, `datepicker.blocked`, `datepicker.invalid`, `datepicker.choose`, `rangepicker.incomplete`, `timepicker.invalid`, `timepicker.incomplete`, `upload.wait` và `upload.cancel`. Ở các package web ngoài Blade, khóa có thêm tiền tố `ispa.`.
+Dự án có bản dịch riêng, hoặc đã publish file ngôn ngữ của Blade, cần bổ sung các khóa sau bằng tiếng Anh và tiếng Việt: `toast.label`, `datepicker.blocked`, `datepicker.invalid`, `datepicker.choose`, `rangepicker.incomplete`, `timepicker.invalid`, `timepicker.incomplete`, `upload.wait` và `upload.cancel`. Ở các package web ngoài Blade, khóa có thêm tiền tố `ispa.`. Vue có thêm `ispa.upload.rejected_replaced`.
 
 ### Thay đổi khác có thể nhận thấy
 

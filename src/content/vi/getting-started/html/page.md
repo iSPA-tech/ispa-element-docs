@@ -16,8 +16,8 @@ Lưu đoạn sau thành một file rồi mở bằng trình duyệt:
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>iSPA Element</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.24/dist/element.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.24/dist/element.iife.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.25/dist/element.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.25/dist/element.iife.js" defer></script>
   </head>
   <body>
     <span class="ispa-badge ispa-badge--success ispa-badge--md">Paid</span>
@@ -131,7 +131,7 @@ Server vẫn phải tự kiểm tra dữ liệu nhận được.
 
 Khi một nút gửi của form có `aria-busy="true"`, script không cho form gửi thêm lần nào: nút gửi khác, phím Enter trong ô nhập và `requestSubmit()` đều không có tác dụng. Hãy gỡ thuộc tính này khi xử lý xong. Riêng `form.submit()` không bị chặn.
 
-Từ bản phát hành sau 2026.12.24, ngày hoặc giờ không đọc được vẫn nằm trong trường kèm lý do, và form không được gửi. Trang gửi dữ liệu bằng script cần lắng nghe `ispa:text-error` và chỉ lưu khi lý do là chuỗi rỗng.
+Từ bản 2026.12.25, ngày hoặc giờ không đọc được vẫn nằm trong trường kèm lý do, và form không được gửi. Trang gửi dữ liệu bằng script cần lắng nghe `ispa:text-error` và chỉ lưu khi lý do là chuỗi rỗng.
 
 ## Hộp thoại
 

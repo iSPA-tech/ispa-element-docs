@@ -156,7 +156,7 @@ A modal works the same way. While `confirm-loading` is true, OK is busy and the 
 </IModal>
 ```
 
-**Typed values.** A date or time that cannot be read, and from the release after 2026.12.24 a wrong colour text, refuse the submit of `IForm` with the reason at the field. A choice in an open picker is committed by a press on the save button. For options that come from a server, pass `options-for`, see the [select](/components/select) page.
+**Typed values.** A date or time that cannot be read, and since 2026.12.25 a wrong colour text, refuse the submit of `IForm` with the reason at the field. A choice in an open picker is committed by a press on the save button. For options that come from a server, pass `options-for`, see the [select](/components/select) page.
 
 ## Auto-import
 

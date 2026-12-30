@@ -60,7 +60,7 @@ While a submit button of a form is `loading`, the form is not sent again: anothe
 </IModal>
 ```
 
-From the release after 2026.12.24, a date or time that cannot be read stays in its field with the reason, and the form is not sent. A page that sends by script listens for `ontexterror` and saves only while the reason is empty.
+Since 2026.12.25, a date or time that cannot be read stays in its field with the reason, and the form is not sent. A page that sends by script listens for `ontexterror` and saves only while the reason is empty.
 
 ## Content with markup
 

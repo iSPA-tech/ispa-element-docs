@@ -223,7 +223,8 @@
   ],
   "confirm": [
     "vue",
-    "react"
+    "react",
+    "html"
   ],
   "copy-button": [
     "vue",
@@ -791,7 +792,8 @@
   "theme-switch": [
     "vue",
     "blade",
-    "react"
+    "react",
+    "html"
   ],
   "ticker": [
     "vue",
@@ -844,6 +846,7 @@
     "vue",
     "blade",
     "react",
+    "html",
     "react-native",
     "flutter"
   ],

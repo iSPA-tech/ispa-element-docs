@@ -91,7 +91,7 @@ Nút OK của modal đóng hộp thoại ngay khi bấm. Muốn lưu trước r�
 
 Hộp thoại đóng khi promise thành công và vẫn mở khi promise bị từ chối (reject), nên bạn cần tự hiện lỗi. `fetch` không reject khi server trả về mã lỗi, vì vậy ví dụ trên có lệnh throw. Nếu dùng `ok-form`, form được gửi khi promise thành công.
 
-**Chặn gửi hai lần.** Từ bản phát hành sau 2026.12.24, `send-once` trên form cho lần submit đầu đi qua và chặn các lần sau cho đến khi trang được thay: cú bấm đúp, phím Enter sau khi bấm, một nút gửi khác, `requestSubmit()`. Nút đã bấm giữ nguyên name và value. `send-once="5000"` mở lại form sau năm giây, dành cho việc tải tệp xuống hoặc câu trả lời giữ nguyên trang. Tính năng này không chặn `form.submit()` và không phải là idempotency trên server.
+**Chặn gửi hai lần.** Từ bản 2026.12.25, `send-once` trên form cho lần submit đầu đi qua và chặn các lần sau cho đến khi trang được thay: cú bấm đúp, phím Enter sau khi bấm, một nút gửi khác, `requestSubmit()`. Nút đã bấm giữ nguyên name và value. `send-once="5000"` mở lại form sau năm giây, dành cho việc tải tệp xuống hoặc câu trả lời giữ nguyên trang. Tính năng này không chặn `form.submit()` và không phải là idempotency trên server.
 
 **Nhiều form trùng tên trường.** Laravel giữ dữ liệu cũ (old input) trong một danh sách chung, nên đặt tên error bag không tách được hai form. `form-key` làm được việc đó: sau một request bị từ chối, chỉ form đã gửi hiện lỗi và nội dung người dùng đã nhập. Controller giữ nguyên, nhưng phải chuyển hướng kèm theo input, như `$request->validate()` vẫn làm.
 

@@ -183,7 +183,7 @@ New in this release:
 
 If you give your own translations, add `ispa.datepicker.choose`, `ispa.rangepicker.incomplete` and `ispa.timepicker.incomplete`.
 
-## Changes in the next release
+## Changes in 2026.12.25
 
 No prop, event or slot is removed. This release is about what a form sends, so several behaviours change. Read the list before you upgrade, and update all the iSPA Element packages of a project together. With Blade, that means the Composer package `ispa-tech/element-blade` and the npm script `@ispa-tech/element-alpine`: a new view with an old script, or the other way round, keeps the old faults.
 
@@ -198,6 +198,8 @@ No prop, event or slot is removed. This release is about what a form sends, so s
 - **Typed tags are kept.** In a select with `mode="tags"` (Vue and Blade), text that was typed and not entered becomes a tag when the person leaves the field, and in a submit. Escape drops it.
 - **A colour field refuses wrong text.** A Vue form reads the text of `IColorInput` and `IInputNumber` when it is submitted. Text that is not a colour now refuses the submit, where the old colour was sent.
 - **Tree and chip group keep unknown keys.** In Vue, React, Svelte and React Native, a checked key whose node or option is not loaded stays in the value. A key that your server has deleted is therefore sent back at each save. If the server refuses unknown keys, drop them when everything is loaded: `checked = checked.filter((key) => allKeys.has(key))`.
+
+- **An upload in Vue names the files it drops.** When the page puts another list in `fileList` while `beforeUpload` still checks a file, that file is not added. It is now named under the control, and `reject` has it with the reason `replaced`. If your page loads its list late, disable the upload until the list is there.
 
 ### Blade forms
 
@@ -214,7 +216,7 @@ A theme that is chosen in one tab is now shown in the other open tabs of the sit
 
 ### New texts
 
-A project with its own translations, or with published Blade language files, adds these keys, in English and in Vietnamese: `toast.label`, `datepicker.blocked`, `datepicker.invalid`, `datepicker.choose`, `rangepicker.incomplete`, `timepicker.invalid`, `timepicker.incomplete`, `upload.wait` and `upload.cancel`. In the web packages other than Blade the keys start with `ispa.`.
+A project with its own translations, or with published Blade language files, adds these keys, in English and in Vietnamese: `toast.label`, `datepicker.blocked`, `datepicker.invalid`, `datepicker.choose`, `rangepicker.incomplete`, `timepicker.invalid`, `timepicker.incomplete`, `upload.wait` and `upload.cancel`. In the web packages other than Blade the keys start with `ispa.`. Vue also has `ispa.upload.rejected_replaced`.
 
 ### Also visible
 

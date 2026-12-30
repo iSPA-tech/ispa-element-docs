@@ -82,11 +82,11 @@ While a submit button of a form is `loading`, the form is not sent again: anothe
 
 When the promise rejects, the dialog stays open and works again. Show the error yourself, and give the request a time limit, because a promise that never settles keeps the dialog open.
 
-**Dates that cannot be read.** From the release after 2026.12.24, a date or time picker keeps refused text in the field with the reason and stops the submit of the form. A page without a form gets the reason from `onTextError` and saves only while it is empty.
+**Dates that cannot be read.** Since 2026.12.25, a date or time picker keeps refused text in the field with the reason and stops the submit of the form. A page without a form gets the reason from `onTextError` and saves only while it is empty.
 
 ## Search on a server
 
-From the release after 2026.12.24, `ISelect` reports the typed text with `onSearch`. `filterOption={false}` leaves the filter to the server, and `optionsFor` names the text that `options` answer, so that a result of an older search cannot be chosen. Keep the two in one value. Add a delay before the request if your server needs one.
+Since 2026.12.25, `ISelect` reports the typed text with `onSearch`. `filterOption={false}` leaves the filter to the server, and `optionsFor` names the text that `options` answer, so that a result of an older search cannot be chosen. Keep the two in one value. Add a delay before the request if your server needs one.
 
 ```tsx
 import { ISelect } from '@ispa-tech/element-react'

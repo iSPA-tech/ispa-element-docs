@@ -145,7 +145,7 @@ Với Tailwind CSS, bạn có thêm hai file:
 - **Không cần script.** Import `@ispa-tech/element-tokens/system-dark.css` để có giá trị của chế độ tối theo `prefers-color-scheme: dark`. Nếu trang chọn chế độ sáng bằng `.light` hoặc `data-theme="light"`, trang vẫn giữ chế độ sáng.
 - **Variant `dark:`.** Package không khai báo variant `dark:`, nên nó không bao giờ đổi nghĩa của `dark:` trong dự án của bạn. Nếu dự án chưa có variant này, hãy import `@ispa-tech/element-tokens/dark-variant.css`.
 
-**Các tab khác.** Từ bản phát hành sau 2026.12.24, lựa chọn bằng công tắc giao diện cũng được hiển thị ở các tab khác đang mở của trang web. Chỉ trang có công tắc giao diện, hoặc đã gọi `watchTheme` của `@ispa-tech/element-core`, mới làm theo tab khác.
+**Các tab khác.** Từ bản 2026.12.25, lựa chọn bằng công tắc giao diện cũng được hiển thị ở các tab khác đang mở của trang web. Chỉ trang có công tắc giao diện, hoặc đã gọi `watchTheme` của `@ispa-tech/element-core`, mới làm theo tab khác.
 
 ## Tên của Tailwind
 
