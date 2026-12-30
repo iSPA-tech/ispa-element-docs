@@ -35,10 +35,7 @@ export function sha256(text) {
 
 /** The id Git gives the same bytes, so a revision can be named without calling Git. */
 export function gitBlobId(buffer) {
-    return createHash('sha1')
-        .update(`blob ${buffer.length}\0`)
-        .update(buffer)
-        .digest('hex')
+    return createHash('sha1').update(`blob ${buffer.length}\0`).update(buffer).digest('hex')
 }
 
 function sortDeep(value) {
@@ -65,14 +62,18 @@ export function hashData(value) {
 // Paths
 
 export function assertSlug(slug) {
-    if (typeof slug !== 'string' || !SLUG_PATTERN.test(slug)) throw new Error(`Slug not accepted: ${JSON.stringify(slug)}`)
+    if (typeof slug !== 'string' || !SLUG_PATTERN.test(slug))
+        throw new Error(`Slug not accepted: ${JSON.stringify(slug)}`)
     return slug
 }
 
 export function assertLocale(locale, config) {
-    if (typeof locale !== 'string' || !LOCALE_PATTERN.test(locale)) throw new Error(`Locale not accepted: ${JSON.stringify(locale)}`)
+    if (typeof locale !== 'string' || !LOCALE_PATTERN.test(locale))
+        throw new Error(`Locale not accepted: ${JSON.stringify(locale)}`)
     if (!config.targetLocales.includes(locale)) {
-        throw new Error(`Locale "${locale}" is not a target of this site (${config.targetLocales.join(', ')})`)
+        throw new Error(
+            `Locale "${locale}" is not a target of this site (${config.targetLocales.join(', ')})`
+        )
     }
     return locale
 }
@@ -87,7 +88,8 @@ export function resolveInside(root, base, rel) {
     const rootReal = fs.realpathSync(root)
     const baseAbs = path.resolve(rootReal, base)
     const abs = path.resolve(baseAbs, rel)
-    if (!inside(baseAbs, rootReal) || !inside(abs, baseAbs) || abs === baseAbs) throw new Error(`Path leaves ${base}: ${rel}`)
+    if (!inside(baseAbs, rootReal) || !inside(abs, baseAbs) || abs === baseAbs)
+        throw new Error(`Path leaves ${base}: ${rel}`)
 
     const stat = fs.lstatSync(abs, { throwIfNoEntry: false })
     if (stat?.isSymbolicLink()) throw new Error(`Path is a link: ${rel}`)
@@ -112,7 +114,16 @@ export function emptyManifest(locale) {
     return { schemaVersion: SCHEMA_VERSION, locale, entries: {} }
 }
 
-const ENTRY_KEYS = ['glossaryVersion', 'review', 'reviewStatus', 'sourceHash', 'sourceLocale', 'sourceRevision', 'structureHash', 'targetHash']
+const ENTRY_KEYS = [
+    'glossaryVersion',
+    'review',
+    'reviewStatus',
+    'sourceHash',
+    'sourceLocale',
+    'sourceRevision',
+    'structureHash',
+    'targetHash',
+]
 const REVIEW_KEYS = ['evidenceHash', 'glossaryVersion', 'sourceHash', 'structureHash', 'targetHash']
 const UNREVIEWED = REVIEW_STATUSES[0]
 
@@ -136,30 +147,47 @@ export function reviewTicket(locale, slug, binding) {
 
 /** A review status above machine-translated counts only with a record of the version it approved, and only for that version. */
 function reviewErrors(entry) {
-    if (entry.reviewStatus === UNREVIEWED) return entry.review === null ? [] : ['"review" must be null while the page is machine-translated']
+    if (entry.reviewStatus === UNREVIEWED)
+        return entry.review === null
+            ? []
+            : ['"review" must be null while the page is machine-translated']
     const review = entry.review
-    if (!review || typeof review !== 'object' || Array.isArray(review)) return [`"${entry.reviewStatus}" needs the record of the version that was reviewed`]
-    if (Object.keys(review).sort().join() !== REVIEW_KEYS.join()) return [`"review" keys must be ${REVIEW_KEYS.join(', ')}`]
+    if (!review || typeof review !== 'object' || Array.isArray(review))
+        return [`"${entry.reviewStatus}" needs the record of the version that was reviewed`]
+    if (Object.keys(review).sort().join() !== REVIEW_KEYS.join())
+        return [`"review" keys must be ${REVIEW_KEYS.join(', ')}`]
     if (!/^[0-9a-f]{64}$/.test(review.evidenceHash)) return ['"review.evidenceHash" is not a hash']
     const binding = reviewBinding(entry)
     const moved = Object.keys(binding).filter((key) => review[key] !== binding[key])
-    return moved.length ? [`the review approved another version (${moved.join(', ')} differ): it is no evidence for this one`] : []
+    return moved.length
+        ? [
+              `the review approved another version (${moved.join(', ')} differ): it is no evidence for this one`,
+          ]
+        : []
 }
 
 export function validateManifest(manifest, locale) {
     const errors = []
-    if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) return ['manifest is not an object']
-    if (manifest.schemaVersion !== SCHEMA_VERSION) errors.push(`schemaVersion must be ${SCHEMA_VERSION}`)
+    if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest))
+        return ['manifest is not an object']
+    if (manifest.schemaVersion !== SCHEMA_VERSION)
+        errors.push(`schemaVersion must be ${SCHEMA_VERSION}`)
     if (manifest.locale !== locale) errors.push(`locale must be "${locale}"`)
-    if (!manifest.entries || typeof manifest.entries !== 'object' || Array.isArray(manifest.entries)) {
+    if (
+        !manifest.entries ||
+        typeof manifest.entries !== 'object' ||
+        Array.isArray(manifest.entries)
+    ) {
         errors.push('entries must be an object')
         return errors
     }
     for (const [slug, entry] of Object.entries(manifest.entries)) {
         if (!SLUG_PATTERN.test(slug)) errors.push(`entry "${slug}": slug not accepted`)
         const keys = Object.keys(entry ?? {}).sort()
-        if (keys.join() !== ENTRY_KEYS.join()) errors.push(`entry "${slug}": keys must be ${ENTRY_KEYS.join(', ')}`)
-        else if (!REVIEW_STATUSES.includes(entry.reviewStatus)) errors.push(`entry "${slug}": reviewStatus not accepted`)
+        if (keys.join() !== ENTRY_KEYS.join())
+            errors.push(`entry "${slug}": keys must be ${ENTRY_KEYS.join(', ')}`)
+        else if (!REVIEW_STATUSES.includes(entry.reviewStatus))
+            errors.push(`entry "${slug}": reviewStatus not accepted`)
         else for (const error of reviewErrors(entry)) errors.push(`entry "${slug}": ${error}`)
     }
     return errors
@@ -176,11 +204,21 @@ export function readManifest(root, locale) {
     }
     // Schema 1 kept a review status that was tied to no version. Such an approval proves nothing about the text that
     // is in the repository now, so it is read as machine-translated; the next write stores schema 2.
-    if (manifest && manifest.schemaVersion === 1 && manifest.entries && typeof manifest.entries === 'object') {
+    if (
+        manifest &&
+        manifest.schemaVersion === 1 &&
+        manifest.entries &&
+        typeof manifest.entries === 'object'
+    ) {
         manifest = {
             ...manifest,
             schemaVersion: SCHEMA_VERSION,
-            entries: Object.fromEntries(Object.entries(manifest.entries).map(([slug, entry]) => [slug, { ...entry, reviewStatus: UNREVIEWED, review: null }])),
+            entries: Object.fromEntries(
+                Object.entries(manifest.entries).map(([slug, entry]) => [
+                    slug,
+                    { ...entry, reviewStatus: UNREVIEWED, review: null },
+                ])
+            ),
         }
     }
     const errors = validateManifest(manifest, locale)
@@ -194,9 +232,11 @@ export function serializeManifest(manifest) {
 
 export function readGlossary(root, locale) {
     const file = path.join(root, 'i18n', locale, 'glossary.json')
-    if (!fs.existsSync(file)) return { version: 0, terms: [], doNotTranslate: [], forbidden: [], labels: [] }
+    if (!fs.existsSync(file))
+        return { version: 0, terms: [], doNotTranslate: [], forbidden: [], labels: [] }
     const glossary = JSON.parse(fs.readFileSync(file, 'utf8'))
-    if (!Number.isInteger(glossary.version)) throw new Error(`i18n/${locale}/glossary.json: version must be a whole number`)
+    if (!Number.isInteger(glossary.version))
+        throw new Error(`i18n/${locale}/glossary.json: version must be a whole number`)
     return { terms: [], doNotTranslate: [], forbidden: [], labels: [], ...glossary }
 }
 
@@ -213,7 +253,14 @@ export function readGlossary(root, locale) {
  * @param {string[]} input.errors validation errors of the existing target
  * @returns {{ state: string, reasons: string[] }} every reason is kept; the state is the one that protects hand edits best
  */
-export function computeState({ excluded, source, targetHash, entry, glossaryVersion, errors = [] }) {
+export function computeState({
+    excluded,
+    source,
+    targetHash,
+    entry,
+    glossaryVersion,
+    errors = [],
+}) {
     const reasons = []
     if (!source) {
         if (entry) reasons.push('the manifest has an entry and the source page is gone')
@@ -225,11 +272,24 @@ export function computeState({ excluded, source, targetHash, entry, glossaryVers
         return { state: 'EXCLUDED', reasons: [excluded, ...reasons] }
     }
     if (!targetHash) {
-        return { state: 'MISSING', reasons: [entry ? 'the manifest has an entry and the translated file is gone' : 'not translated yet'] }
+        return {
+            state: 'MISSING',
+            reasons: [
+                entry
+                    ? 'the manifest has an entry and the translated file is gone'
+                    : 'not translated yet',
+            ],
+        }
     }
     if (!entry) {
         if (errors.length) reasons.push(`${errors.length} validation error(s)`)
-        return { state: 'REVIEW_REQUIRED', reasons: ['a translated file exists without a manifest entry: review it before it is accepted', ...reasons] }
+        return {
+            state: 'REVIEW_REQUIRED',
+            reasons: [
+                'a translated file exists without a manifest entry: review it before it is accepted',
+                ...reasons,
+            ],
+        }
     }
 
     const sourceChanged = entry.sourceHash !== source.sourceHash
@@ -240,7 +300,10 @@ export function computeState({ excluded, source, targetHash, entry, glossaryVers
     if (sourceChanged) reasons.push('the source text changed after the translation')
     if (targetChanged) reasons.push('the translated file was edited outside the tool')
     if (structureChanged) reasons.push('the structure of the source changed')
-    if (glossaryChanged) reasons.push(`the glossary is at version ${glossaryVersion}, the translation used ${entry.glossaryVersion}`)
+    if (glossaryChanged)
+        reasons.push(
+            `the glossary is at version ${glossaryVersion}, the translation used ${entry.glossaryVersion}`
+        )
     if (errors.length) reasons.push(`${errors.length} validation error(s)`)
 
     let state = 'CURRENT'
@@ -264,7 +327,12 @@ export function collectStatus(adapter, locale, scope = 'all') {
     const pilot = new Set(adapter.config.pilot ?? [])
     const sourceSlugs = new Set(adapter.slugs())
     const targetSlugs = new Set(adapter.targets(locale))
-    const all = new Set([...sourceSlugs, ...targetSlugs, ...Object.keys(manifest.entries), ...pilot])
+    const all = new Set([
+        ...sourceSlugs,
+        ...targetSlugs,
+        ...Object.keys(manifest.entries),
+        ...pilot,
+    ])
     const rows = []
 
     for (const slug of [...all].sort()) {
@@ -273,10 +341,15 @@ export function collectStatus(adapter, locale, scope = 'all') {
         const entry = manifest.entries[slug] ?? null
         const targetRel = adapter.targetRel(locale, slug)
         const targetFile = path.join(adapter.root, targetRel)
-        const targetText = fs.existsSync(targetFile) ? normalize(fs.readFileSync(targetFile, 'utf8')) : null
+        const targetText = fs.existsSync(targetFile)
+            ? normalize(fs.readFileSync(targetFile, 'utf8'))
+            : null
         const targetHash = targetText === null ? null : sha256(targetText)
         const excluded = source ? adapter.excluded(slug) : null
-        const validation = source && !excluded && targetText !== null ? adapter.validate(locale, slug, targetText) : { errors: [], warnings: [] }
+        const validation =
+            source && !excluded && targetText !== null
+                ? adapter.validate(locale, slug, targetText)
+                : { errors: [], warnings: [] }
         const { state, reasons } = computeState({
             excluded,
             source,
@@ -286,7 +359,9 @@ export function collectStatus(adapter, locale, scope = 'all') {
             errors: validation.errors,
         })
         if (entry && entry.reviewStatus !== UNREVIEWED && state !== 'CURRENT') {
-            reasons.push(`the "${entry.reviewStatus}" approval covered the version before this change`)
+            reasons.push(
+                `the "${entry.reviewStatus}" approval covered the version before this change`
+            )
         }
         rows.push({
             slug,
@@ -319,17 +394,21 @@ export function collectStatus(adapter, locale, scope = 'all') {
 export function checkProblems(status) {
     const problems = []
     for (const row of status.rows) {
-        if (row.state === 'MISSING' && row.pilot) problems.push(`${row.slug}: MISSING, and the page is in the pilot list`)
+        if (row.state === 'MISSING' && row.pilot)
+            problems.push(`${row.slug}: MISSING, and the page is in the pilot list`)
         if (row.state !== 'ORPHANED' && row.state !== 'EXCLUDED') {
             for (const error of row.errors) problems.push(`${row.slug}: ${error}`)
         }
-        if (row.state === 'CONFLICT') problems.push(`${row.slug}: CONFLICT, ${row.reasons.join('; ')}`)
+        if (row.state === 'CONFLICT')
+            problems.push(`${row.slug}: CONFLICT, ${row.reasons.join('; ')}`)
     }
     return problems
 }
 
 export function coverage(status) {
-    const counted = status.rows.filter((row) => row.state !== 'EXCLUDED' && row.state !== 'ORPHANED')
+    const counted = status.rows.filter(
+        (row) => row.state !== 'EXCLUDED' && row.state !== 'ORPHANED'
+    )
     const translated = counted.filter((row) => row.targetHash)
     const by = {}
     for (const row of status.rows) by[row.state] = (by[row.state] ?? 0) + 1
@@ -354,8 +433,10 @@ export function multisetDiff(a, b) {
     const right = multiset(b)
     const missing = []
     const extra = []
-    for (const [value, count] of left) for (let i = right.get(value) ?? 0; i < count; i++) missing.push(value)
-    for (const [value, count] of right) for (let i = left.get(value) ?? 0; i < count; i++) extra.push(value)
+    for (const [value, count] of left)
+        for (let i = right.get(value) ?? 0; i < count; i++) missing.push(value)
+    for (const [value, count] of right)
+        for (let i = left.get(value) ?? 0; i < count; i++) extra.push(value)
     return { missing, extra }
 }
 
@@ -367,12 +448,15 @@ const show = (values, limit = 6) =>
 
 export function splitFrontmatter(raw) {
     const match = normalize(raw).match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*\n?([\s\S]*)$/)
-    return match ? { frontmatter: match[1], body: match[2] } : { frontmatter: null, body: normalize(raw) }
+    return match
+        ? { frontmatter: match[1], body: match[2] }
+        : { frontmatter: null, body: normalize(raw) }
 }
 
 function flatten(value, prefix, out) {
     if (value && typeof value === 'object' && !Array.isArray(value)) {
-        for (const key of Object.keys(value)) flatten(value[key], prefix ? `${prefix}.${key}` : key, out)
+        for (const key of Object.keys(value))
+            flatten(value[key], prefix ? `${prefix}.${key}` : key, out)
     } else if (Array.isArray(value)) {
         out.set(`${prefix}.length`, value.length)
         value.forEach((item, index) => flatten(item, `${prefix}.${index}`, out))
@@ -399,7 +483,9 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
                 name,
                 {
                     selfClosing: tag.selfClosing ?? false,
-                    attributes: Object.fromEntries([...(tag.translate ?? []), ...(tag.control ?? [])].map((key) => [key, {}])),
+                    attributes: Object.fromEntries(
+                        [...(tag.translate ?? []), ...(tag.control ?? [])].map((key) => [key, {}])
+                    ),
                 },
             ])
         ),
@@ -437,7 +523,10 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
         for (const error of Markdoc.validate(ast, schema)) {
             const level = error.error?.level
             if (level === 'error' || level === 'critical') {
-                out.syntax.push({ line: (error.lines?.[0] ?? 0) + 1, message: `${error.error.id}: ${error.error.message}` })
+                out.syntax.push({
+                    line: (error.lines?.[0] ?? 0) + 1,
+                    message: `${error.error.id}: ${error.error.message}`,
+                })
             }
         }
 
@@ -460,22 +549,33 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
                     }
                     node.children.forEach(collect)
                     out.blocks.push(`h${node.attributes.level}`)
-                    out.headings.push({ level: node.attributes.level, text: plain(node), id: node.attributes.id ?? slugify(pieces.join(' ')) })
+                    out.headings.push({
+                        level: node.attributes.level,
+                        text: plain(node),
+                        id: node.attributes.id ?? slugify(pieces.join(' ')),
+                    })
                     break
                 }
                 case 'fence':
-                    out.blocks.push(`fence:${node.attributes.language ?? ''}:${sha256(node.attributes.content ?? '').slice(0, 16)}`)
+                    out.blocks.push(
+                        `fence:${node.attributes.language ?? ''}:${sha256(node.attributes.content ?? '').slice(0, 16)}`
+                    )
                     return
                 case 'paragraph':
                     out.blocks.push('p')
                     out.paragraphs.push(plain(node))
                     break
                 case 'list':
-                    out.blocks.push(`${node.attributes.ordered ? 'ol' : 'ul'}:${node.children.length}`)
+                    out.blocks.push(
+                        `${node.attributes.ordered ? 'ol' : 'ul'}:${node.children.length}`
+                    )
                     break
                 case 'table': {
                     const rows = []
-                    const find = (child) => (child.type === 'tr' ? rows.push(child.children.length) : (child.children ?? []).forEach(find))
+                    const find = (child) =>
+                        child.type === 'tr'
+                            ? rows.push(child.children.length)
+                            : (child.children ?? []).forEach(find)
                     find(node)
                     out.blocks.push(`table:${rows.length}x${rows[0] ?? 0}`)
                     break
@@ -498,7 +598,9 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
                     const translated = Object.keys(node.attributes ?? {})
                         .filter((key) => (conf.translate ?? []).includes(key))
                         .sort()
-                    out.blocks.push(`tag:${node.tag}:${stableStringify(control)}:${translated.join(',')}`)
+                    out.blocks.push(
+                        `tag:${node.tag}:${stableStringify(control)}:${translated.join(',')}`
+                    )
                     break
                 }
                 case 'code':
@@ -524,8 +626,19 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
         walk(ast)
 
         out.numbers = out.prose.flatMap((text) => text.match(NUMBER) ?? [])
-        out.words = countWords(out.prose.join(' ')) + (data ? countWords([...flatten(data, '', new Map()).values()].filter((v) => typeof v === 'string').join(' ')) : 0)
-        out.structureHash = hashData({ blocks: out.blocks, frontmatter: data ? [...flatten(data, '', new Map()).keys()].sort() : null })
+        out.words =
+            countWords(out.prose.join(' ')) +
+            (data
+                ? countWords(
+                      [...flatten(data, '', new Map()).values()]
+                          .filter((v) => typeof v === 'string')
+                          .join(' ')
+                  )
+                : 0)
+        out.structureHash = hashData({
+            blocks: out.blocks,
+            frontmatter: data ? [...flatten(data, '', new Map()).keys()].sort() : null,
+        })
         return out
     }
 
@@ -545,7 +658,8 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
             if (known.includes(item.message)) known.splice(known.indexOf(item.message), 1)
             else errors.push(`Markdoc, line ${item.line}: ${item.message}`)
         }
-        if (target.frontmatterError) errors.push(`front matter is not YAML: ${target.frontmatterError}`)
+        if (target.frontmatterError)
+            errors.push(`front matter is not YAML: ${target.frontmatterError}`)
 
         // Front matter: same keys, same shape, text present.
         if ((source.data === null) !== (target.data === null)) {
@@ -562,8 +676,12 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
                 const other = b.get(key)
                 const fixed = (options.identicalFrontmatter ?? []).includes(key)
                 if (typeof value !== 'string' || fixed) {
-                    if (value !== other) errors.push(`front matter "${key}" must stay ${JSON.stringify(value)}`)
-                } else if (typeof other !== 'string' || (value.trim() !== '' && other.trim() === '')) {
+                    if (value !== other)
+                        errors.push(`front matter "${key}" must stay ${JSON.stringify(value)}`)
+                } else if (
+                    typeof other !== 'string' ||
+                    (value.trim() !== '' && other.trim() === '')
+                ) {
                     errors.push(`front matter "${key}" must be text`)
                 }
             }
@@ -573,10 +691,18 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
         const length = Math.max(source.blocks.length, target.blocks.length)
         for (let index = 0; index < length; index++) {
             if (source.blocks[index] !== target.blocks[index]) {
-                const label = (block) => (block === undefined ? 'nothing' : block.startsWith('fence:') ? `a code block (${block.split(':')[1] || 'no language'})` : block)
+                const label = (block) =>
+                    block === undefined
+                        ? 'nothing'
+                        : block.startsWith('fence:')
+                          ? `a code block (${block.split(':')[1] || 'no language'})`
+                          : block
                 errors.push(
                     `structure differs at block ${index + 1} of ${source.blocks.length}: the source has ${label(source.blocks[index])}, the translation has ${label(target.blocks[index])}` +
-                        (source.blocks[index]?.startsWith('fence:') && target.blocks[index]?.startsWith('fence:') ? ' (the code must stay byte for byte)' : '')
+                        (source.blocks[index]?.startsWith('fence:') &&
+                        target.blocks[index]?.startsWith('fence:')
+                            ? ' (the code must stay byte for byte)'
+                            : '')
                 )
                 break
             }
@@ -603,7 +729,8 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
         }
 
         for (const attribute of target.attributes) {
-            if (typeof attribute.value !== 'string' || attribute.value.trim() === '') errors.push(`attribute "${attribute.key}" of ${attribute.tag} must be text`)
+            if (typeof attribute.value !== 'string' || attribute.value.trim() === '')
+                errors.push(`attribute "${attribute.key}" of ${attribute.tag} must be text`)
         }
 
         // Numbers: a version, a date or a time must stay; a plain count may be written in words.
@@ -611,15 +738,22 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
         const strict = (value) => /\D/.test(value) || value.length >= 4
         const lostStrict = numbers.missing.filter(strict)
         const addedStrict = numbers.extra.filter(strict)
-        if (lostStrict.length) errors.push(`number, version or date missing or changed: ${show(lostStrict)}`)
-        if (addedStrict.length) errors.push(`number, version or date added or changed: ${show(addedStrict)}`)
+        if (lostStrict.length)
+            errors.push(`number, version or date missing or changed: ${show(lostStrict)}`)
+        if (addedStrict.length)
+            errors.push(`number, version or date added or changed: ${show(addedStrict)}`)
         const loose = [...numbers.missing, ...numbers.extra].filter((value) => !strict(value))
         if (loose.length) warnings.push(`counts differ, check them by reading: ${show(loose)}`)
 
         // Text copied without translation.
-        const sourceParagraphs = new Set(source.paragraphs.filter((text) => countWords(text.replace(/`[^`]*`/g, '')) >= 6))
+        const sourceParagraphs = new Set(
+            source.paragraphs.filter((text) => countWords(text.replace(/`[^`]*`/g, '')) >= 6)
+        )
         const copied = target.paragraphs.filter((text) => sourceParagraphs.has(text))
-        if (copied.length) errors.push(`${copied.length} paragraph(s) left untranslated, the first: ${JSON.stringify(copied[0].slice(0, 80))}`)
+        if (copied.length)
+            errors.push(
+                `${copied.length} paragraph(s) left untranslated, the first: ${JSON.stringify(copied[0].slice(0, 80))}`
+            )
 
         const glossary = options.glossary
         if (glossary) {
@@ -627,17 +761,29 @@ export function createToolkit({ Markdoc, yaml, slugifyWithCounter }, tags = {}) 
             const targetText = target.prose.join('\n')
             const count = (text, term) => text.split(term).length - 1
             for (const term of glossary.doNotTranslate ?? []) {
-                if (count(targetText, term) < count(sourceText, term)) errors.push(`name that must stay as it is occurs less often than in the source: ${JSON.stringify(term)}`)
+                if (count(targetText, term) < count(sourceText, term))
+                    errors.push(
+                        `name that must stay as it is occurs less often than in the source: ${JSON.stringify(term)}`
+                    )
             }
             for (const item of glossary.forbidden ?? []) {
-                const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${item.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'iu')
-                if (pattern.test(targetText)) errors.push(`word not allowed by the glossary: ${JSON.stringify(item.term)}${item.reason ? ` (${item.reason})` : ''}`)
+                const pattern = new RegExp(
+                    `(?<![\\p{L}\\p{N}])${item.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`,
+                    'iu'
+                )
+                if (pattern.test(targetText))
+                    errors.push(
+                        `word not allowed by the glossary: ${JSON.stringify(item.term)}${item.reason ? ` (${item.reason})` : ''}`
+                    )
             }
         }
 
         if (options.sourceIsVietnamese) {
             const left = target.prose.filter((text) => VIETNAMESE.test(text))
-            if (left.length) warnings.push(`${left.length} piece(s) of text still contain Vietnamese letters (fine for a quoted label), the first: ${JSON.stringify(left[0].slice(0, 80))}`)
+            if (left.length)
+                warnings.push(
+                    `${left.length} piece(s) of text still contain Vietnamese letters (fine for a quoted label), the first: ${JSON.stringify(left[0].slice(0, 80))}`
+                )
         }
 
         return { errors, warnings }
