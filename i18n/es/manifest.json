@@ -691,18 +691,18 @@
     "components/embed": {
       "glossaryVersion": 2,
       "review": {
-        "evidenceHash": "a74f069855aaf781dcbbb25399da4530b0fa5329c5db36b994c8a26c1aa79813",
+        "evidenceHash": "8a1031307bf358ffa54792dbb031b9297e952947d30cc462335c0b8e2c56364b",
         "glossaryVersion": 2,
         "sourceHash": "2372da5a6f037b6d399b1d98746f3a56f5eee9ed3773447e603ec7e1fd2a277f",
         "structureHash": "2d85dc808ecac22b6d25b0ce8bbb156084f475fc95a15c91c34cd4558ea9e6ab",
-        "targetHash": "408a5287b5c526c4dbcc14b3918c107e9a54769531d79462ffdd5051e0987707"
+        "targetHash": "744564f35186911be452b58a9f941a502cedbbc2ef9113fdc6936aa681c1a20c"
       },
       "reviewStatus": "agent-reviewed",
       "sourceHash": "2372da5a6f037b6d399b1d98746f3a56f5eee9ed3773447e603ec7e1fd2a277f",
       "sourceLocale": "en",
       "sourceRevision": "1f646671c3d88bc4548110875b441510d57fffa2",
       "structureHash": "2d85dc808ecac22b6d25b0ce8bbb156084f475fc95a15c91c34cd4558ea9e6ab",
-      "targetHash": "408a5287b5c526c4dbcc14b3918c107e9a54769531d79462ffdd5051e0987707"
+      "targetHash": "744564f35186911be452b58a9f941a502cedbbc2ef9113fdc6936aa681c1a20c"
     },
     "components/empty": {
       "glossaryVersion": 2,

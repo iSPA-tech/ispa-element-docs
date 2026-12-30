@@ -11,6 +11,7 @@ import * as fs from 'fs'
 import * as path from 'path'
 import yaml from 'js-yaml'
 
+import { correct } from './corrections.mjs'
 import { libraryPath } from './library.mjs'
 
 const root = process.cwd()
@@ -31,7 +32,8 @@ export function contractsDir() {
 
 let cache = null
 
-/** @returns {Array<{ id: string, title: string, data: any, body: string }>} sorted by id */
+/** `data` is the front matter as released. `summary`, `body` and `defaults` are what the site shows: see corrections.mjs.
+ *  @returns {Array<{ id: string, title: string, data: any, summary: string, body: string, defaults: Record<string, string>, note: string | null }>} sorted by id */
 export function loadContracts() {
   if (cache) return cache
 
@@ -53,7 +55,7 @@ export function loadContracts() {
       const data = yaml.load(match[1])
       const body = match[2].trim()
       const heading = body.match(/^#\s+(.+)$/m)?.[1]?.trim()
-      return { id: data.id, title: heading ?? titleCase(data.id), data, body }
+      return { id: data.id, title: heading ?? titleCase(data.id), data, ...correct({ id: data.id, data, body }, raw) }
     })
 
   return cache

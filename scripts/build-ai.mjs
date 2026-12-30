@@ -131,7 +131,9 @@ const notes = {
 }
 
 const index = contracts.map((contract) => {
-  const { id, title, data } = contract
+  const { id, title, data, summary, note: correction } = contract
+  // The released contract and registry stay as they are; a known error in them is named beside them.
+  const known_error = correction ? { documentation_correction: correction } : {}
   const on = platformsFor(id)
   const entries = Object.fromEntries(
     Object.keys(registry.adapters).flatMap((adapter) => {
@@ -152,6 +154,7 @@ const index = contracts.map((contract) => {
       ...platformInfo[platform],
       source: found ? 'registry' : 'contract',
       note: notes[source],
+      ...known_error,
       ...(platform === 'vue' && Object.keys(sources).length
         ? { examples_note: 'Samples that write `<i-name>` without an import rely on the plugin: `app.use(IspaElement)`.' }
         : {}),
@@ -165,7 +168,7 @@ const index = contracts.map((contract) => {
     version,
     id,
     title,
-    summary: data.summary,
+    summary,
     status: data.status,
     group: groupOf(id),
     documentation: { markdown: markdownUrl(['components', id]), html: `${siteUrl}/en/components/${id}` },
@@ -179,12 +182,13 @@ const index = contracts.map((contract) => {
       ? Object.fromEntries(Object.entries(entries).map(([key, e]) => [key, e.status]))
       : null,
     adapter_status: adapterStatus[id] ?? null,
+    ...known_error,
     contract: data,
   })
   return {
     id,
     title,
-    summary: data.summary,
+    summary,
     group: groupOf(id),
     status: data.status,
     platforms: on,

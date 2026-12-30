@@ -56,7 +56,7 @@ function componentsIndexMarkdown(locale) {
     if (!inGroup.length) continue
     out.push(`## ${L.groups[group] ?? group}`, '')
     for (const c of inGroup) {
-      const summary = readOverride(locale, c.id)?.summary ?? c.data.summary
+      const summary = readOverride(locale, c.id)?.summary ?? c.summary
       out.push(`- [${c.title}](/components/${c.id}): ${summary}`)
     }
     out.push('')

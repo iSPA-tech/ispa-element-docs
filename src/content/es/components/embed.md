@@ -1,5 +1,5 @@
 ---
-summary: "Un video, un mapa o cualquier página en un marco que conserva su espacio, con un póster y un botón previos para un video o un mapa, de modo que nada de un tercero se carga antes de que la persona lo pida (salvo que la página defina un poster remoto o youtubePoster; Blade, de forma predeterminada, sí carga la imagen del video de YouTube desde Google)."
+summary: "Un video, un mapa o cualquier página en un marco que conserva su espacio. Un video o un mapa muestran primero un botón, y su reproductor o su mapa solo se cargan cuando la persona lo pulsa. Un póster de otro host se carga antes, y en Blade también la imagen de un video de YouTube, desde Google, salvo que la página defina su propio póster o desactive la imagen."
 keyboard:
   - "En la fachada: carga el marco y le pasa el foco"
 reduced:
@@ -7,16 +7,17 @@ reduced:
 ---
 # Embed
 
-Para un video de YouTube o Vimeo, un mapa de Google o cualquier otra página. Aparte de la imagen de la fachada, el marco es lo único que se comunica con un tercero,
-y con una fachada no se crea hasta que la persona pulsa el botón.
+Para un video de YouTube o Vimeo, un mapa de Google o cualquier otra página. Con una fachada, el marco no se crea hasta que la persona
+pulsa el botón. Antes de eso, solo el póster puede venir de un tercero: una imagen de otro host que defina la página, o la imagen
+de un video de YouTube, que Blade muestra de forma predeterminada. Sin fachada, el marco se comunica con su host sin que la persona pulse nada.
 
 - `src`: la dirección. Una dirección de YouTube en cualquiera de sus formas (`watch?v=`, `youtu.be/`, `/live/`, `/shorts/`, `/embed/`) se convierte en la
   dirección de inserción sin cookies; una dirección de página de Vimeo se convierte en la de su reproductor; una dirección `google.com/maps/embed` se mantiene
   tal cual. Cualquier otra dirección `https:` se mantiene tal cual. Una dirección con cualquier otro esquema, o un texto que no es una dirección,
   no renderiza nada. Blade también rechaza una dirección con un carácter de control, un espacio en el host o una barra invertida antes de la
   query, que PHP interpretaría de forma distinta a un navegador.
-- Un `src` que cambia vuelve a la fachada: nada de la nueva dirección se carga hasta que la persona lo pide. Todos los marcos de video,
-  de YouTube y de Vimeo, tienen permiso para la reproducción automática.
+- Un `src` que cambia vuelve a la fachada, si la hay: el reproductor o la página de la nueva dirección solo se carga cuando la persona
+  lo pide. Todos los marcos de video, de YouTube y de Vimeo, tienen permiso para la reproducción automática.
 - `title`: el nombre del marco. Todos los marcos tienen uno. Cuando la página no indica ninguno, el nombre recurre a la cadena
   `ispa.embed.video` para un video, `ispa.embed.map` para un mapa e `ispa.embed.content` para cualquier otra página, y Vue
   registra una advertencia en desarrollo.

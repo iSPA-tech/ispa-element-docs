@@ -34,7 +34,7 @@ function demote(body) {
     .join('\n')
 }
 
-/** @param {{ id: string, title: string, data: any, body: string }} contract
+/** @param {{ id: string, title: string, data: any, summary: string, body: string, defaults?: Record<string, string> }} contract
  *  @param {Record<string, Record<string, string>> | undefined} examples the sources by platform and name
  *  @param {string[]} on the platforms that have the component
  *  @param {'en'|'vi'|'es'} locale
@@ -44,7 +44,7 @@ export function componentPageMarkdown(contract, examples, on, locale = 'en', ove
   const L = labels[locale] ?? labels.en
   const { id, title, data } = contract
   const body = override?.body ?? contract.body
-  const summaryText = override?.summary ?? data.summary
+  const summaryText = override?.summary ?? contract.summary
   const out = []
   const summary = String(summaryText).replace(/"/g, '\\"')
   const group = L.groups[groupOf(id)] ?? groupOf(id)
@@ -90,7 +90,7 @@ export function componentPageMarkdown(contract, examples, on, locale = 'en', ove
         props.map(([name, p]) => [
           code(name) + (p.deprecated_alias ? ` (${L.alias} ${code(p.deprecated_alias)})` : ''),
           code(p.type),
-          formatDefault(p.default),
+          contract.defaults?.[name] ?? formatDefault(p.default),
           p.values ? list(p.values) : '',
         ]),
       ),
