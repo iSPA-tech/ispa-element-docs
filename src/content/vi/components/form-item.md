@@ -17,7 +17,7 @@ Khi hai form trên cùng một trang có field trùng tên và cả hai form đ�
 
 Khi input của Element bên trong báo có thay đổi hoặc mất focus (blur), item chạy các quy tắc `change` và `blur` của nó. Sau đó item hiện trạng thái của mình. Với `error`, viền chuyển sang màu đỏ và control có thêm `aria-invalid`. Switch, slider, rate, chip group và upload cũng báo: change khi giá trị thay đổi, blur khi focus rời khỏi toàn bộ control. Switch không báo giá trị mà nó chuẩn hóa lúc mount.
 
-Trong React không có form: trang tự kiểm tra giá trị, ví dụ bằng `validateValue` của `@ispa-tech/element-core`, hàm này chạy cùng bộ rule, rồi truyền thông báo vào `error`.
+Trong React không có form: trang tự kiểm tra giá trị, ví dụ bằng `validateValue` của `@ispa-tech/element-core`, hàm này chạy cùng bộ quy tắc, rồi truyền thông báo qua `error`.
 
 ## Tên và thông báo của control
 

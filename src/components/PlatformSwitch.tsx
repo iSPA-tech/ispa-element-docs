@@ -22,17 +22,25 @@ const ui = {
         'react-native': 'Phần xem trước là ảnh chụp ví dụ trên trình giả lập iPhone. Các bảng bên dưới dùng tên trong contract; kiểu TypeScript của package liệt kê chính xác từng prop.',
         flutter: 'Phần xem trước là ảnh của ví dụ, do Flutter vẽ ở chiều rộng 390. Các bảng bên dưới dùng tên trong contract; trang API trên pub.dev liệt kê chính xác từng tham số.',
     },
+    es: {
+        platform: 'Plataforma',
+        layout: 'Las clases como space-y-6 y p-6 de estos ejemplos son clases de Tailwind para la disposición del ejemplo. Los componentes no las necesitan.',
+        astro: 'La vista previa muestra la página de HTML puro del ejemplo: los componentes de Astro generan los mismos elementos.',
+        'react-native': 'La vista previa es una imagen del ejemplo en el simulador de iPhone. Las tablas de abajo usan los nombres del contrato. Los tipos del paquete indican las props exactas.',
+        flutter: 'La vista previa es una imagen del ejemplo, dibujada por Flutter con un ancho de 390. Las tablas de abajo usan los nombres del contrato. La referencia de la API en pub.dev indica los parámetros exactos.',
+    },
 }
 
 export function PlatformSwitch({ available }: { available: Platform[] }) {
     const platform = usePlatform(available)
-    const t = ui[resolveLocaleFromPathname(usePathname() ?? '/').locale === 'vi' ? 'vi' : 'en']
+    const { locale } = resolveLocaleFromPathname(usePathname() ?? '/')
+    const t = ui[locale]
     const native = platform === 'react-native' || platform === 'flutter'
     // The Vue and the Blade components are made of Tailwind classes themselves.
     const compiled = !native && platform !== 'vue' && platform !== 'blade'
 
     return (
-        <div className="not-prose my-6">
+        <div className="not-prose my-6" lang={locale === 'es' ? locale : undefined}>
             <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-medium text-slate-700 dark:text-slate-200">{t.platform}</span>
                 <Segment

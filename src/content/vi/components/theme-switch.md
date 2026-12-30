@@ -31,7 +31,7 @@ Component chỉ đổi giao diện khi người dùng nhấn; nhấn vào lựa 
 
 - Blade: đặt `<x-ispa::theme-head />` trong `<head>`, trước stylesheet. Thẻ này in ra một script nội tuyến (dưới 400 byte), chỉ đặt `data-theme`. Nếu dùng Content-Security-Policy, hãy truyền nonce: `<x-ispa::theme-head nonce="{{ $nonce }}" />`.
 - Vue: gọi `applyTheme(readTheme())` (cả hai từ `@ispa-tech/element-core`) trong file entry của ứng dụng, trước `mount`.
-- React: gọi cùng hai hàm này trong file entry của ứng dụng, trước `render`. Trang do server vẽ thì cần một script trong `<head>`.
+- React: gọi cùng hai hàm này trong file entry của ứng dụng, trước `render`. Trang do server vẽ thì cần một script trong `<head>` thay cho cách này.
 
 ## Lớp expressive
 

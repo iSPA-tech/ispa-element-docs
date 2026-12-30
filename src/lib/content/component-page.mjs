@@ -37,9 +37,9 @@ function demote(body) {
 /** @param {{ id: string, title: string, data: any, body: string }} contract
  *  @param {Record<string, Record<string, string>> | undefined} examples the sources by platform and name
  *  @param {string[]} on the platforms that have the component
- *  @param {'en'|'vi'} locale
+ *  @param {'en'|'vi'|'es'} locale
  *  @param {{ summary?: string, body?: string, keyboard?: string[], reduced?: string[] } | null} override
- *         translated prose of one component (src/content/vi/components/<id>.md); everything else stays as in the contract */
+ *         translated prose of one component (src/content/<locale>/components/<id>.md); everything else stays as in the contract */
 export function componentPageMarkdown(contract, examples, on, locale = 'en', override = null) {
   const L = labels[locale] ?? labels.en
   const { id, title, data } = contract

@@ -20,8 +20,9 @@ Cho người dùng chọn từ một danh sách. `v-model` giữ giá trị đã
 
 ## Tùy chọn
 
-- `options`: danh sách giá trị dạng `{ label, value, disabled }`, hoặc danh sách nhóm dạng `{ label, options: [...] }`. `fieldNames` đổi tên các trường đó, ví dụ `{ label: 'name', value: 'id', options: 'children', groupLabel: 'title' }`.
+- `options`: danh sách giá trị, danh sách object dạng `{ label, value, disabled }`, hoặc danh sách nhóm dạng `{ label, options: [...] }`. `fieldNames` đổi tên các trường đó, ví dụ `{ label: 'name', value: 'id', options: 'children', groupLabel: 'title' }`.
 - Hoặc bạn đặt các phần tử `i-select-option` trong slot, có thể bọc trong `i-select-opt-group` hoặc không. Select đọc các phần tử này và tự vẽ hàng, nên `v-for` và `v-if` vẫn hoạt động như trên bất kỳ phần tử nào khác.
+- Object của một tùy chọn còn có thể mang `description` (dòng thứ hai) và `avatar` (URL của ảnh, hoặc `''` để hiện chữ cái đầu của nhãn). Xem mục "Avatar và dòng mô tả" bên dưới.
 - Các giá trị phải là duy nhất: select tìm tùy chọn theo giá trị của nó.
 - Khi trang truyền danh sách mới trong lúc select đang mở, tùy chọn đang hoạt động vẫn giữ trạng thái đó nếu còn trong danh sách. Sau khi người dùng gõ nội dung mới, kết quả khớp đầu tiên trở thành tùy chọn hoạt động.
 - Slot `option` vẽ một hàng từ các trường của tùy chọn. Giá trị đã chọn hiện nội dung hoặc nhãn riêng của tùy chọn đó.

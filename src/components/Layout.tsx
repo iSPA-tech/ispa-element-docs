@@ -86,10 +86,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
     const { locale } = resolveLocaleFromPathname(pathname)
     const isHomePage = stripLocalePrefix(pathname) === '/'
 
-    useEffect(() => {
-        document.documentElement.lang = locale
-    }, [locale])
-
     return (
         <div className="flex w-full flex-col">
             <Header />

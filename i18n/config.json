@@ -1,0 +1,39 @@
+{
+    "site": "ispa-element-docs",
+    "sourceLocale": "en",
+    "targetLocales": ["es"],
+    "fallback": { "es": ["en"] },
+    "pilot": [
+        "index",
+        "getting-started/packages",
+        "getting-started/vue",
+        "getting-started/flutter",
+        "guides/accessibility",
+        "guides/ai-agents",
+        "components/button",
+        "components/table",
+        "components/date-picker",
+        "components/form",
+        "components/toast",
+        "components/modal"
+    ],
+    "exclude": [],
+    "identicalFrontmatter": [],
+    "tags": {
+        "callout": { "translate": ["title"], "control": ["type"] },
+        "status": { "translate": [], "control": ["value", "group"], "selfClosing": true },
+        "example": { "translate": [], "control": ["id", "name"], "selfClosing": true },
+        "platform-switch": { "translate": [], "control": ["id"], "selfClosing": true },
+        "component-count": { "translate": [], "control": ["platform"], "selfClosing": true },
+        "registry-reference": { "translate": [], "control": [], "selfClosing": true },
+        "quick-links": { "translate": [], "control": [] },
+        "quick-link": {
+            "translate": ["title", "description"],
+            "control": ["icon", "href"],
+            "selfClosing": true
+        },
+        "method-color": { "translate": [], "control": ["method"], "selfClosing": true },
+        "code-tabs": { "translate": ["title"], "control": [] },
+        "code-tab-item": { "translate": ["title"], "control": ["type"] }
+    }
+}

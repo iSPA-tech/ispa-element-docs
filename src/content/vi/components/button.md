@@ -20,7 +20,7 @@ reduced:
 - `gray`, `red`, `yellow`, `green`, `blue`, `indigo`, `purple`, `pink`: các màu thô của bảng màu. Được giữ lại cho những nơi đang dùng sẵn.
 - `solid-green`, `solid-cyan`, `solid-yellow`, `solid-indigo` (có nền) và `outline-green`, `outline-cyan` (viền màu, có nền khi rê chuột): được giữ lại cho những nơi đang dùng sẵn.
 - `link`: chữ theo màu thương hiệu, không có nền. `text`: chữ có màu đầy đủ, không có viền, nền nhạt hiện ra khi rê chuột. `dashed`: nút trung tính có viền nét đứt.
-- Nếu variant không hợp lệ, component hiển thị như `gray`.
+- Nếu variant không hợp lệ, component hiển thị như `gray` trong Vue và Blade, và như `default` trong React, Svelte và Astro.
 
 `danger` (boolean) là cách để đánh dấu một hành động phá hủy. Nó chuyển nút `primary`, `default`, `dashed`, `ghost`, `text` hoặc `link` sang màu đỏ, theo đúng kiểu của nó: có nền, có viền hoặc chỉ có chữ. `ghost` bỏ nền của nút `primary`, `default` hoặc `dashed`, và giữ lại viền và chữ. Cách này phù hợp khi nút đặt trên nền có màu. Các variant khác bỏ qua cả hai prop này.
 
