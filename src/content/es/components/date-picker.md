@@ -74,7 +74,7 @@ React, HTML, Astro, Svelte y Blade, en cambio, vuelven a poner en el campo el ú
 ## El foco en el panel
 
 La cuadrícula es una parada y cada columna de hora es otra: las teclas de flecha mueven el foco dentro de ellas. Tab y Shift+Tab lo mueven entre las paradas, así que un valor
-que necesita **OK** se puede elegir y confirmar solo con el teclado. El panel no atrapa el foco: Tab más allá de la última parada lo cierra y el foco continúa
+que necesita **OK** se puede elegir y confirmar solo con el teclado. El panel no mantiene el foco dentro: Tab más allá de la última parada lo cierra y el foco continúa
 a partir del campo.
 
 ## Blade

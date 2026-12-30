@@ -1,7 +1,7 @@
 {
   "entries": {
     "components/button": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "144920b1f03d6bb5c71bbc546ca97eef4c44216494a2771a38cb7906704e3c2c",
@@ -11,17 +11,17 @@
       "targetHash": "44e1a2c651d7fc8132943727879474cae874c66ac9269d08fc2ced80da64fce9"
     },
     "components/date-picker": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "f0905fd49bbda5b00dfba5cea32f0888ed80f3ba21f3add80e19ffc46d57f3dc",
       "sourceLocale": "en",
       "sourceRevision": "c2433b57d230c3da34fc2341680f57c9ed4caad6",
       "structureHash": "5949457380a82ba46841c16db84d007ace8475f7143f5a9c883d4c392ddc424f",
-      "targetHash": "56b17f1fbf5e6011583f5f964b1b784f6a4e8ec2bb52f1ca51d6965ecb2c8d5d"
+      "targetHash": "f31cfe3cd29181c7c989f1366a4d124fcaa2ff64ba95907a3f796f1fe04f37a1"
     },
     "components/form": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "b286a3560f1ed505e2ddcfe7cd988669c69913c2906bdfdfcef203a09415897b",
@@ -31,17 +31,17 @@
       "targetHash": "169b5a4da04229bc6024abae57f926ea06dc86f186d2c0db049962ace9b5b527"
     },
     "components/modal": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "6e056a2e4f6df543a38ad1569ccc526b88db624d84f252578df5f734a0b2ffab",
       "sourceLocale": "en",
       "sourceRevision": "4c6870d778151d869fcaef66679642d6ca665ed1",
       "structureHash": "87490c18a1ec49e8c2d617ca903367cea8f0db50c68f334b200b1febccdc97f9",
-      "targetHash": "fd55776222d33d685f7a7e9ca084c22c95c0fa85ae05b833c4a8330884489eed"
+      "targetHash": "bffa191e87eea34e329322596050906a4e49675495efc89be14c93426a4be829"
     },
     "components/table": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "215a86bbc92e979d641684a966964209b23bed497173972d5df64ee97628f749",
@@ -51,7 +51,7 @@
       "targetHash": "c8a094bc73603fed138b7664266998e92934840f1d60f6dbb80a6c3bed6e45a7"
     },
     "components/toast": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "a3dcdf7d38c4318bdd5dd698ccf2ec093fc0ca504a2a5a0b754e83f470e9eda4",
@@ -61,7 +61,7 @@
       "targetHash": "b433421c05cb192d6725ff4a86ecb0922ff18286363b0ea18eb75442624376b4"
     },
     "getting-started/flutter": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "be6b6bb918af10b52152364db4f3589b13759426345d4f0ba1ce678b3aae5776",
@@ -71,7 +71,7 @@
       "targetHash": "c06cab524838197935a9a1bc5334311cd26b181c363b9263dcb45bab568a4c4a"
     },
     "getting-started/packages": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "173add672f9753b0a22286ba4af5df1ee4bc92b9382c2124947ded9448b29c9e",
@@ -81,7 +81,7 @@
       "targetHash": "6f77a6fe523f1d302478d85a57500bcd74e728f52bf1f49485de19b60f7cc244"
     },
     "getting-started/vue": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "ea189768f04edf0b31c329bad83185a2aeb459cf642a3bc5171f6f2e74292a7a",
@@ -91,17 +91,17 @@
       "targetHash": "6fe2359eebd70ce33cc2d0742e89ae916e825e809379b6203dcf929a97dd2a24"
     },
     "guides/accessibility": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "37297d089ac69442c1a95d485b7b3e594f7ffe1004ac4a6527bacd054430ac4d",
       "sourceLocale": "en",
       "sourceRevision": "19937fafb5ac533a18c1114fef34ee6a034201a1",
       "structureHash": "7e4cf54a3d4ae4fad06237ba90aa41080a22d8cb38d82a06d893103b5d129cf8",
-      "targetHash": "cd2bedae32f8c66a6b1c29a1c5f031a9a582d82f8ff58ebe0cb584c33c69fca8"
+      "targetHash": "0203e799d7780547712a43699ef2fd1ba62dcd50569ff83ec78c037d52e56511"
     },
     "guides/ai-agents": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "09c774d4cbda9653d3207a699f3c2dc6e9f0e36749f0f3da5f630d78a24c32a3",
@@ -111,7 +111,7 @@
       "targetHash": "4ca14a3ef4a1af24d3ecd1a7eb200d1e3985289a3f560d6b6afadd554735fa84"
     },
     "index": {
-      "glossaryVersion": 1,
+      "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
       "sourceHash": "d102bd043325810769e4a8c2a6d7cbea4de4509a3b89833e443087b9bcfa5699",

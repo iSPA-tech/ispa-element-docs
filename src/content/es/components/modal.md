@@ -49,7 +49,7 @@ el modal.
   control que lo abrió, también cuando este se pulsó con el ratón en un navegador que no da el foco a un botón pulsado
   (Safari). Ese control es el que tenía el foco cuando se abrió el diálogo; cuando nada lo tenía, o solo algo que rodea al
   botón, es el último botón pulsado. Cuando la página abre el diálogo por su cuenta y no se había pulsado nada, el
-  foco no va a ningún lugar concreto. Un botón que recupera el foco después de una pulsación con un puntero no muestra anillo de foco;
+  foco no va a ningún lugar concreto. Un botón que recupera el foco después de una pulsación con un puntero no muestra contorno de foco;
   después de una tecla, muestra lo que muestre el navegador.
 - Cuando el control que lo abrió ya no está o no puede recibir el foco:
   - estaba en un menú o panel que se ha cerrado: el botón de ese menú o panel recibe el foco;

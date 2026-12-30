@@ -149,31 +149,31 @@
     "concepts": [
         {
             "concept": "Dropdown and Select",
-            "rule": "Two components. Select is a form field that chooses options; Dropdown is a menu or panel that opens beside an element. Both names stay in English as component names. \"lista desplegable\" would be read as a select field: do not use it for Dropdown.",
+            "rule": "Two components. Select is a form field that chooses options; Dropdown is a menu or panel that opens beside an element. As component names both stay in English (\"un select\", \"el dropdown\"). The Spanish words in \"terms\" are only for a sentence that describes what the thing is. \"lista desplegable\" would be read as a select field: do not use it for Dropdown.",
             "registry": ["components/select", "components/dropdown"],
             "terms": [
                 {
-                    "source": "Select",
-                    "target": "Select; in prose: campo de selección"
+                    "source": "Select (described, not named)",
+                    "target": "campo de selección"
                 },
                 {
-                    "source": "Dropdown",
-                    "target": "Dropdown; in prose: menú desplegable"
+                    "source": "Dropdown (described, not named)",
+                    "target": "menú desplegable"
                 }
             ]
         },
         {
             "concept": "Modal and Drawer",
-            "rule": "Two components on a native modal dialog element. Modal is a dialog over the page; Drawer is a panel that slides in from an edge. \"diálogo\" is the dialog role or the Modal; never call a Drawer a \"modal\" or a Modal a \"panel lateral\".",
+            "rule": "Two components on a native modal dialog element. Modal is a dialog over the page; Drawer is a panel that slides in from an edge. As component names both stay in English. \"diálogo\" is the dialog role or the Modal; never call a Drawer a \"modal\" or a Modal a \"panel lateral\".",
             "registry": ["components/modal", "components/drawer"],
             "terms": [
                 {
-                    "source": "Modal",
-                    "target": "Modal; in prose: diálogo modal"
+                    "source": "Modal (described, not named)",
+                    "target": "diálogo modal"
                 },
                 {
-                    "source": "Drawer",
-                    "target": "Drawer; in prose: panel lateral"
+                    "source": "Drawer (described, not named)",
+                    "target": "panel lateral"
                 }
             ]
         },

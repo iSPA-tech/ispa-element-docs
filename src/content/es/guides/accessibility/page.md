@@ -15,7 +15,7 @@ Los ejemplos de los paquetes de Vue, Blade, React, HTML y Svelte se abren en Chr
 | --- | --- |
 | `light` y `dark` | El componente se renderiza correctamente en ambos temas. |
 | `375px` | No hay desplazamiento horizontal en el ancho de un teléfono. |
-| `keyboard` | El componente se puede manejar solo con el teclado, y el anillo de foco es visible. |
+| `keyboard` | El componente se puede manejar solo con el teclado, y el contorno de foco es visible. |
 | `reduced-motion` | Al emular el movimiento reducido, el componente termina en su estado final. |
 | `axe` | axe-core no encuentra infracciones graves. |
 | `no-console-errors` | El ejemplo no registra errores. |
