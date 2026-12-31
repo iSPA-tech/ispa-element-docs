@@ -44,6 +44,21 @@ git diff                                                        # review, test, 
 
 The [readme of the package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) has the other options, such as `--offline`, `--json` and `--report`.
 
+## Changes in 2026.12.27
+
+Nothing in your code has to change. A test may: look at the first two points.
+
+- **The month and the year in the head of a calendar are named after what they show**, such as "December" and "2026", in Vue, React, HTML and Blade. "Choose a month" and "Choose a year" are now their description. A test that finds these buttons by the old name has to use the new one.
+- **A link button is underlined under the pointer** and keeps its colour. In the dark theme the colour before had too little contrast.
+- **Vue on a server.** Select, auto-complete, cascader, dropdown, popover, popconfirm, tooltip and the date and time pickers stopped a server, as with Nuxt, with `document is not defined`. They can be drawn there now, and the page takes over the markup in the browser. An open panel, a dialog and a drawer are still drawn in the browser only.
+- **Vue forms.** A click on Cancel is no longer lost when the focus was in a field that is not valid. The message appears when the press is over, so it cannot move the button away.
+- **Blade dialogs.** A modal or a drawer that comes back from the server with refused fields starts with the focus on the first of them. An element with `autofocus` still wins.
+- **Blade listeners.** A listener of your own under a name that the component uses itself, such as `x-on:ispa-dialog-open.window` on a modal, no longer switches off the one of the component. Both run.
+- **Blade questions.** `x-ispa-confirm` also takes an object, for a title, a text and the words on the buttons: `x-ispa-confirm.danger="{ title: 'Delete this post?', content: 'It cannot be restored.', okText: 'Delete' }"`.
+- **Blade forms.** Markup in the `help` slot of a form item is drawn as markup.
+- **Blade in the dark theme.** Chosen fields, bars, dots and status icons are lighter, so that they stand out from a card.
+- **Touch screens.** A tap on a toast or a notification no longer keeps it on the page for ever, in Vue, React and Blade.
+
 ## Changes in 2026.12.26
 
 ### Input methods

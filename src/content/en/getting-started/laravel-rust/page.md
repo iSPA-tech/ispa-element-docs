@@ -285,7 +285,7 @@ npm run build:ssr
 npm run ssr
 ```
 
-- **With Vue**, leave `INERTIA_SSR=false`, as in the starter. The select, the date pickers and the other components that open a panel need a browser to render.
+- **With Vue**, leave `INERTIA_SSR=false`, as in the starter. Vue in this starter has not been tried with a server that draws the page.
 - **Dialogs.** A modal and a drawer are drawn in the browser, so what they contain is not in the HTML of the server.
 
 ## Dark mode

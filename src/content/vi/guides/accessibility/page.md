@@ -78,4 +78,4 @@ Khi server tạo ra trang, component đã ở trạng thái cuối ngay trong HT
 | Blade | Trang đọc được và form gửi được giá trị. Directive reveal không bao giờ ẩn một phần tử đã hiện trên màn hình. |
 | HTML, Astro, Svelte | Ô nhập, select và ô ngày là phần tử có sẵn của trình duyệt và vẫn gửi giá trị. [Trang HTML](/getting-started/html) liệt kê những gì còn thiếu ở từng loại component. |
 | React trong Next.js | Trang đọc được. Ô nhập phản hồi sau khi React khởi động. Modal và drawer không có trong HTML. |
-| Vue | Ứng dụng dựng trang trên trình duyệt, nên chưa có gì hiện ra trước khi script chạy. Việc render trên server, như với Nuxt, không nằm trong phần kiểm tra. |
+| Vue | Ứng dụng dựng trang trên trình duyệt, nên chưa có gì hiện ra trước khi script chạy. Server có thể dựng trang trước, như với Nuxt; bảng chọn đang mở và hộp thoại vẫn cần script. |

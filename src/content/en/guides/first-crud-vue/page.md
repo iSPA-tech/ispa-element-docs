@@ -15,7 +15,7 @@ You need Node.js 22.12 or later with npm. You should have written a Vue componen
 npm create vite@latest my-products -- --template vue-ts --no-interactive
 cd my-products
 npm install
-npm install --save-exact @ispa-tech/element-vue@2026.12.26 @ispa-tech/element-tokens@2026.12.26 dayjs
+npm install --save-exact @ispa-tech/element-vue@2026.12.27 @ispa-tech/element-tokens@2026.12.27 dayjs
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 

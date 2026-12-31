@@ -285,7 +285,7 @@ npm run build:ssr
 npm run ssr
 ```
 
-- **Với Vue**, hãy giữ `INERTIA_SSR=false` như trong starter. Select, ô chọn ngày và các component có phần mở ra cần trình duyệt để render.
+- **Với Vue**, hãy giữ `INERTIA_SSR=false` như trong starter. Chưa có lần chạy thử nào cho Vue trong starter này với server dựng trang.
 - **Hộp thoại.** Modal và drawer được dựng trên trình duyệt, nên nội dung bên trong không có trong HTML do server trả về.
 
 ## Chế độ tối

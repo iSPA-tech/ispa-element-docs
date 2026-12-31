@@ -14,9 +14,9 @@ Bạn cần PHP 8.3 trở lên có extension `intl` và `pdo_sqlite`, Composer, 
 ```bash
 composer create-project laravel/laravel my-products
 cd my-products
-composer require ispa-tech/element-blade:2026.12.26
+composer require ispa-tech/element-blade:2026.12.27
 npm install
-npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.26 @ispa-tech/element-tokens@2026.12.26
+npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
 ```
 
 `element-blade` cung cấp component dưới dạng thẻ Blade, `element-alpine` xử lý hành vi trong trình duyệt, `element-tokens` chứa bảng màu. Ba package phải có cùng số phiên bản. Dự án Laravel mới đã có sẵn Tailwind CSS, Vite và một cơ sở dữ liệu SQLite.

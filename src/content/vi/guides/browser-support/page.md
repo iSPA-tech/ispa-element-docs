@@ -3,7 +3,7 @@ title: Trình duyệt được hỗ trợ và giới hạn đã biết
 description: Các package web cần trình duyệt nào, phần nào đã được kiểm thử trên trình duyệt nào, phần nào chưa ai kiểm thử, và những gì thư viện chưa làm được.
 ---
 
-Trang này nói về phiên bản 2026.12.26. Nội dung được chia thành ba phần riêng: những gì package cần, những gì đã được kiểm thử và những gì chưa.
+Trang này nói về phiên bản 2026.12.27. Nội dung được chia thành ba phần riêng: những gì package cần, những gì đã được kiểm thử và những gì chưa.
 
 ## Yêu cầu của các package
 
@@ -36,7 +36,7 @@ Các [starter kit](/starters), các ứng dụng trong trang [Ứng dụng mẫu
 - Trình đọc màn hình, chẳng hạn VoiceOver và NVDA.
 - Bàn phím và bộ gõ của hệ điều hành, chẳng hạn Telex, UniKey và Gboard. Các bài test chỉ mô phỏng event của chúng.
 - Trình quản lý mật khẩu và tính năng tự điền của trình duyệt. Các phần này cũng chỉ được mô phỏng.
-- Component Vue render trên server, như với Nuxt.
+- Ứng dụng Nuxt. Component chỉ được thử với bộ render server của Vue.
 
 "Chưa được kiểm thử" không có nghĩa là "bị lỗi". Hãy thử những trang quan trọng trên trình duyệt và thiết bị mà người dùng của bạn sử dụng, và [báo lại những gì bạn phát hiện](https://github.com/iSPA-tech/ispa-element/issues/new/choose).
 

@@ -3,7 +3,7 @@ title: Browser support and known limits
 description: The browsers that the web packages need, what is tested in which browser, what nobody has tested, and what the library does not do.
 ---
 
-This page is about version 2026.12.26. It keeps three things apart: what a package needs, what was tested, and what was not.
+This page is about version 2026.12.27. It keeps three things apart: what a package needs, what was tested, and what was not.
 
 ## What the packages need
 
@@ -36,7 +36,7 @@ The [starters](/starters), the applications of the [showcase](/showcase) and the
 - Screen readers, such as VoiceOver and NVDA.
 - The keyboards and input methods of an operating system, such as Telex, UniKey and Gboard. Their events were imitated in the tests.
 - Password managers and the autofill of a browser. They were imitated too.
-- The Vue components on a server, as with Nuxt.
+- A Nuxt application. The components were drawn with the server renderer of Vue only.
 
 "Not tested" does not mean "broken". Try the pages that matter to you with the browsers and devices of your users, and [report what you find](https://github.com/iSPA-tech/ispa-element/issues/new/choose).
 

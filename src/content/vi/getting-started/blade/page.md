@@ -16,7 +16,7 @@ composer require ispa-tech/element-blade:<version>
 npm install --save-exact alpinejs @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
 ```
 
-Thay `<version>` bằng cùng một số cho cả ba package, ví dụ `2026.12.26`. Số mới nhất nằm ở đầu trang [các bản phát hành](https://github.com/iSPA-tech/ispa-element/releases), ở đó có thêm chữ `v` mà bạn cần bỏ đi. Hãy ghim đúng số này, rồi commit `composer.lock` và lockfile của npm. Số phiên bản được đặt theo ngày tháng, không phải semantic version: khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, và view của bản nào được viết cho script của bản đó. Khi nâng cấp, hãy nâng cả ba cùng lúc, sau khi đã đọc [Nâng cấp](/guides/upgrading).
+Thay `<version>` bằng cùng một số cho cả ba package, ví dụ `2026.12.27`. Số mới nhất nằm ở đầu trang [các bản phát hành](https://github.com/iSPA-tech/ispa-element/releases), ở đó có thêm chữ `v` mà bạn cần bỏ đi. Hãy ghim đúng số này, rồi commit `composer.lock` và lockfile của npm. Số phiên bản được đặt theo ngày tháng, không phải semantic version: khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, và view của bản nào được viết cho script của bản đó. Khi nâng cấp, hãy nâng cả ba cùng lúc, sau khi đã đọc [Nâng cấp](/guides/upgrading).
 
 Service provider được tự động phát hiện.
 

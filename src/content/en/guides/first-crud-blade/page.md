@@ -14,9 +14,9 @@ You need PHP 8.3 or later with the extensions `intl` and `pdo_sqlite`, Composer,
 ```bash
 composer create-project laravel/laravel my-products
 cd my-products
-composer require ispa-tech/element-blade:2026.12.26
+composer require ispa-tech/element-blade:2026.12.27
 npm install
-npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.26 @ispa-tech/element-tokens@2026.12.26
+npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
 ```
 
 `element-blade` has the components as Blade tags, `element-alpine` their behaviour in the browser, and `element-tokens` their colours. The three must have the same version. A new Laravel project already has Tailwind CSS, Vite and an SQLite database.

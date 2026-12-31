@@ -124,7 +124,7 @@ Package `@ispa-tech/element-contracts` chứa tên props, event và slot của m
 - Component Vue được làm cho ứng dụng chạy trong trình duyệt. Việc render phía server chưa được kiểm thử.
 
 {% callout title="Phiên bản" %}
-Số phiên bản đi theo lịch, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.26`. Các package của một bản phát hành có cùng số. Hãy cập nhật chúng cùng lúc.
+Số phiên bản đi theo lịch, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.27`. Các package của một bản phát hành có cùng số. Hãy cập nhật chúng cùng lúc.
 {% /callout %}
 
 ## Mã nguồn mở, giấy phép MIT

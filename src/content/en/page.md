@@ -124,7 +124,7 @@ The package `@ispa-tech/element-contracts` has the names of every component for 
 - The Vue components are made for applications that run in the browser. Rendering them on a server is not checked.
 
 {% callout title="Versions" %}
-Releases use calendar versions: the year, the month and the count of releases in that month, such as `2026.12.26`. All packages of one release have the same number. Update them together.
+Releases use calendar versions: the year, the month and the count of releases in that month, such as `2026.12.27`. All packages of one release have the same number. Update them together.
 {% /callout %}
 
 ## Open source, MIT license

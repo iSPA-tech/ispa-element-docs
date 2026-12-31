@@ -78,4 +78,4 @@ Where a server writes the page, the components are in the HTML in their final st
 | Blade | The page can be read and its forms send their values. An element that is already on screen is never hidden by the reveal directive. |
 | HTML, Astro, Svelte | Fields, selects and date fields are those of the browser, and send their value. The [HTML page](/getting-started/html) lists what is missing for each kind of component. |
 | React in Next.js | The page can be read. Fields react when React has started. Modals and drawers are not in the HTML. |
-| Vue | The application draws the page in the browser, so nothing is there before the script runs. Rendering on a server, as Nuxt does, is not part of the checks. |
+| Vue | The application draws the page in the browser, so nothing is there before the script runs. A server can draw it first, as Nuxt does; an open panel and a dialog still need the script. |

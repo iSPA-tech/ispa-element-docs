@@ -15,7 +15,7 @@ Bạn cần Node.js 22.12 trở lên kèm npm, và đã từng viết component 
 npm create vite@latest my-products -- --template react-ts --no-interactive
 cd my-products
 npm install
-npm install --save-exact @ispa-tech/element-react@2026.12.26 @ispa-tech/element-css@2026.12.26 @ispa-tech/element-tokens@2026.12.26
+npm install --save-exact @ispa-tech/element-react@2026.12.27 @ispa-tech/element-css@2026.12.27 @ispa-tech/element-tokens@2026.12.27
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 

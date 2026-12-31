@@ -44,6 +44,21 @@ git diff                                                        # xem lại, ki�
 
 [README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) mô tả các tùy chọn khác, như `--offline`, `--json` và `--report`.
 
+## Thay đổi trong bản 2026.12.27
+
+Bạn không cần sửa mã. Riêng test có thể phải sửa, xem hai điểm đầu tiên.
+
+- **Nút tháng và nút năm ở đầu lịch được đặt tên theo nội dung đang hiện**, chẳng hạn "December" và "2026", trong Vue, React, HTML và Blade. "Choose a month" và "Choose a year" nay là phần mô tả. Test đang tìm các nút này theo tên cũ cần chuyển sang tên mới.
+- **Button dạng link được gạch chân khi trỏ chuột vào** và giữ nguyên màu. Trước đây, màu khi trỏ chuột trong giao diện tối không đủ tương phản.
+- **Vue render trên server.** Trước đây, select, auto-complete, cascader, dropdown, popover, popconfirm, tooltip và các bộ chọn ngày giờ làm server dừng với lỗi `document is not defined`, chẳng hạn khi dùng Nuxt. Nay các component này render được trên server, rồi trình duyệt tiếp nhận phần HTML có sẵn. Riêng bảng chọn đang mở, modal và drawer vẫn chỉ được dựng trên trình duyệt.
+- **Form của Vue.** Cú bấm vào nút Cancel không còn bị mất khi focus đang ở một ô chưa hợp lệ. Thông báo lỗi chỉ hiện sau khi người dùng nhả chuột, nên không đẩy nút đi chỗ khác.
+- **Hộp thoại của Blade.** Khi server trả về modal hoặc drawer kèm các ô bị từ chối, focus nằm sẵn ở ô đầu tiên trong số đó. Phần tử có `autofocus` vẫn được ưu tiên.
+- **Listener trong Blade.** Listener của bạn trùng tên với listener mà component tự dùng, chẳng hạn `x-on:ispa-dialog-open.window` trên modal, không còn làm mất listener của component. Cả hai đều chạy.
+- **Câu hỏi xác nhận trong Blade.** `x-ispa-confirm` nhận thêm một object để đặt tiêu đề, nội dung và chữ trên nút: `x-ispa-confirm.danger="{ title: 'Delete this post?', content: 'It cannot be restored.', okText: 'Delete' }"`.
+- **Form của Blade.** Thẻ HTML trong slot `help` của form item được hiển thị đúng dạng HTML.
+- **Blade trong giao diện tối.** Các ô đã chọn, thanh, chấm và biểu tượng trạng thái có màu sáng hơn để nổi rõ trên nền thẻ.
+- **Màn hình cảm ứng.** Chạm vào toast hoặc notification không còn giữ thông báo ở lại mãi trên trang, trong Vue, React và Blade.
+
 ## Thay đổi trong bản 2026.12.26
 
 ### Bộ gõ

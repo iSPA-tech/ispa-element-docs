@@ -16,7 +16,7 @@ composer require ispa-tech/element-blade:<version>
 npm install --save-exact alpinejs @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
 ```
 
-Replace `<version>` with one number for the three packages, such as `2026.12.26`. The newest one is at the top of the [releases](https://github.com/iSPA-tech/ispa-element/releases), there with a `v` that you leave out. Pin it, and commit `composer.lock` and the npm lockfile. Versions are calendar dates, not semantic versions: a `^` range takes every later release of the year, and the views of one release are written for the script of that release. Upgrade them together, after reading [Upgrading](/guides/upgrading).
+Replace `<version>` with one number for the three packages, such as `2026.12.27`. The newest one is at the top of the [releases](https://github.com/iSPA-tech/ispa-element/releases), there with a `v` that you leave out. Pin it, and commit `composer.lock` and the npm lockfile. Versions are calendar dates, not semantic versions: a `^` range takes every later release of the year, and the views of one release are written for the script of that release. Upgrade them together, after reading [Upgrading](/guides/upgrading).
 
 The service provider is discovered automatically.
 
