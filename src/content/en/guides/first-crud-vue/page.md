@@ -457,6 +457,6 @@ More is in [Troubleshooting](/guides/troubleshooting).
 
 ## Next steps
 
-- **Use your own API.** Change `src/api.ts` only. A Laravel controller that returns `Product::paginate(5)` and calls `$request->validate()` already answers in this format. Your API needs a login and has to check every permission itself.
+- **Use your own API.** Change `src/api.ts` only. A Laravel controller that filters by `search`, returns `Product::paginate(5)` and calls `$request->validate()` answers in this format; give `price` the cast `float` in the model, so that it arrives as a number. Your API needs a login and has to check every permission itself.
 - **Keep the search in the address,** so that Back and a shared link work, and draw cards on a phone: the [Vue starter](/starters#vue) does both.
 - Look up other components on their [pages](/components), and set your own colours with [theming](/guides/theming).
