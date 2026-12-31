@@ -21,6 +21,12 @@ The current packages began on 14 December 2026 and have had a new version almost
 
 A version such as `2026.12.28` has the year, the month and a counter. The last number counts the releases of the month and is not a day. The [releases on GitHub](https://github.com/iSPA-tech/ispa-element/releases) have the dates.
 
+## Read without a connection
+
+The documentation of a release is also a ZIP file: [the offline copy of 2026.12.28](https://github.com/iSPA-tech/ispa-element/releases/download/v2026.12.28/ispa-element-docs-2026.12.28.zip). Unpack it and open `index.html` in a browser. It has the pages and the search in three languages. The live examples, the playground, the pictures and the applications are only on the web.
+
+You may copy, change and pass on the text of the documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) when you name iSPA as the source. The code examples are under the MIT license.
+
 ## Who maintains it
 
 iSPA develops the library in the open, in the GitHub organization [iSPA-tech](https://github.com/iSPA-tech). It is a small open source project. It is free under the MIT license, and there is no paid edition and no part that is held back.

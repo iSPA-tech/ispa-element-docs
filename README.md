@@ -1,6 +1,6 @@
 # iSPA Element documentation
 
-Documentation site of [iSPA Element](https://github.com/iSPA-tech/ispa-element), live at https://element.ispa.tech. The site is built on the Tailwind UI "Syntax" template and derived from the iSPA CMS docs site. The license of the template (`LICENSE.md`) allows this public site, but not taking the template out of it or using this repository as a starter kit.
+Documentation site of [iSPA Element](https://github.com/iSPA-tech/ispa-element), live at https://element.ispa.tech. The site is built on the Tailwind UI "Syntax" template and derived from the iSPA CMS docs site. The license of the template (`LICENSE.md`) allows this public site, but not taking the template out of it or using this repository as a starter kit. The text that iSPA wrote is under CC BY 4.0 and the code examples are under the MIT License: see `LICENSE-CONTENT.md`.
 
 ## What is generated and what is written
 

@@ -343,7 +343,7 @@ What does not work offline
   - Downloads from npm, Composer (Packagist), pub.dev or GitHub: install the packages while you have a connection.
 
 License
-  See LICENSE.txt and NOTICES.txt.
+  The text is under CC BY 4.0, the code examples under the MIT License. See LICENSE.txt and NOTICES.txt.
 
 Checksums
   version.json has a SHA-256 for every other file.
@@ -354,11 +354,19 @@ Current version
 )
 add(
   'LICENSE.txt',
-  `iSPA Element, its component contracts and its code examples are published under the MIT License, below.
-The repository of the documentation (https://github.com/iSPA-tech/ispa-element-docs) states no separate license for the
-text of the guides.
+  `The text of this documentation, written by iSPA, is licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0). The full text is at the end of this file.
+To give credit, write: "iSPA Element documentation, by iSPA, ${siteUrl}, CC BY 4.0", and say what you changed.
+
+The code examples, the sources of the patterns and the component contracts are licensed under the MIT License, below.
+
+Material of others keeps the license of its owner: see NOTICES.txt and the page Credits.
+
 
 ${read('node_modules/@ispa-tech/element-css/LICENSE').trim()}
+
+
+${read('LICENSES/CC-BY-4.0.txt').trim()}
 `,
 )
 add('NOTICES.txt', read('scripts/offline/NOTICES.txt'))
