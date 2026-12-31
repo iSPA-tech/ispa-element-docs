@@ -1,39 +1,36 @@
 ---
-title: Demostraciones
-description: Aplicaciones creadas con iSPA Element que puedes abrir y usar, con su código fuente.
+title: Aplicaciones de ejemplo
+description: Tres aplicaciones completas creadas con iSPA Element para Vue, React y Laravel Blade, con sus pantallas, su código fuente y sus límites.
 ---
 
-Estas aplicaciones se ejecutan en tu navegador. Usan los paquetes publicados, sus datos son inventados y no tienen servidor ni cuentas. Lo que cambies se queda en tu navegador.
+Tres aplicaciones muestran los componentes en el trabajo diario: una biblioteca, un equipo de proyectos y un centro de formación. Cada una usa únicamente los paquetes publicados, y todos sus datos son inventados.
 
-## Library Management
+Son demostraciones, no productos. Ninguna tiene inicio de sesión y ninguna la ha usado una organización real. Dos de ellas se ejecutan en tu navegador. La aplicación de Laravel necesita un servidor, así que aquí la ves en imágenes y la ejecutas en tu propio equipo.
 
-Un mostrador de préstamos para una biblioteca pequeña, hecho con Vue. [Abre Library Management](https://element.ispa.tech/showcase/library/) o lee [su código fuente](https://github.com/iSPA-tech/ispa-element/tree/main/examples/library-management).
+## Gestión de biblioteca
 
-| Pantalla | Para qué sirve |
-| --- | --- |
-| Today | Préstamos vencidos o que vencen hoy, con Return y Renew |
-| Lend a book | Elegir un lector y un libro, comprobar las fechas y dar de alta un lector en el momento |
-| Loans and returns | Buscar por lector, carné, título o ISBN |
-| Books | Buscar y filtrar, añadir, editar y eliminar |
-| Readers | Cuentas, libros prestados, historial y bloqueo |
+El mostrador de préstamos de una biblioteca pequeña: presta, devuelve y renueva libros, gestiona los lectores y mira qué vence hoy.
 
-Algunas cosas que puedes probar:
+{% application id="library" brief=true alt="La pantalla Today de la biblioteca, con cifras en la parte superior y los préstamos vencidos debajo" /%}
 
-- En **Demo tools**, haz que el servidor responda lento o que falle, y mira qué hace cada pantalla.
-- Vacía la biblioteca para ver los estados vacíos. **Reset demo data** lo recupera todo.
-- Añade un lector con una dirección de correo que ya tenga otro. El rechazo del servidor se muestra en su campo.
-- Devuelve un libro con el teclado. El foco pasa al préstamo siguiente.
+## Proyectos y tareas
 
-La aplicación está en inglés. Es una versión preliminar y solo se ha probado en Chromium.
+Los proyectos y las tareas de un equipo pequeño, en lista y en tablero, con prioridades, fechas de entrega y la persona que hace el trabajo.
 
-## Admin list
+{% application id="projects" brief=true alt="El tablero de tareas, con columnas desde To do hasta Done" /%}
 
-Una lista con filtros, una tabla y un formulario de edición, hecha con Vue, en inglés y vietnamita. [Abre la lista de administración](https://examples-element.ispa.tech/demo/admin-list/) o lee [su código fuente](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list).
+## Inscripción a cursos
 
-**Simulate**, arriba, hace que las peticiones sean lentas o que fallen. Los filtros, la página y el formulario conservan su estado.
+El mostrador de un centro de formación: busca un curso, inscribe a un alumno, respeta el límite de plazas y da una plaza libre a la siguiente persona de la lista de espera.
 
-## Aplicaciones más pequeñas
+{% application id="courses" brief=true alt="La página de un curso, con sus plazas, sus alumnos y su lista de espera" /%}
+
+## Ejemplos más pequeños
+
+Una lista con filtros, una tabla y un formulario de edición, hecha con Vue, en inglés y vietnamita: [abre la lista de administración](https://examples-element.ispa.tech/demo/admin-list/) o lee [su código fuente](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list).
 
 El repositorio también tiene pequeñas aplicaciones para [React](https://github.com/iSPA-tech/ispa-element/tree/main/examples/react-admin-list), [Next.js](https://github.com/iSPA-tech/ispa-element/tree/main/examples/next), [Astro](https://github.com/iSPA-tech/ispa-element/tree/main/examples/astro) y [SvelteKit](https://github.com/iSPA-tech/ispa-element/tree/main/examples/sveltekit). No están publicadas en internet; ejecútalas en tu propio equipo.
 
-Para empezar un proyecto propio, parte de un [proyecto inicial](/starters).
+## Empieza la tuya
+
+Estas aplicaciones son grandes. Para empezar un proyecto, copia un [proyecto inicial](/starters), que tiene una lista y un formulario. Para una sola pantalla, consulta los [patrones](/patterns).

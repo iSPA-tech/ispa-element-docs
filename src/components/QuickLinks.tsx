@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { WarmLink as Link } from '@/components/WarmLink'
 
 import { Icon } from '@/components/Icon'
 import { localizeContentHref, type SiteLocale } from '@/lib/site-locale'

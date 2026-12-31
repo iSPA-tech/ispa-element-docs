@@ -80,3 +80,34 @@ test('a word is found with or without its accents, in Spanish and in Vietnamese'
         )
     }
 })
+
+test('the page with the name that was typed comes first, also under another name', async () => {
+    const { otherNames } = await import('../../src/lib/search-words.mjs')
+    const named = createSearch(
+        FlexSearch,
+        [
+            page('en', 'components/editable-text', 'Editable text', 'A text in a table.'),
+            page('en', 'components/sortable-list', 'Sortable list', 'A list.'),
+            page('en', 'components/table', 'Table', 'Rows and columns.'),
+            page('en', 'guides/table-guide', 'Table guide', 'How to.'),
+            page('es', 'guides/filas', 'Filas', 'Una tabla con filas.'),
+            page('es', 'components/table', 'Table', 'Filas y columnas.'),
+            page('vi', 'components/table', 'Table', 'Hàng và cột.'),
+        ],
+        otherNames
+    )
+    const first = (query, localeScope) => named(query, { limit: 5, localeScope })[0]?.url
+    for (const query of ['table', 'Table', 'data grid', 'datagrid']) assert.equal(first(query, 'en'), '/en/components/table')
+    for (const query of ['tabla', 'Tabla', 'table', 'data grid']) assert.equal(first(query, 'es'), '/es/components/table')
+    for (const query of ['bảng', 'bang', 'table']) assert.equal(first(query, 'vi'), '/vi/components/table')
+    // Found by its name and by its text, and given once.
+    const urls = named('table', { limit: 5, localeScope: 'en' }).map((item) => item.url)
+    assert.equal(new Set(urls).size, urls.length)
+})
+
+test('every other name belongs to a component that exists', async () => {
+    const { otherNames } = await import('../../src/lib/search-words.mjs')
+    const { loadContracts } = await import('../../src/lib/content/contracts.mjs')
+    const ids = new Set(loadContracts().map((contract) => contract.id))
+    for (const names of Object.values(otherNames)) for (const id of Object.keys(names)) assert.ok(ids.has(id), id)
+})

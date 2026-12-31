@@ -1,9 +1,9 @@
 ---
-summary: "Nơi hiển thị các hộp thoại xác nhận được gọi từ mã. Hộp thoại có tiêu đề, nội dung và hai nút OK và Cancel."
+summary: "Hộp thoại xác nhận mở bằng một lời gọi hàm trong code, có tiêu đề, nội dung cùng hai nút OK và Cancel."
 keyboard:
   - "Nhấn Escape để hủy và đóng hộp thoại."
   - "Nhấn Enter để bấm nút đang được focus; focus bắt đầu ở OK, hoặc ở Cancel khi hành động có tính phá hủy."
-  - "Nhấn Enter trong ô nhập có `confirmText`: chỉ xác nhận khi nội dung khớp, còn chưa khớp thì không làm gì."
+  - "Nhấn Enter trong ô nhập của hộp thoại có `confirmText` để xác nhận. Nếu nội dung chưa khớp, phím này không có tác dụng."
   - "Nhấn Tab để di chuyển giữa Cancel và OK. Focus luôn nằm trong hộp thoại."
 reduced:
   - "Hộp thoại hiện ra ngay lập tức."
@@ -12,7 +12,7 @@ reduced:
 
 ## Thiết lập
 
-Đặt một `<i-confirm />` gần gốc của ứng dụng, cạnh `<i-toast />`.
+Bạn chỉ cần đặt một `<i-confirm />` ở gần gốc của ứng dụng, cạnh `<i-toast />`. Mọi hộp thoại xác nhận đều hiện ở đó.
 
 ## Gọi hộp thoại
 
@@ -28,42 +28,46 @@ confirm({
 })
 ```
 
-Các option được mô tả như sau. Package cũng xuất ra `Modal` cùng với `confirm`. Trong React, hai phần này là `<IConfirm />` và `confirm` của `@ispa-tech/element-react`; không có object `Modal`, và `type` cùng `okCancel: false` cho hộp thông báo một nút. Ở React, văn bản và nhãn là nội dung React bất kỳ, và khi chạy trên server thì lời gọi không làm gì.
+Package còn export object `Modal`, trong đó cũng có `confirm`.
+
+Trong React, bạn dùng `<IConfirm />` và `confirm` của `@ispa-tech/element-react`. Package React không có object `Modal`, nên nếu cần hộp thông báo chỉ có một nút, hãy truyền `type` cùng `okCancel: false`. Phần chữ và nhãn có thể là nội dung React bất kỳ. Khi chạy trên server, lời gọi `confirm` không có tác dụng.
+
+Các option gồm:
 
 | Option | Ý nghĩa |
 |---|---|
 | `title`, `content` | Một chuỗi hoặc một VNode |
-| `okText`, `cancelText` | Nhãn của nút. Mặc định là các chuỗi `ispa.confirm.ok` và `ispa.confirm.cancel` |
+| `okText`, `cancelText` | Nhãn của hai nút, mặc định lấy từ `ispa.confirm.ok` và `ispa.confirm.cancel` |
 | `okType` | `primary` (mặc định) hoặc `danger` |
 | `okButtonProps` | `{ danger, disabled }` |
 | `onOk` | Được gọi khi bấm OK. Nếu hàm này trả về một promise, nút OK hiển thị spinner cho đến khi promise kết thúc |
 | `onCancel` | Được gọi khi bấm Cancel hoặc nhấn Escape |
-| `afterClose` | Được gọi một lần sau khi hộp thoại đã đóng, bất kể đóng bằng cách nào; xem mục Chuyển focus. Có trong Vue và React |
+| `afterClose` | Được gọi một lần sau khi hộp thoại đã đóng, dù đóng bằng cách nào. Có trong Vue và React, xem mục Chuyển focus |
 | `okCancel` | Đặt `false` để bỏ nút Cancel |
-| `confirmText` | Chữ người dùng phải gõ trước khi nút OK bật. Xem mục Gõ để xác nhận |
+| `confirmText` | Đoạn chữ người dùng phải gõ đúng thì mới bấm được OK. Xem mục Gõ để xác nhận |
 | `type` | Biểu tượng: `confirm` (mặc định), `info`, `success`, `warning` hoặc `error` |
 
-`Modal.info`, `Modal.success`, `Modal.warning` và `Modal.error` mở cùng một hộp thoại với biểu tượng tương ứng và chỉ có một nút. Dùng cách này khi người dùng cần bấm để xác nhận đã đọc thông báo. Escape vẫn đóng hộp thoại và gọi `onCancel`.
+Khi chỉ cần người dùng xác nhận là đã đọc một thông báo, bạn gọi `Modal.info`, `Modal.success`, `Modal.warning` hoặc `Modal.error`. Các hàm này mở cùng một hộp thoại với biểu tượng tương ứng và chỉ có một nút. Phím Escape vẫn đóng hộp thoại và gọi `onCancel`.
 
-`confirm()` trả về `{ destroy, update }`. `destroy()` đóng hộp thoại mà không gọi callback nào. `update(options)` thay đổi nội dung hộp thoại khi nó đang mở. Nếu hộp thoại được gọi trước khi host được mount, nó sẽ mở khi host xuất hiện. Nếu gọi thêm một hộp thoại khi đang có hộp thoại khác mở, hộp thoại mới sẽ hiện lên trên. Hộp thoại đầu tiên quay lại khi hộp thoại mới đóng.
+`confirm()` trả về `{ destroy, update }`. `destroy()` đóng hộp thoại mà không gọi callback nào, còn `update(options)` thay đổi hộp thoại khi nó đang mở. Nếu bạn gọi `confirm()` trước khi `<i-confirm />` được mount, hộp thoại sẽ mở khi component này xuất hiện. Nếu bạn gọi thêm khi đang có một hộp thoại mở, hộp thoại mới hiện lên trên, và hộp thoại trước hiện lại khi hộp thoại mới đóng.
 
 ## Blade và Alpine
 
-Blade không có thẻ `confirm`. `@ispa-tech/element-alpine` cung cấp cùng hộp thoại đó ở hai dạng. Đặt `x-ispa-confirm` lên một nút submit hoặc một liên kết: cú bấm sẽ hỏi trước, Cancel chặn lại và OK cho đi tiếp. `.danger` làm nút OK có màu đỏ. Phần tử phải nằm trong một component Alpine, nên hãy thêm `x-data` khi nó chưa nằm trong component nào: nếu thiếu, cú bấm đi thẳng qua và không có gì được hỏi.
+Blade không có thẻ `confirm`, nhưng `@ispa-tech/element-alpine` có cùng hộp thoại đó và cho bạn hai cách gọi. Cách thứ nhất là đặt `x-ispa-confirm` lên một nút submit hoặc một liên kết. Khi người dùng bấm, hộp thoại hỏi trước, sau đó OK cho thao tác đi tiếp còn Cancel thì chặn lại. Thêm `.danger` nếu bạn muốn nút OK có màu đỏ. Phần tử phải nằm trong một component Alpine, nên nếu chưa có component nào bao quanh, hãy thêm `x-data`. Nếu thiếu, thao tác được thực hiện luôn mà không có câu hỏi nào.
 
 ```blade
 <x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="'Delete this post?'">Delete</x-ispa::button>
 ```
 
-Muốn có tiêu đề và chữ riêng trên nút OK, hãy truyền một object với các tùy chọn của `$ispaConfirm`:
+Nếu muốn có tiêu đề và chữ riêng trên nút OK, bạn truyền một object với các option của `$ispaConfirm`:
 
 ```blade
 <x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="{ title: 'Delete this post?', content: 'It cannot be restored.', okText: 'Delete' }">Delete</x-ispa::button>
 ```
 
-Giá trị này là một biểu thức Alpine. Vì vậy, chữ do người dùng nhập không được là toàn bộ giá trị, cũng không được nằm trong dấu nháy khi chưa escape, vì nội dung đó có thể chạy như mã lệnh. Khi giá trị đến từ PHP, hãy để Laravel viết object, nhờ đó dấu nháy trong tiêu đề vẫn chỉ là chữ: `x-ispa-confirm.danger="{{ Js::from(['title' => 'Delete '.$post->title.'?', 'okText' => 'Delete']) }}"`.
+Giá trị này là một biểu thức Alpine, nên nội dung do người dùng nhập có thể chạy như mã lệnh. Vì vậy, bạn không bao giờ được dùng nội dung đó làm toàn bộ giá trị, hoặc đặt vào giữa hai dấu nháy khi chưa escape. Khi dữ liệu đến từ PHP, hãy để Laravel viết object, nhờ đó dấu nháy trong tiêu đề vẫn chỉ là chữ: `x-ispa-confirm.danger="{{ Js::from(['title' => 'Delete '.$post->title.'?', 'okText' => 'Delete']) }}"`.
 
-Trong script, `$ispaConfirm` trả về một promise được resolve với `true` khi bấm OK và `false` khi bấm Cancel hoặc nhấn Escape:
+Cách thứ hai là gọi `$ispaConfirm` trong script. Hàm trả về một promise, resolve với `true` khi người dùng bấm OK và với `false` khi họ bấm Cancel hoặc nhấn Escape:
 
 ```html
 <button type="button" x-data x-on:click="await $ispaConfirm({ title: 'Publish now?', content: 'Readers see it at once.', okText: 'Publish' }) && publish()">Publish</button>
@@ -84,7 +88,11 @@ confirm({
 })
 ```
 
-Khi có `confirmText`, hộp thoại hiện thêm một ô nhập ngay dưới nội dung. Ô có nhãn theo chuỗi `ispa.confirm.type-to-confirm`, ví dụ "Type my-site to confirm", và tên cần gõ được in đậm. Focus bắt đầu ở ô nhập thay vì nút OK. Nút OK vẫn bị vô hiệu cho đến khi nội dung ô khớp với `confirmText`. Cả hai đều được bỏ khoảng trắng ở hai đầu trước khi so sánh. Việc so khớp chính xác, kể cả chữ hoa và chữ thường. Cách dấu của một chữ cái được lưu không tạo ra khác biệt. Enter trong ô nhập chỉ xác nhận khi nội dung khớp, còn chưa khớp thì không làm gì; phím Enter dùng để kết thúc một từ đang soạn của bộ gõ không làm gì. Nếu `confirmText` rỗng sau khi bỏ khoảng trắng, hộp thoại không yêu cầu gõ gì. Mỗi lần mở, ô nhập bắt đầu rỗng. Trong Alpine, cách dùng giống hệt: `$ispaConfirm({ ..., confirmText })`. Nên dùng kiểu `danger` cùng với tùy chọn này.
+Khi có `confirmText`, hộp thoại hiện thêm một ô nhập bên dưới nội dung. Nhãn của ô lấy từ `ispa.confirm.type-to-confirm`, ví dụ "Type my-site to confirm", với phần cần gõ được in đậm. Focus bắt đầu ở ô nhập thay vì ở nút OK.
+
+Nút OK bị vô hiệu hóa cho đến khi nội dung trong ô khớp với `confirmText`. Khoảng trắng ở hai đầu của cả hai bên được bỏ đi trước khi so sánh, còn lại phải giống hoàn toàn, kể cả chữ hoa và chữ thường. Chữ có dấu được coi là giống nhau dù dấu được lưu theo kiểu nào. Phím Enter trong ô nhập chỉ xác nhận khi nội dung đã khớp, và khi người dùng nhấn Enter để chốt từ đang gõ, component không hiểu nhầm đó là lệnh xác nhận.
+
+Nếu `confirmText` rỗng sau khi bỏ khoảng trắng, hộp thoại không yêu cầu gõ gì. Mỗi hộp thoại luôn mở ra với ô nhập trống. Trong Alpine, option này dùng giống hệt: `$ispaConfirm({ ..., confirmText })`. Bạn nên dùng kiểu `danger` cùng với option này.
 
 ## Chuyển focus
 
@@ -97,18 +105,18 @@ confirm({
 })
 ```
 
-Trong `onOk` và `onCancel`, hộp thoại vẫn đang mở nên trang phía sau chưa nhận được focus. `afterClose` chạy sau khi hộp thoại đã đóng và đã trả focus: sau OK, Cancel, Escape và `destroy()`, và không chạy khi `onOk` bị reject làm hộp thoại vẫn mở. Khi còn hộp thoại khác đang mở, hàm chờ đến khi hộp thoại cuối cùng đóng; các lời gọi khi đó theo thứ tự đóng của các hộp thoại. Đây là option của `confirm` và `Modal.*` trong Vue và của `confirm` trong React, mang tên giống event của [modal](modal.md).
+Lúc `onOk` và `onCancel` chạy, hộp thoại vẫn đang mở nên trang phía sau chưa nhận được focus. Muốn tự chuyển focus, bạn dùng `afterClose`. Hàm này chạy sau khi hộp thoại đã đóng và đã trả focus, dù người dùng bấm OK, Cancel, nhấn Escape hay code gọi `destroy()`. Nếu promise của `onOk` bị reject và hộp thoại vẫn mở thì hàm chưa chạy. Khi còn hộp thoại khác đang mở, hàm chờ đến lúc hộp thoại cuối cùng đóng, sau đó các hàm được gọi theo thứ tự đóng của các hộp thoại. `afterClose` là option của `confirm` và `Modal.*` trong Vue, và của `confirm` trong React. Tên này giống tên event của [modal](modal.md).
 
 ## Hành vi
 
-- Đây là một `<dialog>` gốc, được mở ở chế độ modal. Người dùng không thể thao tác với trang phía sau, và focus luôn nằm trong hộp thoại.
-- Focus bắt đầu ở OK, ở Cancel khi hành động có tính phá hủy (với `confirmText`, focus bắt đầu ở ô nhập). Enter bấm nút đang được focus, còn Escape hủy. Nhấp ra ngoài hộp thoại không có tác dụng.
-- Khi promise từ `onOk` được resolve, hộp thoại đóng lại. Khi promise bị reject, hộp thoại vẫn mở, spinner dừng lại, và lỗi được xử lý ngay trong component. Không có lỗi nào bị ném ra ngoài.
-- Khôi phục: sau khi thất bại, người dùng có thể bấm OK lần nữa hoặc hủy (Cancel hoặc Escape), và focus nằm trên một trong hai nút. Hộp thoại không tự hiện lỗi; việc đó do trang đảm nhận. Khi `onOk` ném lỗi đồng bộ, hành vi cũng như vậy.
-- Khi `onOk` đang chờ, Cancel và Escape không có tác dụng, dù Escape được nhấn bao nhiêu lần. Mỗi hộp thoại có trạng thái chờ riêng: hộp thoại đang đợi dưới một hộp thoại thứ hai vẫn ở trạng thái bận khi quay lại.
+- Hộp thoại dùng thẻ `<dialog>` của trình duyệt và mở ở chế độ modal, nên người dùng không thao tác được với trang phía sau và focus luôn nằm trong hộp thoại.
+- Focus bắt đầu ở OK, hoặc ở Cancel khi hành động có tính phá hủy. Nếu có `confirmText` thì focus bắt đầu ở ô nhập. Phím Enter bấm nút đang được focus, còn Escape là hủy. Bấm ra ngoài hộp thoại không có tác dụng.
+- Khi promise từ `onOk` được resolve, hộp thoại đóng lại. Khi promise bị reject, hộp thoại vẫn mở và spinner dừng. Component đã xử lý lần reject này nên không có lỗi nào bị ném ra ngoài.
+- Sau khi thất bại, người dùng có thể bấm OK lần nữa hoặc hủy (Cancel hoặc Escape), và focus nằm trên một trong hai nút. Hộp thoại không tự hiện lỗi, nên trang phải hiện lỗi cho người dùng. Nếu `onOk` ném lỗi đồng bộ, hộp thoại cũng xử lý như vậy.
+- Trong lúc `onOk` đang chờ, Cancel và Escape không có tác dụng, dù người dùng nhấn Escape bao nhiêu lần. Mỗi hộp thoại có trạng thái chờ riêng, nên hộp thoại đang chờ mà bị một hộp thoại khác che thì khi hiện lại vẫn đang chờ.
 - Trang phía sau hộp thoại không cuộn được.
-- Khi hộp thoại đóng, focus quay về điều khiển đã mở nó, theo các quy tắc của [modal](modal.md).
+- Khi hộp thoại đóng, focus quay về phần tử đã mở nó, theo các quy tắc của [modal](modal.md).
 
 ## Lớp expressive
 
-Với `data-motion="expressive"`, hộp thoại bật ra (`animate-pop-in`, 220ms, kiểu lò xo). Với `data-look="expressive"`, hộp thoại có bề mặt kính mờ. Khi đóng, hộp thoại không có hoạt ảnh.
+Với `data-motion="expressive"`, hộp thoại bật ra với hiệu ứng lò xo (`animate-pop-in`, 220ms). Với `data-look="expressive"`, hộp thoại có bề mặt kính mờ. Hộp thoại không có hiệu ứng khi đóng.

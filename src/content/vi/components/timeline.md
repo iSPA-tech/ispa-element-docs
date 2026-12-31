@@ -8,7 +8,7 @@ reduced:
 
 Chấm và đường kẻ nằm bên trái (`mode="left"`, là bố cục duy nhất mà trang quản trị dùng). Hãy đặt các phần tử `i-timeline-item` vào bên trong. Các bố cục `alternate` và `right`, cùng các prop `pending`, `reverse` và `items`, không được hỗ trợ. Danh sách ghi sẵn `role="list"` trong markup, vì Safari bỏ role list của danh sách không có marker.
 
-Một timeline có thể nằm trong một mục của timeline khác; mỗi timeline giữ đường kẻ, màu và trạng thái riêng. Trong Blade, thiết lập `progress` áp xuống mọi mục bên dưới nó, nên timeline thường nằm trong timeline có `progress` phải khai báo `:progress="false"`.
+Một timeline có thể nằm trong một mục của timeline khác, và mỗi timeline vẫn giữ đường kẻ, màu và trạng thái riêng. Trong Blade, thiết lập `progress` áp xuống mọi mục bên dưới nó, nên timeline thường nằm trong timeline có `progress` phải khai báo `:progress="false"`.
 
 ## Tiến trình
 

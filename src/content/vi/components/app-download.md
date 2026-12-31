@@ -6,7 +6,7 @@ keyboard:
 ---
 # App download
 
-Dùng cho site có ứng dụng di động: một chỗ chứa hai liên kết tới cửa hàng và một mã để quét từ máy tính.
+Dùng cho site có ứng dụng di động. Component gom hai liên kết tới cửa hàng và một mã để người dùng máy tính quét vào một chỗ.
 
 - `ios` là địa chỉ trên App Store, `android` là địa chỉ trên Google Play. Nếu để trống, liên kết đó không được vẽ.
 - `appName` dùng trong tên mà trình đọc màn hình đọc lên của liên kết. Ví dụ, một liên kết có tên "Download on the App Store, Parish Companion". Nhóm được đặt tên theo chuỗi `ispa.app-download.label` ("Download {app}"). Nếu không có `appName`, nhóm dùng chuỗi `ispa.app-download.label-default` ("Download the app").

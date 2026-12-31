@@ -11,7 +11,7 @@ Component hiển thị `value` đã được định dạng bằng `Intl.NumberF
 ## Khi nào có hoạt ảnh
 
 - Không bao giờ có hoạt ảnh ở lần render đầu tiên. Giá trị đầu tiên hiện ra đúng như vậy.
-- Khi `value` đổi từ một số sang một số khác. Nếu có thay đổi mới đến trong lúc hoạt ảnh đang chạy, đích của hoạt ảnh được đổi. Hoạt ảnh tiếp tục từ số đang hiển thị trên màn hình. Nó không bắt đầu lại từ giá trị cũ, và không bao giờ vượt qua đích mới.
+- Hoạt ảnh chạy khi `value` đổi từ một số sang một số khác. Nếu có thay đổi mới đến trong lúc đang chạy, hoạt ảnh chuyển sang đích mới và đi tiếp từ số đang hiển thị trên màn hình, không bắt đầu lại từ giá trị cũ và cũng không bao giờ vượt qua đích mới.
 - Thay đổi từ hoặc sang `null` diễn ra ngay lập tức.
 
 ## Các chế độ
@@ -37,7 +37,7 @@ Component này không phải là một live region. Nếu cần thông báo khi 
 
 ## Trên các trang site (Alpine và Blade)
 
-Component Blade render số cuối cùng ở phía server. Directive `x-ispa-count` thực hiện hoạt ảnh. Có một quy tắc khác với component Vue. Nếu một số nằm dưới màn hình khi trang bắt đầu tải, số đó sẽ đếm lên từ 0 khi người dùng cuộn tới nó. Số đã nằm trên màn hình ngay từ đầu thì không đếm. Lý do là nếu đếm lại, người truy cập đang đọc một số sẽ bị thay bằng số 0. Khi bật giảm chuyển động, không có số nào được đếm.
+Component Blade render số cuối cùng ở phía server. Directive `x-ispa-count` thực hiện hoạt ảnh. Có một quy tắc khác với component Vue. Nếu một số nằm dưới màn hình khi trang bắt đầu tải, số đó sẽ đếm lên từ 0 khi người dùng cuộn tới nó. Số đã nằm trên màn hình ngay từ đầu thì không đếm. Lý do là nếu đếm, con số mà người truy cập đang đọc sẽ bị thay bằng số 0. Khi bật giảm chuyển động, không có số nào được đếm.
 
 ## Lớp expressive
 

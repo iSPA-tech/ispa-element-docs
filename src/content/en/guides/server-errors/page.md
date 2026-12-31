@@ -1,6 +1,6 @@
 ---
 title: Show server errors in a form
-description: Put the field errors of a Laravel 422 answer at the fields in Vue, React and Blade, tell the person what could not be shown, and keep late answers out.
+description: Put the field errors of a Laravel 422 answer at the fields in Vue, React, Blade and plain HTML, tell the person what could not be shown, and keep late answers out.
 ---
 
 A server can refuse values that every rule in the browser accepted, for example because a name is taken. Laravel answers such a request with the status 422 and this JSON, and any other server can do the same:
@@ -9,7 +9,7 @@ A server can refuse values that every rule in the browser accepted, for example 
 { "message": "The email is taken.", "errors": { "email": ["The email is taken."] } }
 ```
 
-Most of this page is about Vue. [React](#react) and [Blade](#blade) are at the end.
+Most of this page is about Vue. [React](#react), [Blade](#blade) and [plain HTML](#plain-html) are at the end.
 
 In Vue, `IForm` has the method `setFieldErrors(errors, values)` since 2026.12.24, which shows such errors at their fields. It takes the `errors` object as it is.
 
@@ -172,3 +172,25 @@ Two cases need one more attribute, and [Forms and dialogs that save](/getting-st
 - A form in a dialog needs `:open`, so that the dialog is open again after the refusal.
 
 A form that your own script sends with `fetch` gets the 422 answer as JSON. The Blade fields have no method that shows it: write the messages into the page yourself, or let the form be sent in the normal way.
+
+## Plain HTML
+
+`<ispa-form>` shows what the browser finds wrong with a field. Give the browser the message of the server with `setCustomValidity`, and it appears in the same place:
+
+```js
+function showErrors(form, errors) {
+  for (const [name, messages] of Object.entries(errors)) {
+    form.elements.namedItem(name)?.setCustomValidity(messages[0])
+  }
+  // Writes the messages under the fields, and moves the focus to the first one.
+  form.reportValidity()
+  // The messages stay until a field changes, but they do not stop the next save.
+  for (const field of form.elements) field.setCustomValidity('')
+}
+```
+
+- `<ispa-form>` goes around the `<form>`, as in [Forms](/getting-started/html#forms).
+- A field with the attribute `data-message` shows that text in place of the server's. Use the attribute of the single check, such as `data-value-missing`, for a field that a server can refuse.
+- An error whose name has no field is not shown. Write it above the form yourself.
+
+[Your first CRUD with plain HTML](/guides/first-crud-html#5-write-the-script) has the whole page.

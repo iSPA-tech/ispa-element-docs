@@ -8,7 +8,7 @@ reduced:
 ---
 # Rating summary
 
-Khối này nằm phía trên danh sách đánh giá. Gồm điểm trung bình (số lớn), các ngôi sao chỉ đọc (kể cả nửa sao), số lượt đánh giá, và một hàng cho mỗi sao của `max`, từ mức cao nhất xuống một sao, mỗi hàng có một thanh và một con số. Khi chưa có đánh giá nào, chỉ hiện các ngôi sao rỗng và "No reviews yet".
+Khối này nằm phía trên danh sách đánh giá, gồm điểm trung bình (số lớn), các ngôi sao chỉ đọc (kể cả nửa sao), số lượt đánh giá, và một hàng cho mỗi sao của `max`, từ mức cao nhất xuống một sao, mỗi hàng có một thanh và một con số. Khi chưa có đánh giá nào, chỉ hiện các ngôi sao rỗng và "No reviews yet".
 
 - `average` và `count` mặc định là `0`. `distribution` là một object chứa số lượt đánh giá của từng mức sao, ví dụ `{ 5: 120, 4: 40, 3: 9, 2: 2, 1: 1 }`. Mức nào không có thì tính là 0. Số được định dạng theo `locale` (mặc định là ngôn ngữ của ứng dụng), còn điểm trung bình luôn hiện một chữ số thập phân. Chuỗi số ("70") được tính như số đó.
 - `max` đặt số ngôi sao, điểm cao nhất và số hàng (tối đa 100).

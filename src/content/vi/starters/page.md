@@ -1,17 +1,21 @@
 ---
 title: Starter kit
-description: Ba ứng dụng nhỏ để chép về và chỉnh sửa, dành cho Vue, React và Laravel Blade, có danh sách, form và đủ các trạng thái tải dữ liệu.
+description: Ba ứng dụng nhỏ cho Vue, React và Laravel Blade để bạn chép về và sửa tiếp, đã có danh sách, form và đủ các trạng thái khi tải dữ liệu.
 ---
 
-Mỗi starter kit là một ứng dụng nhỏ chạy được ngay: danh sách thành viên của một câu lạc bộ giả định. Ba starter kit có cùng danh sách và cùng hộp thoại, nằm trong một kho mã là [element-starters](https://github.com/iSPA-tech/element-starters) và phát hành theo giấy phép MIT.
+Mỗi starter kit là một ứng dụng nhỏ chạy được ngay, dùng để quản lý danh sách thành viên của một câu lạc bộ giả định. Cả ba có cùng danh sách và cùng hộp thoại, nằm chung trong repository [element-starters](https://github.com/iSPA-tech/element-starters) và phát hành theo giấy phép MIT.
 
 {% callout title="Chưa có đăng nhập và phân quyền" type="warning" %}
-Starter kit chưa có cả hai phần này. Hãy bổ sung trước khi đưa ứng dụng lên mạng.
+Starter kit không có sẵn hai phần này, nên bạn cần tự bổ sung trước khi đưa ứng dụng lên mạng.
 {% /callout %}
+
+{% screenshot name="starters" alt="Danh sách thành viên với ô tìm kiếm, bảng, số trang và menu ở cạnh trái" caption="Starter kit cho Laravel Blade. Bản Vue và React có giao diện tương tự." /%}
+
+Các lệnh dưới đây chép starter kit vào thư mục mới `my-app`. Nếu npm hỏi có cài `degit` không, bạn chọn đồng ý. Lệnh cuối cùng in ra một địa chỉ, mở địa chỉ đó trong trình duyệt là bạn thấy danh sách thành viên.
 
 ## Vue
 
-Vue 3 với TypeScript, Vite và Tailwind CSS. Bạn cần Node.js 22.12 trở lên.
+Starter kit này dùng Vue 3 với TypeScript, Vite và Tailwind CSS. Bạn cần Node.js 22.12 trở lên.
 
 ```bash
 npx degit iSPA-tech/element-starters/vue my-app
@@ -22,7 +26,7 @@ npm run dev
 
 ## React
 
-React 19 với TypeScript, Vite và Tailwind CSS cho phần bố cục. Bạn cần Node.js 22.12 trở lên.
+Starter kit này dùng React 19 với TypeScript, Vite, và Tailwind CSS cho phần bố cục. Bạn cần Node.js 22.12 trở lên.
 
 ```bash
 npx degit iSPA-tech/element-starters/react my-app
@@ -33,7 +37,7 @@ npm run dev
 
 ## Laravel Blade
 
-Laravel 13 với SQLite, Blade và Alpine.js, không dùng Livewire. Bạn cần PHP 8.3 trở lên có extension `intl` và `pdo_sqlite`, Composer và Node.js 22.12 trở lên.
+Starter kit này dùng Laravel 13 với SQLite, Blade và Alpine.js, không dùng Livewire. Bạn cần PHP 8.3 trở lên có extension `intl` và `pdo_sqlite`, Composer và Node.js 22.12 trở lên.
 
 ```bash
 npx degit iSPA-tech/element-starters/laravel-blade my-app
@@ -43,21 +47,21 @@ composer setup
 php artisan serve
 ```
 
-`composer setup` tạo những gì còn thiếu: `.env`, cơ sở dữ liệu cùng các bảng có thành viên giả định, và CSS đã build. Lệnh này giữ nguyên dữ liệu có sẵn. `composer reset-database` xóa toàn bộ dữ liệu rồi thêm lại các thành viên giả định.
+`composer setup` tạo những gì còn thiếu, gồm file `.env`, cơ sở dữ liệu với các bảng đã có thành viên giả định, và CSS đã build. Nếu đã có dữ liệu từ trước, lệnh này giữ nguyên. Còn `composer reset-database` xóa toàn bộ dữ liệu rồi thêm lại các thành viên giả định.
 
 ## Có sẵn những gì
 
 - Bố cục có thanh điều hướng, giao diện sáng và tối, dùng được từ chiều rộng 360 px.
 - Danh sách có tìm kiếm và phân trang.
-- Thêm và sửa trong hộp thoại, xóa sau khi xác nhận.
+- Thêm và sửa trong hộp thoại, xóa sau khi người dùng xác nhận.
 - Kiểm tra dữ liệu tại từng trường, kể cả lỗi do server trả về.
-- Các trạng thái trống và lỗi, có nút thử lại; bản Vue và React có thêm trạng thái đang tải.
-- Các bài test mở ứng dụng trong trình duyệt và thao tác trên đó.
+- Trạng thái trống và trạng thái lỗi có nút thử lại, riêng bản Vue và React có thêm trạng thái đang tải.
+- Các bài test mở ứng dụng trong trình duyệt rồi thao tác như người dùng.
 
 ## Kết nối dữ liệu của bạn
 
-Trong starter kit cho Vue và React, mọi phần liên quan đến dữ liệu nằm trong `src/api.ts`: các kiểu dữ liệu, bản ghi giả định và những hàm mà các trang gọi. Bạn giữ nguyên các hàm và thay nội dung bên trong bằng yêu cầu của mình. Starter kit cho Laravel đọc cơ sở dữ liệu qua một controller và một form request.
+Trong starter kit cho Vue và React, mọi thứ liên quan đến dữ liệu đều nằm trong `src/api.ts`, gồm các kiểu dữ liệu, bản ghi giả định và những hàm mà các trang gọi. Bạn giữ nguyên tên hàm và thay nội dung bên trong bằng yêu cầu gửi đến server của mình. Còn starter kit cho Laravel đọc cơ sở dữ liệu qua một controller và một form request.
 
-Trang [Từ starter kit đến ứng dụng riêng](/guides/from-starter) đi qua từng bước: dữ liệu, đăng nhập, tên và màu sắc, đưa lên mạng và các phiên bản sau này. Để tự viết một ứng dụng như vậy theo từng dòng, hãy làm theo bài hướng dẫn: [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) hoặc [Laravel Blade](/guides/first-crud-blade).
+Trang [Từ starter kit đến ứng dụng riêng](/guides/from-starter) hướng dẫn từng bước, từ kết nối dữ liệu, thêm đăng nhập, đổi tên và màu sắc đến đưa lên mạng và cập nhật phiên bản sau này. Nếu muốn tự viết một ứng dụng như vậy từ dòng đầu tiên, bạn có bài hướng dẫn cho [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) và [Laravel Blade](/guides/first-crud-blade).
 
-Để xem những màn hình lớn hơn trước khi bắt đầu, bạn có thể mở trang [Ứng dụng mẫu](/showcase).
+Nếu muốn xem những màn hình lớn hơn trước khi bắt đầu, hãy mở trang [Ứng dụng mẫu](/showcase).

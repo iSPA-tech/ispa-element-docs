@@ -15,7 +15,9 @@ import { contractsDir, loadContracts } from '../src/lib/content/contracts.mjs'
 import { groupOf, groupOrder } from '../src/lib/content/groups.mjs'
 import { getPage, listSlugs } from '../src/lib/content/pages.mjs'
 import { platforms } from '../src/lib/content/platforms.mjs'
+import { componentReference } from '../src/lib/content/reference.mjs'
 import { loadRegistry, registryReference } from '../src/lib/content/registry.mjs'
+import { getApplication } from '../src/lib/content/showcase.mjs'
 import { siteUrl } from '../src/lib/content/site.mjs'
 
 const root = process.cwd()
@@ -73,11 +75,31 @@ function plain(markdoc) {
       const { value, group } = attributes(a)
       return `Status: ${value}. Group: ${group}.`
     })
+    .replace(/\{% application ([^%]*?)\/%\}/g, (_, a) => {
+      const { id, name, madeWith, element, online, source, starter } = getApplication(attributes(a).id)
+      return [
+        `- Made with: ${madeWith}, iSPA Element ${element}`,
+        `- Online: ${online ? siteUrl + online : 'no, it needs a server'}`,
+        `- Source: [${name}](${source})`,
+        `- Starter: [${starter.label}](${starter.href})`,
+        `- About it: [${name}](/showcase/${id})`,
+      ].join('\n')
+    })
+    // The import lines; the names by platform are in the JSON files, which the examples section links to.
+    .replace(/\{% component-use ([^%]*?)\/%\}/g, (_, a) =>
+      Object.entries(componentReference(attributes(a).id))
+        .map(([platform, entry]) => `- ${platforms[platform].label}: \`${entry.import ?? entry.use}\``)
+        .join('\n')
+    )
+    .replace(/\{% component-notes [^%]*?\/%\}/g, 'These are the names of Vue and Blade. The reference of each other platform has its own names, types and descriptions.')
+    // A picture says nothing here; the steps of a film are in the text of its page.
+    .replace(/\{% (screenshot|walkthrough) ([^%]*?)\/%\}/g, '')
+    .replace(/^(#+ .*?) \{% #[\w-]+ %\}$/gm, '$1')
     .replace(/\{% example ([^%]*?)\/%\}/g, (_, a) => {
       names.add(attributes(a).name)
       return ''
     })
-    .replace(/\{% \/?(quick-links|platform-switch|playground|pattern|code-tabs|code-tab-item)\b[^%]*%\}/g, '')
+    .replace(/\{% \/?(quick-links|platform-switch|playground|component-api|component-filter|component-list|pattern-filter|pattern|code-tabs|code-tab-item)\b[^%]*%\}/g, '')
     .replace(/\]\((\/[^)\s]*)\)/g, (_, href) => `](${absolute(href)})`)
     .replace(/\n{3,}/g, '\n\n')
     // The cards of the start page become one list.
@@ -114,11 +136,18 @@ const json = (file, data) => files.set(file, JSON.stringify(data, withoutCredits
 const pages = slugs.map((slug) => ({ slug, key: slug.join('/'), markdown: page(slug), ...getPage('en', slug).frontmatter }))
 for (const p of pages) files.set(markdownPath(p.slug).slice(1), p.markdown)
 
+/** An install command with the number of this version: without one, a later release may be installed than the one described here. */
+const exact = (command) =>
+  command
+    .replace(/^npm install (?!--save-exact)/, 'npm install --save-exact ')
+    .replace(/(@ispa-tech\/[\w-]+)(?=\s|$)/g, `$1@${version}`)
+    .replaceAll('<version>', version)
+
 // Components.
 const platformInfo = Object.fromEntries(
   Object.entries(platforms).map(([key, { label, href }]) => {
     const { package: name, install } = registry.adapters[key] ?? {}
-    return [key, { label, setup_guide: absolute(href), ...(name ? { package: name, install } : {}) }]
+    return [key, { label, setup_guide: absolute(href), ...(name ? { package: name, install: install.map(exact) } : {}) }]
   }),
 )
 

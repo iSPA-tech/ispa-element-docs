@@ -62,7 +62,7 @@ export const messages = {
         notSet: 'sin definir',
         default: 'predeterminado',
         unsupported: (framework: string) => `No se admite en ${framework}.`,
-        unsupportedValues: (framework: string, values: string) => `No se admite en ${framework}: ${values}.`,
+        unsupportedValues: (framework: string, values: string) => `Valores no admitidos en ${framework}: ${values}.`,
         fallback: (value: string, framework: string) => `${framework} no tiene ${value}, así que la vista previa muestra el valor predeterminado.`,
         missing: (component: string, framework: string) => `${framework} no tiene el componente ${component}. El registro indica:`,
         unverified: (framework: string) => `El registro no ha verificado este componente para ${framework}:`,

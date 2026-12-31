@@ -23,7 +23,7 @@ Với mỗi mục, hãy đặt một `i-collapse-panel` vào slot. `key` của p
 
 Với `accordion`, tối đa một panel được mở tại một thời điểm. Khi đó, giá trị là một key duy nhất. Nếu tất cả đều đóng, giá trị là `undefined`. Mở một panel sẽ đóng panel đang mở trước đó. Nếu trang sửa trực tiếp trên mảng, collapse cũng cập nhật theo. Chọn chính panel đang mở sẽ đóng nó lại.
 
-Nếu không có `v-model`, collapse tự giữ trạng thái của mình, và ban đầu ở trạng thái đóng. `update:modelValue` và `change` mang giá trị mới. Nội dung được dựng ở lần đầu tiên panel mở, và sau đó được giữ lại ở dạng ẩn. Nhờ vậy, form bên trong vẫn giữ nguyên trạng thái.
+Nếu không có `v-model`, collapse tự giữ trạng thái của mình, và ban đầu ở trạng thái đóng. `update:modelValue` và `change` mang giá trị mới. Nội dung chỉ được dựng khi panel mở lần đầu, sau đó được giữ lại ở dạng ẩn. Nhờ vậy, form bên trong vẫn giữ nguyên trạng thái.
 
 ## Giao diện
 

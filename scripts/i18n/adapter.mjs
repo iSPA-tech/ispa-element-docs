@@ -128,6 +128,12 @@ export function createAdapter(root = process.cwd()) {
     return null
   }
 
+  /** The page of the patterns gets its entries from the library, so its Markdown has no headings for them. */
+  function isPattern(id) {
+    const buffer = read('src/generated/patterns.json')
+    return buffer !== null && JSON.parse(buffer.toString('utf8')).patterns.some((pattern) => pattern.id === id)
+  }
+
   function checkAnchors(locale, candidate, result, sameFolder) {
     for (const { target, fragment } of candidate.fragments) {
       if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('//')) continue
@@ -135,7 +141,7 @@ export function createAdapter(root = process.cwd()) {
       const slug = sameFolder && /^[a-z0-9-]+\.md$/.test(target) ? `components/${target.slice(0, -3)}` : target.replace(/^\/+|\/+$/g, '') || 'index'
       const page = target === '' ? candidate : landing(locale, slug)
       if (!page) result.warnings.push(`link "${target}#${fragment}": the page was not found, the anchor was not checked`)
-      else if (!page.headings.some((heading) => heading.id === fragment)) {
+      else if (!page.headings.some((heading) => heading.id === fragment) && !(slug === 'patterns' && isPattern(fragment))) {
         result.errors.push(`link "${target}#${fragment}": no heading with this id on the page the link lands on`)
       }
     }

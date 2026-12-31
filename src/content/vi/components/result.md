@@ -3,7 +3,7 @@ summary: "Kết quả của một hành động hoặc trạng thái của trang
 ---
 # Result
 
-Cho người dùng biết một thao tác vừa xảy ra điều gì, và bước tiếp theo nên làm gì. Người dùng chỉ cần nhìn lướt qua là hiểu.
+Component cho người dùng biết thao tác vừa rồi có kết quả ra sao và nên làm gì tiếp theo, chỉ cần nhìn lướt qua là hiểu.
 
 - `status` quyết định biểu tượng và màu của nó: `success`, `error`, `info` hoặc `warning`. `404` và `403` dùng biểu tượng cảnh báo, `500` dùng biểu tượng lỗi. Component không có hình minh họa.
 - `title` là kết quả, còn `subTitle` là một dòng giải thích. Mỗi phần đều có slot cùng tên.

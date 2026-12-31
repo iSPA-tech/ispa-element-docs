@@ -25,9 +25,12 @@ const lexend = localFont({
 /** The whole HTML document. The language layout and the 404 page render it, so `lang` is right in the served HTML. */
 export function SiteDocument({
     locale,
+    missing,
     children,
 }: {
     locale: SiteLocale
+    /** The page for an address that does not exist. */
+    missing?: boolean
     children: React.ReactNode
 }) {
     const components = getComponentNav()
@@ -35,11 +38,12 @@ export function SiteDocument({
     return (
         <html
             lang={locale}
-            className={clsx('h-full antialiased', inter.variable, lexend.variable)}
+            // The header stays on the screen: a heading that a link leads to, and a control that gets the focus, stop below it.
+            className={clsx('h-full scroll-pt-20 antialiased sm:scroll-pt-24', inter.variable, lexend.variable)}
             suppressHydrationWarning
         >
             <body className="flex min-h-full bg-white dark:bg-slate-900">
-                <Providers components={components}>
+                <Providers components={components} missing={missing}>
                     <Layout>{children}</Layout>
                 </Providers>
             </body>

@@ -108,7 +108,7 @@ opciones con él, en todos los paquetes web.
 - `search` (`onSearch` en React) no sigue cada paso. Lleva el texto cuando la composición termina, al instante, o cuando el texto lleva
   400 ms sin cambiar en medio de ella. Cada texto llega una vez. En Android, la mayoría de los teclados componen cada palabra, también en inglés: una persona que escribe `heron` y espera obtiene resultados.
 - Después de esa pausa, la respuesta se lista, y se puede elegir con Enter cuando la composición ha terminado, o con una pulsación.
-- Lo que un servidor encontró para el texto anterior no se toma con Enter, también cuando esa respuesta llega durante la composición.
+- Lo que un servidor encontró para el texto anterior no se toma con Enter, tampoco cuando esa respuesta llega durante la composición.
 - Una tecla que pertenece al método de entrada (Enter, Escape, las flechas) no elige nada, no añade ningún tag y no cierra nada, y un separador termina un tag solo cuando la
   composición ha terminado.
 - Las letras se comparan por lo que son y no por cómo se guardan sus signos diacríticos: "Đặng" encuentra un nombre cuyos signos se guardan separados, como en un nombre de archivo de macOS. El texto en sí

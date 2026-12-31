@@ -46,7 +46,7 @@ notification.destroy()
 
 - Se muestran como máximo cinco, tres por debajo de 640px; el límite sigue a la ventana cuando cruza ese ancho. Las demás no se
   pierden: esperan y se muestran, las más antiguas primero, a medida que quedan huecos libres, y el temporizador de una notificación empieza cuando se muestra. Un
-  error que permanece cuenta como cualquier otra. Cuando la ventana se estrecha, las más recientes vuelven a la espera con el tiempo que
+  error que permanece cuenta como cualquier otra notificación. Cuando la ventana se estrecha, las más recientes vuelven a la espera con el tiempo que
   les quedaba (una que esté bajo el puntero o tenga el foco se queda).
 - `close(key)` y el reemplazo por clave funcionan también con una notificación en espera. Al cerrarla se llama a su `onClose` aunque
   nunca se haya mostrado.

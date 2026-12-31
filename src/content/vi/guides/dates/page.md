@@ -1,19 +1,19 @@
 ---
 title: Ngày và giờ
-description: Date picker trả về giá trị gì trong Vue, React và Blade, cách gửi lên server mà không bị lệch ngày, và cách xử lý nội dung không phải là ngày.
+description: Date picker trả về giá trị gì trong Vue, React và Blade, cách gửi giá trị đó lên server mà không bị lệch ngày, và cách xử lý nội dung không phải là ngày.
 ---
 
-Phần lớn lỗi về ngày tháng đến từ một sự nhầm lẫn: một **ngày**, chẳng hạn ngày sinh, bị xử lý như một **thời điểm**, chẳng hạn lúc thanh toán. Một ngày không có múi giờ. Trang này hướng dẫn cách giữ nguyên ngày đó từ trường nhập đến cơ sở dữ liệu.
+Phần lớn lỗi về ngày tháng bắt nguồn từ một nhầm lẫn: một **ngày**, chẳng hạn ngày sinh, lại bị xử lý như một **thời điểm**, chẳng hạn lúc thanh toán. Ngày thì không có múi giờ. Trang này hướng dẫn cách giữ nguyên ngày từ ô nhập cho đến cơ sở dữ liệu.
 
 ## Giá trị mà picker trả về
 
 | Framework | Giá trị | Cách lấy chuỗi `2027-03-01` |
 | --- | --- | --- |
 | Vue | Một giá trị `dayjs`, hoặc một chuỗi nếu bạn đặt `value-format` | `value-format="YYYY-MM-DD"` |
-| React | Một `Date` theo múi giờ của trình duyệt, hoặc `null` | Một hàm nhỏ, xem phần [React](#react) |
-| Blade | Một chuỗi trong dữ liệu của form | Đây là mặc định |
+| React | Một `Date` theo múi giờ của trình duyệt, hoặc `null` | Dùng một hàm nhỏ, xem phần [React](#react) |
+| Blade | Một chuỗi trong dữ liệu của form | Mặc định đã là chuỗi này |
 
-`format` là một thiết lập riêng, quyết định nội dung người dùng nhìn thấy và gõ vào. Trang có thể hiện `01/03/2027` và gửi `2027-03-01`.
+`format` là một thiết lập khác, quyết định nội dung mà người dùng nhìn thấy và gõ vào. Vì vậy, trang có thể hiển thị `01/03/2027` nhưng gửi đi `2027-03-01`.
 
 ## Vue
 
@@ -32,7 +32,7 @@ const delivery = ref<string | null>('2027-03-01')
 </template>
 ```
 
-`delivery` luôn là một chuỗi. Bạn có thể so sánh hai chuỗi như vậy bằng `<` và đưa nguyên vào JSON.
+`delivery` lúc nào cũng là một chuỗi, nên bạn có thể so sánh hai giá trị như vậy bằng `<` và đưa thẳng vào JSON.
 
 ## React
 
@@ -68,7 +68,7 @@ export function DeliveryDay() {
 }
 ```
 
-Không dùng `date.toISOString().slice(0, 10)` cho một ngày. Kết quả tính theo UTC, nên ở các múi giờ phía đông London, trong đó có Việt Nam, ngày được gửi đi là ngày hôm trước.
+Với một ngày, bạn không nên dùng `date.toISOString().slice(0, 10)`. Hàm này tính theo UTC, nên ở các múi giờ phía đông London, trong đó có Việt Nam, ngày được gửi đi là ngày hôm trước.
 
 ## Blade
 
@@ -78,30 +78,30 @@ Không dùng `date.toISOString().slice(0, 10)` cho một ngày. Kết quả tín
 </x-ispa::form-item>
 ```
 
-Form gửi `2027-03-01`. Khi Alpine chưa khởi động, trường gửi chính nội dung mà nó đang hiện; hãy bỏ `format` nếu không muốn server phải hiểu cả hai dạng.
+Form gửi đi `2027-03-01`. Tuy nhiên, khi Alpine chưa khởi động, ô nhập gửi đúng nội dung mà nó đang hiển thị. Nếu bỏ `format`, server chỉ nhận một định dạng trong cả hai trường hợp.
 
-Đặt kiểu `date` cho cột, và cast `'delivery' => 'date'` cho model. Trong các quy tắc, dùng `['required', 'date_format:Y-m-d']`.
+Trong cơ sở dữ liệu, đặt kiểu `date` cho cột, còn trong model thì đặt cast `'delivery' => 'date'`. Phần quy tắc kiểm tra dùng `['required', 'date_format:Y-m-d']`.
 
 ## Ngày kèm giờ
 
-Một cuộc họp hay một lần thanh toán là một thời điểm. Hãy đặt `show-time` (`showTime` trong React). Khi đó giá trị là giờ trên đồng hồ của người dùng, không kèm múi giờ. Trước khi gửi, hãy đổi sang UTC: dùng `toISOString()` trên `Date` của React, hoặc `.toDate().toISOString()` trên giá trị `dayjs` trong Vue. Form Blade gửi giờ trên đồng hồ đó dưới dạng chuỗi, nên server cần biết giờ này thuộc múi giờ nào. Khi hiện lại, hãy đổi thời điểm về múi giờ của người đọc.
+Một cuộc họp hay một lần thanh toán là một thời điểm, nên bạn cần đặt `show-time` (`showTime` trong React). Giá trị nhận được là giờ trên đồng hồ của người dùng, không kèm múi giờ. Trước khi gửi, hãy đổi giá trị đó sang UTC bằng `toISOString()` trên `Date` của React, hoặc `.toDate().toISOString()` trên giá trị `dayjs` trong Vue. Riêng form Blade gửi giờ trên đồng hồ dưới dạng chuỗi, nên server phải biết giờ đó thuộc múi giờ nào. Đến khi hiển thị lại, bạn đổi thời điểm về múi giờ của người đọc.
 
 ## Nội dung không phải là ngày
 
-Người dùng có thể gõ thay vì chọn. Với nội dung như `31/02/2027`, picker không tự đoán. Nội dung vẫn nằm trong trường kèm lý do, form không được gửi, và giá trị của bạn giữ nguyên như trước. Mọi package web hoạt động như vậy từ bản 2026.12.25.
+Người dùng có thể gõ ngày thay vì chọn. Khi gặp nội dung như `31/02/2027`, picker không tự đoán ý người dùng mà giữ nguyên nội dung đó trong ô nhập và hiển thị lý do. Form không được gửi, còn giá trị của bạn vẫn như trước. Mọi package web hoạt động như vậy từ bản 2026.12.25.
 
-Nếu không có form, không có gì ngăn code của bạn lưu. Hãy lắng nghe lý do và chỉ lưu khi lý do rỗng:
+Nếu ô ngày không nằm trong form, không có gì ngăn mã của bạn lưu dữ liệu. Khi đó, hãy lắng nghe event báo lý do và chỉ lưu khi lý do rỗng:
 
 | Vue | React | Blade |
 | --- | --- | --- |
 | `@text-error` | `onTextError` | `x-on:text-error` |
 
-Picker chỉ đọc được đúng định dạng mà nó hiện. Hãy ghi định dạng cạnh trường, như `extra` trong ví dụ ở trên.
+Picker chỉ đọc được đúng định dạng mà nó hiển thị, nên bạn hãy ghi định dạng này cạnh ô nhập, như `extra` trong ví dụ ở trên.
 
 ## Những ngày không được chọn
 
-`disabled-date` (Vue) và `disabledDate` (React) nhận một hàm cho biết một ngày có bị khóa hay không. Blade nhận `min`, `max` và một danh sách trong `:disabled-dates`. Người dùng không thể chọn hay gõ một ngày đã bị khóa.
+`disabled-date` (Vue) và `disabledDate` (React) nhận một hàm cho biết một ngày có bị khóa hay không. Còn Blade nhận `min`, `max` và một danh sách trong `:disabled-dates`. Ngày đã bị khóa thì người dùng không chọn được mà cũng không gõ được.
 
-Phần kiểm tra này chỉ chạy trong trình duyệt. Hãy kiểm tra cùng quy tắc đó trên server, và lưu ý rằng một bản ghi đã lưu có thể chứa một ngày mà hôm nay đã bị khóa.
+Tuy vậy, phần kiểm tra này chỉ chạy trong trình duyệt, nên server cũng phải kiểm tra theo cùng quy tắc. Bạn cũng cần lưu ý rằng một bản ghi đã lưu có thể chứa một ngày mà hôm nay đã bị khóa.
 
-Các trang [date picker](/components/date-picker), [range picker](/components/range-picker) và [time picker](/components/time-picker) có đầy đủ tùy chọn và ví dụ chạy trực tiếp.
+Đầy đủ tùy chọn và ví dụ chạy trực tiếp có ở các trang [date picker](/components/date-picker), [range picker](/components/range-picker) và [time picker](/components/time-picker).

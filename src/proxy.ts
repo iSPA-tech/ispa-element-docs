@@ -2,11 +2,19 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 import { defaultSiteLocale, isSiteLocale, withLocale } from '@/lib/site-locale'
+import { tidyPath } from '@/lib/slashes.mjs'
 
 const publicFileRegex = /\.[^/]+$/
 
 export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
+
+    const path = tidyPath(pathname)
+    if (path !== pathname) {
+        const url = new URL(request.url)
+        url.pathname = path
+        return NextResponse.redirect(url, 308)
+    }
 
     if (
         pathname.startsWith('/_next') ||

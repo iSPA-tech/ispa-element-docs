@@ -1,46 +1,46 @@
 ---
-summary: "Cặp trường chọn giờ bắt đầu và giờ kết thúc trong ngày, dùng các cột của time picker."
+summary: "Hai ô nhập để chọn giờ bắt đầu và giờ kết thúc trong ngày, dùng các cột của time picker."
 keyboard:
-  - "trong trường: mở panel và di chuyển vào đó, đến ngày đã chọn hoặc ngày khả dụng đầu tiên"
-  - "trong trường: xác nhận văn bản đã nhập, hoặc mở panel"
-  - "đóng panel, bỏ bản nháp và văn bản đã gõ rồi trả focus về trường. Trong trường khi panel đang đóng: bỏ văn bản đã gõ chưa trở thành giá trị"
-  - "trong trường: đóng panel và đi tiếp. Trong panel: đến điểm dừng kế tiếp hoặc trước đó (từng cột, OK); đi quá điểm dừng cuối hoặc đầu thì panel đóng và focus đi tiếp từ trường"
-  - "trong một cột: di chuyển đến tùy chọn trước hoặc sau"
-  - "di chuyển đến cột trước hoặc sau"
-  - "chọn tùy chọn đang được focus"
+  - "Khi focus ở ô nhập, nhấn mũi tên xuống để mở bảng chọn và di chuyển vào đó. Focus đến giờ đang chọn, hoặc lựa chọn đầu tiên chọn được."
+  - "Khi focus ở ô nhập, nhấn Enter để xác nhận nội dung đã gõ, hoặc để mở bảng chọn."
+  - "Nhấn Escape để đóng bảng chọn, bỏ bản nháp cùng nội dung đã gõ và trả focus về ô nhập. Khi focus ở ô nhập và bảng chọn đang đóng: bỏ nội dung đã gõ nếu nội dung đó chưa trở thành giá trị."
+  - "Tab hoặc Shift+Tab. Ở ô nhập: đóng bảng chọn và chuyển focus đi tiếp. Trong bảng chọn: đến điểm dừng kế tiếp hoặc trước đó (từng cột, OK). Khi đi quá điểm dừng cuối hoặc đầu, bảng chọn đóng lại và focus đi tiếp từ ô nhập."
+  - "Trong một cột, nhấn mũi tên lên hoặc xuống để đến lựa chọn trước hoặc sau."
+  - "Nhấn mũi tên trái hoặc phải để đến cột trước hoặc sau."
+  - "Nhấn Enter hoặc Space để chọn lựa chọn đang được focus."
 reduced:
-  - "hiện ra ngay lập tức"
+  - "Bảng chọn hiện ra ngay lập tức."
 ---
 # Time range picker
 
-Đây là time picker được dùng hai lần.
+Time range picker gồm hai time picker ghép lại, một cho giờ bắt đầu và một cho giờ kết thúc.
 
-- Giá trị là `[start, end]`, với các kiểu giống như time picker.
-- **OK** xác nhận giờ bắt đầu và chuyển sang giờ kết thúc. **OK** ở giờ kết thúc sẽ xác nhận cả cặp. Khi dùng bàn phím, **OK** ở giờ bắt đầu chuyển focus sang các cột của giờ kết thúc. Ở giờ bắt đầu, nút hiển thị **Next**.
-- Có thể gõ tay vào từng trường. Văn bản được đọc khi nhấn Enter và khi rời khỏi trường, kể cả lúc panel đang mở. Một đầu được gõ khi đầu kia còn thiếu sẽ nằm lại trong trường của nó và chưa phải là giá trị: không có event nào được phát và không có gì được gửi đi cho đến khi biết đầu còn lại.
-- Văn bản không đúng định dạng nằm lại trong trường của nó, được đánh dấu là không hợp lệ, với `ispa.timepicker.invalid` ở bên dưới.
-- Giờ kết thúc nằm trước giờ bắt đầu là một khoảng không hợp lệ: cả hai giờ giữ nguyên như đã nhập, giờ kết thúc được đánh dấu là không hợp lệ với `ispa.timepicker.end_before_start` dưới trường, **OK** ở giờ kết thúc bị tắt, và không có gì được phát, dù là gõ tay hay chọn. Hai giờ bằng nhau là hợp lệ. Giá trị được bind theo thứ tự đó cũng được đánh dấu như vậy.
-- `autoSwap` thay vào đó sẽ đổi chỗ hai giờ, và dòng sau trường kết thúc ghi "Swapped".
-- `allowOvernight` giữ nguyên hai giờ như đã nhập và dòng đó ghi "Next day". Nó được ưu tiên hơn `autoSwap`.
-- Một đầu được gõ mà sai thứ tự với đầu kia chưa được sửa sẽ chờ trong trường của nó và không có gì được phát, cho đến khi đầu kia được gõ hoặc focus rời khỏi control. Khi đó `autoSwap` quyết định cặp giờ được đổi chỗ hay bị từ chối. Escape trong panel đang mở sẽ bỏ giá trị này. Khi có `allowOvernight`, không có giá trị nào phải chờ.
+- Giá trị là `[start, end]`, với các kiểu dữ liệu giống như ở time picker.
+- Ở giờ bắt đầu, nút **OK** hiện chữ **Next**. Khi người dùng bấm, giờ bắt đầu được xác nhận và bảng chọn chuyển sang giờ kết thúc. Nếu họ dùng bàn phím, focus cũng chuyển sang các cột của giờ kết thúc. **OK** ở giờ kết thúc xác nhận cả cặp.
+- Người dùng có thể gõ tay vào từng ô. Component đọc nội dung khi họ nhấn Enter hoặc rời khỏi ô, kể cả lúc bảng chọn đang mở. Nếu mới gõ một đầu mà đầu kia còn thiếu, nội dung nằm lại trong ô và chưa phải là giá trị, nên component không phát event nào và không gửi gì đi cho đến khi có đầu còn lại.
+- Nội dung không khớp định dạng vẫn nằm trong ô, được đánh dấu không hợp lệ kèm dòng chữ `ispa.timepicker.invalid` bên dưới.
+- Nếu giờ kết thúc đứng trước giờ bắt đầu, khoảng đó không hợp lệ, dù được gõ tay hay được chọn. Cả hai giờ vẫn giữ nguyên như đã nhập, ô giờ kết thúc được đánh dấu không hợp lệ kèm dòng chữ `ispa.timepicker.end_before_start` bên dưới, nút **OK** ở giờ kết thúc bị vô hiệu hóa và component không phát event nào. Giá trị do trang truyền vào theo thứ tự đó cũng bị đánh dấu như vậy. Hai giờ bằng nhau là hợp lệ.
+- Khi có `autoSwap`, component đổi chỗ hai giờ thay vì báo lỗi, và dòng chữ sau ô giờ kết thúc ghi "Swapped".
+- Khi có `allowOvernight`, component giữ nguyên hai giờ như đã nhập và dòng chữ đó ghi "Next day". Prop này được ưu tiên hơn `autoSwap`.
+- Nếu người dùng gõ một đầu sai thứ tự so với đầu kia, trong khi đầu kia chưa được sửa, nội dung chờ trong ô và component chưa phát event nào. Khi đầu kia được gõ hoặc focus rời khỏi component, cặp giờ được đổi chỗ nếu có `autoSwap`, còn không thì bị báo lỗi. Nhấn Escape khi bảng chọn đang mở sẽ bỏ nội dung đang chờ. Khi có `allowOvernight` thì không có gì phải chờ.
 
 ## Bản nháp, xác nhận và hủy
 
-Panel làm việc trên một bản nháp: không có event nào được phát trong lúc đang chọn.
+Bảng chọn làm việc trên một bản nháp, nên trong lúc người dùng đang chọn, component chưa phát event nào.
 
-- **Xác nhận.** Khi không có nút **OK**, cú bấm hoàn tất lựa chọn (một ngày, hoặc ngày thứ hai của một khoảng) sẽ xác nhận và đóng panel. Khi có nút **OK**, **OK** xác nhận, và phím Enter trong trường cũng vậy: Enter nhận giá trị hợp lệ đã gõ và lựa chọn đã thực hiện trong panel đang mở. Một preset là một lựa chọn hoàn chỉnh và được xác nhận ngay. Một khoảng được xác nhận một lần, với cả hai đầu.
-- **Hủy.** Escape đóng panel, bỏ bản nháp và văn bản đã gõ; trường hiện lại giá trị đã xác nhận và nhận focus. Khi panel đang đóng, Escape trong trường cũng bỏ văn bản đã gõ theo cách đó. Ngoài ra không có thao tác nào khác là hủy: control nào có ý định hủy thì phải nói rõ là hủy.
-- **Rời đi.** Nhấn Tab ra khỏi control, rời khỏi trường của control và bấm ra ngoài được xử lý như nhau, dù bấm vào đâu: một nút, một trường khác hay vùng trống của trang. Lựa chọn đầy đủ và hợp lệ được xác nhận trước khi cú bấm thực hiện việc của nó, và văn bản đã gõ được đọc. Nửa cặp, hoặc giá trị bị từ chối, vẫn nằm trong trường, được đánh dấu không hợp lệ kèm lý do. Lệnh submit từ script cũng được xử lý như vậy. Di chuyển giữa hai trường của một khoảng vẫn giữ bản nháp, chuyển sang cửa sổ khác cũng vậy.
-- **Cảm ứng.** Ngón tay chỉ có tác dụng khi được nhấc lên. Thao tác cuộn trang không được tính là một cú bấm: panel vẫn mở và lựa chọn giữ nguyên.
-- **Đã bị từ chối thì ở đâu cũng bị từ chối.** Giá trị bị chặn đều bị từ chối bởi **OK**, Enter, thao tác rời đi và lệnh submit, dù được gõ tay hay được chọn.
-- **Clear** xác nhận ngay một giá trị rỗng. `change` được phát một lần cho mỗi lần xác nhận và không bao giờ cho một bản nháp đã hủy.
+- **Xác nhận.** Khi không có nút **OK**, cú bấm hoàn tất lựa chọn (một ngày, hoặc ngày thứ hai của một khoảng) sẽ xác nhận và đóng bảng chọn. Khi có nút **OK**, người dùng xác nhận bằng nút **OK** hoặc bằng phím Enter trong ô nhập. Phím Enter nhận cả giá trị hợp lệ đã gõ lẫn lựa chọn đã thực hiện trong bảng đang mở. Preset là một lựa chọn hoàn chỉnh nên được xác nhận ngay. Một khoảng chỉ được xác nhận một lần, với cả hai đầu.
+- **Hủy.** Phím Escape đóng bảng chọn, bỏ bản nháp và nội dung đã gõ, sau đó ô nhập hiện lại giá trị đã xác nhận và nhận focus. Khi bảng chọn đang đóng, Escape trong ô nhập cũng bỏ nội dung đã gõ như vậy. Ngoài Escape, không có thao tác nào khác được hiểu là hủy. Nếu một nút có mục đích hủy, nút đó phải ghi rõ là hủy.
+- **Rời đi.** Nhấn Tab ra khỏi component, rời khỏi ô nhập và bấm ra ngoài đều được xử lý như nhau, dù người dùng bấm vào một nút, một trường khác hay vùng trống của trang. Lựa chọn đầy đủ và hợp lệ được xác nhận trước khi cú bấm có tác dụng, và nội dung đã gõ cũng được đọc. Nếu mới có một nửa cặp giá trị, hoặc giá trị không được chấp nhận, nội dung vẫn nằm trong ô và được đánh dấu không hợp lệ kèm lý do. Khi script gửi form, component cũng xử lý như vậy. Còn khi người dùng di chuyển giữa hai ô của một khoảng, hoặc chuyển sang cửa sổ khác, bản nháp vẫn được giữ.
+- **Cảm ứng.** Thao tác chạm chỉ có tác dụng khi người dùng nhấc ngón tay lên. Nếu ngón tay đang cuộn trang thì không được tính là một cú bấm, nên bảng chọn vẫn mở và lựa chọn giữ nguyên.
+- **Giá trị bị chặn thì cách nào cũng không được nhận.** Dù giá trị đó được gõ tay hay được chọn, component đều không chấp nhận, bất kể người dùng bấm **OK**, nhấn Enter, rời khỏi ô hay gửi form.
+- **Clear** xác nhận ngay một giá trị rỗng. Event `change` được phát một lần cho mỗi lần xác nhận và không bao giờ phát cho bản nháp đã hủy.
 
 ## Văn bản không được chấp nhận
 
-Áp dụng như [date picker](date-picker.md#van-ban-khong-duoc-chap-nhan) cho từng đầu. Văn bản bị từ chối, đầu còn thiếu bên cạnh một đầu đã gõ (`ispa.timepicker.incomplete`) và giờ kết thúc gõ tay đứng trước giờ bắt đầu đều chặn lần submit. Giá trị được bind theo thứ tự đó chỉ bị đánh dấu: đó là giá trị hiện tại và vẫn được gửi, ở mọi package web, cho đến khi người dùng sửa.
+Từng đầu của khoảng được xử lý như ở [date picker](date-picker.md#van-ban-khong-duoc-chap-nhan). Form không được gửi khi một đầu có nội dung không được chấp nhận, khi một đầu còn thiếu trong khi đầu kia đã được gõ (`ispa.timepicker.incomplete`), hoặc khi giờ kết thúc gõ tay đứng trước giờ bắt đầu. Riêng giá trị do trang truyền vào theo thứ tự đó thì chỉ bị đánh dấu. Đó vẫn là giá trị hiện tại, nên ở mọi package web, giá trị này vẫn được gửi cho đến khi người dùng sửa.
 
-Một đầu bị xóa trống, một đầu bị trang vô hiệu hóa (đầu này giữ nguyên giá trị, nên `autoSwap` không đổi chỗ nó) và lệnh submit khi panel đang mở được xử lý như ở [range picker](range-picker.md#van-ban-khong-duoc-chap-nhan).
+Có ba trường hợp được xử lý như ở [range picker](range-picker.md#van-ban-khong-duoc-chap-nhan): một đầu bị xóa trống, một đầu bị trang vô hiệu hóa (đầu này giữ nguyên giá trị nên `autoSwap` không đổi chỗ), và form được gửi khi bảng chọn đang mở.
 
 ## Lớp expressive
 
-Giống time picker.
+Hiệu ứng giống như ở time picker.

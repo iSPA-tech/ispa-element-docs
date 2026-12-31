@@ -8,7 +8,7 @@ reduced:
 
 Dùng cho đợt giảm giá sắp hết, sự kiện sắp bắt đầu hoặc một hạn chót. Mỗi đơn vị thời gian có một ô riêng. Trong ô là số hai chữ số, và tên đơn vị nằm ngay dưới.
 
-- `to` là bắt buộc. Đó là chuỗi ISO 8601 có múi giờ, ví dụ `2027-03-01T00:00:00+07:00`, hoặc số mili giây tính từ epoch. View Blade cũng nhận đối tượng `DateTimeInterface`. Nếu giá trị không phải thời gian, view Blade sẽ báo lỗi. Component Vue thì cảnh báo trong môi trường phát triển và hiện trạng thái đã kết thúc.
+- `to` là bắt buộc. Giá trị này là chuỗi ISO 8601 có múi giờ, ví dụ `2027-03-01T00:00:00+07:00`, hoặc số mili giây tính từ epoch. View Blade cũng nhận đối tượng `DateTimeInterface`. Nếu giá trị không phải thời gian, view Blade sẽ báo lỗi. Component Vue thì cảnh báo trong môi trường phát triển và hiện trạng thái đã kết thúc.
 - `units`: các ô sẽ hiện. Thứ tự bạn viết không quan trọng, vì các ô luôn hiện từ lớn đến nhỏ. Đơn vị lớn nhất trong danh sách nhận phần dư. Vì vậy với `['hours', 'minutes']`, hai ngày ba giờ sẽ hiện thành 51 giờ.
 - `label`: tên mà trình đọc màn hình đọc lên của component. Nếu để trống, component dùng chuỗi `ispa.countdown.label`.
 - `showDate`: một dòng chữ nhạt dưới các ô, ghi ngày giờ đích. Đây là thẻ `<time datetime>`, được định dạng bằng `Intl.DateTimeFormat` theo múi giờ của khách. Định dạng theo `locale`; để trống thì dùng ngôn ngữ của ứng dụng. Khi không có JavaScript, dòng này là tất cả những gì khách thấy.

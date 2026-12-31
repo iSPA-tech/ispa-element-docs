@@ -7,13 +7,13 @@ Todos los paquetes parten de un mismo conjunto de tokens, contratos de comportam
 
 ## Cuál elegir
 
-Toma el paquete del framework que ya usas. Cuando empieces algo nuevo:
+Usa el paquete del framework que ya usas. Cuando empieces algo nuevo:
 
-- **Laravel dibuja las páginas:** Blade. **Laravel u otro servidor solo responde con JSON:** Vue o React.
+- **Laravel genera el HTML de las páginas:** Blade. **Laravel u otro servidor solo responde con JSON:** Vue o React.
 - **Una aplicación de administración con muchos tipos de pantallas:** Vue, porque es el único paquete con todos los componentes.
 - **Una página sin paso de compilación,** como un sitio PHP o un informe: HTML puro.
 
-Para empezar con algo que ya funciona, copia un [proyecto inicial](/starters). Para aprender paso a paso, construye tu primera lista con [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) o [Laravel Blade](/guides/first-crud-blade).
+Para empezar con algo que ya funciona, copia un [proyecto inicial](/starters). Para aprender paso a paso, construye tu primera lista con [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react), [Laravel Blade](/guides/first-crud-blade) o [HTML puro](/guides/first-crud-html).
 
 ## Según tu proyecto
 
@@ -58,7 +58,7 @@ Las versiones indicadas son las mínimas. Los paquetes de npm instalan por sí s
 
 ## Comprueba primero que estén tus componentes
 
-Solo Vue tiene todos los componentes. Los paquetes sin Tailwind tienen los que usa la mayoría de las páginas: botones, formularios, selectores de fecha, tablas, diálogos, pestañas, estado y progreso. No tienen, por ejemplo, menú, dropdown, carga de archivos ni gráficos. Los toasts están disponibles en Vue, Blade, React, HTML puro, React Native y Flutter.
+Solo Vue tiene todos los componentes. Los paquetes sin Tailwind tienen los que usa la mayoría de las páginas: botones, formularios, selectores de fecha, tablas, diálogos, pestañas, estado y progreso. No tienen, por ejemplo, menú, dropdown, carga de archivos ni gráficos. Los toasts están disponibles en Vue, Blade, React, React Native y Flutter. El paquete de HTML solo tiene sus estilos, y [el tutorial de HTML puro](/guides/first-crud-html#5-escribe-el-script) muestra las pocas líneas de script que los acompañan.
 
 Cada página de [Componentes](/components) indica bajo el título las plataformas del componente y muestra los ejemplos de la plataforma que elijas.
 
@@ -96,7 +96,7 @@ Dos cosas fallan sin aviso, porque ni la compilación ni el navegador las señal
 - **Tus reglas para elementos sin clase llegan a los componentes.** Una regla como `button { … }`, `input { … }` o `table { … }` fuera de una capa de cascada tiene prioridad sobre las clases de los componentes, así que un botón de eliminar toma el color de tu marca y un campo acaba con dos bordes.
 - **La configuración llega a tus páginas.** `@import "tailwindcss"` restablece encabezados, listas, botones y campos. `@ispa-tech/element-tokens` define un contorno de foco en todos los elementos. Los paquetes con CSS compilado no traen ese restablecimiento.
 
-Pon dentro de un contenedor tus reglas actuales para elementos sin clase y deshaz allí el restablecimiento:
+Pon dentro de un contenedor tus reglas actuales para elementos sin clase y deshaz allí el restablecimiento. Si esas páginas ya usan utilidades de Tailwind, omite la línea con `all: revert`: también quita las utilidades, y las páginas pierden su disposición.
 
 ```css
 /* after the setup lines */
@@ -113,8 +113,7 @@ Pon dentro de un contenedor tus reglas actuales para elementos sin clase y desha
 
 Después pon `class="old-pages"` en las partes de la página que no tienen ningún componente de iSPA Element: la cabecera antigua y el `<main>` de las páginas antiguas. No lo pongas en las páginas nuevas. Las reglas para `html`, `body` y tus propias clases se quedan fuera, tal como están.
 
-- No pongas la clase en `<body>`. Los diálogos, las preguntas y los mensajes se dibujan al final de `<body>`, y tus reglas volverían a alcanzarlos.
-- Si las páginas antiguas ya usan utilidades de Tailwind, omite la línea con `all: revert`, porque también quita las utilidades.
+- No pongas la clase en `<body>`. Los diálogos, las preguntas y los mensajes se insertan al final de `<body>`, y tus reglas volverían a alcanzarlos.
 - Haz una captura de cada página antigua antes y después. En un proyecto de prueba con tres páginas, 28 capturas resultaron idénticas después, en modo claro y oscuro, a 390 y 1280 px.
 
 ## Un botón en cada plataforma
@@ -197,7 +196,7 @@ Todos los paquetes de npm, el paquete de Blade y el paquete de Flutter tienen el
 npm install --save-exact @ispa-tech/element-react@latest @ispa-tech/element-css@latest
 ```
 
-Una aplicación fija la versión exacta y guarda su lockfile en el repositorio. El número es una fecha, no una versión semántica: un rango con `^` acepta todas las versiones posteriores del mismo año, incluidas las que cambian el comportamiento, y ninguna del año siguiente. `--save-exact` escribe el número sin rango; con Composer, indica el número, como en `composer require ispa-tech/element-blade:<version>`.
+Una aplicación fija la versión exacta y guarda su lockfile en el repositorio. El número es el año, el mes y un contador, no una versión semántica: un rango con `^` acepta todas las versiones posteriores del mismo año, incluidas las que cambian el comportamiento, y ninguna del año siguiente. `--save-exact` escribe el número sin rango; con Composer, indica el número, como en `composer require ispa-tech/element-blade:<version>`.
 
 El paquete de Flutter se actualiza con `flutter pub upgrade ispa_element`. La extensión de Shopify lleva el número de la versión a la que pertenece. Los widgets de Mendix tienen su propio número de versión.
 

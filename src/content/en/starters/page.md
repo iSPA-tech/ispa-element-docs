@@ -9,6 +9,10 @@ A starter is a small application that works from the first minute: a list of the
 A starter has neither. Add both before you put it online.
 {% /callout %}
 
+{% screenshot name="starters" alt="The list of members with a search field, a table, page numbers and a menu at the side" caption="The Laravel Blade starter. The Vue and React starters look the same." /%}
+
+The commands copy a starter into the new folder `my-app`. If npm asks whether it may install `degit`, answer yes. The last command prints an address: open it in a browser, and you see the list of members.
+
 ## Vue
 
 Vue 3 with TypeScript, Vite and Tailwind CSS. You need Node.js 22.12 or later.

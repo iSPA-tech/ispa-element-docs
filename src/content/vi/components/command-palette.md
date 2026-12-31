@@ -11,7 +11,7 @@ reduced:
 ---
 # Command palette
 
-Đây là một hộp thoại chỉ có một ô tìm kiếm. Khi bạn gõ, danh sách trang và hành động sẽ được thu hẹp lại. Các phím mũi tên di chuyển trong danh sách, và Enter chạy kết quả đang chọn.
+Command palette là một hộp thoại chỉ có một ô tìm kiếm. Bạn gõ đến đâu, danh sách trang và hành động thu hẹp đến đó, sau đó dùng phím mũi tên để di chuyển trong danh sách và nhấn Enter để chạy kết quả đang chọn.
 
 - `items` là các object `{ id, label, group?, hint?, icon?, href?, keywords? }`. Kết quả có `group` sẽ nằm dưới tên nhóm đó. Các nhóm được sắp theo thứ tự chúng xuất hiện lần đầu. Kết quả có `href` cũng được mở như một liên kết khi được chọn. Mọi kết quả được chọn đều phát `select` kèm item. Khi bật tùy chọn plugin `router`, kết quả có `href` là một đường dẫn của ứng dụng này sẽ là một router link. Các phím được gõ trong lúc bộ gõ đang soạn chữ được để cho bộ gõ xử lý. `href` có thể chạy mã (`javascript:`, `vbscript:`, `data:`) thì không được mở.
 - Tìm kiếm không phân biệt chữ hoa, chữ thường và dấu. Chữ `đ` được coi là `d`, nên gõ `dao` sẽ tìm ra "Đào tạo". Mọi từ bạn gõ đều phải khớp. Thứ tự ưu tiên như sau: nhãn bắt đầu bằng từ đó trước, rồi đến từ nằm giữa nhãn, rồi đến bất kỳ vị trí nào trong nhãn, và cuối cùng là từ khóa.

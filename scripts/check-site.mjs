@@ -55,6 +55,18 @@ async function main() {
     for (const match of text.matchAll(/<(?:a|link)\b[^>]*?\shref="([^"]+)"/g)) link(page, match[1], page)
   })
 
+  // The router of the React application draws nothing at an address without the final slash; the pages have none.
+  const slashes = [
+    ['/showcase/library', '/showcase/library/'], ['/showcase/projects', '/showcase/projects/'],
+    ['/showcase/projects/tasks/', '/showcase/projects/tasks'], ['/en/', '/en'], ['/en/components/table/', '/en/components/table'],
+  ]
+  await each(slashes, async ([from, to]) => {
+    const location = async (path) => (await fetch(base + path, { redirect: 'manual' })).headers.get('location')
+    const target = await location(from)
+    if (!target || new URL(target, base).pathname !== to) errors.push(`${from}: leads to ${target}, expected ${to}`)
+    if (await location(to)) errors.push(`${to}: is redirected`)
+  })
+
   const owned = ['llms.txt', 'llms-guides.txt', 'llms-full.txt', 'robots.txt']
   const walk = (name) =>
     fs.statSync(`public/${name}`).isDirectory() ? fs.readdirSync(`public/${name}`).flatMap((child) => walk(`${name}/${child}`)) : [name]

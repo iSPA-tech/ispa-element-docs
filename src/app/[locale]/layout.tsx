@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
             default: 'iSPA Element - Documentación de la biblioteca de componentes',
         },
         description:
-            'iSPA Element es una biblioteca de componentes de código abierto (MIT) para interfaces de administración, con adaptadores para Vue y Blade + Alpine. Documentación para instalarla, personalizar su tema y usarla.',
+            'iSPA Element es una biblioteca de componentes de código abierto (MIT) para interfaces de administración, para Vue, Laravel Blade, React, HTML y otros. Documentación para instalarla, personalizar su tema y usarla.',
     }
 }
 

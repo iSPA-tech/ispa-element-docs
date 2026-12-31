@@ -13,7 +13,7 @@ Esta página explica la configuración y las opciones. Para construir una págin
 npm install --save-exact @ispa-tech/element-react @ispa-tech/element-css
 ```
 
-En una aplicación, `--save-exact` escribe la versión exacta en `package.json`; guarda también el lockfile en el repositorio. Las versiones son fechas de calendario, no versiones semánticas: un rango con `^` acepta todas las versiones posteriores del año, incluidas las que cambian el comportamiento. Además, el adaptador exige exactamente su misma versión de `@ispa-tech/element-css`. Actualiza ambos a la vez, a propósito, después de leer [Actualización](/guides/upgrading).
+En una aplicación, `--save-exact` escribe la versión exacta en `package.json`; guarda también el lockfile en el repositorio. Los números no son versiones semánticas. `2026.12.27` es el año, el mes y un contador, así que un rango con `^` acepta todas las versiones posteriores del año, incluidas las que cambian el comportamiento. Además, el adaptador exige exactamente su misma versión de `@ispa-tech/element-css`. Actualiza ambos a la vez, a propósito, después de leer [Actualización](/guides/upgrading).
 
 ## Carga los estilos
 
@@ -65,7 +65,7 @@ export function Profile() {
 ```
 
 - `IInput`, `ITextarea` e `ICheckbox` envían el evento del navegador, como hacen los campos nativos. Los demás campos entregan directamente el nuevo valor: `onChange={setNews}`.
-- El switch, el slider, el rating, el segmented control, los chips y los selectores de fecha y hora muestran el `value` que reciben, y nada más. Sin `value` ni `onChange`, una pulsación no cambia nada. Los campos de texto, el select, el checkbox y el radio también funcionan sin ambos, con `defaultValue` o `defaultChecked` para el valor inicial.
+- El switch, el slider, el rating, el segmented control, los chips y los selectores de fecha y hora muestran el `value` que reciben, y nada más. Sin `value` ni `onChange`, un clic no cambia nada. Los campos de texto, el select, el checkbox y el radio también funcionan sin ambos, con `defaultValue` o `defaultChecked` para el valor inicial.
 - Los atributos tienen sus nombres de React: `ariaLabel` en las tablas de las páginas de componentes es aquí `aria-label`.
 - Un modal y un drawer no se cierran solos. Cambia `open` en `onClose`.
 - Pasa al árbol y a la tabla un array nuevo cuando cambien sus datos. El árbol no ve un cambio dentro del array anterior.
@@ -89,7 +89,7 @@ export function Hosts() {
 }
 ```
 
-El selector de tema recuerda la elección. En una aplicación que se dibuja en el navegador, aplícala en el punto de entrada, antes de `createRoot(…).render(…)`:
+El selector de tema recuerda la elección. En una aplicación que se renderiza en el navegador, aplícala en el punto de entrada, antes de `createRoot(…).render(…)`:
 
 ```ts
 import { applyTheme, readTheme } from '@ispa-tech/element-react'
@@ -97,9 +97,9 @@ import { applyTheme, readTheme } from '@ispa-tech/element-react'
 applyTheme(readTheme())
 ```
 
-El adaptador exporta estas dos funciones desde la versión 2026.12.26. En una versión anterior, impórtalas desde `@ispa-tech/element-core` y añade ese paquete a tus dependencias con la misma versión. Una página que dibuja un servidor necesita en su lugar un script en `<head>`; consulta [Temas](/guides/theming#modo-oscuro).
+El adaptador exporta estas dos funciones desde la versión 2026.12.26. En una versión anterior, impórtalas desde `@ispa-tech/element-core` y añade ese paquete a tus dependencias con la misma versión. Una página que se renderiza en un servidor necesita en su lugar un script en `<head>`; consulta [Temas](/guides/theming#modo-oscuro).
 
-Los componentes no colorean la página. Dale los colores de los tokens en tu CSS:
+Los componentes no dan color a la página. Dale los colores de los tokens en tu CSS:
 
 ```css
 body {
@@ -134,7 +134,7 @@ Cuando la promesa se rechaza, el diálogo sigue abierto y vuelve a funcionar. Mu
 
 **Fechas que no se pueden leer.** Desde la versión 2026.12.25, un selector de fecha u hora conserva en el campo el texto rechazado, con el motivo, y detiene el envío del formulario. Una página sin formulario obtiene el motivo de `onTextError` y guarda solo mientras el motivo está vacío. El valor es un `Date`; [Fechas y horas](/guides/dates) muestra cómo enviar un día sin perder ninguno.
 
-**Errores del servidor.** Pasa el mensaje a `error` de `IFormItem`; consulta [Muestra en un formulario los errores del servidor](/guides/server-errors#react).
+**Errores del servidor.** Pasa el mensaje a `error` de `IFormItem`; consulta [Muestra los errores del servidor en un formulario](/guides/server-errors#react).
 
 ## Búsqueda en un servidor
 
@@ -216,7 +216,7 @@ export default function Page() {
 
 - **Las funciones necesitan un client component.** Next.js no puede enviar una función como `onChange`, `onClick` o `render` desde un server component al navegador. Coloca el componente que la tenga en un archivo que empiece por `'use client'`.
 - **Formularios y server actions.** Los campos envían su valor con su `name`, así que un server action los lee desde `FormData`. Un switch envía `on`, o nada cuando está desactivado. El campo numérico y los selectores de fecha envían el texto que muestran.
-- **Diálogos.** Un modal y un drawer se dibujan en el navegador, así que su contenido no está en el HTML del servidor.
+- **Diálogos.** Un modal y un drawer se renderizan en el navegador, así que su contenido no está en el HTML del servidor.
 - **Fechas.** El servidor no conoce la zona horaria de quien lee. Pasa a un selector de fecha un `Date` construido a partir de un día, `new Date(2027, 0, 15)`, y no uno construido a partir de un instante, como `new Date('2027-01-15T00:00:00Z')`.
 
 El repositorio tiene [una aplicación pequeña](https://github.com/iSPA-tech/ispa-element/tree/main/examples/next) con un formulario, una tabla y un drawer.

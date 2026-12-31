@@ -1,7 +1,7 @@
 ---
 summary: "Khung có viền để gom nhóm nội dung liên quan. Khung có thể có một thanh tiêu đề ở trên."
 reduced:
-  - "Không hiển thị."
+  - "Vệt sáng không hiển thị."
 ---
 # Card
 
@@ -16,7 +16,7 @@ reduced:
 
 Thanh tiêu đề hiển thị khi card có `title`, `extra` hoặc một trong hai slot. Tiêu đề chiếm phần không gian còn lại và bị cắt bằng dấu ba chấm. `extra` nằm ở cuối thanh, với chữ đậm bình thường. Nếu card không có cái nào trong số này, card chỉ có phần thân.
 
-Tiêu đề là văn bản thuần, không phải heading. Lý do là chỉ trang mới biết cấp heading nào là phù hợp. Khi card là một phần của trang, hãy đặt `h2` hoặc `h3` vào slot `title`.
+Tiêu đề là văn bản thuần chứ không phải heading, vì chỉ trang mới biết cấp heading nào là phù hợp. Khi card là một phần của trang, hãy đặt `h2` hoặc `h3` vào slot `title`.
 
 ## Kích thước
 

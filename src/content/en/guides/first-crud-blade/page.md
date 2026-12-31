@@ -31,6 +31,7 @@ Replace everything in `resources/css/app.css`:
 @import "@ispa-tech/element-tokens/dark-variant.css";
 /* Tailwind has to read the classes of the components. The paths start at this file. */
 @source "../../vendor/ispa-tech/element-blade/resources/views";
+@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 

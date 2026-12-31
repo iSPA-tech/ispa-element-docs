@@ -27,7 +27,7 @@ const ui = {
     },
     es: {
         view: 'Vista', preview: 'Vista previa', code: 'Código', theme: 'Tema', light: 'Claro', dark: 'Oscuro',
-        layer: 'Capa expresiva', calm: 'Sobria', expressive: 'Expresiva', width: 'Ancho', full: 'Completo', source: (platform: string) => `Código fuente de ${platform}`,
+        layer: 'Capa expresiva', calm: 'Serena', expressive: 'Expresiva', width: 'Ancho', full: 'Completo', source: (platform: string) => `Código fuente de ${platform}`,
         unavailable: 'El ejemplo en vivo no está disponible porque el servidor de ejemplos no está configurado. Define',
         unavailableTail: 'con la dirección del servidor de ejemplos.',
     },

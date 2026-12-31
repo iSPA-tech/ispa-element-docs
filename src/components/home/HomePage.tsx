@@ -1,14 +1,17 @@
 import Image, { type StaticImageData } from 'next/image'
-import Link from 'next/link'
+import { WarmLink as Link } from '@/components/WarmLink'
 import slugify from '@sindresorhus/slugify'
 import clsx from 'clsx'
 
 import { CopyButton } from '@/components/home/CopyButton'
 import { Footer } from '@/components/home/Footer'
 import { LiveListLoader } from '@/components/home/LiveListLoader'
-import adminLight from '@/images/home/admin-list-light.webp'
 import libraryDark from '@/images/home/library-dark.webp'
 import libraryLight from '@/images/home/library-light.webp'
+import coursesDark from '@/images/showcase/courses-dark.webp'
+import coursesLight from '@/images/showcase/courses-light.webp'
+import projectsDark from '@/images/showcase/projects-dark.webp'
+import projectsLight from '@/images/showcase/projects-light.webp'
 import { componentCount, componentHighlights, libraryVersion } from '@/lib/content/home.mjs'
 import { fill, getHomeMessages, type HomeMessages } from '@/lib/home-messages'
 import { links } from '@/lib/links'
@@ -34,7 +37,7 @@ function Section({
     const id = slugify(title)
 
     return (
-        <section aria-labelledby={id} className={clsx('py-14 lg:py-20', className)}>
+        <section aria-labelledby={id} className={clsx('py-12 lg:py-16', className)}>
             {children}
         </section>
     )
@@ -45,7 +48,7 @@ function Title({ children, className }: { children: string; className?: string }
         <h2
             id={slugify(children)}
             className={clsx(
-                'scroll-mt-28 text-balance font-display text-3xl tracking-tight text-slate-900 dark:text-white sm:text-4xl',
+                'scroll-mt-4 text-balance font-display text-3xl tracking-tight text-slate-900 dark:text-white sm:text-4xl',
                 className
             )}
         >
@@ -286,7 +289,7 @@ function Frameworks({
     )
 }
 
-/** With `dark`, one picture for each theme; the browser does not load the one that is not shown. The admin list has no dark theme. */
+/** One picture for each theme; the browser does not load the one that is not shown. */
 function Picture({
     light,
     dark,
@@ -294,7 +297,7 @@ function Picture({
     sizes,
 }: {
     light: StaticImageData
-    dark?: StaticImageData
+    dark: StaticImageData
     alt: string
     sizes: string
 }) {
@@ -302,23 +305,61 @@ function Picture({
 
     return (
         <>
+            <Image src={light} alt={alt} sizes={sizes} className={clsx(className, 'dark:hidden')} />
             <Image
-                src={light}
+                src={dark}
                 alt={alt}
                 sizes={sizes}
-                className={clsx(className, dark && 'dark:hidden')}
+                className={clsx(className, 'hidden dark:block')}
             />
-            {dark && (
-                <Image
-                    src={dark}
-                    alt={alt}
-                    sizes={sizes}
-                    className={clsx(className, 'hidden dark:block')}
-                />
-            )}
         </>
     )
 }
+
+/** The words and the ways in under a picture. An application without `online` runs only on the reader's own computer. */
+function AppText({
+    name,
+    text,
+    framework,
+    about,
+    online,
+    t,
+}: {
+    name: string
+    text: string
+    framework: string
+    about: string
+    online?: string
+    t: HomeMessages['apps']
+}) {
+    return (
+        <>
+            <h3 className="mt-6 flex flex-wrap items-baseline gap-x-3 font-display text-xl leading-7 text-slate-900 dark:text-white">
+                {name}
+                <span className="font-sans text-sm leading-6 text-slate-600 dark:text-slate-400">
+                    {framework}
+                </span>
+            </h3>
+            <p className={clsx(body, 'mt-2 max-w-2xl')}>{text}</p>
+            <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                {online && (
+                    // A plain link: the application is no page of this site.
+                    <a href={online} className={secondary}>
+                        {t.open}
+                        <span className="sr-only">: {name}</span>
+                    </a>
+                )}
+                <Link href={about} className={clsx(textLink, 'text-sm leading-6')}>
+                    {t.about}
+                    <span className="sr-only">: {name}</span>
+                </Link>
+            </p>
+        </>
+    )
+}
+
+const smallApp =
+    'sm:grid sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-6 sm:[&_h3]:mt-0'
 
 export function HomePage({ locale }: { locale: SiteLocale }) {
     const t = getHomeMessages(locale)
@@ -349,7 +390,7 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                                 {t.hero.lead}
                             </p>
                             <div className="mt-8 flex flex-wrap gap-3">
-                                <Link href={to('/getting-started/packages')} className={primary}>
+                                <Link href={to('/getting-started/where-to-begin')} className={primary}>
                                     {t.hero.start}
                                 </Link>
                                 <Link href={to('/components')} className={secondary}>
@@ -361,9 +402,9 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                                 className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm leading-6"
                             >
                                 <li>
-                                    <a href={links.library} className={textLink}>
+                                    <Link href={to('/showcase')} className={textLink}>
                                         {t.hero.demo}
-                                    </a>
+                                    </Link>
                                 </li>
                                 <li>
                                     <Link href={to('/starters')} className={textLink}>
@@ -409,58 +450,70 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                     <div className={container}>
                         <Title>{t.apps.title}</Title>
                         <p className={clsx(body, 'mt-4 max-w-2xl')}>{t.apps.intro}</p>
-                        <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,5fr)] lg:gap-12">
+                        <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
                             <article>
                                 <Picture
                                     light={libraryLight}
                                     dark={libraryDark}
                                     alt={t.apps.library.alt}
-                                    sizes="(min-width: 1024px) 60vw, 100vw"
+                                    sizes="(min-width: 1024px) 45vw, 100vw"
                                 />
-                                <h3 className="mt-6 font-display text-xl leading-7 text-slate-900 dark:text-white">
-                                    {t.apps.library.name}
-                                </h3>
-                                <p className={clsx(body, 'mt-2 max-w-2xl')}>
-                                    {t.apps.library.text}
-                                </p>
-                                <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-                                    <a href={links.library} className={primary}>
-                                        {t.apps.open}
-                                        <span className="sr-only">: {t.apps.library.name}</span>
-                                    </a>
+                                <AppText
+                                    {...t.apps.library}
+                                    framework="Vue"
+                                    about={to('/showcase/library')}
+                                    online={links.library}
+                                    t={t.apps}
+                                />
+                                <p className={clsx(body, 'mt-10 max-w-2xl border-t border-slate-200 pt-6 dark:border-slate-800')}>
+                                    {t.apps.smaller}{' '}
                                     <a
-                                        href={links.librarySource}
-                                        className={clsx(textLink, 'text-sm leading-6')}
+                                        href={locale === 'vi' ? `${links.adminList}?lang=vi` : links.adminList}
+                                        className={textLink}
                                     >
-                                        {t.apps.source}
-                                        <span className="sr-only">: {t.apps.library.name}</span>
+                                        {t.apps.smallerLink}
                                     </a>
                                 </p>
                             </article>
-                            <article>
-                                <Picture
-                                    light={adminLight}
-                                    alt={t.apps.admin.alt}
-                                    sizes="(min-width: 1024px) 36vw, 100vw"
-                                />
-                                <h3 className="mt-6 font-display text-xl leading-7 text-slate-900 dark:text-white">
-                                    {t.apps.admin.name}
-                                </h3>
-                                <p className={clsx(body, 'mt-2')}>{t.apps.admin.text}</p>
-                                <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-                                    <a href={links.adminList} className={secondary}>
-                                        {t.apps.open}
-                                        <span className="sr-only">: {t.apps.admin.name}</span>
-                                    </a>
-                                    <a
-                                        href={links.adminListSource}
-                                        className={clsx(textLink, 'text-sm leading-6')}
-                                    >
-                                        {t.apps.source}
-                                        <span className="sr-only">: {t.apps.admin.name}</span>
-                                    </a>
-                                </p>
-                            </article>
+                            <div className="space-y-12 lg:space-y-10">
+                                <article className={smallApp}>
+                                    <div>
+                                        <Picture
+                                        light={projectsLight}
+                                        dark={projectsDark}
+                                        alt={t.apps.projects.alt}
+                                        sizes="(min-width: 1024px) 14rem, 100vw"
+                                    />
+                                    </div>
+                                    <div>
+                                        <AppText
+                                        {...t.apps.projects}
+                                        framework="React"
+                                        about={to('/showcase/projects')}
+                                        online="/showcase/projects/"
+                                        t={t.apps}
+                                    />
+                                    </div>
+                                </article>
+                                <article className={smallApp}>
+                                    <div>
+                                        <Picture
+                                        light={coursesLight}
+                                        dark={coursesDark}
+                                        alt={t.apps.courses.alt}
+                                        sizes="(min-width: 1024px) 14rem, 100vw"
+                                    />
+                                    </div>
+                                    <div>
+                                        <AppText
+                                        {...t.apps.courses}
+                                        framework="Laravel Blade"
+                                        about={to('/showcase/courses')}
+                                        t={t.apps}
+                                    />
+                                    </div>
+                                </article>
+                            </div>
                         </div>
                     </div>
                 </Section>
@@ -482,9 +535,15 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                                 <Link href={to('/starters')} className={textLink}>
                                     {t.starters.more}
                                 </Link>
-                                <a href={links.starters} className={textLink}>
-                                    {t.starters.source}
-                                </a>
+                                <Link
+                                    href={to('/getting-started/where-to-begin')}
+                                    className={textLink}
+                                >
+                                    {t.starters.tutorial}
+                                </Link>
+                                <Link href={to('/patterns')} className={textLink}>
+                                    {t.starters.patterns}
+                                </Link>
                             </p>
                         </div>
                         <div className="space-y-4">
@@ -508,11 +567,11 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                     <div className={container}>
                         <Title>{t.components.title}</Title>
                         <p className={clsx(body, 'mt-4 max-w-3xl')}>{t.components.intro}</p>
-                        <dl className="mt-10 border-t border-slate-200 dark:border-slate-800">
+                        <dl className="mt-10 grid border-t border-slate-200 dark:border-slate-800 lg:grid-cols-2 lg:gap-x-16">
                             {groups.map(({ group, links: items }) => (
                                 <div
                                     key={group}
-                                    className="grid gap-x-8 gap-y-2 border-b border-slate-200 py-4 dark:border-slate-800 sm:grid-cols-[14rem_minmax(0,1fr)]"
+                                    className="grid gap-x-8 gap-y-2 border-b border-slate-200 py-4 dark:border-slate-800 sm:grid-cols-[10rem_minmax(0,1fr)]"
                                 >
                                     <dt className="font-display text-base leading-7 text-slate-900 dark:text-white">
                                         {
@@ -524,13 +583,16 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                                     </dt>
                                     <dd className="flex flex-wrap gap-x-5 gap-y-1">
                                         {items.map(
-                                            ({ id, title }: { id: string; title: string }) => (
+                                            (
+                                                { id, title }: { id: string; title: string },
+                                                index: number
+                                            ) => (
                                                 <Link
                                                     key={id}
                                                     href={to(`/components/${id}`)}
-                                                    prefetch={false}
                                                     className={clsx(
                                                         'rounded-sm py-0.5 text-base leading-6 text-slate-600 underline-offset-4 hover:text-sky-700 hover:underline dark:text-slate-300 dark:hover:text-sky-400',
+                                                        index > 4 && 'max-sm:hidden',
                                                         focus
                                                     )}
                                                 >
@@ -575,17 +637,14 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                     </div>
                 </Section>
 
-                <Section
-                    title={t.access.title}
-                    className="border-t border-slate-200 dark:border-slate-800"
-                >
+                <div className="border-t border-slate-200 dark:border-slate-800">
                     <div
                         className={clsx(
                             container,
-                            'grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20'
+                            'grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 lg:gap-16 xl:gap-20'
                         )}
                     >
-                        <div>
+                        <Section title={t.access.title} className="max-lg:pb-0">
                             <Title>{t.access.title}</Title>
                             <p className={clsx(body, 'mt-4')}>{t.access.intro}</p>
                             <ul
@@ -606,49 +665,27 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                                     {t.access.more}
                                 </Link>
                             </p>
-                        </div>
-                        <div className="lg:pt-3">
-                            <h3 className="font-display text-xl leading-7 text-slate-900 dark:text-white">
-                                {t.access.keysTitle}
-                            </h3>
-                            <dl className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-                                {t.access.keys.map(({ keys, text }) => (
-                                    <div
-                                        key={text}
-                                        className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 py-3"
-                                    >
-                                        <dt className="flex gap-1.5">
-                                            {keys.map((key) => (
-                                                <kbd
-                                                    key={key}
-                                                    className="h-7 min-w-7 rounded-md border border-slate-300 bg-slate-50 px-2 text-center font-sans text-sm leading-6 text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-                                                >
-                                                    {key}
-                                                </kbd>
-                                            ))}
+                        </Section>
+                        <Section title={t.agents.title}>
+                            <Title>{t.agents.title}</Title>
+                            <p className={clsx(body, 'mt-4')}>{t.agents.intro}</p>
+                            <dl className={clsx(body, 'mt-6 space-y-3')}>
+                                {t.agents.items.map(({ title, text }) => (
+                                    <div key={title}>
+                                        <dt className="font-medium text-slate-900 dark:text-white">
+                                            {title === 'llms.txt' ? (
+                                                <a href="/llms.txt" className={textLink}>
+                                                    {title}
+                                                </a>
+                                            ) : (
+                                                title
+                                            )}
                                         </dt>
-                                        <dd className={body}>{text}</dd>
+                                        <dd>{text}</dd>
                                     </div>
                                 ))}
                             </dl>
-                        </div>
-                    </div>
-                </Section>
-
-                <Section
-                    title={t.agents.title}
-                    className="border-t border-slate-200 dark:border-slate-800"
-                >
-                    <div
-                        className={clsx(
-                            container,
-                            'grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20'
-                        )}
-                    >
-                        <div>
-                            <Title>{t.agents.title}</Title>
-                            <p className={clsx(body, 'mt-4')}>{t.agents.intro}</p>
-                            <div className="mt-8">
+                            <div className="mt-6">
                                 <Code
                                     label={t.agents.installTitle}
                                     code={
@@ -658,36 +695,15 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                                     copied={t.frameworks.copied}
                                 />
                             </div>
-                        </div>
-                        <div>
-                            <dl className="space-y-6">
-                                {t.agents.items.map(({ title, text }) => (
-                                    <div key={title}>
-                                        <dt className="font-display text-xl leading-7 text-slate-900 dark:text-white">
-                                            {title === 'llms.txt' ? (
-                                                <a
-                                                    href="/llms.txt"
-                                                    className={clsx(textLink, 'font-normal')}
-                                                >
-                                                    {title}
-                                                </a>
-                                            ) : (
-                                                title
-                                            )}
-                                        </dt>
-                                        <dd className={clsx(body, 'mt-1')}>{text}</dd>
-                                    </div>
-                                ))}
-                            </dl>
-                            <p className={clsx(body, 'mt-6')}>
+                            <p className={clsx(body, 'mt-4')}>
                                 {t.agents.review}{' '}
                                 <Link href={to('/guides/ai-agents')} className={textLink}>
                                     {t.agents.more}
                                 </Link>
                             </p>
-                        </div>
+                        </Section>
                     </div>
-                </Section>
+                </div>
 
                 <Section
                     title={t.limits.title}
@@ -702,12 +718,17 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                         <div>
                             <Title>{t.limits.title}</Title>
                             <p className="mt-4 text-base leading-7">
+                                <Link href={to('/support')} className={textLink}>
+                                    {t.limits.support}
+                                </Link>
+                            </p>
+                            <p className="mt-2 text-base leading-7">
                                 <Link href={to('/guides/upgrading')} className={textLink}>
                                     {t.limits.more}
                                 </Link>
                             </p>
                         </div>
-                        <ul className="list-disc space-y-4 pl-5 text-lg leading-8 text-slate-700 marker:text-slate-400 dark:text-slate-300 lg:pt-1">
+                        <ul className="list-disc space-y-3 pl-5 text-base leading-7 text-slate-700 marker:text-slate-400 dark:text-slate-300 lg:pt-2">
                             {t.limits.items.map((item) => (
                                 <li key={item}>{item}</li>
                             ))}

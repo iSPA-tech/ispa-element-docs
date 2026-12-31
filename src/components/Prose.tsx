@@ -17,7 +17,7 @@ export function Prose<T extends React.ElementType = 'div'>({
         // a long name in the text breaks instead of widening the page on a phone
         'break-words',
         // headings
-        'prose-headings:scroll-mt-28 prose-headings:font-display prose-headings:font-normal lg:prose-headings:scroll-mt-[8.5rem]',
+        'prose-headings:scroll-mt-4 prose-headings:font-display prose-headings:font-normal',
         // inline code: no typography backticks
         'prose-code:before:content-none prose-code:after:content-none',
         // lead

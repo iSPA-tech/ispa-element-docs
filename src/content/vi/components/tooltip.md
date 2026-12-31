@@ -1,14 +1,14 @@
 ---
-summary: "Gợi ý ngắn hiện bên cạnh một phần tử khi di chuột vào hoặc khi focus bằng bàn phím."
+summary: "Gợi ý ngắn hiện bên cạnh một phần tử khi người dùng rê chuột vào hoặc focus bằng bàn phím."
 keyboard:
-  - "focus vào phần tử kích hoạt, việc này mở tooltip"
-  - "đóng tooltip"
+  - "Chuyển focus đến phần tử kích hoạt, và tooltip mở ra."
+  - "Đóng tooltip."
 reduced:
-  - "hiện ngay lập tức"
+  - "Hiện ngay lập tức."
 ---
 # Tooltip
 
-Component bao quanh một phần tử. Nó không thêm phần tử nào của riêng nó quanh phần tử đó, nên bố cục trang không đổi.
+Bạn đặt một phần tử vào trong tooltip. Component không chèn thêm thẻ nào quanh phần tử đó, nên layout của trang không đổi.
 
 ```vue
 <i-tooltip title="Copy the link">
@@ -16,23 +16,23 @@ Component bao quanh một phần tử. Nó không thêm phần tử nào của r
 </i-tooltip>
 ```
 
-`title` là nội dung văn bản, còn slot `title` nhận markup. Nếu không có cả hai, tooltip không mở. `placement` đặt vị trí theo tên các phía thông thường. Khi không đủ chỗ, tooltip lật sang phía đối diện, và luôn nằm trong viewport. `mouseEnterDelay` tính bằng giây. `open` (`v-model:open`) cho phép điều khiển tooltip từ bên ngoài.
+Nội dung lấy từ prop `title`, hoặc từ slot `title` nếu bạn cần markup. Nếu không có cả hai, tooltip không mở. `placement` nhận tên các phía như thường lệ. Khi không đủ chỗ, tooltip lật sang phía đối diện và luôn nằm trong viewport. `mouseEnterDelay` là khoảng trễ trước khi mở, tính bằng giây. Nếu muốn tự quyết định khi nào tooltip mở, bạn dùng `open` (`v-model:open`).
 
 ## Hành vi
 
-- Tooltip mở sau khoảng trễ khi con trỏ đi vào phần tử kích hoạt. Khi dùng bàn phím, tooltip mở ngay khi focus.
-- Tooltip vẫn mở khi con trỏ nằm trên chính nó, để người dùng có thể chọn văn bản trong đó.
-- Tooltip đóng khi con trỏ rời đi, khi mất focus, và khi nhấn Escape. Phím này được dùng hết tại đó: dialog bao quanh phần tử kích hoạt vẫn mở.
-- Tooltip chỉ là gợi ý, không phải tên của phần tử. Nút chỉ có biểu tượng vẫn cần `aria-label`.
+- Khi con trỏ đi vào phần tử kích hoạt, tooltip mở sau khoảng trễ. Khi phần tử nhận focus từ bàn phím, tooltip mở ngay.
+- Tooltip vẫn mở khi con trỏ nằm trên chính nó, để người dùng bôi đen được nội dung.
+- Tooltip đóng khi con trỏ rời đi, khi phần tử mất focus hoặc khi người dùng nhấn Escape. Lần nhấn Escape đó chỉ đóng tooltip, còn dialog bao quanh vẫn mở.
+- Tooltip chỉ là gợi ý chứ không thay cho tên của phần tử, nên nút chỉ có biểu tượng vẫn cần `aria-label`.
 
 ## Phần tử kích hoạt bị disabled
 
-Nút bị disabled không nhận sự kiện của con trỏ hay focus. Khi phần tử được bao bọc bị disabled, tooltip đặt nó vào một `span` nhận được focus. Nhờ vậy, người dùng vẫn đọc được lý do nút bị disabled khi di chuột hoặc khi dùng bàn phím. Mỗi lần đưa phần tử vào `span` hoặc lấy ra khỏi đó, phần tử được render lại; nếu phần tử đang giữ focus thì `span` nhận focus, và phần tử nhận lại focus khi được bật lại. Nút đang loading tự nhận được cả hai loại sự kiện, nên không có `span`.
+Nút bị disabled không nhận event của con trỏ hay focus. Vì vậy, khi phần tử bên trong bị disabled, tooltip đặt nó vào một `span` nhận được focus, nhờ đó người dùng vẫn rê chuột hoặc dùng bàn phím để đọc được lý do nút bị disabled. Mỗi lần được đưa vào `span` hoặc lấy ra khỏi đó, phần tử được render lại. Nếu lúc đó phần tử đang giữ focus, `span` nhận focus thay, và trả lại khi phần tử hết disabled. Nút đang loading vẫn tự nhận được cả hai loại event nên không cần `span`.
 
 ## Khả năng truy cập
 
-Khi đang mở, phần tử kích hoạt trỏ đến tooltip bằng `aria-describedby`.
+Khi tooltip đang mở, phần tử kích hoạt trỏ đến tooltip bằng `aria-describedby`.
 
 ## Lớp expressive
 
-Khi có `data-motion="expressive"`, tooltip hiện dần và phóng to từ điểm neo (`animate-pop-in`, 160ms). Gốc phóng to theo `data-placement`. Tooltip giữ bề mặt đảo màu của nó, không dùng kính. Khi đóng, tooltip không có hiệu ứng.
+Khi có `data-motion="expressive"`, tooltip hiện dần và phóng to từ phía phần tử kích hoạt (`animate-pop-in`, 160ms), với điểm gốc của hiệu ứng đi theo `data-placement`. Tooltip vẫn giữ nền đảo màu chứ không chuyển sang bề mặt kính mờ, và không có hiệu ứng khi đóng.

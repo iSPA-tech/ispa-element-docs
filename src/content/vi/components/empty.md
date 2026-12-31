@@ -3,9 +3,9 @@ summary: "Khung giữ chỗ khi danh sách hoặc panel chưa có nội dung. G�
 ---
 # Empty
 
-Nói rõ đang thiếu gì, và người dùng có thể làm gì tiếp theo.
+Nội dung của khung cần nói rõ đang thiếu gì và người dùng có thể làm gì tiếp theo.
 
-- `title`: tiêu đề hiện khi nơi này có nội dung, hoặc khi không có kết quả nào khớp. Nếu không đặt, component hiện chuỗi `ispa.empty.title` ("Nothing here yet").
+- `title`: tiêu đề, cho biết khi có dữ liệu thì nơi này sẽ chứa gì, hoặc báo rằng không có kết quả nào khớp. Nếu không đặt, component hiện chuỗi `ispa.empty.title` ("Nothing here yet").
 - `description`: một câu giải thích vì sao đang trống, hoặc nên làm gì tiếp.
 - slot `action`: một hành động chính, ví dụ "Add a post" hoặc "Clear filters". Nếu có nhiều hơn một hành động, người dùng sẽ khó biết nên bấm cái nào.
 - `icon`: tên lấy từ registry icon. Icon mặc định `inbox-outline` được vẽ mà không cần đăng ký trong Vue, React, Svelte và Astro, và ứng dụng đăng ký một icon dưới tên đó sẽ dùng icon của riêng mình. Blade đọc icon này từ `config('ispa-element.icons')`, file cấu hình này đã có sẵn icon đó.

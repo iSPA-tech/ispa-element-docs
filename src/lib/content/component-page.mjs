@@ -2,6 +2,8 @@
 import { groupOf } from './groups.mjs'
 import { labels } from './labels.mjs'
 import { platforms } from './platforms.mjs'
+import { componentReference } from './reference.mjs'
+import { componentRelations } from './related.mjs'
 
 const esc = (value) => String(value).replace(/\|/g, '\\|').replace(/\n/g, ' ')
 const code = (value) => '`' + String(value).replace(/`/g, "'") + '`'
@@ -63,6 +65,10 @@ export function componentPageMarkdown(contract, examples, on, locale = 'en', ove
     '',
   )
 
+  if (L.notes[id]) out.push(L.notes[id], '')
+
+  if (Object.keys(componentReference(id)).length) out.push(`{% component-use id="${id}" /%}`, '')
+
   // The examples named `vi` show the Vietnamese texts of a component, so only the Vietnamese pages have them.
   const names = [...new Set(Object.values(examples ?? {}).flatMap((sources) => Object.keys(sources)))]
     .filter((name) => locale === 'vi' || name !== 'vi')
@@ -73,18 +79,34 @@ export function componentPageMarkdown(contract, examples, on, locale = 'en', ove
     for (const name of names) out.push(`{% example id="${id}" name="${name}" /%}`, '')
   }
 
+  const { patterns, applications } = componentRelations(id)
+  if (patterns.length || applications.length) {
+    const link = ({ label, href, framework }) => `[${label}](${href})` + (framework ? ` (${framework})` : '')
+    out.push(`## ${L.inUse}`, '')
+    // A button is in nearly every pattern: a list of all of them helps nobody.
+    if (patterns.length) out.push(`- ${L.inPatterns}: ${patterns.length > 10 ? L.manyPatterns(patterns.length) : patterns.map(link).join('; ')}.`)
+    if (applications.length) out.push(`- ${L.inApplications}: ${applications.map(link).join(', ')}.`)
+    out.push('')
+  }
+
   // Prose first: it is what a reader wants after the examples. The reference tables follow.
   if (body.replace(/^#\s+.*\n+/, '').trim()) {
     out.push(`## ${L.guide}`, '', demote(body), '')
   }
 
-  // A section with nothing in it is left out: the page lists only what the component has.
+  // A section with nothing in it is left out: the page lists only what the component has on some platform. The table
+  // in the text is that of the contract; the page shows the names of the platform that the reader has chosen.
   const api = []
+  const reference = Object.values(componentReference(id))
+  const section = (part, title, content) => {
+    if (!content && !reference.some((entry) => entry[part].length)) return
+    api.push(`### ${title}`, '', `{% component-api id="${id}" part="${part}" %}`, '', ...(content ? [content, ''] : []), '{% /component-api %}', '')
+  }
   const props = Object.entries(data.api.props ?? {})
-  if (props.length) {
-    api.push(
-      `### ${L.props}`,
-      '',
+  section(
+    'props',
+    L.props,
+    props.length &&
       table(
         [L.prop, L.type, L.default, L.values],
         props.map(([name, p]) => [
@@ -94,18 +116,13 @@ export function componentPageMarkdown(contract, examples, on, locale = 'en', ove
           p.values ? list(p.values) : '',
         ]),
       ),
-      '',
-    )
-  }
-  if (data.api.slots?.length) api.push(`### ${L.slots}`, '', list(data.api.slots), '')
-  if (data.api.events?.length) api.push(`### ${L.events}`, '', list(data.api.events), '')
+  )
+  section('events', L.events, data.api.events?.length && list(data.api.events))
+  section('slots', L.slots, data.api.slots?.length && list(data.api.slots))
+  section('methods', L.methods, '')
   if (data.anatomy?.length) api.push(`### ${L.anatomy}`, '', L.anatomyIntro(list(data.anatomy)), '')
   if (data.states?.length) api.push(`### ${L.states}`, '', list(data.states), '')
-  if (api.length) {
-    // The names in the tables are those of the contract. The compiled packages follow the habits of their platform.
-    const others = on.some((key) => key !== 'vue' && key !== 'blade')
-    out.push(`## ${L.api}`, '', ...(others ? [L.apiIntro, ''] : []), ...api)
-  }
+  if (api.length) out.push(`## ${L.api}`, '', `{% component-notes id="${id}" /%}`, '', ...api)
 
   if (data.keyboard?.length) {
     out.push(

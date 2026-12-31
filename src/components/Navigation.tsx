@@ -1,9 +1,8 @@
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { WarmLink as Link } from '@/components/WarmLink'
 import clsx from 'clsx'
 
 import React, { Fragment, useEffect, useRef } from 'react'
-import { useNavigation } from '@/app/providers'
+import { useNavigation, useAddress } from '@/app/providers'
 import { resolveLocaleFromPathname } from '@/lib/site-locale'
 import { findClosestNavigationLink, type Navigation as NavigationItem } from '@/lib/navigation'
 
@@ -48,7 +47,7 @@ export function Navigation({
     className?: string
     onLinkClick?: React.MouseEventHandler<HTMLAnchorElement>
 }) {
-    let pathname = usePathname()
+    let pathname = useAddress()
     let { locale } = resolveLocaleFromPathname(pathname)
     let navigation = useNavigation(locale)
     let activeHref = findClosestNavigationLink(navigation, pathname)?.href ?? pathname

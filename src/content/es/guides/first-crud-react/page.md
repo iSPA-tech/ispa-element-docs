@@ -1,11 +1,11 @@
 ---
 title: Tu primer CRUD con React
-description: De una carpeta vacía a una lista de productos que puedes buscar, paginar, añadir, editar y eliminar, con los errores de un servidor en los campos.
+description: De una carpeta vacía a una aplicación de React con una lista de productos que puedes buscar, paginar, añadir, editar y eliminar, con los errores de un servidor en los campos.
 ---
 
 Vas a construir una página para gestionar productos: una tabla con búsqueda y páginas, un diálogo para añadir y editar, y una pregunta antes de eliminar. La página se comunica con un pequeño servidor, así que también verás los estados lento, vacío y de error, y un valor que solo el servidor puede rechazar.
 
-Cada bloque de código de abajo es un archivo completo. Cópialo tal cual. La misma página está en Vue [aquí](/guides/first-crud-vue), y en Laravel Blade [aquí](/guides/first-crud-blade).
+Cada bloque de código de abajo es un archivo completo. Cópialo tal cual. Los tutoriales de [Vue](/guides/first-crud-vue) y [Laravel Blade](/guides/first-crud-blade) construyen la misma página.
 
 Necesitas Node.js 22.12 o posterior con npm. Conviene que ya hayas escrito algún componente de React.
 
@@ -19,7 +19,7 @@ npm install --save-exact @ispa-tech/element-react@2026.12.27 @ispa-tech/element-
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 
-`element-react` tiene los componentes y `element-css` sus estilos. No necesitan nada más. Tailwind CSS está aquí para el diseño de tu propia página, y `element-tokens` le da los mismos colores. Todos los paquetes `@ispa-tech` deben tener la misma versión.
+Si npm pregunta si puede instalar `create-vite`, responde que sí. `element-react` tiene los componentes y `element-css` sus estilos. No necesitan nada más. Tailwind CSS está aquí para el diseño de tu propia página, y `element-tokens` le da los mismos colores. Todos los paquetes `@ispa-tech` deben tener la misma versión.
 
 ## 2. Configura Vite y los estilos
 
@@ -502,5 +502,5 @@ Hay más en [Solución de problemas](/guides/troubleshooting).
 ## Siguientes pasos
 
 - **Usa tu propia API.** Cambia solo `src/api.ts`. Un controlador de Laravel que filtre por `search`, devuelva `Product::paginate(5)` y llame a `$request->validate()` responde en este formato; dale a `price` el cast `float` en el modelo, para que llegue como número. Tu API necesita un inicio de sesión y tiene que comprobar ella misma cada permiso.
-- **Guarda la búsqueda en la dirección,** para que el botón Atrás y un enlace compartido funcionen, y dibuja tarjetas en un teléfono: el [proyecto inicial de React](/starters#react) hace ambas cosas.
+- **Guarda la búsqueda en la dirección,** para que el botón Atrás y un enlace compartido funcionen, y muestra tarjetas en el teléfono: el [proyecto inicial de React](/starters#react) hace ambas cosas.
 - Consulta otros componentes en sus [páginas](/components) y define tus propios colores con los [temas](/guides/theming).

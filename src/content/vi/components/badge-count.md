@@ -3,7 +3,7 @@ summary: "Số đếm hoặc chấm nhỏ ở góc của một phần tử. Cũn
 ---
 # Badge count
 
-Component này là con số nằm ở góc của một phần tử. (`i-badge` là nhãn trạng thái dạng viên thuốc.)
+Đây là con số nằm ở góc của một phần tử. Nếu bạn cần nhãn trạng thái dạng viên thuốc, hãy dùng `i-badge`.
 
 - Khi bao quanh một phần tử (slot mặc định), số đếm nằm ở góc trên bên phải của phần tử đó. `offset` là `[x, y]`, tính bằng pixel.
 - Khi không có slot, component chỉ hiển thị số đếm, nằm trong dòng chữ.

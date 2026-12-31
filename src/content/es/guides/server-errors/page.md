@@ -1,6 +1,6 @@
 ---
 title: Muestra los errores del servidor en un formulario
-description: Coloca los errores de campo de una respuesta 422 de Laravel en los campos en Vue, React y Blade, informa a la persona de lo que no se pudo mostrar y descarta las respuestas tardías.
+description: Coloca los errores de campo de una respuesta 422 de Laravel en los campos en Vue, React, Blade y HTML puro, informa a la persona de lo que no se pudo mostrar y descarta las respuestas tardías.
 ---
 
 Un servidor puede rechazar valores que todas las reglas del navegador habían aceptado, por ejemplo porque un nombre ya está en uso. Laravel responde a una petición así con el estado 422 y este JSON, y cualquier otro servidor puede hacer lo mismo:
@@ -9,7 +9,7 @@ Un servidor puede rechazar valores que todas las reglas del navegador habían ac
 { "message": "The email is taken.", "errors": { "email": ["The email is taken."] } }
 ```
 
-La mayor parte de esta página trata sobre Vue. [React](#react) y [Blade](#blade) están al final.
+La mayor parte de esta página trata sobre Vue. [React](#react), [Blade](#blade) y [HTML puro](#html-puro) están al final.
 
 En Vue, `IForm` tiene desde la versión 2026.12.24 el método `setFieldErrors(errors, values)`, que muestra esos errores en sus campos. Recibe el objeto `errors` tal como es.
 
@@ -172,3 +172,25 @@ Dos casos necesitan un atributo más, y [Formularios y diálogos que guardan](/g
 - Un formulario en un diálogo necesita `:open`, para que el diálogo vuelva a estar abierto después del rechazo.
 
 Un formulario que tu propio script envía con `fetch` recibe la respuesta 422 como JSON. Los campos de Blade no tienen ningún método que la muestre: escribe tú los mensajes en la página, o deja que el formulario se envíe de la forma normal.
+
+## HTML puro
+
+`<ispa-form>` muestra lo que el navegador encuentra mal en un campo. Entrega al navegador el mensaje del servidor con `setCustomValidity`, y aparecerá en el mismo lugar:
+
+```js
+function showErrors(form, errors) {
+  for (const [name, messages] of Object.entries(errors)) {
+    form.elements.namedItem(name)?.setCustomValidity(messages[0])
+  }
+  // Writes the messages under the fields, and moves the focus to the first one.
+  form.reportValidity()
+  // The messages stay until a field changes, but they do not stop the next save.
+  for (const field of form.elements) field.setCustomValidity('')
+}
+```
+
+- `<ispa-form>` va alrededor del `<form>`, como en [Formularios](/getting-started/html#formularios).
+- Un campo con el atributo `data-message` muestra ese texto en lugar del texto del servidor. Para un campo que un servidor pueda rechazar, usa el atributo de la comprobación concreta, como `data-value-missing`.
+- Un error cuyo nombre no corresponde a ningún campo no se muestra. Escríbelo tú encima del formulario.
+
+[Tu primer CRUD con HTML puro](/guides/first-crud-html#5-escribe-el-script) tiene la página completa.

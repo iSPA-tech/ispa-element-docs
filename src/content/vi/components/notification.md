@@ -1,19 +1,19 @@
 ---
-summary: "Nơi hiển thị thông báo có tiêu đề, mô tả và hành động tùy chọn. Thông báo được gọi từ code và xếp chồng ở một góc màn hình."
+summary: "Thông báo có tiêu đề, mô tả và có thể kèm một hành động, được gọi từ code và xếp chồng ở một góc màn hình."
 keyboard:
-  - "chuyển đến nút hành động và nút bỏ qua của một thông báo"
-  - "bỏ qua thông báo đang có focus"
-  - "bỏ qua bằng nút bỏ qua đang có focus"
+  - "Chuyển đến nút hành động và nút đóng của một thông báo."
+  - "Đóng thông báo đang giữ focus."
+  - "Đóng thông báo khi focus ở nút đóng."
 reduced:
-  - "xuất hiện ngay lập tức"
+  - "Xuất hiện ngay lập tức."
 ---
 # Notification
 
-Notification dài hơn toast. Nó có tiêu đề, phần mô tả tùy chọn và một hành động tùy chọn. Nếu chỉ cần một dòng phản hồi, hãy dùng `message` (toast).
+Notification dành cho những thông báo dài hơn toast, gồm một tiêu đề và có thể thêm phần mô tả cùng một hành động. Nếu chỉ cần một dòng phản hồi, bạn nên dùng `message` (toast).
 
 ## Thiết lập
 
-Đặt một `<i-notification />` gần gốc của ứng dụng, cạnh `<i-toast />`.
+Bạn đặt một `<i-notification />` ở gần gốc của ứng dụng, cạnh `<i-toast />`.
 
 ## Gọi một notification
 
@@ -37,25 +37,25 @@ notification.destroy()
 | `placement` | `topRight` (mặc định), `topLeft`, `top`, `bottomRight`, `bottomLeft`, `bottom` |
 | `btn` | Một hành động nằm dưới phần mô tả: một VNode, hoặc một hàm trả về VNode |
 | `onClose` | Được gọi khi thông báo biến mất |
-| `merge` | `false` giữ một thông báo lặp lại thành một thông báo riêng |
+| `merge` | Đặt `false` để một thông báo lặp lại vẫn hiện riêng, không bị gộp |
 
-`close(key)` đóng một thông báo. `destroy()` đóng tất cả. Thông báo được gọi trước khi host được mount sẽ chờ đến khi host sẵn sàng.
+`close(key)` đóng một thông báo, còn `destroy()` đóng tất cả. Nếu thông báo được gọi trước khi `<i-notification />` được mount, nó chờ đến khi component này xuất hiện.
 
 ## Hành vi
 
-- Tối đa năm thông báo được hiển thị cùng lúc, hoặc ba khi màn hình hẹp hơn 640px; giới hạn thay đổi theo khi cửa sổ vượt qua chiều rộng đó. Các thông báo còn lại không bị mất: chúng chờ và hiện ra theo thứ tự cũ nhất trước khi có chỗ trống, và bộ đếm thời gian của một thông báo bắt đầu khi nó hiện ra. Một thông báo lỗi đang ở lại cũng được tính như mọi thông báo khác. Khi cửa sổ hẹp lại, các thông báo mới nhất quay lại hàng chờ với thời gian còn lại của chúng (thông báo đang nằm dưới con trỏ hoặc đang giữ focus thì ở lại).
-- `close(key)` và việc thay thế theo key cũng có tác dụng với một thông báo đang chờ. Đóng nó sẽ gọi `onClose` của nó, dù nó chưa từng hiện ra.
-- Một thông báo có cùng loại, tiêu đề và mô tả với một thông báo đang hiện hoặc đang chờ sẽ không được thêm lần nữa: thông báo đầu tiên hiện `×2` (được đọc là "2 times"), giữ nguyên vị trí và placement, và bộ đếm thời gian của nó chạy lại từ đầu; mọi `onClose` đều được gọi khi nó biến mất. Thông báo có `key`, `btn`, có tiêu đề hoặc mô tả là VNode, hoặc có `merge: false` không bao giờ được gộp vào thông báo khác.
-- Trên màn hình cảm ứng, vuốt sang phải sẽ bỏ qua thông báo.
-- Bộ đếm thời gian dừng khi con trỏ chuột hoặc bút nằm trên thông báo, hoặc khi focus nằm bên trong thông báo; mỗi điều kiện có tác dụng độc lập. Một lần chạm không làm bộ đếm dừng.
-- Khi một modal dialog đang mở, host nằm bên trong dialog trên cùng (dưới dạng popover thủ công, nên khung của dialog không làm nó bị lệch hay bị cắt), và quay về chỗ cũ khi dialog đóng. Mọi thứ bên ngoài modal dialog đang mở đều bị che và inert, nên nhờ cách này, thông báo phát ra khi lưu thất bại vẫn đọc được và các nút của nó vẫn bấm được. Nhấn Escape trên một thông báo không đóng dialog.
-- Escape bỏ qua thông báo đang có focus. Focus sẽ chuyển sang thông báo kế tiếp, hoặc quay về vị trí trước đó.
-- Trên điện thoại, mọi vị trí đều rộng hết chiều ngang, ở phía trên hoặc phía dưới màn hình.
+- Mỗi lúc có tối đa năm thông báo, hoặc ba khi cửa sổ hẹp hơn 640px. Các thông báo còn lại không bị mất mà xếp hàng chờ, khi có chỗ trống thì cái cũ nhất hiện ra trước và đến lúc đó mới bắt đầu tính giờ. Thông báo lỗi đang ở lại cũng được tính vào giới hạn này. Khi cửa sổ bị thu hẹp, các thông báo mới nhất quay về hàng chờ và giữ thời gian còn lại, trừ thông báo đang nằm dưới con trỏ hoặc đang giữ focus.
+- Bạn đóng được cả những thông báo đang chờ bằng `close(key)`, và thay thế được chúng theo `key`. Khi một thông báo bị đóng, `onClose` vẫn được gọi dù thông báo đó chưa từng hiện ra.
+- Nếu thông báo mới có cùng loại, tiêu đề và mô tả với một thông báo đang hiện hoặc đang chờ, component không thêm thông báo mới. Thay vào đó, thông báo đầu tiên hiện `×2` (được đọc là "2 times"), giữ nguyên thứ tự và placement, và tính giờ lại từ đầu. Khi thông báo gộp này biến mất, mọi `onClose` đều được gọi. Thông báo có `key`, có `btn`, có tiêu đề hoặc mô tả là VNode, hoặc có `merge: false` không bao giờ bị gộp.
+- Trên màn hình cảm ứng, người dùng vuốt sang phải để đóng thông báo.
+- Đồng hồ của một thông báo dừng khi con trỏ chuột hoặc bút nằm trên thông báo, hoặc khi focus ở bên trong. Hai điều kiện này độc lập với nhau. Một cú chạm không làm đồng hồ dừng.
+- Khi có một dialog modal đang mở, mọi thứ bên ngoài dialog đều bị che và bị vô hiệu hóa. Vì vậy, vùng chứa thông báo được chuyển vào bên trong dialog trên cùng và trở về chỗ cũ khi dialog đóng. Nhờ đó, nếu lưu thất bại, người dùng vẫn đọc được thông báo lỗi và bấm được các nút trong đó. Vùng chứa ở dạng popover thủ công nên khung của dialog không làm thông báo bị lệch hay bị cắt. Nhấn Escape trên một thông báo không đóng dialog.
+- Phím Escape đóng thông báo đang giữ focus. Sau đó focus chuyển sang thông báo kế tiếp, hoặc quay về vị trí trước đó.
+- Trên điện thoại, thông báo luôn rộng hết màn hình và nằm ở cạnh trên hoặc cạnh dưới, tùy theo `placement`.
 
 ## Khả năng truy cập
 
-Có hai vùng live ẩn, mỗi vùng đọc mỗi thông báo một lần. Thông báo `error` được đọc ngay (`assertive`). Các loại còn lại được đọc khi trình đọc màn hình rảnh (`polite`). Nội dung được đọc là tiêu đề, rồi đến phần mô tả. Nhiều thông báo phát ra cùng lúc được đọc lần lượt.
+Component có hai live region ẩn để trình đọc màn hình đọc mỗi thông báo đúng một lần, tiêu đề trước rồi đến mô tả. Thông báo `error` được đọc ngay (`assertive`), còn các loại khác được đọc khi trình đọc màn hình rảnh (`polite`). Nếu nhiều thông báo được gọi cùng lúc, chúng được đọc lần lượt.
 
 ## Lớp expressive
 
-Khi `data-motion="expressive"`, thông báo trượt vào trong 280ms. Khi `data-look="expressive"`, thẻ thông báo có nền mờ kiểu kính.
+Khi có `data-motion="expressive"`, thông báo trượt vào trong 280ms. Khi có `data-look="expressive"`, thẻ thông báo có bề mặt kính mờ.

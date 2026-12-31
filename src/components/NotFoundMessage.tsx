@@ -1,13 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 
+import { useAddress } from '@/app/providers'
 import { getLocaleMessages, resolveLocaleFromPathname, withLocale } from '@/lib/site-locale'
 
 export function NotFoundMessage() {
-    const pathname = usePathname()
-    const { locale } = resolveLocaleFromPathname(pathname)
+    const { locale } = resolveLocaleFromPathname(useAddress() ?? '/')
     const messages = getLocaleMessages(locale)
 
     return (

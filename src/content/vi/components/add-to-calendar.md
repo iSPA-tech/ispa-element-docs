@@ -11,13 +11,13 @@ reduced:
 ---
 # Add to calendar
 
-Dùng cho giờ của một buổi lễ, một cuộc họp hoặc một sự kiện. Component chỉ tạo liên kết. Nó không tải script hay SDK của dịch vụ lịch nào, và không gửi gì tới dịch vụ lịch cho đến khi người dùng mở một liên kết.
+Dùng cho giờ của một buổi lễ, một cuộc họp hoặc một sự kiện. Component chỉ tạo liên kết, không tải script hay SDK của dịch vụ lịch nào, và cũng không gửi gì tới dịch vụ lịch cho đến khi người dùng mở một liên kết.
 
 - `title` (bắt buộc) và `start` (bắt buộc) mô tả sự kiện. `start` là một chuỗi ISO, có ba dạng:
-  - Có độ lệch múi giờ hoặc ký tự `Z` (`2026-12-24T23:30:00+07:00`) thì đó là một thời điểm cố định. Nó được ghi theo UTC (`20261224T163000Z`).
-  - Không có độ lệch (`2026-12-24T23:30:00`) thì đó là giờ địa phương không gắn múi giờ (floating). Lịch hiển thị đúng giờ đó ở bất cứ nơi nào người dùng đang đứng.
+  - Có độ lệch múi giờ hoặc ký tự `Z` (`2026-12-24T23:30:00+07:00`) thì đó là một thời điểm cố định và được ghi theo UTC (`20261224T163000Z`).
+  - Không có độ lệch (`2026-12-24T23:30:00`) thì đó là giờ địa phương không gắn múi giờ (floating). nên lịch hiển thị đúng giờ đó dù người dùng đang ở đâu.
   - Chỉ có ngày (`2026-12-24`) thì đó là sự kiện cả ngày.
-- `end` nhận các dạng tương tự. Nếu bỏ trống, hoặc không nằm sau `start`, sự kiện kéo dài một giờ. Khi `start` là một thời điểm, `end` không có độ lệch sẽ được đọc theo độ lệch của `start`. Với sự kiện cả ngày, `end` là ngày cuối cùng (mặc định là ngày bắt đầu). Lịch nhận ngày kế tiếp sau ngày đó, vì định dạng yêu cầu như vậy.
+- `end` nhận các dạng tương tự. Nếu bỏ trống, hoặc không nằm sau `start`, sự kiện kéo dài một giờ. Khi `start` là một thời điểm, `end` không có độ lệch sẽ được đọc theo độ lệch của `start`. Với sự kiện cả ngày, `end` là ngày cuối cùng (mặc định là ngày bắt đầu). Do định dạng file lịch yêu cầu, giá trị gửi cho lịch là ngày liền sau ngày đó.
 - `location` và `description` là văn bản thuần. `url` được thêm vào cuối `description`, trên một dòng riêng.
 - `repeat` là `none` (mặc định), `daily`, `weekly`, `monthly` hoặc `yearly`. `until` là ngày cuối cùng của chuỗi lặp, tính cả ngày đó, hết ngày theo độ lệch của `start`.
 - `label` là tên của nút. Nếu bỏ trống, nút dùng chuỗi `ispa.add-to-calendar.label`. `variant` và `size` được truyền cho nút.
@@ -37,7 +37,7 @@ File được viết theo RFC 5545. Mỗi dòng kết thúc bằng CRLF. Dòng d
 
 ## Blade
 
-`<x-ispa::add-to-calendar>` render mọi liên kết ngay trên server, nên các liên kết vẫn chạy khi không có script. Chỉ menu là cần Alpine. Cùng một đầu vào cho ra cùng các liên kết và một file .ics giống hệt từng byte với bản chạy script. Lý do là helper PHP `IspaTech\Element\Blade\Calendar` và gói core (`packages/core`) đọc cùng một bộ trường hợp, nằm trong `packages/contracts/fixtures/add-to-calendar.json`.
+`<x-ispa::add-to-calendar>` render mọi liên kết ngay trên server, nên các liên kết vẫn chạy khi không có script. Chỉ menu là cần Alpine. Cùng một đầu vào cho ra cùng các liên kết và một file .ics giống hệt từng byte với bản chạy script. Được như vậy là nhờ helper PHP `IspaTech\Element\Blade\Calendar` và package core (`packages/core`) đọc cùng một bộ trường hợp, nằm trong `packages/contracts/fixtures/add-to-calendar.json`.
 
 ## Lớp expressive
 

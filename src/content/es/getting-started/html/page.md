@@ -5,6 +5,8 @@ description: Usa los componentes en cualquier página con una hoja de estilos y 
 
 `@ispa-tech/element-html` es una hoja de estilos y un script para páginas sin framework: un sitio estático, un tema de PHP o de WordPress, una página con htmx, un informe. Tiene {% component-count platform="html" /%} componentes. La página no necesita paso de compilación, ni Tailwind CSS, ni un reset de CSS.
 
+Para construir una página completa desde una carpeta vacía, sigue [Tu primer CRUD con HTML puro](/guides/first-crud-html).
+
 ## Pruébalo
 
 Guarda esto como un archivo y ábrelo en un navegador:
@@ -42,7 +44,14 @@ Mantén la versión en la dirección, para que una nueva publicación no cambie 
 
 ## Instalación
 
-**En tu propio servidor.** Copia `element.css` y `element.iife.js` de la carpeta `dist` del paquete de npm a tu sitio:
+**En tu propio servidor.** Descarga una vez el paquete de npm y copia sus dos archivos en tu sitio, aquí en la carpeta `assets`:
+
+```bash
+npm install --save-exact @ispa-tech/element-html@2026.12.27
+cp node_modules/@ispa-tech/element-html/dist/element.css node_modules/@ispa-tech/element-html/dist/element.iife.js assets/
+```
+
+La página los carga entonces desde allí:
 
 ```html
 <link rel="stylesheet" href="/assets/element.css" />
@@ -71,10 +80,10 @@ Tú escribes el marcado, así que el contenido está en la página antes de que 
 
 | Tipo | Componentes | Sin el script |
 | --- | --- | --- |
-| Solo clases | Button, badge, tag, card, steps, timeline, progress, statistic, pagination, checkbox, radio, switch, rating y otros | Igual, pero el botón de cerrar de un tag o un badge no hace nada y un botón ocupado sigue respondiendo a una pulsación |
+| Solo clases | Button, badge, tag, card, steps, timeline, progress, statistic, pagination, checkbox, radio, switch, rating y otros | Igual, pero el botón de cerrar de un tag o un badge no hace nada y un botón ocupado sigue respondiendo a los clics |
 | Un elemento nativo con algo de ayuda | Modal y drawer (`<dialog>`), popover, collapse (`<details>`), campo de texto, campo numérico | Se abren y envían su valor. Faltan la zona oscura, el bloqueo del desplazamiento y los botones de un campo. |
 | Una etiqueta HTML que envuelve elementos nativos | Select con búsqueda, selectores de fecha y hora, slider, tabs, table, tree, lightbox, popconfirm | Los elementos nativos funcionan: el select y el calendario del navegador, una lista sencilla, enlaces a las imágenes |
-| Una etiqueta HTML que se dibuja sola | Botón de copiar, tooltip, código QR, count, countdown | No se dibuja. Un código QR, un count y un countdown muestran lo que hayas escrito dentro de la etiqueta. |
+| Una etiqueta HTML que genera su propio contenido | Botón de copiar, tooltip, código QR, count, countdown | No se genera. Un código QR, un count y un countdown muestran lo que hayas escrito dentro de la etiqueta. |
 
 Sin el script, un popconfirm no pregunta nada y el botón hace su trabajo al instante. Vuelve a preguntar en el servidor antes de eliminar algo que no se pueda recuperar.
 
@@ -127,7 +136,7 @@ Un `<ispa-form>` alrededor de un `<form>` comprueba los campos con las reglas de
 </ispa-form>
 ```
 
-El servidor todavía tiene que comprobar lo que recibe.
+Aun así, el servidor tiene que comprobar lo que recibe.
 
 Mientras un botón de envío de un formulario tiene `aria-busy="true"`, el script no permite que el formulario se vuelva a enviar: otro botón de envío, la tecla Enter en un campo y `requestSubmit()` no hacen nada. Quita el atributo cuando el trabajo haya terminado. `form.submit()` no se detiene.
 
@@ -135,7 +144,7 @@ Desde la versión 2026.12.25, una fecha u hora que no se puede leer permanece en
 
 ## Diálogos
 
-Un botón abre un diálogo con dos atributos, sin ningún script tuyo. Un navegador que todavía no los conozca obtiene lo mismo del script de element:
+Un botón abre un diálogo con dos atributos, sin ningún script tuyo. Un navegador que todavía no los conozca obtiene lo mismo del script del paquete:
 
 ```html
 <button type="button" class="ispa-button ispa-button--default ispa-button--base" commandfor="terms" command="show-modal">
@@ -163,7 +172,7 @@ Una parte de la página que htmx, una transición de página o tu propio script 
 
 ## Textos e idioma
 
-Las etiquetas hablan en inglés. `data-ispa-texts` proporciona otras palabras, para toda la página en `<html>` o en una sola etiqueta. Las claves están en la tabla de la sección Textos de la página de cada componente:
+Los textos de las etiquetas están en inglés. `data-ispa-texts` proporciona otras palabras, para toda la página en `<html>` o en una sola etiqueta. Las claves están en la tabla de la sección Textos de la página de cada componente:
 
 ```html
 <html lang="vi" data-ispa-texts='{"ispa.datepicker.today": "Hôm nay", "ispa.popconfirm.cancel": "Hủy"}'>

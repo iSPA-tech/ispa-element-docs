@@ -28,7 +28,7 @@ The tests are automatic. Firefox and WebKit are the builds of the test tool Play
 
 The runs in Firefox and WebKit found one difference: the step with Shift+Tab in Firefox, described below. Six cases of the second row, such as those about the page cache, ran in Chromium only.
 
-The [starters](/starters), the applications of the [showcase](/showcase) and the tutorials of this site were tried in Chromium only.
+The [starters](/starters), the applications of the [showcase](/showcase) and the tutorials of this site were tried in Chromium only. The exception is the tutorial for [plain HTML](/guides/first-crud-html), whose finished page was also tried in Firefox and WebKit.
 
 ## What was not tested
 
@@ -62,4 +62,4 @@ The [starters](/starters), the applications of the [showcase](/showcase) and the
 **Projects**
 
 - The compiled CSS does not go through a build with Tailwind CSS 3, see [Troubleshooting](/guides/troubleshooting#tailwind-css-3-stops-at).
-- A version is a date, not a semantic version. [Upgrading](/guides/upgrading) lists what changes.
+- A version is the year, the month and a counter, not a semantic version. [Upgrading](/guides/upgrading) lists what changes.

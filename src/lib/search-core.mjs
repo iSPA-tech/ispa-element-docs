@@ -15,13 +15,39 @@ export function encode(text) {
         .filter(Boolean)
 }
 
+const plain = (text) => encode(text).join(' ')
+
+/**
+ * The pages whose name is what a person typed, before every page that only has the word in its text: the title
+ * itself, then another name of the component, then a title or a name that begins with it. FlexSearch cannot tell them
+ * apart: for "table" it gave "Editable text" and "Sortable list" before "Table".
+ */
+function byName(pages, query) {
+    const wanted = plain(query)
+    if (!wanted) return []
+    const rank = ({ title, names }) => {
+        if (title === wanted) return 0
+        if (names.includes(wanted)) return 1
+        if (wanted.length < 3) return -1
+        if (title.startsWith(wanted)) return 2
+        return names.some((name) => name.startsWith(wanted)) ? 3 : -1
+    }
+    return pages
+        .map((page) => ({ page, rank: rank(page) }))
+        .filter(({ rank }) => rank >= 0)
+        .sort((a, b) => a.rank - b.rank)
+        .map(({ page }) => page.item)
+}
+
 /**
  * @param FlexSearch the flexsearch module
  * @param {{ url: string, locale: string, sections: [string, string|null, string[]][] }[]} data one entry per page
+ * @param {Record<string, Record<string, string[]>>} otherNames other names of a component, by language (see search-words.mjs)
  * @returns {(query: string, options?: { localeScope?: string, limit?: number }) => { url: string, title: string, pageTitle?: string, locale: string }[]}
  */
-export function createSearch(FlexSearch, data) {
+export function createSearch(FlexSearch, data, otherNames = {}) {
     const indexes = {}
+    const pages = {}
 
     for (const { url, sections, locale } of data) {
         indexes[locale] =
@@ -40,6 +66,12 @@ export function createSearch(FlexSearch, data) {
                     bidirectional: true,
                 },
             })
+        const name = sections[0][0]
+        const id = url.match(/\/components\/([^/]+)$/)?.[1]
+        // A person who reads another language may still type the English word.
+        const names = [...(otherNames[locale]?.[id] ?? []), ...(otherNames.en?.[id] ?? [])].map(plain)
+        pages[locale] = pages[locale] ?? []
+        pages[locale].push({ title: plain(name), names, item: { url, title: name, pageTitle: undefined, locale } })
         for (const [title, hash, content] of sections) {
             indexes[locale].add({
                 url: url + (hash ? '#' + hash : ''),
@@ -57,16 +89,17 @@ export function createSearch(FlexSearch, data) {
         const scopes = typeof localeScope === 'string' ? [localeScope] : Object.keys(indexes)
 
         return scopes.flatMap((locale) => {
-            const result = indexes[locale]?.search(query, { ...searchOptions, enrich: true }) ?? []
-            if (result.length === 0) {
-                return []
-            }
-            return result[0].result.map((item) => ({
-                url: item.id,
-                title: item.doc.title,
-                pageTitle: item.doc.pageTitle,
-                locale: item.doc.locale,
-            }))
+            const first = byName(pages[locale] ?? [], query)
+            const result = indexes[locale]?.search(query, { ...searchOptions, enrich: true })?.[0]?.result ?? []
+            const rest = result
+                .filter((item) => !first.some(({ url }) => url === item.id))
+                .map((item) => ({
+                    url: item.id,
+                    title: item.doc.title,
+                    pageTitle: item.doc.pageTitle,
+                    locale: item.doc.locale,
+                }))
+            return [...first, ...rest].slice(0, searchOptions.limit)
         })
     }
 }

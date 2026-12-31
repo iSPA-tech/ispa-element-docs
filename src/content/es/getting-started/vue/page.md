@@ -3,7 +3,7 @@ title: Primeros pasos con Vue
 description: Instala el adaptador de Vue 3, los tokens de diseño y la línea source de Tailwind.
 ---
 
-El paquete de Vue tiene todos los componentes: {% component-count platform="vue" /%}. Necesita Vue 3.5 o posterior y Tailwind CSS 4.2 o posterior. A partir de la versión 2026.12.27 los componentes también se pueden dibujar en un servidor, como hace Nuxt. Las comprobaciones los dibujan con el renderizador de servidor de Vue y dejan que una página en el navegador tome el control del marcado. Una aplicación Nuxt no forma parte de las comprobaciones.
+El paquete de Vue tiene todos los componentes: {% component-count platform="vue" /%}. Necesita Vue 3.5 o posterior y Tailwind CSS 4.2 o posterior. A partir de la versión 2026.12.27 los componentes también se pueden renderizar en un servidor, como hace Nuxt. Las comprobaciones los renderizan con el renderizador de servidor de Vue y dejan que una página en el navegador tome el control del marcado. Una aplicación Nuxt no forma parte de las comprobaciones.
 
 Esta página explica la configuración y las opciones. Para construir una página completa desde una carpeta vacía, sigue [Tu primer CRUD con Vue](/guides/first-crud-vue).
 
@@ -15,7 +15,7 @@ npm install --save-exact @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 
 Los selectores de fecha usan `dayjs`.
 
-En una aplicación, `--save-exact` escribe la versión exacta en `package.json`; guarda también el lockfile en el repositorio. Las versiones son fechas de calendario, no versiones semánticas: un rango con `^` acepta todas las versiones posteriores del año, incluidas las que cambian el comportamiento. Actualiza a propósito, todos los paquetes de iSPA Element a la vez, después de leer [Actualización](/guides/upgrading).
+En una aplicación, `--save-exact` escribe la versión exacta en `package.json`; guarda también el lockfile en el repositorio. Los números no son versiones semánticas. `2026.12.27` es el año, el mes y un contador, así que un rango con `^` acepta todas las versiones posteriores del año, incluidas las que cambian el comportamiento. Actualiza a propósito, todos los paquetes de iSPA Element a la vez, después de leer [Actualización](/guides/upgrading).
 
 ## Configura Tailwind
 
@@ -123,7 +123,7 @@ app.provide(ISPA_ELEMENT_CONFIG, {
 })
 ```
 
-A partir de ahí, `IIcon` dibuja un icono por su nombre. La prop `icon` de `IButton` recibe un componente o un VNode, así que coloca el icono registrado en su slot:
+A partir de ahí, `IIcon` muestra un icono por su nombre. La prop `icon` de `IButton` recibe un componente o un VNode, así que coloca el icono registrado en su slot:
 
 ```html
 <script setup lang="ts">
@@ -198,7 +198,7 @@ applyTheme(readTheme())
 
 El adaptador exporta estas dos funciones desde la versión 2026.12.26. En una versión anterior, impórtalas desde `@ispa-tech/element-core` y añade ese paquete a tus dependencias con la misma versión.
 
-Los componentes no colorean la página. Dale los colores de los tokens en tu CSS:
+Los componentes no dan color a la página. Dale los colores de los tokens en tu CSS:
 
 ```css
 body {
@@ -219,9 +219,9 @@ Un modal funciona igual. Mientras `confirm-loading` es true, el botón OK está 
 </IModal>
 ```
 
-**Valores escritos.** Una fecha u hora que no se puede leer y, desde la versión 2026.12.25, un texto de color erróneo impiden el envío de `IForm`, con el motivo en el campo. Una pulsación en el botón de guardar confirma la elección hecha en un selector abierto. [Fechas y horas](/guides/dates) explica más.
+**Valores escritos.** Una fecha u hora que no se puede leer y, desde la versión 2026.12.25, un texto de color erróneo impiden el envío de `IForm`, con el motivo en el campo. Al presionar el botón de guardar se confirma la elección hecha en un selector abierto. [Fechas y horas](/guides/dates) explica más.
 
-**Errores del servidor.** `IForm` muestra en los campos los errores de una respuesta 422; consulta [Muestra en un formulario los errores del servidor](/guides/server-errors).
+**Errores del servidor.** `IForm` muestra en los campos los errores de una respuesta 422; consulta [Muestra los errores del servidor en un formulario](/guides/server-errors).
 
 **Un drawer** funciona como un modal: `v-model` lo abre. Usa un modal para una pregunta o un formulario cortos, y un drawer para más campos o para ver detalles junto a la lista.
 

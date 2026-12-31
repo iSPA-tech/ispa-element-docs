@@ -24,10 +24,19 @@ const staticSections: Navigation[] = [
         title: 'Introduction',
         links: [
             { title: 'Overview', href: '/' },
+            { title: 'Where to begin', href: '/getting-started/where-to-begin' },
             { title: 'Choose a package', href: '/getting-started/packages' },
             { title: 'Playground', href: '/playground' },
             { title: 'Patterns', href: '/patterns' },
-            { title: 'Showcase', href: '/showcase' },
+            {
+                title: 'Showcase',
+                href: '/showcase',
+                links: [
+                    { title: 'Library Management', href: '/showcase/library' },
+                    { title: 'Project Tasks', href: '/showcase/projects' },
+                    { title: 'Course Registration', href: '/showcase/courses' },
+                ],
+            },
             { title: 'Starters', href: '/starters' },
         ],
     },
@@ -55,7 +64,10 @@ const staticSections: Navigation[] = [
             { title: 'Your first CRUD with Vue', href: '/guides/first-crud-vue' },
             { title: 'Your first CRUD with Laravel Blade', href: '/guides/first-crud-blade' },
             { title: 'Your first CRUD with React', href: '/guides/first-crud-react' },
+            { title: 'Your first CRUD with plain HTML', href: '/guides/first-crud-html' },
             { title: 'From a starter to your own', href: '/guides/from-starter' },
+            { title: 'Add it to a Laravel project', href: '/guides/existing-laravel' },
+            { title: 'Fit it into your own CSS', href: '/guides/existing-project' },
         ],
     },
     {
@@ -73,19 +85,25 @@ const staticSections: Navigation[] = [
             { title: 'Upgrading', href: '/guides/upgrading' },
             { title: 'Using iSPA Element with AI agents', href: '/guides/ai-agents' },
             { title: 'Tell Codex when to use the skill', href: '/guides/codex-agents-md' },
+            { title: 'Status and support', href: '/support' },
             { title: 'Credits', href: '/credits' },
         ],
     },
 ]
 
-/** The links in the header of the home page, which has no sidebar. */
+/** The links in the header. */
 export function getSiteLinks(locale: SiteLocale) {
     return [
         { title: 'Docs', href: '/getting-started/packages' },
         { title: 'Components', href: '/components' },
-        { title: 'Showcase', href: '/showcase' },
+        { title: 'Patterns', href: '/patterns' },
+        { title: 'Showcase', href: '/showcase', short: { es: 'Aplicaciones' } },
         { title: 'Starters', href: '/starters' },
-    ].map(({ title, href }) => ({ title: localizeNavigationTitle(title, locale), href: withLocale(href, locale) }))
+    ].map(({ title, href, short }: { title: string; href: string; short?: Partial<Record<SiteLocale, string>> }) => ({
+        // The header has one row. A name that is too long for it gets a shorter one here.
+        title: short?.[locale] ?? localizeNavigationTitle(title, locale),
+        href: withLocale(href, locale),
+    }))
 }
 
 function buildSections(components: ComponentNavItem[]): Navigation[] {

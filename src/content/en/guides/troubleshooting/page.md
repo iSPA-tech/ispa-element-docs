@@ -15,10 +15,11 @@ Before you look further, check two things that explain many faults: all iSPA Ele
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
 
-**Blade.** The views and the Alpine plugin are two sources. Without the second one, the dialog of `$ispaConfirm` opens in the corner of the page, narrow and with a faint backdrop, because its classes are set from JavaScript:
+**Blade.** The views, the PHP classes of the package and the Alpine plugin are three sources. Without the one with `src`, a date picker shows its days in one column. Without the last one, the dialog of `$ispaConfirm` opens in the corner of the page, narrow and with a faint backdrop, because its classes are set from JavaScript:
 
 ```css
 @source "../../vendor/ispa-tech/element-blade/resources/views";
+@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -26,7 +27,7 @@ The paths count from `resources/css/app.css`. Laravel keeps compiled views, so a
 
 **React.** The styles come from a file that the application imports once, in its entry: `import '@ispa-tech/element-css/all.css'`.
 
-**Plain HTML.** A component that is used through a class, such as `class="ispa-pagination"`, gets its styles from `@ispa-tech/element-css/<name>.css`. The script of `@ispa-tech/element-html` is needed for the custom elements, such as `<ispa-dialog>`, and for some components that are used through a class: the close button of an alert, a tag or a badge, the buttons in a field, the toggle button, and the busy state that stops a second press.
+**Plain HTML.** With `@ispa-tech/element-html`, all styles are in its one file `element.css`, so check that the page loads it. If you use `@ispa-tech/element-css` alone, each component that is used through a class, such as `class="ispa-pagination"`, has its own file, `@ispa-tech/element-css/<name>.css`. The script of `@ispa-tech/element-html` is needed for the custom elements, such as `<ispa-dialog>`, and for some components that are used through a class: the close button of an alert, a tag or a badge, the buttons in a field, the toggle button, and the busy state that stops a second press.
 
 ## Tailwind CSS 3 stops at `@layer base`
 
@@ -46,7 +47,7 @@ Import the component by name in the file that uses it, or install the plugin onc
 import { IButton } from '@ispa-tech/element-vue'
 ```
 
-Importing by name also keeps the bundle small. In the example `vue-admin-list`, the JavaScript is 814 kB with the plugin and 345 kB with named imports, before compression (250 kB and 110 kB with gzip).
+Importing by name also keeps the bundle small. In the example `vue-admin-list`, the JavaScript is 812 kB with the plugin and 319 kB with named imports, before compression (246 kB and 102 kB with gzip, version 2026.12.17).
 
 ## A button has the wrong look and nothing warns
 

@@ -88,7 +88,7 @@ El paquete nunca importa vue-router. Usa el componente `RouterLink` que la aplic
 Tanto un botón deshabilitado como uno que está cargando establecen `aria-disabled="true"`, no emiten `click`, no siguen ningún enlace y
 no envían ningún formulario, tampoco mediante la tecla Enter en un campo del formulario. Un botón de envío que está cargando detiene además el evento `submit`
 de su propio formulario, de modo que el formulario no se vuelve a enviar mediante otro botón de envío ni mediante `requestSubmit()`. El clic que
-activa `loading` todavía envía el formulario. Un botón con `formnovalidate` también se detiene; `form.submit()` en un script no dispara ningún evento y no se detiene (la tabla "Formas de enviar" de `form.md`). Se diferencian en el foco:
+activa `loading` sí envía el formulario. Un botón con `formnovalidate` también se detiene; `form.submit()` en un script no dispara ningún evento y no se detiene (la tabla "Formas de enviar" de `form.md`). Se diferencian en el foco:
 
 - `disabled`: ignora el puntero. Un botón nativo recibe además `disabled`, y un enlace recibe `tabindex="-1"`, así que ninguno de los dos recibe el foco.
 - `loading`: sin `disabled` y sin `tabindex`. La persona que pulsó el botón conserva el foco mientras se ejecuta la acción, un

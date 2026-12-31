@@ -20,7 +20,7 @@ Dùng backdrop làm nền cho hero hoặc một khu vực trên trang. Backdrop 
 - `fade`: `radial` giữ vùng giữa trống, nhờ vậy chữ đặt ở đó vẫn rõ ràng. `bottom` làm mờ dần về phía mép dưới. `none` giữ hoạ tiết ở độ đậm đầy đủ. Giá trị không hợp lệ sẽ dùng `radial`.
 - `color`: `neutral` dùng màu viền, `primary` dùng màu thương hiệu. Giá trị không hợp lệ sẽ dùng `neutral`.
 
-Ở trạng thái yên tĩnh, backdrop chỉ là hoạ tiết đứng yên. Hoạ tiết chỉ được vẽ bằng CSS, không có script, canvas hay ảnh.
+Ở preset calm, backdrop chỉ là hoạ tiết đứng yên, được vẽ hoàn toàn bằng CSS mà không cần script, canvas hay ảnh.
 
 ## Lớp expressive
 

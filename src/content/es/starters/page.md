@@ -3,11 +3,15 @@ title: Proyectos iniciales
 description: Tres pequeñas aplicaciones para copiar y modificar, para Vue, React y Laravel Blade, con una lista, formularios y todos los estados de carga.
 ---
 
-Un proyecto inicial (starter) es una pequeña aplicación que funciona desde el primer minuto: una lista de los miembros de un club inventado. Los tres tienen la misma lista y el mismo diálogo. Están en un solo repositorio, [element-starters](https://github.com/iSPA-tech/element-starters), con licencia MIT.
+Un proyecto inicial (starter) es una pequeña aplicación que funciona desde el primer minuto: una lista de los miembros de un club inventado. Los tres proyectos iniciales tienen la misma lista y el mismo diálogo. Están en un solo repositorio, [element-starters](https://github.com/iSPA-tech/element-starters), con licencia MIT.
 
 {% callout title="Sin inicio de sesión ni control de acceso" type="warning" %}
 Un proyecto inicial no tiene ninguno de los dos. Añade ambos antes de publicarlo.
 {% /callout %}
+
+{% screenshot name="starters" alt="La lista de miembros con un campo de búsqueda, una tabla, números de página y un menú lateral" caption="El proyecto inicial de Laravel Blade. Los de Vue y React tienen el mismo aspecto." /%}
+
+Los comandos copian un proyecto inicial en la carpeta nueva `my-app`. Si npm pregunta si puede instalar `degit`, responde que sí. El último comando muestra una dirección: ábrela en un navegador y verás la lista de miembros.
 
 ## Vue
 
@@ -56,8 +60,8 @@ php artisan serve
 
 ## Conecta tus propios datos
 
-En los proyectos de Vue y React, todo lo relativo a los datos está en `src/api.ts`: los tipos, los registros inventados y las funciones que llaman las páginas. Conserva las funciones y sustituye su contenido por tus propias peticiones. El proyecto de Laravel lee su base de datos a través de un controlador y un form request.
+En los proyectos iniciales de Vue y React, todo lo relativo a los datos está en `src/api.ts`: los tipos, los registros inventados y las funciones que llaman las páginas. Conserva las funciones y sustituye su contenido por tus propias peticiones. El proyecto inicial de Laravel lee su base de datos a través de un controlador y un form request.
 
 [De un proyecto inicial a tu propia aplicación](/guides/from-starter) recorre todos los pasos: tus datos, un inicio de sesión, tu nombre y tus colores, la publicación y las versiones posteriores. Para escribir tú una aplicación así, línea por línea, sigue un tutorial: [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) o [Laravel Blade](/guides/first-crud-blade).
 
-Para ver primero pantallas más grandes, abre las [demostraciones](/showcase).
+Para ver primero pantallas más grandes, abre las [aplicaciones de ejemplo](/showcase).

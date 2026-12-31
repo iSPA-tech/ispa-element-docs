@@ -7,9 +7,9 @@ reduced:
 ---
 # Radio button
 
-Radio được vẽ dưới dạng một đoạn. Đặt nhiều radio button trong một `i-radio-group`. Chúng nối liền thành một hàng. `size` và `buttonStyle` của nhóm quyết định chiều cao, và đoạn đang chọn được tô đặc (`solid`) hay chỉ có viền (`outline`).
+Đây là radio được vẽ thành một đoạn nút. Khi đặt nhiều radio button trong một `i-radio-group`, chúng nối liền thành một hàng. `size` và `buttonStyle` của nhóm quyết định chiều cao, và đoạn đang chọn được tô đặc (`solid`) hay chỉ có viền (`outline`).
 
-Radio gốc vẫn được giữ lại cho bàn phím và trình đọc màn hình. Đoạn hiển thị vòng focus của nó.
+Radio gốc vẫn được giữ lại cho bàn phím và trình đọc màn hình, còn vòng focus của nó hiện trên đoạn nút.
 
 ## Lớp expressive
 

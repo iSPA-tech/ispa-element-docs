@@ -6,7 +6,7 @@ keyboard:
 ---
 # Attention strip
 
-Đây là thành phần nằm đầu tiên trên trang tổng quan. Khi không có hàng nào cần người vận hành xử lý, thành phần này không hiển thị gì.
+Component này nằm trên cùng của trang tổng quan. Khi không có việc nào cần người vận hành xử lý, component không hiển thị gì.
 
 ## Mục (item)
 
@@ -27,7 +27,7 @@ keyboard:
 ## Các hàng được hiển thị
 
 - Hàng có số lượng bằng 0 (hoặc `false`) sẽ bị bỏ qua.
-- Hàng danger hiện trước. Sau đó đến các hàng có số lượng lớn hơn. Các hàng cùng mức ưu tiên giữ nguyên thứ tự ban đầu. Một cờ (flag) được tính là 1.
+- Hàng danger hiện trước, sau đó đến các hàng có số lượng lớn hơn, còn các hàng ngang mức nhau thì giữ nguyên thứ tự ban đầu. Một cờ (flag) được tính là 1.
 - Lúc đầu hiển thị tối đa `max` hàng; nút "Show N more" hiện các hàng còn lại. Con số ở phần đầu panel đếm tất cả các hàng.
 
 ## Chuỗi văn bản

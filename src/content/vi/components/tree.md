@@ -1,56 +1,58 @@
 ---
-summary: "Danh sách có thể mở rộng gồm các nút lồng nhau. Hỗ trợ chọn, checkbox (tùy chọn), đường nối, và tải nút con khi mở một nút."
+summary: "Cây gồm các nút lồng nhau, mở và đóng được, hỗ trợ chọn nút, checkbox, đường nối và tải nút con khi người dùng mở nút cha."
 keyboard:
-  - "chuyển đến nút hiển thị kế tiếp hoặc trước đó"
-  - "trên nút cha đang đóng: mở nút đó; trên nút cha đang mở: chuyển đến nút con đầu tiên"
-  - "trên nút cha đang mở: đóng nút đó; trên nút con hoặc nút đang đóng: chuyển đến nút cha"
-  - "chuyển đến nút hiển thị đầu tiên hoặc cuối cùng"
-  - "chọn nút đang được focus; khi có `checkable` và `selectable` là false, đánh dấu chọn nút đó"
-  - "bật hoặc tắt dấu chọn của nút đang được focus; nếu cây không có checkbox thì chọn nút đó"
-  - "cả cây chỉ có một điểm dừng Tab: nút đang được focus"
+  - "Chuyển đến nút kế tiếp hoặc trước đó trong các nút đang hiển thị."
+  - "Nếu nút cha đang đóng: mở nút đó. Nếu nút cha đang mở: chuyển đến nút con đầu tiên."
+  - "Nếu nút cha đang mở: đóng nút đó. Nếu là nút con hoặc nút đang đóng: chuyển đến nút cha."
+  - "Chuyển đến nút đầu tiên hoặc cuối cùng trong các nút đang hiển thị."
+  - "Chọn nút đang được focus. Khi có `checkable` và `selectable` là false: đánh dấu checkbox của nút đó."
+  - "Đánh dấu hoặc bỏ đánh dấu checkbox của nút đang được focus. Nếu cây không có checkbox thì chọn nút đó."
+  - "Vào hoặc rời khỏi cây. Cả cây chỉ là một điểm dừng Tab, ở nút đang được focus."
 reduced:
-  - "xoay ngay lập tức"
+  - "Xoay ngay lập tức."
 ---
 # Tree
 
-Cây theo kiểu treeview của WAI-ARIA. Cả cây chỉ có một điểm dừng Tab. Các phím mũi tên di chuyển giữa các nút. Mỗi hàng có `aria-level`, `aria-setsize` và `aria-posinset`.
+Tree theo mẫu treeview của WAI-ARIA. Cả cây chỉ là một điểm dừng Tab, và người dùng di chuyển giữa các nút (node) bằng phím mũi tên. Mỗi hàng có `aria-level`, `aria-setsize` và `aria-posinset`.
 
 ## Dữ liệu
 
 - `treeData`: danh sách các object `{ key, title, children, isLeaf, disabled }`. `fieldNames` đổi tên các trường này, ví dụ `{ key: 'uuid', title: 'name', children: 'kids' }`.
-- Slot `title` nhận data node, tức toàn bộ các trường của node. Trong đó, `key` và `title` được lấy theo `fieldNames`.
+- Slot `title` nhận object dữ liệu của nút với đầy đủ các trường, trong đó `key` và `title` được lấy theo `fieldNames`.
 - `defaultExpandAll` mở mọi nút khi bạn không truyền `expandedKeys`.
-- Khi không có dữ liệu, slot `empty` hoặc chuỗi `ispa.tree.empty` hiện ra.
+- Khi không có dữ liệu, cây hiện slot `empty`, hoặc dòng chữ `ispa.tree.empty` nếu không có slot này.
 
 ## Trạng thái
 
-- Khi `selectable` là false, không có gì được chọn và các hàng không có `aria-selected`; trong cây có checkbox, nhấn vào một hàng sẽ đánh dấu chọn hàng đó.
-- `expandedKeys`, `selectedKeys` và `checkedKeys` đều có thể được gắn bằng `v-model:expandedKeys` và tương tự. Nếu không gắn, cây tự giữ trạng thái của nó.
-- `select(selectedKeys, { selected, node, selectedNodes, event })`. Nhấn vào một nút đang được chọn sẽ bỏ chọn nó.
-- `check(checkedKeys, { checked, node, checkedNodes })`. Chọn một nút cha sẽ chọn mọi nút bên dưới nó. Nút cha được chọn khi tất cả nút con được chọn. Khi chỉ một số nút con được chọn, nút cha ở trạng thái chọn một nửa. Nút bị disabled, cùng mọi nút bên dưới nó, giữ nguyên trạng thái khi bạn nhấn vào nút cha; nút cha đó ở trạng thái chọn một nửa cho đến khi nút bị disabled cũng được chọn, và lần nhấn thứ hai bỏ chọn các nút mà lần nhấn đầu đã chọn. Khóa được chọn mà không có trong `treeData` (nút của nó chưa tải) vẫn nằm trong danh sách, trừ khi `parentKeys` cho biết khóa đó nằm dưới nút đang bị bỏ chọn: xem mục "Khóa đã chọn mà chưa tải". `unplacedKeys` trong phần thông tin là các khóa đã chọn mà không có gì cho biết chúng nằm ở đâu (Vue, React).
-  Khóa đã bị server xóa sẽ không bao giờ có nút, và người dùng không bỏ được nó. Nếu server từ chối khóa như vậy, hãy loại chúng sau khi đã tải xong toàn bộ:
+- Khi `selectable` là false, không nút nào được chọn và các hàng không có `aria-selected`. Lúc này, nếu cây có checkbox thì bấm vào một hàng là đánh dấu checkbox của hàng đó.
+- Bạn có thể gắn `expandedKeys`, `selectedKeys` và `checkedKeys` bằng `v-model:expandedKeys` và tương tự. Nếu không gắn, cây tự giữ trạng thái.
+- `select(selectedKeys, { selected, node, selectedNodes, event })` được phát khi người dùng chọn một nút. Bấm vào nút đang được chọn thì bỏ chọn nút đó.
+- `check(checkedKeys, { checked, node, checkedNodes })` được phát khi người dùng đánh dấu một checkbox. Chọn nút cha là chọn mọi nút bên dưới. Nút cha được coi là đã chọn khi tất cả nút con được chọn, còn khi chỉ một số nút con được chọn thì nút cha ở trạng thái chọn một nửa.
+  Nút bị disabled, cùng mọi nút bên dưới, giữ nguyên trạng thái khi người dùng bấm vào nút cha. Nút cha khi đó vẫn ở trạng thái chọn một nửa cho đến khi nút bị disabled cũng được chọn, và cú bấm thứ hai bỏ chọn những nút mà cú bấm đầu đã chọn.
+  Khóa đã chọn mà không có trong `treeData` (vì nút chưa tải) vẫn nằm trong danh sách, trừ khi `parentKeys` cho biết khóa đó nằm dưới nút đang bị bỏ chọn, xem mục "Khóa đã chọn mà chưa tải". Trong tham số thứ hai của event còn có `unplacedKeys`, gồm các khóa đã chọn mà không có gì cho biết chúng nằm ở đâu (Vue, React).
+  Khóa đã bị server xóa không bao giờ có nút, nên người dùng không có cách nào bỏ chọn. Nếu server báo lỗi vì những khóa như vậy, bạn hãy loại chúng sau khi đã tải xong toàn bộ:
   `checkedKeys = checkedKeys.filter((key) => allKeys.has(key))`.
-- `expand(expandedKeys, { expanded, node })`.
-- `node` là data node được bọc lại. Nó gồm các trường của node, `key`, `title` và `dataRef`. `dataRef` chính là data node gốc, và trang có thể thay đổi nó.
+- `expand(expandedKeys, { expanded, node })` được phát khi người dùng mở hoặc đóng một nút.
+- `node` trong các event trên là một object gồm các trường của nút, `key`, `title` và `dataRef`. `dataRef` chính là object trong `treeData`, và trang có thể thay đổi trực tiếp object này.
 
 ## Tải dữ liệu
 
-Với `loadData(node)`, một nút không có nút con, và không có `isLeaf: true`, vẫn có thể được mở. Khi đó nút hiện spinner và đặt `aria-busy`. `loadData` được gọi một lần cho nút đó. Khi đã có nút con, trang đưa chúng vào `treeData`. Nút đã có nút con thì không được tải lại. Nếu promise bị reject, nút sẽ đóng lại và hàng của nút hiện "Could not load" cùng nút Retry. Nút bị mất các nút con khi dữ liệu được làm mới sẽ được tải lại.
+Khi có `loadData(node)`, người dùng mở được cả những nút chưa có nút con, miễn là nút không có `isLeaf: true`. Lúc mở, nút hiện spinner và đặt `aria-busy`, còn `loadData` được gọi một lần cho nút đó. Khi đã lấy được các nút con, trang đưa chúng vào `treeData`. Nút đã có nút con thì không được tải nữa, nhưng nếu các nút con bị mất khi dữ liệu được làm mới thì nút được tải lại. Nếu promise bị reject, nút đóng lại và trên hàng hiện dòng chữ "Could not load" cùng một button Retry.
 
-Trong Blade, khi có `load-url` và `name`, khóa trong `checked-keys` mà nút chưa tải vẫn được gửi ngay từ đầu, kể cả khi không có script; khi nút được tải về, ô của chính nút đó quyết định. Khi không có `load-url`, khóa không có nút thì không được gửi; khi không có `name`, khóa đó chỉ nằm trong danh sách của event `check`.
+Trong Blade có `load-url` và `name`, những khóa trong `checked-keys` có nút chưa tải vẫn được gửi cùng form ngay từ đầu, kể cả khi không có script. Khi nút được tải về, checkbox của chính nút đó quyết định khóa có được gửi hay không. Nếu không có `load-url`, khóa không có nút thì không được gửi. Nếu không có `name`, khóa đó chỉ xuất hiện trong danh sách của event `check`.
 
 ## Khóa đã chọn mà chưa tải
 
-Cây tải nút con dần đang giữ những khóa đã lưu mà nó chưa có nút. Cây không thể biết khóa như vậy nằm dưới nút nào, và không bao giờ bỏ một khóa mà nó không biết. **Khi không có `parentKeys`, bỏ chọn một nút cha chưa tải vẫn để nguyên các khóa đã lưu bên dưới nó, và chúng được gửi lại.** Trong một cây phân quyền, đó là một quyền mà người dùng tưởng đã gỡ. `data-unplaced` trên cây là số khóa loại này, và không có mặt khi không có khóa nào.
+Khi cây tải nút con dần dần, có những khóa đã lưu mà nút tương ứng chưa được tải về. Cây không thể biết khóa như vậy nằm dưới nút nào, và không bao giờ tự bỏ một khóa mà nó không biết. **Nếu không có `parentKeys`, khi người dùng bỏ chọn một nút cha chưa tải, các khóa đã lưu bên dưới vẫn còn được chọn và được gửi lại.** Với cây phân quyền, điều đó có nghĩa là người dùng tưởng đã gỡ một quyền nhưng thực ra quyền đó vẫn còn. Số khóa loại này được ghi ở `data-unplaced` trên cây, và khi không có khóa nào thì không có thuộc tính này.
 
-`parentKeys` là khóa cha của từng khóa đã chọn mà chưa tải, `{ 'books.write': 'books' }`. Khóa cha cũng chưa tải thì cần có mục của riêng nó. Khi có prop này:
+`parentKeys` cho biết khóa cha của từng khóa đã chọn mà chưa tải, ví dụ `{ 'books.write': 'books' }`. Nếu khóa cha cũng chưa tải thì bạn cần khai báo thêm một mục cho khóa cha đó. Khi có prop này:
 
-- nút cha hiển thị ở trạng thái chọn một nửa trước khi được mở;
-- cú bấm bỏ chọn nút cha, hoặc một nút phía trên nó, sẽ gỡ khóa đó. Khóa nằm dưới một nút bị disabled vẫn được giữ;
-- khóa không có mục, hoặc có mục không dẫn đến nút nào, được giữ lại và được đếm trong `data-unplaced`. Khóa đã bị server xóa thuộc loại này;
-- ở chỗ nút đã tải, chính cây được tính chứ không phải mục trong `parentKeys`, nên một mục cũ không gây hại sau khi nút đã được chuyển chỗ.
+- nút cha hiển thị ở trạng thái chọn một nửa ngay cả khi chưa được mở;
+- khi người dùng bỏ chọn nút cha, hoặc một nút phía trên nữa, khóa đó được gỡ. Riêng khóa nằm dưới một nút bị disabled vẫn được giữ;
+- khóa không có mục trong `parentKeys`, hoặc có mục nhưng không dẫn đến nút nào, được giữ lại và được đếm trong `data-unplaced`. Khóa đã bị server xóa thuộc loại này;
+- khi nút đã tải, vị trí của nút trong cây được dùng thay cho mục trong `parentKeys`, nên một mục đã cũ không gây hại sau khi nút được chuyển chỗ.
 
-Với phân quyền trong Laravel, một truy vấn cho ra các mục này, và chỉ mục của những khóa đã chọn được đưa vào trang:
+Với bảng phân quyền trong Laravel, bạn chỉ cần một truy vấn để lấy các mục này, và trang chỉ nhận mục của những khóa đã chọn:
 
 ```blade
 <x-ispa::tree name="rights" checkable load-url="/rights/children" :tree-data="$roots"
@@ -61,24 +63,24 @@ Với phân quyền trong Laravel, một truy vấn cho ra các mục này, và 
 <i-tree v-model:checked-keys="form.rights" checkable :tree-data="nodes" :load-data="load" :parent-keys="role.parentKeys" />
 ```
 
-Những gì cây không biết thì nó không gửi hay hiển thị được:
+Cây không thể gửi hay hiển thị những gì nó không biết, nên bạn cần lưu ý:
 
-- Chọn một nút cha chưa tải chỉ gửi khóa của nút cha. Khóa này đại diện cho mọi thứ bên dưới, nên server cấp các quyền nằm dưới nó, hoặc trang tải nút đó trước. Khi nút được tải, các nút con của nó được chọn.
-- Nút con bị disabled mà chưa tải thì cây không biết là nó bị disabled: server kiểm tra người dùng được phép thay đổi gì.
-- Trang lọc `treeData` sẽ bỏ bớt nút. Nút cha có mọi nút con còn lại đều được chọn thì được chọn, và đại diện cho cả các nút bị ẩn. Chỉ lọc cây để đọc, hoặc gửi khóa của các nút lá.
+- Khi người dùng chọn một nút cha chưa tải, form chỉ gửi khóa của nút cha. Khóa này đại diện cho mọi thứ bên dưới, vì vậy server phải cấp các quyền nằm dưới khóa đó, hoặc trang phải tải nút trước. Khi nút được tải, các nút con của nó cũng được chọn.
+- Nếu một nút con bị disabled mà chưa tải, cây không biết là nút đó bị disabled. Vì vậy server phải kiểm tra người dùng được phép thay đổi những gì.
+- Nếu trang lọc `treeData`, một số nút không còn trong cây. Nút cha có mọi nút con còn lại đều được chọn thì được coi là đã chọn, và đại diện cho cả các nút bị ẩn. Vì vậy, chỉ nên lọc khi cây dùng để xem, hoặc hãy gửi khóa của các nút lá.
 
-Trang không được phép lưu khi còn điều gì chưa chắc chắn thì truyền `parentKeys` và giữ form lại trong khi cây còn `data-unplaced`.
+Nếu trang không được phép lưu khi còn điều gì chưa chắc chắn, bạn hãy truyền `parentKeys` và chưa cho gửi form trong khi cây còn `data-unplaced`.
 
-Trong package HTML và những gì xây trên nó, khóa như vậy là `<input type="hidden" data-part="unloaded" name="rights" value="books.write">`, nằm trong `<li>` của nút cha, hoặc nằm trực tiếp trong thẻ khi không biết nút cha. Component Svelte và Astro ghi các input này từ `parentKeys`. Trang thêm ô của nút mà không đặt `checked`: cây lấy trạng thái của input gán cho ô đó.
+Trong package HTML và các package xây trên nó, mỗi khóa như vậy là một `<input type="hidden" data-part="unloaded" name="rights" value="books.write">`, nằm trong `<li>` của nút cha, hoặc nằm trực tiếp trong thẻ của cây khi không biết nút cha. Component Svelte và Astro tạo các input này từ `parentKeys`. Khi thêm checkbox của nút, trang không cần đặt `checked`, vì cây lấy trạng thái từ input để đặt cho checkbox đó.
 
 ## Bàn phím
 
-Cây chỉ đọc phím khi chính một nút đang giữ focus. Trường nhập hoặc button trong slot `title` giữ các phím của riêng nó.
+Cây chỉ xử lý phím khi focus đang ở chính một nút của cây. Nếu bạn đặt ô nhập hoặc button trong slot `title`, chúng vẫn dùng được các phím của mình.
 
 ## Đường nối và nút dạng khối
 
-`showLine` vẽ một đường kẻ dọc ở bên trái của mỗi cấp. `blockNode` làm cho mỗi hàng rộng bằng cả cây.
+`showLine` thêm một đường kẻ dọc ở bên trái của mỗi cấp, còn `blockNode` làm cho mỗi hàng rộng bằng cả cây.
 
 ## Lớp expressive
 
-Không có hiệu ứng expressive riêng. Khi có `data-motion="expressive"`, công tắc (switcher) dùng thời lượng ngắn hơn của preset.
+Tree không có hiệu ứng expressive riêng. Khi có `data-motion="expressive"`, mũi tên mở và đóng nút (switcher) chỉ xoay nhanh hơn, theo thời lượng ngắn hơn của preset.

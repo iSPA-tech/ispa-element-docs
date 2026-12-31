@@ -15,7 +15,7 @@ Dùng cho các nút gọi điện, chat và gửi email đi theo khách khi khá
 - `group`: các nút nằm sau một nút chính có tên là `label` (`ispa.float-button.label`, hoặc `ispa.float-button.close` khi đang mở). Nút chính có `aria-expanded` và `aria-controls`. Khi đóng, các nút có `inert`: chúng không nằm trong thứ tự Tab và bị ẩn khỏi trình đọc màn hình. Phím Escape đóng danh sách và đưa focus về nút chính. Bấm ra ngoài hoặc chọn một nút cũng đóng danh sách theo cách đó. Trong một nhóm đang mở, mỗi nút còn hiện nhãn của nó ở bên cạnh. Hãy dùng `group` khi có hơn ba nút.
 - Danh sách cách mép 16px và tránh vùng an toàn ở đáy màn hình của thiết bị (`env(safe-area-inset-bottom)`).
 - Khi dùng cùng `back-to-top`: script đặt `--ispa-float-offset-end` (hoặc `-start`) lên phần tử gốc của trang. Giá trị này bằng chiều cao của danh sách cộng 12px. `back-to-top` ở cùng phía sẽ cộng giá trị đó vào khoảng cách của nó tới đáy trang. Hai thành phần xếp theo chiều dọc, không đè lên nhau. Nếu không có float button, giá trị offset là 0. Biến này bị xóa khi component được gỡ bỏ.
-- Giữ danh sách ngắn. Ở màn hình 320px, danh sách cao chỉ không che các nút của trang khi có tối đa ba nút hoặc khi dùng `group`.
+- Nên giữ danh sách ngắn. Trên màn hình 320px, muốn cụm nút không che các nút của chính trang thì chỉ để tối đa ba nút hoặc dùng `group`.
 
 ## Chuyển động
 

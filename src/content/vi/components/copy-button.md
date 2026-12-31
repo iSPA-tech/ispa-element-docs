@@ -7,7 +7,7 @@ reduced:
 ---
 # Copy button
 
-Nút này dùng cho khóa API, liên kết chia sẻ, lệnh cài đặt và khối mã. Người dùng chỉ cần nhấn một lần là văn bản được đưa vào clipboard.
+Nút này dùng cho khóa API, liên kết chia sẻ, lệnh cài đặt và khối mã. Người dùng chỉ cần bấm một lần là nội dung đã nằm trong clipboard.
 
 - `value` là văn bản cần sao chép. Hoặc bạn có thể dùng `target`, là một CSS selector. Khi đó, nội dung văn bản của phần tử khớp đầu tiên sẽ được sao chép. Cách này dùng cho khối mã đã có sẵn trên trang. Nếu truyền cả hai, `value` được ưu tiên.
 - Sau khi sao chép, nhãn và biểu tượng hiển thị đổi thành `copiedLabel` ("Copied") và một dấu tích. Trạng thái này kéo dài trong `timeout` ms (mặc định là 2000), rồi nút trở lại như cũ. Nếu nhấn lần nữa trong khoảng thời gian đó, bộ đếm được đặt lại. Thay đổi này được thông báo qua một vùng `aria-live="polite"`, nên không chỉ có hiệu ứng trực quan.

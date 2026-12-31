@@ -15,7 +15,7 @@ Khi `loading` là true, component hiển thị `lines` dòng xám (dòng cuối 
 
 Các thuộc tính bạn truyền vào component sẽ áp dụng cho skeleton, không áp dụng cho nội dung trong slot.
 
-Dùng skeleton cho nội dung tải lâu hơn một khoảnh khắc và bạn đã biết trước hình dạng của nó. Hãy đặt `lines` khớp với đoạn chữ mà nó thay thế, để trang không bị nhảy khi nội dung đến. Một button đang xử lý sẽ có spinner riêng.
+Dùng skeleton khi nội dung tải lâu hơn một khoảnh khắc và bạn đã biết trước hình dạng của nó. Hãy đặt `lines` khớp với đoạn chữ mà nó thay thế, để trang không bị nhảy khi nội dung đến. Một button đang xử lý sẽ có spinner riêng.
 
 ## Khả năng truy cập
 

@@ -19,7 +19,7 @@ página o una prueba seleccione un campo por su id.
 </i-form-item>
 ```
 
-Los campos de element que están dentro informan al elemento de los cambios y de la pérdida del foco, el elemento ejecuta sus reglas `change` y `blur`, y ellos muestran el
+Los campos de iSPA Element que están dentro informan al elemento de formulario de los cambios y de la pérdida del foco, este ejecuta sus reglas `change` y `blur`, y ellos muestran el
 estado del elemento (borde rojo para `error`, `aria-invalid`). Un switch, un slider, un rate, un chip group y un upload también informan: de un cambio
 cuando cambia el valor, y de un blur cuando el foco sale del control completo. Un switch no informa del valor que normaliza al montarse.
 
@@ -40,7 +40,7 @@ ejecuta las mismas reglas, y pasa el mensaje como `error`.
   `aria-labelledby`: radio group, checkbox group, slider, rate, un checkbox con el slot vacío, un switch sin `title`, la zona
   para soltar archivos de un upload (la etiqueta y después el texto de la zona) y la raíz de un upload con botón (`role="group"`). Un
   `aria-label` o `aria-labelledby` de la página tiene prioridad. Un chip group siempre toma el nombre de su propia leyenda.
-- Fuera de un `i-form`, un elemento de formulario de Vue también vincula su etiqueta con su control. Un único control de element en su interior recibe un id generado, también cuando está en un
+- Fuera de un `i-form`, un elemento de formulario de Vue también vincula su etiqueta con su control. Un único control de iSPA Element en su interior recibe un id generado, también cuando está en un
   componente de la página, o conserva el `id` que tenga; la etiqueta apunta a él. Varios controles forman un grupo cuyo nombre es la etiqueta
   (`role="group"`), y cada uno necesita un nombre propio (`aria-label`); la etiqueta no apunta a ninguno de ellos. El servidor escribe el vínculo
   cuando el propio slot muestra un solo control; si está detrás de un componente de la página, el vínculo se crea cuando la página ha arrancado. Un `<input>` nativo

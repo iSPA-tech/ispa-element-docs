@@ -226,7 +226,7 @@ Lo que cada forma pregunta antes de enviar el formulario. "Nativo" es `required`
 | `form.submit()` en un script | **no** | **se omite** | **se omite** | **se omite** | **no se detiene** | **ni retenido ni contado** | ninguno |
 
 - `formnovalidate` y `form.submit()` no son lo mismo. El primero es un envío real que omite las comprobaciones del navegador, para "Save as draft": los manejadores se ejecutan, y un formulario no se puede enviar dos veces con él.
-  El segundo pasa por delante de todos los listeners, así que nada de esta biblioteca ni de la página puede verlo. Usa `requestSubmit()` en un script.
+  El segundo se salta todos los listeners, así que nada de esta biblioteca ni de la página puede verlo. Usa `requestSubmit()` en un script.
 - Una subida sin terminar se comporta como un selector que rechaza: donde eso se omite, el formulario se envía sin el archivo.
 - Cuando una comprobación nativa rechaza, el navegador no genera ningún evento `submit`, y tampoco lo hace para un selector sin `novalidate`. Con `novalidate`, y para un selector en un elemento con nombre del `IForm` de Vue, el evento llega y el envío se detiene después. Las reglas de `IForm` se ejecutan después del evento y dan `finishFailed`.
 - **El servidor lo vuelve a comprobar todo**, haga lo que haga la página: cada campo, también los que un borrador puede dejar vacíos, y el permiso para hacerlo. Donde un duplicado causa daño, rechaza él mismo la segunda petición
@@ -259,7 +259,7 @@ Un control sin id recibe `<form name, or ispa-form>-<path of the field>` cuando 
 El recuadro sigue a los campos a medida que se corrigen y desaparece cuando no queda ninguno o cuando el formulario se envía correctamente.
 Sin esta opción, el foco va al primer campo con error, como antes.
 
-En Blade, `errorSummary` construye el recuadro en el servidor a partir de la bolsa `$errors` de Laravel: un enlace a `#<field name>` por cada
+En Blade, `errorSummary` construye el recuadro en el servidor a partir de `$errors`, el error bag de Laravel: un enlace a `#<field name>` por cada
 campo de un elemento de formulario dentro del formulario que tenga un mensaje, en el orden de los elementos. `ispaFormSummary` hace que cada enlace apunte
 al id de su control, enfoca el encabezado al cargar y, al hacer clic, muestra y enfoca el campo de la misma manera. El control es el
 campo visible con ese nombre; si no, la parte enfocable del elemento con `data-field="<field name>"`: un elemento de formulario lo escribe en su raíz
@@ -278,7 +278,7 @@ Tres props que solo tiene el formulario de Blade. La guía `packages/blade/docs/
 - `formKey`: distingue entre sí formularios con los mismos nombres de campo. Un formulario que no es GET la envía como `_ispa_form`; después de una petición rechazada, devuelta con sus datos de entrada, solo el formulario con esa clave
   muestra los errores, el resumen y los datos de entrada anteriores (old input). Un formulario sin clave no muestra entonces ninguno de ellos. Sin ninguna clave en la página, todo sigue como antes.
   Un formulario GET ignora la clave. Los campos tienen que renderizarse dentro de la etiqueta HTML del formulario: los que están en el slot de otro componente que pasa ese slot al formulario no conocen la clave.
-- `errorBag`: el nombre de la bolsa de errores que leen los elementos y el resumen (predeterminado `default`). Por sí solo mantiene separados los errores, no los datos de entrada anteriores.
+- `errorBag`: el nombre del error bag que leen los elementos y el resumen (predeterminado `default`). Por sí solo mantiene separados los errores, no los datos de entrada anteriores.
 
 ## Reglas
 
