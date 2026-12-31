@@ -3,7 +3,9 @@ title: Troubleshooting
 description: Faults that are easy to make with iSPA Element and hard to see, each with its cause and its fix.
 ---
 
-Each entry below is a fault that you can meet with a released version. The cause comes first, then the fix.
+Each entry below is a fault that you can meet with a released version. The cause comes first, then the fix. Search this page for the words that you see on the screen or in the console.
+
+Before you look further, check two things that explain many faults: all iSPA Element packages have [the same number](#two-i-spa-element-packages-have-different-numbers), and the stylesheet of [your framework](/getting-started/packages) is loaded.
 
 ## A component renders without styles
 
@@ -22,7 +24,17 @@ Each entry below is a fault that you can meet with a released version. The cause
 
 The paths count from `resources/css/app.css`. Laravel keeps compiled views, so a page can look right from an old build while the source line is wrong. Run `php artisan view:clear` before you build and check again.
 
+**React.** The styles come from a file that the application imports once, in its entry: `import '@ispa-tech/element-css/all.css'`.
+
 **Plain HTML.** A component that is used through a class, such as `class="ispa-pagination"`, gets its styles from `@ispa-tech/element-css/<name>.css`. The script of `@ispa-tech/element-html` is needed for the custom elements, such as `<ispa-dialog>`, and for some components that are used through a class: the close button of an alert, a tag or a badge, the buttons in a field, the toggle button, and the busy state that stops a second press.
+
+## Tailwind CSS 3 stops at `@layer base`
+
+The build stops with "`@layer base` is used but no matching `@tailwind base` directive is present".
+
+**Cause.** The compiled CSS uses `@layer base`, a cascade layer of CSS. Tailwind CSS 3 takes the name for its own.
+
+**Fix.** Upgrade to Tailwind CSS 4. Until then, keep the file out of that build: copy `node_modules/@ispa-tech/element-css/dist/all.css` to the public folder of your site and load it with a `<link>`. The Vue and Blade packages need Tailwind CSS 4.2 in any case.
 
 ## `<i-button>` shows as plain text, and the console says "Failed to resolve component"
 
@@ -48,6 +60,55 @@ Importing by name also keeps the bundle small. In the example `vue-admin-list`, 
 | `html-type="submit"` | Nothing; the attribute is ignored | `native-type="submit"` |
 
 The last two rows come from Ant Design Vue. The package `@ispa-tech/element-codemod` rewrites them.
+
+## `message` or `confirm` shows nothing
+
+**Cause.** The component that draws them is missing. The call then does nothing, and the console says nothing.
+
+**Fix.** Put `<IToast />` and `<IConfirm />` once near the root of the application, in Vue and in React. In Blade, put `<x-ispa::toast />` and `<x-ispa::strings />` into the layout.
+
+## A dialog does not open or does not close
+
+| You see | Cause | Fix |
+| --- | --- | --- |
+| React: the dialog stays open after Cancel, Escape or OK | A modal and a drawer never close by themselves | Change `open` in `onClose`, and after the work in `onOk` |
+| Vue: OK does not close the dialog, or it cannot be closed any more | `confirm-loading` is still `true` | Set it to `false` when the request ends, also when it fails |
+| Blade: the button does nothing | The button is outside any Alpine component | Add `x-data` to the button, and use the `id` of the dialog in `$dispatch('ispa-dialog-open', { id: '…' })` |
+| Blade: the dialog closes before the request is done | OK closes at once | Give the promise to `$event.detail.wait(…)`, see [Forms and dialogs that save](/getting-started/blade#forms-and-dialogs-that-save) |
+| Blade: after a refusal the page comes back without the dialog | The page was loaded again, with the dialog closed | Set `:open`, as in [Your first CRUD with Laravel Blade](/guides/first-crud-blade#6-write-the-dialog) |
+
+## A table with records from a server has no pages, or the wrong ones
+
+**Cause.** Without a `total`, a table takes its records for the whole list and cuts the pages from them. Ten records are then one page.
+
+**Fix.** Give it `total`, the page and the page size, and load the records when the page changes. In Vue:
+
+```html
+<ITable :columns="columns" :data-source="rows" row-key="id"
+  :pagination="{ current: page, pageSize: 20, total }" @change="({ current }) => load(current)" />
+```
+
+Or turn the pages of the table off with `:pagination="false"` and put an `IPagination` under it, as the [tutorials](/guides/first-crud-vue) do. In Blade, give the paginator itself to `data-source`.
+
+When a filter changes, ask for page 1. Otherwise the person stands on page 4 of a list that has one page.
+
+## A date is one day off
+
+**Cause.** A day was turned into a moment in UTC, with `toISOString()` or with `new Date('2027-03-01')`.
+
+**Fix.** Keep a day as the text `2027-03-01`, see [Dates and times](/guides/dates).
+
+## A reload of a page answers 404
+
+**Cause.** In an application that runs in the browser, `/members` is no file on the server.
+
+**Fix.** Let the web server answer unknown addresses with `index.html`. The development server of Vite does this by itself, so the fault shows only online.
+
+## Laravel answers 419 to `fetch`
+
+**Cause.** The request has no CSRF token.
+
+**Fix.** Send the form itself, `new FormData(form)`: `<x-ispa::form>` writes the token into it. For a request without a form, put `<meta name="csrf-token" content="{{ csrf_token() }}">` into the layout and send its value as the header `X-CSRF-TOKEN`.
 
 ## The browser's own message appears instead of the form's message
 

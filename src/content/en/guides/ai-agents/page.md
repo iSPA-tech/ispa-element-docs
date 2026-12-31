@@ -5,6 +5,18 @@ description: Install the agent skill of iSPA Element, or give an agent the machi
 
 When you use Claude Code, Codex or another AI agent to build an interface, you can let the agent look up the iSPA Element API directly, for the framework and the version you are using. This gives the agent a basis for choosing components, props, events and the way to integrate them. All the files for agents are in English.
 
+## The shortest way
+
+1. **Begin with a [starter](/starters)** if the project is new. Each one has an `AGENTS.md` with the commands, the structure and the place where the names of the components stand. The Vue and React starters also bring the contracts package, so an agent can look up a component without a network. Claude Code reads `CLAUDE.md`; create that file with the one line `@AGENTS.md`.
+2. **In an existing project,** install the contracts package and the skill, as described below.
+3. **Ask for one screen at a time,** and [check the result](#check-what-the-agent-writes).
+
+| What the agent uses | What it is good for |
+| --- | --- |
+| The skill with its script `element-lookup` | It knows the installed version, finds a component for a need, prints its API, and checks files. The best choice when your agent can use skills |
+| The registry in `@ispa-tech/element-contracts` | The names of every component as JSON files in `node_modules`, for an agent without skills |
+| `llms.txt` on this site | An agent that cannot read your project, such as a chat in the browser. It describes the newest release, not the one you have installed |
+
 ## Install the contracts package
 
 The package `@ispa-tech/element-contracts` carries the contracts and the component registry. With it, an agent reads the data without the network and for the version your project has installed. Install it as a development dependency, at exactly the same version as your adapter packages, such as `@ispa-tech/element-vue` or `@ispa-tech/element-react`. Replace `<version>` with that number:
@@ -76,6 +88,21 @@ Then add a short paragraph to `AGENTS.md`, because Codex may not see when the sk
 
 A copied folder does not update itself. To update it, delete the old folder and `/tmp/ispa-element`, fetch the repository again and copy the new one. To remove the skill, delete the folder. The version of a copy is written at the top of its `SKILL.md`.
 
+## Run the lookup yourself
+
+The script of the skill also answers people. In the root folder of your project, with the skill copied to `.claude/skills` as above:
+
+```bash
+LOOKUP=.claude/skills/ispa-element/scripts/element-lookup.mjs
+node $LOOKUP adapters                            # the installed packages, and whether the contracts have the same number
+node $LOOKUP find "choose a date range"          # the components for a need
+node $LOOKUP show pagination                     # import line, props, events and slots in your framework
+node $LOOKUP pattern "server pagination"         # tested source for a behaviour that many screens have
+node $LOOKUP check src/App.vue                   # names and values that the installed version does not have
+```
+
+For Codex, the folder is `.agents/skills`. In a project with more than one framework, add `--adapter vue`, `react` or `blade`.
+
 ## Use the data without the skill
 
 An agent can also use the data with a few lines in the instructions file of your project (`AGENTS.md` or `CLAUDE.md`):
@@ -105,9 +132,13 @@ The platform is one of `vue`, `blade`, `react`, `html`, `astro`, `svelte`, `reac
 
 In a platform file, `source` tells where the names come from. With `registry`, they were read from the source of that platform. With `contract`, the registry has no entry: the contract uses the names of the Vue API, so the agent should check the examples and the types of the installed package.
 
-## Example prompts
+## How to ask
 
-Name the page or the file, the framework, and ask the agent to say what it could not confirm.
+A good request says five things: the page or the file, the framework, where the data comes from, which states you expect, and how the agent has to check its work. Ask it to say what it could not confirm.
+
+> Add a page "Suppliers" to this application, like the members page. The API is `GET /api/suppliers?search=&page=`, which answers `{ "rows": [], "total": 0 }`, and `POST`, `PUT` and `DELETE` with the status 422 for refused fields. Show the loading, empty and failed states. Look up each component for the installed version before you use it. Then run the build and the browser tests, open the page at 390 px, and tell me what you could not check.
+
+Shorter requests for single tasks:
 
 - "Build a product list page in Vue with a table, filters and paging, using iSPA Element. Look up the API of each component for the installed version before you write code."
 - "Port this Vue form to React. First list what each Vue prop and event is called in React, and say which names you cannot map and which parts React does not have."
@@ -136,4 +167,13 @@ An agent that works without the skill gets no warning, so compare the two number
 
 ## Check what the agent writes
 
-In a TypeScript project, such as one with React, the type check reports many names that do not exist. It is not a full check: a Vue template can accept an unknown attribute without an error, and Blade views and plain HTML have no type check at all. You can narrow both gaps: see [Check prop names in Vue templates](/guides/vue-type-check) and [Check Blade views during development](/guides/blade-check). Open the page, and compare the names with the reference.
+In a TypeScript project, such as one with React, the type check reports many names that do not exist. It is not a full check: a Vue template can accept an unknown attribute without an error, and Blade views and plain HTML have no type check at all. You can narrow both gaps: see [Check prop names in Vue templates](/guides/vue-type-check) and [Check Blade views during development](/guides/blade-check).
+
+An agent can write a page that looks finished and is not. Go through this list before you accept it:
+
+1. Run the build and the tests of your project.
+2. Run `check` of the script on the changed files, see [Run the lookup yourself](#run-the-lookup-yourself). An ERROR is a name or a value that your version does not have.
+3. Open the page, also at 390 px and in the dark theme, and use it once with the keyboard only.
+4. Try what usually is forgotten: a search without a result, a value that the server refuses, a stopped server, and two quick presses on Save.
+5. Read the changes. Look for a second component library, copied markup in place of a component, fixed colours in place of the tokens, and an iSPA Element package with another number.
+6. Check the server yourself. A hidden button protects nothing: every request needs its own check of the login and of the values.

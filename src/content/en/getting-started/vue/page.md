@@ -5,6 +5,8 @@ description: Install the Vue 3 adapter, the design tokens and the Tailwind sourc
 
 The Vue package has every component: {% component-count platform="vue" /%}. It needs Vue 3.5 or later and Tailwind CSS 4.2 or later. The components are made for an application that runs in the browser. Rendering them on a server, as Nuxt does, is not part of the checks.
 
+This page explains the setup and the options. To build a whole page from an empty folder, follow [Your first CRUD with Vue](/guides/first-crud-vue).
+
 ## Install
 
 ```bash
@@ -17,7 +19,17 @@ In an application, `--save-exact` writes the exact version into `package.json`; 
 
 ## Set up Tailwind
 
-The components carry their styling as Tailwind utility classes, so Tailwind has to scan the package. If your project does not have Tailwind yet, [install it with the Vite plugin](https://tailwindcss.com/docs/installation/using-vite) first. In your main CSS file:
+The components carry their styling as Tailwind utility classes, so Tailwind has to scan the package. If your project does not have Tailwind yet, run `npm install --save-dev tailwindcss @tailwindcss/vite` and add its plugin to `vite.config.ts`:
+
+```ts
+import tailwindcss from '@tailwindcss/vite'
+import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vite'
+
+export default defineConfig({ plugins: [vue(), tailwindcss()] })
+```
+
+In your main CSS file, which is `src/style.css` in a new Vite project:
 
 ```css
 @import "tailwindcss";
@@ -205,7 +217,60 @@ A modal works the same way. While `confirm-loading` is true, OK is busy and the 
 </IModal>
 ```
 
-**Typed values.** A date or time that cannot be read, and since 2026.12.25 a wrong colour text, refuse the submit of `IForm` with the reason at the field. A choice in an open picker is committed by a press on the save button. For options that come from a server, pass `options-for`, see the [select](/components/select) page.
+**Typed values.** A date or time that cannot be read, and since 2026.12.25 a wrong colour text, refuse the submit of `IForm` with the reason at the field. A choice in an open picker is committed by a press on the save button. [Dates and times](/guides/dates) has more.
+
+**Errors from the server.** `IForm` shows the errors of a 422 answer at the fields, see [Show server errors in a form](/guides/server-errors).
+
+**A drawer** works like a modal: `v-model` opens it. Take a modal for a short question or form, and a drawer for more fields or for details beside the list.
+
+## Search on a server
+
+A select can ask your server while the person types. `:filter-option="false"` leaves the filter to the server. `options-for` names the text that `options` answer, so that a result of an older search cannot be chosen. Keep the two in one value:
+
+```vue
+<script setup lang="ts">
+import { ISelect } from '@ispa-tech/element-vue'
+import { ref } from 'vue'
+
+type Person = { value: number; label: string }
+
+const props = defineProps<{ find: (query: string) => Promise<Person[]> }>()
+const person = defineModel<number | null>({ default: null })
+const answer = ref<{ query: string; people: Person[] }>({ query: '', people: [] })
+const loading = ref(false)
+let latest = 0
+
+async function search(query: string) {
+  const request = ++latest
+  loading.value = true
+  let people: Person[] = []
+  try {
+    people = await props.find(query)
+  } catch {
+    // Nothing was found out: the list stays empty.
+  }
+  // A newer search has started: this answer comes too late.
+  if (request !== latest) return
+  answer.value = { query, people }
+  loading.value = false
+}
+</script>
+
+<template>
+  <ISelect
+    v-model="person"
+    aria-label="Person"
+    show-search
+    :filter-option="false"
+    :options="answer.people"
+    :options-for="answer.query"
+    :loading="loading"
+    @search="search"
+  />
+</template>
+```
+
+`search` comes when a word is finished, or when the text has stayed the same for 400 ms while an input method composes it. Add a delay of your own if your server needs one. To show the name of a saved choice, put that person into `people` at the start. The [Vue starter](/starters#vue) does this in `src/components/CoachSelect.vue`.
 
 ## Auto-import
 
@@ -237,6 +302,8 @@ test: { server: { deps: { inline: [/@ispa-tech\/element-/] } } }
 
 ## Next steps
 
+- [Your first CRUD with Vue](/guides/first-crud-vue): a list, a dialog and a server, file by file.
+- [Vue starter](/starters#vue): the same as an application that you can copy.
 - [An admin list](https://examples-element.ispa.tech/demo/admin-list/) built with this package: filters, a table, an edit form, slow and failed requests, in English and Vietnamese. The [source](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list) is in the repository.
 - [Theming](/guides/theming): map your palette to the tokens.
 - [Expressive layer](/guides/expressive): turn on richer motion and depth.

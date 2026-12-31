@@ -67,6 +67,8 @@ npx degit iSPA-tech/element-starters/vue my-app
 
 A starter has no login and no access control. See [Starters](/starters).
 
+To build such a page yourself from an empty folder, follow a tutorial: [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) or [Laravel Blade](/guides/first-crud-blade).
+
 ## What is in the library
 
 The library was made for admin screens first, so tables, forms, filters, dialogs and messages received the most work. See [all components](/components).
@@ -95,7 +97,7 @@ The library was made for admin screens first, so tables, forms, filters, dialogs
 - **Answers that arrive late.** A select that searches on a server does not offer the results of the previous text as the answer to the new one. See [Server search](/guides/upgrading#server-search).
 - **Saving twice.** While the submit button is loading, a second press or Enter sends nothing. In a dialog, OK stays busy until your promise settles. The server still has to refuse a duplicate that does harm. See [Forms and dialogs that save](/getting-started/vue#forms-and-dialogs-that-save).
 - **Input methods.** The Enter that ends a Vietnamese or Chinese word does not also choose an option, save or search. See [Input methods](/guides/upgrading#input-methods).
-- **Errors from the server.** Vue puts the errors of a Laravel 422 answer at their fields, Blade reads them from the error bag, and React takes the message through the form item. See [Show server errors in a Vue form](/guides/server-errors).
+- **Errors from the server.** Vue puts the errors of a Laravel 422 answer at their fields, Blade reads them from the error bag, and React takes the message through the form item. See [Show server errors in a form](/guides/server-errors).
 
 ## Keyboard and accessibility
 
@@ -118,7 +120,7 @@ The package `@ispa-tech/element-contracts` has the names of every component for 
 - The adapters differ. React, HTML, Svelte and Astro have the components that most pages use: no menu, upload or chart, for example.
 - Blade has no chart. React has no form component that checks fields: it shows the errors that your form library gives it.
 - A version is a date, not a semantic version. Pin the exact number, and read the [upgrade notes](/guides/upgrading) before you change it.
-- The browser checks run in Chromium. Try the pages that matter to you in Safari and Firefox.
+- The browser checks run in Chromium. Try the pages that matter to you in Safari and Firefox. See [Browser support and known limits](/guides/browser-support).
 - The Vue components are made for applications that run in the browser. Rendering them on a server is not checked.
 
 {% callout title="Versions" %}

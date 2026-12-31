@@ -3,6 +3,24 @@ title: Upgrading
 description: How iSPA Element versions are numbered, what a version range accepts, and what changes after 2026.12.18.
 ---
 
+An upgrade has four steps:
+
+1. Read the sections of this page for the versions between yours and the new one. The newest changes come first, then the older ones in their order.
+2. Commit your work, so that you can go back.
+3. Put **all** iSPA Element packages on the same exact number, with the tool below or by hand.
+4. Build, run your tests, and look at the pages with forms, dialogs and dates. Most changes of behaviour are there.
+
+In a Laravel project with Blade, the Composer package and the npm packages belong together. The tool changes only the npm packages:
+
+```bash
+composer require ispa-tech/element-blade:<version>
+npm install --save-exact @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
+php artisan view:clear
+npm run build
+```
+
+If the project also has `@ispa-tech/element-contracts`, or the skill for coding agents, update them to the same number.
+
 ## Upgrade with the tool
 
 From 2026.12.26, `@ispa-tech/element-codemod` keeps the iSPA Element version of a project and its workspaces in step. Run it in the project folder:

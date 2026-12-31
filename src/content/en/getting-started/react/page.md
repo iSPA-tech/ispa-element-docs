@@ -5,6 +5,8 @@ description: Install the React components and their compiled styles, and use the
 
 The React package has {% component-count platform="react" /%} components for React 18 and later. Their styles come compiled, so the project needs no Tailwind CSS and no CSS reset. TypeScript types are part of the package.
 
+This page explains the setup and the options. To build a whole page from an empty folder, follow [Your first CRUD with React](/guides/first-crud-react), or copy the [React starter](/starters#react).
+
 ## Install
 
 ```bash
@@ -130,7 +132,9 @@ While a submit button of a form is `loading`, the form is not sent again: anothe
 
 When the promise rejects, the dialog stays open and works again. Show the error yourself, and give the request a time limit, because a promise that never settles keeps the dialog open.
 
-**Dates that cannot be read.** Since 2026.12.25, a date or time picker keeps refused text in the field with the reason and stops the submit of the form. A page without a form gets the reason from `onTextError` and saves only while it is empty.
+**Dates that cannot be read.** Since 2026.12.25, a date or time picker keeps refused text in the field with the reason and stops the submit of the form. A page without a form gets the reason from `onTextError` and saves only while it is empty. The value is a `Date`; [Dates and times](/guides/dates) shows how to send a day without losing one.
+
+**Errors from the server.** Give the message to `error` of `IFormItem`, see [Show server errors in a form](/guides/server-errors#react).
 
 ## Search on a server
 

@@ -1,13 +1,17 @@
 ---
-title: Show server errors in a Vue form
-description: Put the field errors of a Laravel 422 answer at the fields of IForm, tell the person what could not be shown, and keep late answers out.
+title: Show server errors in a form
+description: Put the field errors of a Laravel 422 answer at the fields in Vue, React and Blade, tell the person what could not be shown, and keep late answers out.
 ---
 
-A server can refuse values that every rule in the browser accepted, for example because a name is taken. Since 2026.12.24, `IForm` has the method `setFieldErrors(errors, values)`, which shows such errors at their fields. It takes the `errors` object of a Laravel 422 answer as it is.
+A server can refuse values that every rule in the browser accepted, for example because a name is taken. Laravel answers such a request with the status 422 and this JSON, and any other server can do the same:
 
-This page is about Vue. React has no form component: give the message to `IFormItem` through its `error` prop. In Blade, `x-ispa::form-item` reads the error bag by itself.
+```json
+{ "message": "The email is taken.", "errors": { "email": ["The email is taken."] } }
+```
 
-In Blade, forms with the same field names on one page need `form-key`, so that only the form that was sent shows the errors, see [Blade](/getting-started/blade#forms-and-dialogs-that-save).
+Most of this page is about Vue. [React](#react) and [Blade](#blade) are at the end.
+
+In Vue, `IForm` has the method `setFieldErrors(errors, values)` since 2026.12.24, which shows such errors at their fields. It takes the `errors` object as it is.
 
 ## A complete example
 
@@ -98,3 +102,73 @@ function edit(member: Member) {
 ```
 
 The form also recognises another record by its `id`, when the model has one. The full rules are in the reference of the [form](/components/form).
+
+## React
+
+React has no form component. Keep the messages in the state, and give each one to `error` of its `IFormItem`:
+
+```tsx
+import { IAlert, IButton, IFormItem, IInput } from '@ispa-tech/element-react'
+import { useState, type FormEvent } from 'react'
+
+export function MemberForm() {
+  const [email, setEmail] = useState('')
+  const [errors, setErrors] = useState<Record<string, string[]>>({})
+  const [notice, setNotice] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  async function save(event: FormEvent) {
+    event.preventDefault()
+    if (saving) return
+    setSaving(true)
+    setErrors({})
+    setNotice('')
+    try {
+      const response = await fetch('/api/members', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      if (response.status === 422) setErrors((await response.json()).errors)
+      else setNotice(response.ok ? 'Saved.' : 'Saving failed. Try again.')
+    } catch {
+      setNotice('The server could not be reached. Try again.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  // Without this, an error of a field that the form does not have would be shown nowhere.
+  const other = Object.entries(errors).flatMap(([name, messages]) => (name === 'email' ? [] : messages))
+
+  return (
+    <form noValidate onSubmit={save}>
+      {[...other, notice].filter(Boolean).map((text) => <IAlert key={text}>{text}</IAlert>)}
+      <IFormItem label="Email" htmlFor="email" error={errors.email?.[0]}>
+        <IInput
+          id="email"
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value)
+            setErrors((old) => ({ ...old, email: [] })) // the message goes when its field changes
+          }}
+        />
+      </IFormItem>
+      <IButton type="submit" variant="primary" loading={saving}>Save</IButton>
+    </form>
+  )
+}
+```
+
+[Your first CRUD with React](/guides/first-crud-react) has a whole dialog, which also moves the focus to the first field with an error. A form library fits here too: give its message to `error`.
+
+## Blade
+
+There is nothing to connect. After a refusal Laravel sends the person back, `x-ispa::form-item` shows the message for its `name`, and the field has what was typed. The controller only has to validate with `$request->validate()` or a form request.
+
+Two cases need one more attribute, and [Forms and dialogs that save](/getting-started/blade#forms-and-dialogs-that-save) explains both:
+
+- Several forms with the same field names on one page need `form-key`, so that only the form that was sent shows the errors.
+- A form in a dialog needs `:open`, so that the dialog is open again after the refusal.
+
+A form that your own script sends with `fetch` gets the 422 answer as JSON. The Blade fields have no method that shows it: write the messages into the page yourself, or let the form be sent in the normal way.
