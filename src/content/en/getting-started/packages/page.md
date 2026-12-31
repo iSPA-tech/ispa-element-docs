@@ -13,7 +13,7 @@ Take the package of the framework that you already use. When you begin something
 - **An admin application with many kinds of screens:** Vue, because it is the only package with every component.
 - **A page without a build step,** such as a PHP site or a report: plain HTML.
 
-To begin with something that runs, copy a [starter](/starters). To learn step by step, build your first list with [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) or [Laravel Blade](/guides/first-crud-blade).
+To begin with something that runs, copy a [starter](/starters). To learn step by step, build your first list with [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react), [Laravel Blade](/guides/first-crud-blade) or [plain HTML](/guides/first-crud-html).
 
 ## By project
 

@@ -582,7 +582,7 @@ const es: HomeMessages = {
             },
             {
                 title: 'Guardar dos veces',
-                text: 'Mientras el botón de envío está en estado de carga, una segunda pulsación o Enter no envía nada. En un diálogo, OK sigue ocupado hasta que termina tu promesa. El servidor aún debe rechazar un duplicado que cause daño.',
+                text: 'Mientras el botón de envío está en estado de carga, una segunda pulsación o Enter no envía nada. En un diálogo, OK sigue ocupado hasta que termina tu promesa. Aun así, el servidor debe rechazar un duplicado que cause daño.',
                 href: '/getting-started/vue#formularios-y-dialogos-que-guardan',
             },
             {
@@ -617,7 +617,7 @@ const es: HomeMessages = {
         items: [
             {
                 title: 'Registro',
-                text: 'El paquete @ispa-tech/element-contracts contiene los props, eventos y slots de todos los componentes para cada adaptador web, e indica hasta qué punto se ha comprobado cada nombre. Funciona sin red.',
+                text: 'El paquete @ispa-tech/element-contracts contiene las props, los eventos y los slots de todos los componentes para cada adaptador web, e indica hasta qué punto se ha comprobado cada nombre. Funciona sin red.',
             },
             {
                 title: 'Skill',
@@ -660,7 +660,7 @@ const es: HomeMessages = {
         packages: 'Elige un paquete',
         components: 'Componentes',
         starters: 'Proyectos iniciales',
-        showcase: 'Demostraciones',
+        showcase: 'Aplicaciones de ejemplo',
         theming: 'Temas',
         accessibility: 'Accesibilidad',
         upgrading: 'Actualización',

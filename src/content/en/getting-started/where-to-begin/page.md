@@ -7,7 +7,7 @@ Find the section that describes you, and follow its steps from top to bottom. If
 
 ## I have a Laravel project
 
-You need PHP 8.3 with `ext-intl`, Laravel 12 or 13, Tailwind CSS 4.2 and Alpine.js 3.
+You need PHP 8.3 with `ext-intl`, Laravel 12 or 13, Tailwind CSS 4.2 and Alpine.js 3.13.
 
 1. In your project, run `composer require ispa-tech/element-blade:2026.12.27`.
 2. Follow [Add it to an existing Laravel project](/guides/existing-laravel) until one page works.

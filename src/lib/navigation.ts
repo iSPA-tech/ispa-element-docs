@@ -97,9 +97,13 @@ export function getSiteLinks(locale: SiteLocale) {
         { title: 'Docs', href: '/getting-started/packages' },
         { title: 'Components', href: '/components' },
         { title: 'Patterns', href: '/patterns' },
-        { title: 'Showcase', href: '/showcase' },
+        { title: 'Showcase', href: '/showcase', short: { es: 'Aplicaciones' } },
         { title: 'Starters', href: '/starters' },
-    ].map(({ title, href }) => ({ title: localizeNavigationTitle(title, locale), href: withLocale(href, locale) }))
+    ].map(({ title, href, short }: { title: string; href: string; short?: Partial<Record<SiteLocale, string>> }) => ({
+        // The header has one row. A name that is too long for it gets a shorter one here.
+        title: short?.[locale] ?? localizeNavigationTitle(title, locale),
+        href: withLocale(href, locale),
+    }))
 }
 
 function buildSections(components: ComponentNavItem[]): Navigation[] {

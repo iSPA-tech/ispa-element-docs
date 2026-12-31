@@ -5,7 +5,7 @@ description: From an empty folder to a list of products that you can search, pag
 
 You build one page that manages products: a table with search and pages, a dialog to add and edit, and a question before a delete. The page talks to a small server, so you also see the slow, empty and failed states, and a value that only the server can refuse.
 
-Every code block below is a complete file. Copy it as it is. In Vue the same page is [here](/guides/first-crud-vue), and in Laravel Blade [here](/guides/first-crud-blade).
+Every code block below is a complete file. Copy it as it is. The tutorials for [Vue](/guides/first-crud-vue) and [Laravel Blade](/guides/first-crud-blade) build the same page.
 
 You need Node.js 22.12 or later with npm. You should have written a React component before.
 
@@ -19,7 +19,7 @@ npm install --save-exact @ispa-tech/element-react@2026.12.27 @ispa-tech/element-
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 
-`element-react` has the components, and `element-css` has their styles. They need nothing else. Tailwind CSS is here for the layout of your own page, and `element-tokens` gives it the same colours. All `@ispa-tech` packages must have the same version.
+If npm asks whether it may install `create-vite`, answer yes. `element-react` has the components, and `element-css` has their styles. They need nothing else. Tailwind CSS is here for the layout of your own page, and `element-tokens` gives it the same colours. All `@ispa-tech` packages must have the same version.
 
 ## 2. Set up Vite and the styles
 

@@ -5,6 +5,8 @@ description: Use the components on any page with one stylesheet and one script, 
 
 `@ispa-tech/element-html` is one stylesheet and one script for pages without a framework: a static site, a PHP or WordPress theme, a page with htmx, a report. It has {% component-count platform="html" /%} components. The page needs no build step, no Tailwind CSS and no CSS reset.
 
+To build a whole page from an empty folder, follow [Your first CRUD with plain HTML](/guides/first-crud-html).
+
 ## Try it
 
 Save this as a file and open it in a browser:

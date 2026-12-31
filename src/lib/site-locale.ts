@@ -49,7 +49,7 @@ const navigationTitleMap: Record<string, Record<SiteLocale, string>> = {
     Components: { en: 'Components', vi: 'Component', es: 'Componentes' },
     Playground: { en: 'Playground', vi: 'Playground', es: 'Playground' },
     Patterns: { en: 'Patterns', vi: 'Mẫu giao diện', es: 'Patrones' },
-    Showcase: { en: 'Showcase', vi: 'Ứng dụng mẫu', es: 'Demostraciones' },
+    Showcase: { en: 'Showcase', vi: 'Ứng dụng mẫu', es: 'Aplicaciones de ejemplo' },
     'Library Management': { en: 'Library Management', vi: 'Quản lý thư viện', es: 'Gestión de biblioteca' },
     'Project Tasks': { en: 'Project Tasks', vi: 'Dự án và công việc', es: 'Proyectos y tareas' },
     'Course Registration': { en: 'Course Registration', vi: 'Đăng ký khóa học', es: 'Inscripción a cursos' },
@@ -154,7 +154,7 @@ const localeMessages: Record<SiteLocale, LocaleMessages> = {
     },
     es: {
         languageLabel: 'Idioma',
-        searchPlaceholder: 'Buscar en la documentación...',
+        searchPlaceholder: 'Buscar en la documentación',
         noResultsLabel: 'No hay resultados para',
         nextPageLabel: 'Página siguiente',
         previousPageLabel: 'Página anterior',

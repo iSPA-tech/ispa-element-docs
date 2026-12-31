@@ -5,7 +5,7 @@ description: From an empty folder to a list of products that you can search, pag
 
 You build one page that manages products: a table with search and pages, a dialog to add and edit, and a question before a delete. The page talks to a small server, so you also see the slow, empty and failed states, and a value that only the server can refuse.
 
-Every code block below is a complete file. Copy it as it is. In React the same page is [here](/guides/first-crud-react), and in Laravel Blade [here](/guides/first-crud-blade).
+Every code block below is a complete file. Copy it as it is. The tutorials for [React](/guides/first-crud-react) and [Laravel Blade](/guides/first-crud-blade) build the same page.
 
 You need Node.js 22.12 or later with npm. You should have written a Vue component before.
 
@@ -19,7 +19,7 @@ npm install --save-exact @ispa-tech/element-vue@2026.12.27 @ispa-tech/element-to
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 
-`element-vue` has the components, and `element-tokens` has their colours. Tailwind CSS makes the styles, and `dayjs` is needed by the date pickers. All `@ispa-tech` packages must have the same version.
+If npm asks whether it may install `create-vite`, answer yes. `element-vue` has the components, and `element-tokens` has their colours. Tailwind CSS makes the styles, and `dayjs` is needed by the date pickers. All `@ispa-tech` packages must have the same version.
 
 ## 2. Set up Vite and the styles
 

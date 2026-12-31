@@ -238,7 +238,7 @@ The methods `create`, `store` and `companies` belong to the next steps. Make the
 php artisan make:request CustomerRequest
 ```
 
-In `routes/web.php`, inside the group with the `auth` middleware, these routes take the place of your present ones for customers:
+In `routes/web.php`, inside the group with the `auth` middleware, these routes take the place of your present ones for customers. The file needs `use App\Http\Controllers\CustomerController;` at its top, and the model `Customer` has to allow the four fields in its `$fillable`:
 
 ```php
 Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
@@ -462,9 +462,9 @@ The form posts the id of the company, an old answer never replaces a newer one, 
 
 - The file `app.css` grows, because Tailwind writes the classes of all components. In the test project it grew from 12 kB to 34 kB with gzip, and the script from 19 kB to 98 kB.
 - The tokens add a focus ring to every element that has none of its own, also on your old pages.
-- No field asks your server while a person types, see step 13. There is no chart in Blade.
+- No component of the Blade package asks your server while a person types; step 13 has a field that you write yourself. There is no chart in Blade.
 - The Blade package needs `'unsafe-eval'` in a Content Security Policy, see [the test](/guides/existing-project#content-security-policy).
-- Livewire: a button with `wire:click` and an input with `wire:model.live` were tried with Livewire 4.4. The other components were not.
+- Livewire: a button with `wire:click` and an input with `wire:model.live` were tried with Livewire 4.4, and the start of the script with Livewire 3 too. The other components were not tried with Livewire.
 - This guide was run word for word in Chromium, with Laravel 13, Breeze 2 and SQLite.
 
 More is in [Browser support and known limits](/guides/browser-support).

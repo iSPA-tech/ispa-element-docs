@@ -48,13 +48,13 @@ function Header() {
     return (
         <header
             className={clsx(
-                'sticky top-0 z-50 flex flex-none items-center justify-between bg-white px-4 py-3 max-[359px]:px-3 sm:py-5 shadow-md shadow-slate-900/5 transition duration-500 dark:shadow-none sm:px-6 lg:px-8',
+                'sticky top-0 z-50 flex flex-none items-center justify-between bg-white px-4 py-3 max-[379px]:px-3 sm:py-5 shadow-md shadow-slate-900/5 transition duration-500 dark:shadow-none sm:px-6 lg:px-8',
                 isScrolled
                     ? 'dark:bg-slate-900/95 dark:backdrop-blur dark:[@supports(backdrop-filter:blur(0))]:bg-slate-900/75'
                     : 'dark:bg-transparent'
             )}
         >
-            <div className="mr-3 flex max-[359px]:mr-2 sm:mr-6 lg:hidden">
+            <div className="mr-3 flex max-[379px]:mr-2 sm:mr-6 lg:hidden">
                 <MobileNavigation siteLinks={getSiteLinks(locale)} />
             </div>
             <div className="relative flex flex-auto items-center">
@@ -76,10 +76,10 @@ function Header() {
                     </ul>
                 </nav>
             </div>
-            <div className="-my-5 mr-3 max-[359px]:mr-1 sm:mr-8 lg:mx-4 xl:mx-6">
+            <div className="-my-5 mr-3 max-[379px]:mr-1 sm:mr-8 lg:mx-4 xl:mx-6">
                 <Search key={locale} />
             </div>
-            <div className="relative flex items-center justify-end gap-3 max-[359px]:gap-1.5 sm:gap-8 lg:gap-4 xl:gap-6">
+            <div className="relative flex items-center justify-end gap-3 max-[379px]:gap-1.5 sm:gap-8 lg:gap-4 xl:gap-6">
                 <LanguageSelector className="relative z-10" />
                 <ThemeSelector className="relative z-10" />
                 <Link

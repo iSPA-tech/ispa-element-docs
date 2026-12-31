@@ -75,7 +75,7 @@ export const strings = {
     api: { name: 'Nombre', type: 'Tipo', default: 'Predeterminado' },
     playground: 'El playground ejecuta componentes en el navegador y no está en la copia sin conexión.',
     picture: 'Imagen, no incluida en la copia sin conexión:',
-    film: 'Vídeo, no incluido en la copia sin conexión:',
+    film: 'Video, no incluido en la copia sin conexión:',
     tested: 'Probado con iSPA Element {version}.',
     components: 'Componentes',
     application: {

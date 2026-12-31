@@ -156,7 +156,7 @@ export const labels = {
     inApplications: 'Aplicaciones',
     notes: {
       form: 'En Vue, este componente valida sus campos. **En Blade**, Laravel valida los datos en el servidor y el formulario muestra los errores: consulta [Formularios y diálogos que guardan](/getting-started/blade#formularios-y-dialogos-que-guardan). **React, HTML, Svelte y Astro** no tienen un componente de formulario. Pon cada campo en un [Form item](/components/form-item) y pásale el mensaje: [Tu primer CRUD con React](/guides/first-crud-react) muestra un formulario completo.',
-      modal: 'La guía de esta página está escrita con Vue. **En Blade**, un botón abre el diálogo por su `id`, y el diálogo puede guardar antes de cerrarse: consulta [Formularios y diálogos que guardan](/getting-started/blade#formularios-y-dialogos-que-guardan). **En React**, la página guarda `open` y cierra el diálogo en `onClose`: consulta [Escribe el diálogo](/guides/first-crud-react#5-escribe-el-dialogo).',
+      modal: 'La guía de esta página está escrita con Vue. **En Blade**, un botón abre el diálogo por su `id`, y el diálogo puede guardar antes de cerrarse: consulta [Formularios y diálogos que guardan](/getting-started/blade#formularios-y-dialogos-que-guardan). **En React**, la página mantiene el estado `open` y cierra el diálogo en `onClose`: consulta [Escribe el diálogo](/guides/first-crud-react#5-escribe-el-dialogo).',
       table: 'La guía de esta página está escrita con Vue. **En Blade**, la tabla acepta directamente una colección o un paginador de Laravel: consulta [Escribe la página](/guides/first-crud-blade#7-escribe-la-pagina).',
     },
     reference: 'Referencia',

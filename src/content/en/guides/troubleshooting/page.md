@@ -15,10 +15,11 @@ Before you look further, check two things that explain many faults: all iSPA Ele
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
 
-**Blade.** The views and the Alpine plugin are two sources. Without the second one, the dialog of `$ispaConfirm` opens in the corner of the page, narrow and with a faint backdrop, because its classes are set from JavaScript:
+**Blade.** The views, the PHP classes of the package and the Alpine plugin are three sources. Without the one with `src`, a date picker shows its days in one column. Without the last one, the dialog of `$ispaConfirm` opens in the corner of the page, narrow and with a faint backdrop, because its classes are set from JavaScript:
 
 ```css
 @source "../../vendor/ispa-tech/element-blade/resources/views";
+@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -46,7 +47,7 @@ Import the component by name in the file that uses it, or install the plugin onc
 import { IButton } from '@ispa-tech/element-vue'
 ```
 
-Importing by name also keeps the bundle small. In the example `vue-admin-list`, the JavaScript is 814 kB with the plugin and 345 kB with named imports, before compression (250 kB and 110 kB with gzip).
+Importing by name also keeps the bundle small. In the example `vue-admin-list`, the JavaScript is 812 kB with the plugin and 319 kB with named imports, before compression (246 kB and 102 kB with gzip, version 2026.12.17).
 
 ## A button has the wrong look and nothing warns
 

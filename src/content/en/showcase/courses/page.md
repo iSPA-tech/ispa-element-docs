@@ -36,7 +36,7 @@ A parent calls and asks for a seat in the ceramics course on Tuesday. The person
 
 **The limit of seats is kept on the server.** Every change of an enrolment is one database transaction in one class. The first statement writes the row of the course, so a second request waits and then reads the new number. A test sends six requests for the last seat at the same time, and one gets it. It ran on SQLite only, not on MySQL or PostgreSQL.
 
-The pattern [Pages, sorting and filters from a server](/patterns#server-pagination) and the tutorial [Your first CRUD with Blade](/guides/first-crud-blade) show the same steps in a smaller example.
+The pattern [Table with pages from the server](/patterns#server-pagination) and the tutorial [Your first CRUD with Blade](/guides/first-crud-blade) show the same steps in a smaller example.
 
 ## Run it on your computer
 
