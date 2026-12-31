@@ -3,7 +3,7 @@ title: Formularios en React
 description: Guarda los valores de un formulario, compruébalos, envíalos una sola vez y muestra lo que rechazó el servidor, con el hook useIspaForm del paquete de React.
 ---
 
-A partir de la versión 2026.12.28, el paquete de React tiene un hook para formularios, `useIspaForm`. Guarda los valores, los comprueba, muestra cada mensaje en su campo, envía una sola vez a la vez y coloca los errores de un servidor. No genera ninguna interfaz: tú escribes el `<form>` y pones los campos donde quieras. No hay ningún componente de formulario.
+A partir de la versión 2026.12.28, el paquete de React tiene un hook para formularios, `useIspaForm`. Guarda los valores, los comprueba, muestra cada mensaje en su campo, hace un solo envío a la vez y coloca los errores de un servidor. No genera ninguna interfaz: tú escribes el `<form>` y pones los campos donde quieras. No hay ningún componente de formulario.
 
 No tienes que usarlo. `IFormItem` sigue mostrando cualquier `error` que le pases, así que una biblioteca de formularios funciona como antes. El hook necesita TypeScript 5.4 o posterior para sus tipos.
 

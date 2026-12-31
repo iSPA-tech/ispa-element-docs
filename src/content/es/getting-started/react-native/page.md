@@ -114,7 +114,7 @@ export function DeleteOrder({ remove }: { remove: () => Promise<void> }) {
 }
 ```
 
-El botón OK permanece ocupado hasta que termina la promesa de `onOk`. `toast` se puede llamar desde cualquier lugar, también fuera de un componente, y necesita un `IToaster` en la aplicación.
+El botón OK permanece ocupado hasta que termina la promesa de `onOk`, y mientras tanto la persona no puede cerrar el diálogo. Cuando la promesa se rechaza, el diálogo sigue abierto: muestra el error y pon un límite de tiempo a la petición. `toast` se puede llamar desde cualquier lugar, también fuera de un componente, y necesita un `IToaster` en la aplicación.
 
 ## Modo oscuro y tus colores
 
