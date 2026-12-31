@@ -190,7 +190,7 @@ The two packages for phone apps:
 
 ## Versions
 
-All npm packages, the Blade package and the Flutter package have the same version number: the year, the month and the count of releases in that month, such as `2026.12.25`. Update them together. `@ispa-tech/element-react` asks for exactly its own version of `@ispa-tech/element-css`, and npm stops with `ERESOLVE` when the versions in your project disagree. Name both in one command:
+All npm packages, the Blade package and the Flutter package have the same version number: the year, the month and the count of releases in that month, such as `2026.12.28`. Update them together. `@ispa-tech/element-react` asks for exactly its own version of `@ispa-tech/element-css`, and npm stops with `ERESOLVE` when the versions in your project disagree. Name both in one command:
 
 ```bash
 npm install --save-exact @ispa-tech/element-react@latest @ispa-tech/element-css@latest

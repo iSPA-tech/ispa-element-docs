@@ -13,7 +13,7 @@ This page explains the setup and the options. To build a whole page from an empt
 npm install --save-exact @ispa-tech/element-react @ispa-tech/element-css
 ```
 
-In an application, `--save-exact` writes the exact version into `package.json`; commit the lockfile too. The numbers are not semantic versions. `2026.12.27` is the year, the month and a counter, so a `^` range takes every later release of the year, including releases that change behaviour. The adapter also asks for exactly its own version of `@ispa-tech/element-css`. Upgrade both together, on purpose, after reading [Upgrading](/guides/upgrading).
+In an application, `--save-exact` writes the exact version into `package.json`; commit the lockfile too. The numbers are not semantic versions. `2026.12.28` is the year, the month and a counter, so a `^` range takes every later release of the year, including releases that change behaviour. The adapter also asks for exactly its own version of `@ispa-tech/element-css`. Upgrade both together, on purpose, after reading [Upgrading](/guides/upgrading).
 
 ## Load the styles
 
@@ -25,9 +25,33 @@ import '@ispa-tech/element-css/all.css'
 
 Without a stylesheet the components work, but they have no look.
 
-{% callout title="Only the styles you use" %}
-For a smaller page, import `tokens.css` once, and the files of the components you use, such as `button.css`. Some components need more than one file: a modal, for example, also needs `button.css`. The [readme of the package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) lists the files of each component.
-{% /callout %}
+This is the default, and it works with every tool.
+
+### Only the styles you use
+
+From 2026.12.28 there is a second entry, `/styled`. It has the same components, and each one brings its own styles. You choose it by the import: load `tokens.css` once in place of `all.css`, and import the components from `/styled`:
+
+```tsx
+import '@ispa-tech/element-css/tokens.css' // once, where the application starts
+import { IButton, ITable } from '@ispa-tech/element-react/styled'
+```
+
+Whether this saves anything depends on your tool:
+
+| Tool | With `/styled` |
+| --- | --- |
+| Vite | Only the styles of the components that you import |
+| Next.js with Turbopack | Unused styles are left out |
+| Next.js with webpack | The page looks the same, and nothing is saved |
+| esbuild on its own | The page looks the same, and nothing is saved |
+| Node.js or a test runner that loads the package itself | Stops at the CSS files. Use the main entry there, or let the tool bundle the package, as with `ssr.noExternal` in Vite |
+
+In the [React starter](/starters#react), built with Vite, the styles went from about 40 kB to 19 kB with gzip. Your number depends on the components that you use, so measure your own build. The scripts keep their size.
+
+- **Do not load `all.css` as well.** It has every style again.
+- **Order.** The styles of both entries stand in no cascade layer, so utilities of Tailwind do not win over them. To let them win, keep the main entry and import the files into a layer of your own CSS: `@import "@ispa-tech/element-css/button.css" layer(components);`. The [readme of the package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) lists the files of each component.
+
+This is for React only. The Vue package takes its styles from your Tailwind build.
 
 If your own page uses Tailwind CSS 4 and you want utilities such as `bg-surface` and `text-ink`, install `@ispa-tech/element-tokens` at the same version and add it after Tailwind:
 
@@ -69,7 +93,8 @@ export function Profile() {
 - Attributes have their React names: `ariaLabel` in the tables of the component pages is `aria-label` here.
 - A modal and a drawer do not close by themselves. Change `open` in `onClose`.
 - Give the tree and the table a new array when their data changes. The tree does not see a change inside the old one.
-- There is no form component that checks the fields. `IFormItem` shows the label, the hint and the `error` you give it, so any form library works with it.
+- There is no form component, but a hook, `useIspaForm`: it checks the fields and sends once, see [Forms in React](/guides/react-form). `IFormItem` also shows any `error` that you give it, so a form library works with it too.
+- On a phone, a table can show each record as labels and values, see [A table on a phone and in a drawer](/guides/responsive-table).
 
 ## Messages, questions and the theme
 
@@ -130,11 +155,13 @@ While a submit button of a form is `loading`, the form is not sent again: anothe
 </IModal>
 ```
 
+`destroyOnClose` removes the content of a closed dialog, so that a form in it starts empty the next time. It is off by default.
+
 When the promise rejects, the dialog stays open and works again. Show the error yourself, and give the request a time limit, because a promise that never settles keeps the dialog open.
 
 **Dates that cannot be read.** Since 2026.12.25, a date or time picker keeps refused text in the field with the reason and stops the submit of the form. A page without a form gets the reason from `onTextError` and saves only while it is empty. The value is a `Date`; [Dates and times](/guides/dates) shows how to send a day without losing one.
 
-**Errors from the server.** Give the message to `error` of `IFormItem`, see [Show server errors in a form](/guides/server-errors#react).
+**Errors from the server.** `setErrors` of the form hook puts them at their fields, see [Show server errors in a form](/guides/server-errors#react).
 
 ## Search on a server
 
@@ -218,6 +245,8 @@ export default function Page() {
 - **Forms and server actions.** The fields send their value by `name`, so a server action reads them from `FormData`. A switch sends `on`, or nothing when it is off. The number field and the date pickers send the text they show.
 - **Dialogs.** A modal and a drawer are drawn in the browser, so what they contain is not in the HTML of the server.
 - **Dates.** The server does not know the time zone of the reader. Give a date picker a `Date` made of a day, `new Date(2027, 0, 15)`, not one made of a moment such as `new Date('2027-01-15T00:00:00Z')`.
+
+**Links and your router.** A breadcrumb, a stat tile and a button with `href` are plain links, which load the page again. From 2026.12.28, `<main onClick={routeLinks(navigate)}>` gives these clicks to the router of your application. `navigate` is the function of your router that takes an address.
 
 The repository has [a small application](https://github.com/iSPA-tech/ispa-element/tree/main/examples/next) with a form, a table and a drawer.
 

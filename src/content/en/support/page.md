@@ -3,7 +3,7 @@ title: Status and support
 description: What the beta label on the components means, how often a release comes out, who maintains iSPA Element, and where to ask, report a fault or report a vulnerability.
 ---
 
-This page says how far the library is and what you can expect from the people behind it. It is about version 2026.12.27.
+This page says how far the library is and what you can expect from the people behind it. It is about version 2026.12.28.
 
 ## What beta means
 
@@ -19,7 +19,7 @@ You can use it in production if you install an exact version, read the upgrade n
 
 The current packages began on 14 December 2026 and have had a new version almost every day since then. Expect frequent releases, and move to a new one when you need something in it, not each time.
 
-A version such as `2026.12.27` has the year, the month and a counter. The last number counts the releases of the month and is not a day. The [releases on GitHub](https://github.com/iSPA-tech/ispa-element/releases) have the dates.
+A version such as `2026.12.28` has the year, the month and a counter. The last number counts the releases of the month and is not a day. The [releases on GitHub](https://github.com/iSPA-tech/ispa-element/releases) have the dates.
 
 ## Who maintains it
 

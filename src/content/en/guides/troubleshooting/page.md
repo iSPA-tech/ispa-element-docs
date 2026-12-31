@@ -15,17 +15,18 @@ Before you look further, check two things that explain many faults: all iSPA Ele
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
 
-**Blade.** The views, the PHP classes of the package and the Alpine plugin are three sources. Without the one with `src`, a date picker shows its days in one column. Without the last one, the dialog of `$ispaConfirm` opens in the corner of the page, narrow and with a faint backdrop, because its classes are set from JavaScript:
+**Blade.** The views of the package and the Alpine plugin are two sources. Without the second one, the dialog of `$ispaConfirm` opens in the corner of the page, narrow and with a faint backdrop, because its classes are set from JavaScript:
 
 ```css
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
+Before 2026.12.28 a date picker showed its days in one column with these two lines. Update the package.
+
 The paths count from `resources/css/app.css`. Laravel keeps compiled views, so a page can look right from an old build while the source line is wrong. Run `php artisan view:clear` before you build and check again.
 
-**React.** The styles come from a file that the application imports once, in its entry: `import '@ispa-tech/element-css/all.css'`.
+**React.** The styles come from a file that the application imports once, in its entry: `import '@ispa-tech/element-css/all.css'`. If you import the components from `@ispa-tech/element-react/styled`, load `tokens.css` there instead.
 
 **Plain HTML.** With `@ispa-tech/element-html`, all styles are in its one file `element.css`, so check that the page loads it. If you use `@ispa-tech/element-css` alone, each component that is used through a class, such as `class="ispa-pagination"`, has its own file, `@ispa-tech/element-css/<name>.css`. The script of `@ispa-tech/element-html` is needed for the custom elements, such as `<ispa-dialog>`, and for some components that are used through a class: the close button of an alert, a tag or a badge, the buttons in a field, the toggle button, and the busy state that stops a second press.
 
@@ -33,9 +34,9 @@ The paths count from `resources/css/app.css`. Laravel keeps compiled views, so a
 
 The build stops with "`@layer base` is used but no matching `@tailwind base` directive is present".
 
-**Cause.** The compiled CSS uses `@layer base`, a cascade layer of CSS. Tailwind CSS 3 takes the name for its own.
+**Cause.** The compiled CSS up to 2026.12.27 uses `@layer base`, a cascade layer of CSS. Tailwind CSS 3 takes the name for its own.
 
-**Fix.** Upgrade to Tailwind CSS 4. Until then, keep the file out of that build: copy `node_modules/@ispa-tech/element-css/dist/all.css` to the public folder of your site and load it with a `<link>`. The Vue and Blade packages need Tailwind CSS 4.2 in any case.
+**Fix.** Update to 2026.12.28 or later, whose compiled files go through such a build. If you cannot, keep the file out of that build: copy `node_modules/@ispa-tech/element-css/dist/all.css` to the public folder of your site and load it with a `<link>`. The Vue and Blade packages need Tailwind CSS 4.2 in any case.
 
 ## `<i-button>` shows as plain text, and the console says "Failed to resolve component"
 
@@ -92,6 +93,12 @@ The last two rows come from Ant Design Vue. The package `@ispa-tech/element-code
 Or turn the pages of the table off with `:pagination="false"` and put an `IPagination` under it, as the [tutorials](/guides/first-crud-vue) do. In Blade, give the paginator itself to `data-source`.
 
 When a filter changes, ask for page 1. Otherwise the person stands on page 4 of a list that has one page.
+
+## A test finds two elements for the label of a select
+
+**Cause.** From 2026.12.28 the open list of a select has the name of its field. `getByLabel('Country')` of Playwright then finds the field and the list.
+
+**Fix.** Ask for the field: `getByRole('combobox', { name: 'Country' })`.
 
 ## A date is one day off
 

@@ -36,9 +36,9 @@ export const labels = {
     inApplications: 'Applications',
     // Said at the top of a page: what is different on a platform before a reader starts with the examples.
     notes: {
-      form: 'This component checks its fields in Vue. **In Blade**, Laravel checks the values on the server, and the form shows what came back: see [Forms and dialogs that save](/getting-started/blade#forms-and-dialogs-that-save). **React, HTML, Svelte and Astro** have no form component. Put each field in a [Form item](/components/form-item) and give it the message: [Your first CRUD with React](/guides/first-crud-react) shows a whole form.',
+      form: 'This component checks its fields in Vue. **In Blade**, Laravel checks the values on the server, and the form shows what came back: see [Forms and dialogs that save](/getting-started/blade#forms-and-dialogs-that-save). **In React**, the hook `useIspaForm` does this: see [Forms in React](/guides/react-form). **HTML, Svelte and Astro** have no form component that checks rules. Put each field in a [Form item](/components/form-item) and give it the message.',
       modal: 'The guide on this page is written with Vue. **In Blade**, a button opens a dialog by its `id`, and a dialog can save before it closes: see [Forms and dialogs that save](/getting-started/blade#forms-and-dialogs-that-save). **In React**, the page keeps `open` and closes the dialog in `onClose`: see [Write the dialog](/guides/first-crud-react#5-write-the-dialog).',
-      table: 'The guide on this page is written with Vue. **In Blade**, a table takes a collection or a paginator of Laravel as it is: see [Write the page](/guides/first-crud-blade#7-write-the-page).',
+      table: 'The guide on this page is written with Vue. **In Blade**, a table takes a collection or a paginator of Laravel as it is: see [Write the page](/guides/first-crud-blade#7-write-the-page). For a narrow screen, read [A table on a phone and in a drawer](/guides/responsive-table).',
     },
     reference: 'Reference',
     dependsOn: 'Depends on',
@@ -91,9 +91,9 @@ export const labels = {
     manyPatterns: (n) => `có ${n} [mẫu](/patterns) dùng component này`,
     inApplications: 'Ứng dụng',
     notes: {
-      form: 'Ở bản Vue, component này tự kiểm tra các trường. **Với Blade**, Laravel kiểm tra dữ liệu trên server, còn form hiển thị lỗi được trả về: xem [Form và hộp thoại khi đang lưu](/getting-started/blade#form-va-hop-thoai-khi-dang-luu). **React, HTML, Svelte và Astro** không có component form. Bạn đặt từng trường trong [Form item](/components/form-item) rồi truyền nội dung lỗi vào đó. Bài [CRUD đầu tiên với React](/guides/first-crud-react) có một form hoàn chỉnh để tham khảo.',
+      form: 'Ở bản Vue, component này tự kiểm tra các trường. **Với Blade**, Laravel kiểm tra dữ liệu trên server, còn form hiển thị lỗi được trả về: xem [Form và hộp thoại khi đang lưu](/getting-started/blade#form-va-hop-thoai-khi-dang-luu). **Với React**, hook `useIspaForm` làm việc này: xem [Form trong React](/guides/react-form). **HTML, Svelte và Astro** không có component form tự kiểm tra theo quy tắc. Bạn đặt từng trường trong [Form item](/components/form-item) rồi truyền nội dung lỗi vào đó.',
       modal: 'Phần hướng dẫn trên trang này dùng cú pháp Vue. **Với Blade**, nút bấm mở hộp thoại theo `id`, và hộp thoại có thể lưu xong rồi mới đóng: xem [Form và hộp thoại khi đang lưu](/getting-started/blade#form-va-hop-thoai-khi-dang-luu). **Với React**, trang giữ giá trị `open` và đóng hộp thoại trong `onClose`: xem [Viết hộp thoại](/guides/first-crud-react#5-viet-hop-thoai).',
-      table: 'Phần hướng dẫn trên trang này dùng cú pháp Vue. **Với Blade**, bảng nhận thẳng collection hoặc paginator của Laravel: xem [Viết trang](/guides/first-crud-blade#7-viet-trang).',
+      table: 'Phần hướng dẫn trên trang này dùng cú pháp Vue. **Với Blade**, bảng nhận thẳng collection hoặc paginator của Laravel: xem [Viết trang](/guides/first-crud-blade#7-viet-trang). Với màn hình hẹp, xem [Bảng trên điện thoại và trong drawer](/guides/responsive-table).',
     },
     reference: 'Tham chiếu',
     dependsOn: 'Phụ thuộc vào',
@@ -155,9 +155,9 @@ export const labels = {
     manyPatterns: (n) => `${n} de los [patrones](/patterns) lo usan`,
     inApplications: 'Aplicaciones',
     notes: {
-      form: 'En Vue, este componente valida sus campos. **En Blade**, Laravel valida los datos en el servidor y el formulario muestra los errores: consulta [Formularios y diálogos que guardan](/getting-started/blade#formularios-y-dialogos-que-guardan). **React, HTML, Svelte y Astro** no tienen un componente de formulario. Pon cada campo en un [Form item](/components/form-item) y pásale el mensaje: [Tu primer CRUD con React](/guides/first-crud-react) muestra un formulario completo.',
+      form: 'En Vue, este componente valida sus campos. **En Blade**, Laravel valida los datos en el servidor y el formulario muestra los errores: consulta [Formularios y diálogos que guardan](/getting-started/blade#formularios-y-dialogos-que-guardan). **En React**, el hook `useIspaForm` hace este trabajo: consulta [Formularios en React](/guides/react-form). **HTML, Svelte y Astro** no tienen un componente de formulario que valide reglas. Pon cada campo en un [Form item](/components/form-item) y pásale el mensaje.',
       modal: 'La guía de esta página está escrita con Vue. **En Blade**, un botón abre el diálogo por su `id`, y el diálogo puede guardar antes de cerrarse: consulta [Formularios y diálogos que guardan](/getting-started/blade#formularios-y-dialogos-que-guardan). **En React**, la página mantiene el estado `open` y cierra el diálogo en `onClose`: consulta [Escribe el diálogo](/guides/first-crud-react#5-escribe-el-dialogo).',
-      table: 'La guía de esta página está escrita con Vue. **En Blade**, la tabla acepta directamente una colección o un paginador de Laravel: consulta [Escribe la página](/guides/first-crud-blade#7-escribe-la-pagina).',
+      table: 'La guía de esta página está escrita con Vue. **En Blade**, la tabla acepta directamente una colección o un paginador de Laravel: consulta [Escribe la página](/guides/first-crud-blade#7-escribe-la-pagina). Para pantallas estrechas, lee [Una tabla en el teléfono y en un drawer](/guides/responsive-table).',
     },
     reference: 'Referencia',
     dependsOn: 'Depende de',

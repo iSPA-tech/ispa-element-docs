@@ -15,7 +15,7 @@ npm install --save-exact @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 
 The date pickers use `dayjs`.
 
-In an application, `--save-exact` writes the exact version into `package.json`; commit the lockfile too. The numbers are not semantic versions. `2026.12.27` is the year, the month and a counter, so a `^` range takes every later release of the year, including releases that change behaviour. Upgrade on purpose, all iSPA Element packages together, after reading [Upgrading](/guides/upgrading).
+In an application, `--save-exact` writes the exact version into `package.json`; commit the lockfile too. The numbers are not semantic versions. `2026.12.28` is the year, the month and a counter, so a `^` range takes every later release of the year, including releases that change behaviour. Upgrade on purpose, all iSPA Element packages together, after reading [Upgrading](/guides/upgrading).
 
 ## Set up Tailwind
 
@@ -220,6 +220,8 @@ A modal works the same way. While `confirm-loading` is true, OK is busy and the 
 ```
 
 **Typed values.** A date or time that cannot be read, and since 2026.12.25 a wrong colour text, refuse the submit of `IForm` with the reason at the field. A choice in an open picker is committed by a press on the save button. [Dates and times](/guides/dates) has more.
+
+**A table on a phone** can show each record as labels and values, see [A table on a phone and in a drawer](/guides/responsive-table).
 
 **Errors from the server.** `IForm` shows the errors of a 422 answer at the fields, see [Show server errors in a form](/guides/server-errors).
 

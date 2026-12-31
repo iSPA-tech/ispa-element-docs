@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-The README there names every place where the application works around something that the React package does not have yet, such as a form component.
+The forms use the hook of the React package, see [Forms in React](/guides/react-form). The README there names what the application does by itself, because the package has nothing for it.
 
 ## Limits
 

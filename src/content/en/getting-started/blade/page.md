@@ -12,24 +12,23 @@ This page explains the setup and the options. To build a whole page from an empt
 ## Install
 
 ```bash
-composer require ispa-tech/element-blade:2026.12.27
-npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
+composer require ispa-tech/element-blade:2026.12.28
+npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.28 @ispa-tech/element-tokens@2026.12.28
 ```
 
-The three packages need the same number. The newest one is at the top of the [releases](https://github.com/iSPA-tech/ispa-element/releases), there with a `v` that you leave out. Pin it, and commit `composer.lock` and the npm lockfile. The numbers are not semantic versions. `2026.12.27` is the year, the month and a counter, so a `^` range takes every later release of the year, and the views of one release are written for the script of that release. Upgrade them together, after reading [Upgrading](/guides/upgrading).
+The three packages need the same number. The newest one is at the top of the [releases](https://github.com/iSPA-tech/ispa-element/releases), there with a `v` that you leave out. Pin it, and commit `composer.lock` and the npm lockfile. The numbers are not semantic versions. `2026.12.28` is the year, the month and a counter, so a `^` range takes every later release of the year, and the views of one release are written for the script of that release. Upgrade them together, after reading [Upgrading](/guides/upgrading).
 
 The service provider is discovered automatically.
 
 ## Set up Tailwind
 
-In the CSS entry, add the tokens, and let Tailwind read the views and the PHP classes of the package, and the class list of the Alpine plugin (the paths are relative to that CSS file):
+In the CSS entry, add the tokens, and let Tailwind read the views of the package and the class list of the Alpine plugin (the paths are relative to that CSS file):
 
 ```css
 @import "tailwindcss";
 @import "@ispa-tech/element-tokens";
 @import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -37,7 +36,7 @@ If your project has pages and CSS already, read [A project with its own CSS](/ge
 
 The `dark-variant.css` line makes Tailwind's `dark:` follow the theme of the page. Without it, a dark page on a computer that is set to light keeps white table lines and light tags. Leave it out if your project declares a `dark` variant of its own.
 
-The line with `src` covers the few classes that the package writes in PHP, such as the seven columns of a calendar. Without it, a date picker shows its days in one column. This page did not have the line before 31 December 2026: add it if your project was set up earlier.
+These two `@source` lines are enough from 2026.12.28. In an earlier release a date picker showed its days in one column, unless a third line named `element-blade/src`. You can delete that line now.
 
 The last `@source` line covers the interface that the Alpine plugin builds from JavaScript. Keep it even though the Blade views contain most of the same classes: without it the dialog of `$ispaConfirm` and `x-ispa-confirm` opens in the top left corner of the page, only as wide as its text, over a much fainter backdrop.
 
@@ -176,6 +175,18 @@ The dialog closes when the promise fulfils and stays open when it rejects, so sh
 
 **Errors, dialogs and uploads.** `error-bag` names the bag that a form reads, for `validateWithBag`. A dialog that is open after a reload takes `opener`, the id of the control that gets the focus when it closes. An upload with an `action` refuses the submit while a file still goes up. The repository has [a guide with a controller and a view](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/forms.md).
 
+**A form that your script sends.** `$ispaErrors` shows the errors of a 422 answer at the form items, see [Show server errors in a form](/guides/server-errors#a-blade-form-that-a-script-sends).
+
+## Search on a server
+
+`x-ispa::select` filters the options that are in the page. With `remote`, it asks your application while a person types:
+
+```blade
+<x-ispa::select name="student_id" :remote="route('students.options')" :remote-map="['value' => 'id', 'label' => 'name']" />
+```
+
+This starts with 2026.12.28 and is off without `remote`. The route has to say who may see the records. [Choose from many records in Blade](/guides/blade-remote-select) has the route, the edit form and the check on the server.
+
 ## Ask before an action
 
 Blade has no `confirm` tag; the Alpine plugin gives the dialog. Put `x-ispa-confirm` on a submit button or a link. The click asks first: Cancel stops it, and OK lets it through. Add `.danger` for a red OK button. The element must be inside an Alpine component, so add `x-data` when it is not: without one the click goes through and nothing is asked.
@@ -203,6 +214,8 @@ The options are `title`, `content`, `okText`, `cancelText`, `danger` and `confir
 With `$posts = Post::paginate(10)` the total, the page size and the page parameter come from the paginator, and the links keep the other query parameters. A `pagination` key that you give wins. `simplePaginate()` and `cursorPaginate()` have no total: the table draws the rows and no page numbers, so put `{{ $posts->links() }}` under it.
 
 This starts with 2026.12.26. In an earlier release a paginator draws ten empty rows: pass `$posts->items()` with `:pagination="['total' => $posts->total(), 'pageSize' => $posts->perPage()]"`.
+
+On a phone, a table can show each record as labels and values: add `stack`, see [A table on a phone and in a drawer](/guides/responsive-table).
 
 ## Components in a table cell
 

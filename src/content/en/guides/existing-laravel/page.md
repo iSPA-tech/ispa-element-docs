@@ -26,8 +26,8 @@ If you have to stay on version 3, the Blade package is not for you yet. [Fit it 
 ## 2. Install
 
 ```bash
-composer require ispa-tech/element-blade:2026.12.27
-npm install --save-exact @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
+composer require ispa-tech/element-blade:2026.12.28
+npm install --save-exact @ispa-tech/element-alpine@2026.12.28 @ispa-tech/element-tokens@2026.12.28
 ```
 
 The three packages must have the same version. Alpine.js itself comes from your project: Breeze and Livewire bring it. If yours has none, run `npm install alpinejs` too.
@@ -40,12 +40,11 @@ In `resources/css/app.css`, put these lines directly after `@import 'tailwindcss
 @import "@ispa-tech/element-tokens";
 @import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
 - **The order matters.** Your own `@theme` comes after these lines, so your colours win where both have the same name, such as `--color-primary`.
-- **Keep the line with `src`.** Tailwind does not read folders that git ignores, and `vendor` is one. Without the line a date picker shows its days in one column.
+- **Keep both `@source` lines.** Tailwind does not read folders that git ignores, and `vendor` and `node_modules` are two of them.
 - **Do your pages use `dark:` and follow the computer?** With `dark-variant.css` they follow the theme of the library instead. Step 5 has the line that sets it.
 - Leave out `dark-variant.css` if your CSS has a `@custom-variant dark` of its own.
 
@@ -80,13 +79,7 @@ If you have another layout for guests, put `old-pages` on its content too. Do no
 
 ### The plugin for forms
 
-Breeze also brings `@tailwindcss/forms`. With it, a checkbox and a radio of the library show no focus ring for the keyboard. Add this at the end of `app.css`:
-
-```css
-@layer components {
-  :is(.i-checkbox, .i-radio) input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-}
-```
+Breeze also brings `@tailwindcss/forms`. It needs nothing from you. If you copied a rule for the focus ring of `.i-checkbox` and `.i-radio` from an earlier version of this page, you can delete it: the package brings the ring itself from 2026.12.28.
 
 ## 4. Add the script
 
@@ -412,61 +405,33 @@ While the form is on its way it has the attribute `data-sending`. Put this into 
 
 `<x-ispa::select show-search :options="$companies" />` searches in the browser. All its options are in the page, so it suits some hundred.
 
-**For more records there is no component.** Neither the select nor the auto-complete of the Blade package can load options from your server. The closest way is a field of your own: a search field, and the answers as radio buttons. Create `resources/views/components/company-picker.blade.php`:
+For more records, `remote` lets the select ask your application while a person types. Step 8 made the route for it. Put this into `customer-form.blade.php`, after the field for the city:
 
 ```blade
-@php
-    $chosen = \App\Models\Company::find(old('company_id'), ['id', 'name']);
-@endphp
-<fieldset
-    class="mb-6"
-    x-data="{
-        found: @js($chosen ? [$chosen] : []),
-        picked: @js((string) $chosen?->id),
-        note: '',
-        latest: 0,
-        async search(text) {
-            const request = ++this.latest
-            const answer = await fetch('{{ route('companies.search') }}?search=' + encodeURIComponent(text), { headers: { Accept: 'application/json' } }).catch(() => null)
-            const companies = answer?.ok ? await answer.json() : null
-            if (request !== this.latest) return
-            const kept = this.found.filter((company) => String(company.id) === this.picked)
-            this.found = [...kept, ...(companies ?? []).filter((company) => String(company.id) !== this.picked)]
-            this.note = ! companies ? 'The search failed. Try again.' : companies.length ? '' : 'No company has this name.'
-        },
-    }"
->
-    <legend class="mb-1 text-sm">Company</legend>
-    <x-ispa::input aria-label="Search companies" placeholder="Type a part of the name" x-on:input.debounce.300ms="search($event.target.value)" x-on:keydown.enter.prevent="" />
-    <div class="mt-2 max-h-40 overflow-y-auto">
-        <template x-for="company in found" :key="company.id">
-            <label class="flex items-center gap-2 py-1 text-sm">
-                <input type="radio" name="company_id" :value="company.id" x-model="picked" class="accent-primary text-primary">
-                <span x-text="company.name"></span>
-            </label>
-        </template>
-    </div>
-    <p role="status" class="text-sm text-ink-muted" x-text="note"></p>
-    @error('company_id')<p class="text-sm text-danger-ink">{{ $message }}</p>@enderror
-</fieldset>
+<x-ispa::form-item name="company_id" label="Company" :html-for="$id.'-company'">
+    <x-ispa::select
+        :id="$id.'-company'"
+        name="company_id"
+        placeholder="Type a part of the name"
+        allow-clear
+        :remote="route('companies.search')"
+        remote-param="search"
+        :remote-map="['value' => 'id', 'label' => 'name']"
+        :options="fn (array $ids) => \App\Models\Company::whereKey($ids)->get(['id as value', 'name as label'])"
+    />
+</x-ispa::form-item>
 ```
 
-Put it into `customer-form.blade.php`, after the field for the city:
-
-```blade
-<x-company-picker />
-```
-
-The form posts the id of the company, an old answer never replaces a newer one, and the chosen company stays in the list during another search. In Vue and React the select does this itself, see [Search on a server](/getting-started/vue#search-on-a-server).
+The form posts the id of the company, and an old answer never replaces a newer one. The function in `options` gives the name of the company that is chosen already, for example after a refusal. Your route decides who may see the companies: here it stands behind the login. [Choose from many records in Blade](/guides/blade-remote-select) has the pages of a long list, the edit form and the rest.
 
 ## Known limits
 
 - The file `app.css` grows, because Tailwind writes the classes of all components. In the test project it grew from 12 kB to 34 kB with gzip, and the script from 19 kB to 97 kB.
 - The tokens add a focus ring to every element that has none of its own, also on your old pages.
-- No component of the Blade package asks your server while a person types; step 13 has a field that you write yourself. There is no chart in Blade.
-- The Blade package needs `'unsafe-eval'` in a Content Security Policy, see [the test](/guides/existing-project#content-security-policy).
-- Livewire: a button with `wire:click` and an input with `wire:model.live` were tried with Livewire 4.4, and the start of the script with Livewire 3 too. A select or a switch inside a Livewire component loses its choice at the next request. Put it into `<div wire:ignore>`, and bind it with `x-model="$wire.city"`. The other components were not tried with Livewire.
-- This guide was run word for word in Chromium, with Laravel 13, Breeze 2 and SQLite.
+- The select can ask your server while a person types; the auto-complete and the cascader of the Blade package cannot. There is no chart in Blade.
+- With the usual build of Alpine, a Content Security Policy needs `'unsafe-eval'`. With `@alpinejs/csp` it does not, see [Blade without unsafe-eval](/guides/existing-project#blade-without-unsafe-eval).
+- Livewire is not officially supported. A button with `wire:click` and an input with `wire:model.live` were tried with Livewire 4.4, and the start of the script with Livewire 3 too. A select or a switch inside a Livewire component loses its choice at the next request. Put it into `<div wire:ignore>`, and bind it with `x-model="$wire.city"`. The other components were not tried with Livewire.
+- This guide was run word for word with version 2026.12.27, in Chromium, with Laravel 13, Breeze 2 and SQLite. For 2026.12.28 the changed parts of steps 3 and 13 were tried on their own.
 
 More is in [Browser support and known limits](/guides/browser-support).
 

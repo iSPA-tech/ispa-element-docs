@@ -34,7 +34,7 @@ The browser tests look for some of these texts too. Change them together, so tha
 **Vue and React.** Only `src/api.ts` knows where the data comes from. Above the line `Mock` stand the types, and below it invented records and the functions that the pages call.
 
 1. Change the types to your records, and let `npm run build` show you each place that no longer fits.
-2. Change the columns of the list, the cards that a phone shows instead, and the fields of the dialog. If the rows get another height, change the two heights of the grey placeholder in the page as well, so that nothing jumps after the first load.
+2. Change the columns of the list and the fields of the dialog. On a phone, the table shows the same columns as labels and values. If the rows get another height, change the two heights of the grey placeholder in the page as well, so that nothing jumps after the first load.
 3. Replace everything below the line `Mock` with requests to your server. The README of the starter has this code, and says what the server has to answer.
 
 You need no server for the first two steps.

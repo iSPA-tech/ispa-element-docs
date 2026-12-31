@@ -13,6 +13,9 @@ const tutorials = [
 const bladeForms = { label: 'Forms and dialogs that save, in Blade', href: '/getting-started/blade' }
 const bladeTutorial = { label: 'Your first CRUD with Laravel Blade', href: '/guides/first-crud-blade' }
 const serverErrors = { label: 'Show server errors in a form', href: '/guides/server-errors' }
+const reactForm = { label: 'Forms in React', href: '/guides/react-form' }
+const narrowTable = { label: 'A table on a phone and in a drawer', href: '/guides/responsive-table' }
+const bladeSelect = { label: 'Choose from many records in Blade', href: '/guides/blade-remote-select' }
 const dates = { label: 'Dates and times', href: '/guides/dates' }
 
 /** `apps`: where the screen can be seen in use. `code`: a working page that has it. `read`: the guide. `patterns`: what goes with it. */
@@ -33,7 +36,7 @@ const byPattern = {
   'editable-cell': { patterns: ['server-pagination', 'table-cell'] },
   'file-upload': { patterns: ['server-errors'] },
   'focus-after-reload': { apps: ['courses'], read: [bladeForms] },
-  'form-array': { patterns: ['multi-step-form'] },
+  'form-array': { read: [reactForm], patterns: ['multi-step-form'] },
   'input-methods': { patterns: ['remote-select'] },
   'list-states': { apps: ['library', 'projects'], code: [starters], patterns: ['retry-operation'] },
   login: { patterns: ['server-errors'] },
@@ -43,14 +46,14 @@ const byPattern = {
   'permissions-matrix': { patterns: ['bulk-selection'] },
   'range-draft': { read: [dates], patterns: ['date-validation'] },
   'record-detail': { apps: ['library', 'projects', 'courses'], patterns: ['create-edit-dialog'] },
-  'remote-select': { apps: ['library'], patterns: ['cascading-select'] },
+  'remote-select': { apps: ['library', 'courses'], read: [bladeSelect], patterns: ['cascading-select'] },
   'responsive-admin-page': { apps: ['library', 'projects', 'courses'], code: [starters] },
-  'responsive-table': { apps: ['library', 'projects', 'courses'], code: [starters] },
+  'responsive-table': { apps: ['library', 'projects', 'courses'], code: [starters], read: [narrowTable] },
   'retry-operation': { apps: ['library', 'projects'], patterns: ['list-states'] },
   'same-field-names': { apps: ['courses'], read: [bladeTutorial] },
   'search-filters-url': { apps: ['projects', 'courses'], code: [starters], patterns: ['server-pagination'] },
   'send-once': { apps: ['courses'], read: [bladeTutorial] },
-  'server-errors': { apps: ['library', 'courses'], code: [starters], read: [serverErrors] },
+  'server-errors': { apps: ['library', 'courses'], code: [starters], read: [serverErrors, reactForm] },
   'server-pagination': { apps: ['projects', 'courses'], code: [starters], read: [bladeTutorial], patterns: ['search-filters-url', 'responsive-table'] },
   'status-badge': { apps: ['library', 'projects', 'courses'] },
   'table-cell': { read: [{ label: 'Table', href: '/components/table' }, bladeTutorial], patterns: ['editable-cell'] },

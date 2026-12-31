@@ -15,7 +15,7 @@ You need Node.js 22.12 or later with npm. You should have written a Vue componen
 npm create vite@latest my-products -- --template vue-ts --no-interactive
 cd my-products
 npm install
-npm install --save-exact @ispa-tech/element-vue@2026.12.27 @ispa-tech/element-tokens@2026.12.27 dayjs
+npm install --save-exact @ispa-tech/element-vue@2026.12.28 @ispa-tech/element-tokens@2026.12.28 dayjs
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 
@@ -458,5 +458,6 @@ More is in [Troubleshooting](/guides/troubleshooting).
 ## Next steps
 
 - **Use your own API.** Change `src/api.ts` only. A Laravel controller that filters by `search`, returns `Product::paginate(5)` and calls `$request->validate()` answers in this format; give `price` the cast `float` in the model, so that it arrives as a number. Your API needs a login and has to check every permission itself.
-- **Keep the search in the address,** so that Back and a shared link work, and draw cards on a phone: the [Vue starter](/starters#vue) does both.
+- **Keep the search in the address,** so that Back and a shared link work: the [Vue starter](/starters#vue) does it.
+- **More columns?** [A table on a phone and in a drawer](/guides/responsive-table) shows each record as labels and values when the table gets narrow.
 - Look up other components on their [pages](/components), and set your own colours with [theming](/guides/theming).

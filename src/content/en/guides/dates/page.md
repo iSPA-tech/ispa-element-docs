@@ -96,7 +96,28 @@ Without a form, nothing stops your code. Listen for the reason, and save only wh
 | --- | --- | --- |
 | `@text-error` | `onTextError` | `x-on:text-error` |
 
-A picker reads only the format that it shows. Say the format beside the field, as `extra` does above.
+Say the format beside the field, as `extra` does above.
+
+## Other formats to type
+
+By default a picker reads only the `format` that it shows. A field that shows `31 Dec 2026` is pleasant to read and slow to type. From 2026.12.28, `inputFormats` lists other ways of writing that the field takes, in Vue, React and Blade:
+
+| Vue | React | Blade |
+| --- | --- | --- |
+| `:input-formats="['D/M/YYYY', 'YYYYMMDD']"` | `inputFormats={['D/M/YYYY', 'YYYYMMDD']}` | `:input-formats="['D/M/YYYY', 'YYYYMMDD']"` |
+
+With `format="D MMM YYYY"`, a person types or pastes `31/12/2026`, and the field shows `31 Dec 2026`. The value that you save has the same form as before.
+
+- **`format` comes first.** The others are tried only when the text does not fit it.
+- **Nothing is guessed.** The order of day and month comes from your list, never from the language of the page or of the browser. If you list both `D/M/YYYY` and `M/D/YYYY`, the text `01/02/2027` fits two dates and is refused. List only one of them.
+- `D` and `M` take one or two digits, `DD` and `MM` always two. `YY` is a year from 2000 to 2099.
+- With a time in the picker, a format without a time keeps the time of the value, or takes 00:00.
+- A week picker does not use the list.
+- In Blade without JavaScript, the text is posted as it was typed. Then only the server can read it.
+
+## When typed text becomes the value
+
+While a person types, nothing is checked and your value does not change. The text is read when the person presses Enter, leaves the field or sends the form. Escape drops it, and the old value stands there again.
 
 ## Days that cannot be chosen
 
