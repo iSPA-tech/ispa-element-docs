@@ -1,5 +1,5 @@
 ---
-summary: "Thông báo nằm trong nội dung trang, có màu theo trạng thái, biểu tượng, tiêu đề (tùy chọn) và nút đóng (tùy chọn)."
+summary: "Thông báo nằm ngay trong nội dung trang, có biểu tượng và màu theo trạng thái, có thể thêm tiêu đề và nút đóng."
 keyboard:
   - "Nhấn Tab để chuyển focus đến nút đóng."
   - "Nhấn Enter hoặc Space để đóng thông báo."
@@ -8,24 +8,24 @@ keyboard:
 
 ## Các biến thể
 
-`default` là biến thể trung tính, dùng nền chìm. `info`, `success`, `warning` và `danger` dùng nền màu nhạt theo trạng thái, với chữ màu tối. Nếu bạn truyền một variant không có trong danh sách, thông báo sẽ hiển thị như `default`. `accent` thêm một viền bên trái, có màu theo variant.
+`default` là biến thể trung tính, nền tối hơn bề mặt xung quanh một chút. `info`, `success`, `warning` và `danger` có nền nhạt theo màu trạng thái và chữ màu tối. Nếu bạn truyền một variant không có trong danh sách, thông báo hiển thị như `default`. Prop `accent` thêm một viền bên trái cùng màu với variant.
 
-`none` không có màu nào, dành cho trường hợp bạn muốn một class của trang tự đặt màu nền và màu chữ. Biểu tượng khi đó giống với `default`.
+`none` không có màu nào, dùng khi bạn muốn đặt màu nền và màu chữ bằng một class của trang. Biểu tượng khi đó giống với `default`.
 
 ## Vai trò
 
-`danger` và `warning` dùng `role="alert"`, nên trình đọc màn hình sẽ đọc ngay, còn các variant khác dùng `role="status"`. Chỉ dùng `danger` và `warning` cho những việc người dùng cần xử lý. Đừng dùng chúng để trang trí.
+`danger` và `warning` dùng `role="alert"`, nên trình đọc màn hình đọc ngay khi thông báo xuất hiện, còn các variant khác dùng `role="status"`. Vì vậy, bạn chỉ nên dùng `danger` và `warning` cho những việc người dùng cần xử lý, đừng dùng để trang trí.
 
 ## Hiển thị
 
-`modelValue` bật hoặc tắt thông báo (dùng với `v-model`). Khi bấm nút đóng, thông báo sẽ ẩn đi và focus quay về nơi nó đã ở trước đó. Sau đó component phát `update:modelValue` với giá trị `false`, và phát `close` kèm sự kiện click. Thông báo cũng tự ẩn nếu bạn không gắn `v-model`.
+Bạn bật hoặc tắt thông báo bằng `modelValue` (dùng với `v-model`). Khi người dùng bấm nút đóng, thông báo ẩn đi và focus quay về nơi trước đó. Tiếp theo, component phát `update:modelValue` với giá trị `false` và `close` kèm event click. Nếu bạn không gắn `v-model`, thông báo vẫn tự ẩn.
 
 ## Nội dung
 
-- `title` (hoặc slot `title`) là tiêu đề ngắn. Nội dung này được hiển thị như chữ thường. Bản 0.x từng hiển thị nó như HTML.
+- `title` (hoặc slot `title`) là một tiêu đề ngắn. Prop này được hiển thị như văn bản thường, trong khi bản 0.x hiển thị như HTML.
 - Slot mặc định là nội dung thông báo.
-- Biểu tượng theo variant và chỉ dùng để trang trí. Đặt `showIcon` thành false để ẩn biểu tượng.
-- Slot `action` nằm ở cuối thông báo, trước nút đóng. Đây có thể là một liên kết hoặc một nút nhỏ.
+- Biểu tượng đi theo variant và chỉ để trang trí. Nếu không cần, bạn đặt `showIcon` thành false.
+- Slot `action` nằm ở cuối thông báo, trước nút đóng, và dùng cho một liên kết hoặc một nút nhỏ.
 
 ## Khoảng cách
 
@@ -37,7 +37,7 @@ Alert giữ lề dưới (`mb-2`) của bản 0.x, vì các trang hiện có đa
 |---|---|
 | `type` | `variant` (`type` vẫn dùng được) |
 | `dismiss` | `dismissible` (`dismiss` vẫn dùng được) |
-| `dismissText` | đã bỏ; tên của nút là chuỗi `ispa.alert.dismiss` |
-| `autoDismiss`, `href`, `hrefText`, `hrefTarget`, `icon`, `noIcon` | đã bỏ; không trang nào dùng. Hãy đặt liên kết trong nội dung thông báo, và dùng toast cho các thông báo tự biến mất |
+| `dismissText` | đã bỏ, tên của nút lấy từ `ispa.alert.dismiss` |
+| `autoDismiss`, `href`, `hrefText`, `hrefTarget`, `icon`, `noIcon` | đã bỏ vì không trang nào dùng. Hãy đặt liên kết trong nội dung thông báo, và dùng toast cho các thông báo tự biến mất |
 
-Khi bạn truyền cả prop mới lẫn alias của nó, prop mới sẽ được ưu tiên.
+Nếu bạn truyền cả prop mới lẫn tên cũ của nó, prop mới được ưu tiên.

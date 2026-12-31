@@ -46,7 +46,8 @@ Trong `resources/css/app.css`, đặt các dòng sau ngay bên dưới `@import 
 
 - **Thứ tự các dòng rất quan trọng.** `@theme` của bạn nằm sau những dòng này, nên khi hai bên có biến trùng tên, chẳng hạn `--color-primary`, màu của bạn được ưu tiên.
 - **Giữ lại dòng có `src`.** Tailwind không đọc các thư mục mà git bỏ qua, trong đó có `vendor`. Nếu thiếu dòng này, ô chọn ngày sẽ xếp các ngày thành một cột.
-- Chỉ bỏ `dark-variant.css` khi CSS của bạn đã tự khai báo `@custom-variant dark`.
+- **Các trang của bạn có dùng `dark:` và theo cài đặt của máy không?** Khi có `dark-variant.css`, chúng chuyển sang theo theme của thư viện. Dòng lệnh đặt theme này nằm ở bước 5.
+- Bỏ `dark-variant.css` nếu CSS của bạn đã tự khai báo `@custom-variant dark`.
 
 ### Rule của bạn cho thẻ HTML không có class
 
@@ -440,7 +441,7 @@ Trong lúc đang được gửi, form có thuộc tính `data-sending`. Bạn đ
     <div class="mt-2 max-h-40 overflow-y-auto">
         <template x-for="company in found" :key="company.id">
             <label class="flex items-center gap-2 py-1 text-sm">
-                <input type="radio" name="company_id" :value="company.id" x-model="picked" class="accent-primary">
+                <input type="radio" name="company_id" :value="company.id" x-model="picked" class="accent-primary text-primary">
                 <span x-text="company.name"></span>
             </label>
         </template>
@@ -460,11 +461,11 @@ Form gửi đi id của công ty. Kết quả cũ về muộn không bao giờ t
 
 ## Giới hạn đã biết
 
-- File `app.css` lớn hơn trước, vì Tailwind ghi vào đó class của mọi component. Trong dự án thử nghiệm, sau khi nén gzip, file này tăng từ 12 kB lên 34 kB, còn script tăng từ 19 kB lên 98 kB.
+- File `app.css` lớn hơn trước, vì Tailwind ghi vào đó class của mọi component. Trong dự án thử nghiệm, sau khi nén gzip, file này tăng từ 12 kB lên 34 kB, còn script tăng từ 19 kB lên 97 kB.
 - Token thêm viền focus cho mọi phần tử chưa có viền riêng, kể cả trên các trang cũ của bạn.
 - Package Blade không có component nào tìm trên server trong lúc người dùng gõ, nên bạn phải tự viết trường này như ở bước 13. Bản Blade cũng không có chart.
 - Package Blade cần `'unsafe-eval'` trong Content Security Policy, xem [kết quả kiểm tra](/guides/existing-project#content-security-policy).
-- Với Livewire, một button có `wire:click` và một ô nhập có `wire:model.live` đã được thử với Livewire 4.4, còn cách khởi động script thì đã thử thêm với Livewire 3. Các component khác chưa được thử với Livewire.
+- Với Livewire, một button có `wire:click` và một ô nhập có `wire:model.live` đã được thử với Livewire 4.4, còn cách khởi động script thì đã thử thêm với Livewire 3. Select hoặc switch nằm trong một component Livewire sẽ mất lựa chọn ở yêu cầu kế tiếp. Vì vậy, bạn hãy đặt nó trong `<div wire:ignore>` và gắn giá trị bằng `x-model="$wire.city"`. Các component khác chưa được thử với Livewire.
 - Toàn bộ hướng dẫn này đã được làm theo đúng từng chữ trên Chromium, với Laravel 13, Breeze 2 và SQLite.
 
 Bạn xem thêm ở trang [Trình duyệt được hỗ trợ và giới hạn đã biết](/guides/browser-support).

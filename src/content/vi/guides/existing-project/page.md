@@ -19,7 +19,7 @@ Nếu dự án có nhiều CSS cũ, nhóm thứ hai dễ dùng hơn. Với Larav
 | Dự án của bạn | Package dùng được |
 | --- | --- |
 | Tailwind CSS 4.2 trở lên | Mọi package |
-| Tailwind CSS 3 | React, HTML thuần, Svelte, Astro và `element-css`, nạp theo cách bên dưới. Vue và Blade chỉ dùng được sau khi [nâng cấp](https://tailwindcss.com/docs/upgrade-guide) |
+| Tailwind CSS 3 | React, HTML thuần và `element-css`, nạp theo cách bên dưới. Svelte và Astro chưa được thử. Vue và Blade chỉ dùng được sau khi [nâng cấp](https://tailwindcss.com/docs/upgrade-guide) |
 | Không có Tailwind | Các package đã biên dịch sẵn. Với Vue và Blade, bạn phải cài thêm Tailwind, và phần reset của Tailwind làm thay đổi các trang hiện có |
 
 **Hiện tượng với Tailwind 3:** `npm install` dừng lại với lỗi `ERESOLVE` cho `@ispa-tech/element-tokens`, hoặc build dừng lại với thông báo "`@layer base` is used but no matching `@tailwind base` directive is present".
@@ -69,7 +69,7 @@ Với Tailwind 3, tùy chọn này nằm trong `tailwind.config.js`: `plugins: [
 
 Nếu `@theme` của bạn đứng trước token, giá trị của token sẽ được ưu tiên. Khi đó, button của bạn chuyển sang màu xanh lơ, và mọi chỗ dùng `bg-primary` trên các trang cũ cũng vậy. Các dòng `@source` có trong hướng dẫn cho [Vue](/getting-started/vue#thiet-lap-tailwind) và [Blade](/getting-started/blade#thiet-lap-tailwind).
 
-**Các package đã biên dịch sẵn.** Với rule cho thẻ HTML và với Bootstrap, thứ tự nạp không làm component thay đổi. Với màu sắc thì thứ tự cũng không ảnh hưởng, xem trang [Theming](/guides/theming#anh-xa-bang-mau-khi-khong-co-tailwind-css).
+**Các package đã biên dịch sẵn.** Với rule cho thẻ HTML và với Bootstrap, thứ tự nạp không làm component thay đổi. Riêng Tailwind CSS 3 là ngoại lệ: file CSS của thư viện phải đứng cuối, xem phần [Phiên bản Tailwind](#phien-ban-tailwind). Màu của bạn trong `:root { … }` được ưu tiên dù đặt trước hay sau, nhưng nếu nằm trong một layer thì không, xem trang [Theming](/guides/theming#anh-xa-bang-mau-khi-khong-co-tailwind-css).
 
 ## Rule cho thẻ HTML không có class
 
@@ -98,13 +98,13 @@ Cách xử lý là đưa file CSS của bạn vào một layer. Khi đó, mọi 
 @import url("/css/site.css") layer(site);
 ```
 
-Sau khi làm như vậy, component không còn bị thay đổi. Bạn nên nạp toàn bộ CSS của mình theo cách này chứ không chỉ một phần, để thứ tự giữa các rule của bạn vẫn như cũ. Riêng rule có `!important` vẫn được ưu tiên hơn component.
+Sau khi làm như vậy, component không còn bị thay đổi. Bạn nên nạp toàn bộ CSS của mình theo cách này chứ không chỉ một phần, để thứ tự giữa các rule của bạn vẫn như cũ. Riêng các giá trị bạn đặt cho màu của thư viện, chẳng hạn `--color-primary`, thì phải để trong một file nằm ngoài layer, nếu không chúng sẽ không có tác dụng. Rule có `!important` vẫn được ưu tiên hơn component.
 
 ## Bootstrap
 
 Phần này được thử với Bootstrap 5.3.
 
-**React, HTML thuần và các package đã biên dịch sẵn khác dùng chung được với Bootstrap.** Bên trong component chỉ có vài thay đổi nhỏ, chẳng hạn legend của một nhóm chip chiếm hết chiều rộng. Các thẻ HTML không có class mà bạn đặt vào component, như label hay liên kết, sẽ hiển thị theo kiểu của Bootstrap.
+**React và HTML thuần dùng chung được với Bootstrap.** Bên trong component chỉ có vài thay đổi nhỏ, chẳng hạn legend của một nhóm chip chiếm hết chiều rộng. Các thẻ HTML không có class mà bạn đặt vào component, như label hay liên kết, sẽ hiển thị theo kiểu của Bootstrap.
 
 **Vue và Blade không dùng chung một trang với Bootstrap được.** Có 26 trong 62 phần tử của một trang Vue bị thay đổi. Button chính chuyển sang màu xanh dương và các button mất góc bo tròn. Ở chiều ngược lại, một `collapse` đang mở của Bootstrap bị ẩn đi.
 
@@ -206,6 +206,12 @@ Nếu layout có `theme-head`, bạn truyền nonce cho thẻ này. Nếu thiế
 ```
 
 `<x-ispa::strings />` không cần nonce, vì thẻ này chỉ chứa dữ liệu chứ không chứa script. Bạn cần bổ sung những host mà trang của mình sử dụng, chẳng hạn host cung cấp font. Policy này dành cho các file đã build, vì `npm run dev` nạp file từ một địa chỉ khác.
+
+**Các thuộc tính `onclick` của riêng bạn không còn hoạt động** khi có policy này, vì nonce không áp dụng cho chúng. Trong Laravel Breeze, đó là liên kết "Log Out", khi bấm vào sẽ dẫn đến một trang lỗi. Trong `resources/views/layouts/navigation.blade.php`, bạn thay `onclick="…"` của liên kết này ở cả hai chỗ:
+
+```blade
+x-on:click.prevent="$el.closest('form').submit()"
+```
 
 ### Thuộc tính style
 

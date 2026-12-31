@@ -50,7 +50,7 @@ Hộp thoại không bao giờ tự đóng mà chỉ báo cho trang biết. Comp
 
 ## Blade: hộp thoại đã mở sẵn sau khi tải lại trang
 
-`open` render hộp thoại ở trạng thái mở, ví dụ sau khi form bị server trả lại vì lỗi. Lúc này không có cú bấm nào mở hộp thoại nên cũng không có chỗ để focus quay về. Khi đó bạn truyền vào `opener` id của phần tử cần nhận lại focus, phần tử này sẽ nhận focus khi hộp thoại đóng, kể cả khi phần tử khác trên trang đã giành focus lúc tải. Hộp thoại được mở bằng một cú bấm vẫn trả focus về nút đã bấm; `opener` chỉ dùng khi không có cú bấm nào.
+`open` render hộp thoại ở trạng thái mở, ví dụ sau khi form bị server trả lại vì lỗi. Lúc này không có cú bấm nào mở hộp thoại nên cũng không có chỗ để focus quay về. Khi đó bạn truyền vào `opener` id của phần tử cần nhận lại focus, phần tử này sẽ nhận focus khi hộp thoại đóng, kể cả khi phần tử khác trên trang đã giành focus lúc tải. Hộp thoại được mở bằng một cú bấm vẫn trả focus về nút đã bấm, còn `opener` chỉ dùng khi không có cú bấm nào.
 
 ## Lớp expressive
 

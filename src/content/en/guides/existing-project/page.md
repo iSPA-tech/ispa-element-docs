@@ -19,7 +19,7 @@ For a project with much old CSS, the second kind is the easier one. For Laravel 
 | Your project | What works |
 | --- | --- |
 | Tailwind CSS 4.2 or later | Every package |
-| Tailwind CSS 3 | React, plain HTML, Svelte, Astro and `element-css`, loaded as below. Vue and Blade only after the [upgrade](https://tailwindcss.com/docs/upgrade-guide) |
+| Tailwind CSS 3 | React, plain HTML and `element-css`, loaded as below. Svelte and Astro were not tried. Vue and Blade only after the [upgrade](https://tailwindcss.com/docs/upgrade-guide) |
 | No Tailwind | The compiled packages. Vue and Blade need Tailwind added, and its reset changes your present pages |
 
 **You see, with Tailwind 3:** `npm install` stops with `ERESOLVE` for `@ispa-tech/element-tokens`, or the build stops with "`@layer base` is used but no matching `@tailwind base` directive is present".
@@ -51,7 +51,7 @@ This plugin styles all fields of a page.
 | Blade | A select with two arrows, a second ring in a focused field | Add the `@source` line for `src`, see [Add the CSS](/guides/existing-laravel#3-add-the-css) |
 | Blade | No focus ring on a checkbox and a radio | Add the rule under [The plugin for forms](/guides/existing-laravel#the-plugin-for-forms) |
 
-In Tailwind 3, the option stands in `tailwind.config.js`: `plugins: [forms({ strategy: 'class' })]`. After it, the fields of the plain HTML package were as they are without the plugin. The plugin was not tried with Vue.
+In Tailwind 3, the option stands in `tailwind.config.js`: `plugins: [forms({ strategy: 'class' })]`. After it, the fields of the plain HTML package were as they are without the plugin.
 
 ## Order of the CSS
 
@@ -69,7 +69,7 @@ In Tailwind 3, the option stands in `tailwind.config.js`: `plugins: [forms({ str
 
 If your `@theme` stood before the tokens, their values would win: your button would turn cyan, and so would each `bg-primary` on your old pages. The lines with `@source` are in the guide of [Vue](/getting-started/vue#set-up-tailwind) and [Blade](/getting-started/blade#set-up-tailwind).
 
-**Compiled packages.** For bare element rules and for Bootstrap, the order made no difference to the components. For the colours it makes none either, see [Theming](/guides/theming#map-a-site-palette-without-tailwind-css).
+**Compiled packages.** For bare element rules and for Bootstrap, the order made no difference to the components. Tailwind CSS 3 is the exception: there the stylesheet of the library comes last, see [Tailwind versions](#tailwind-versions). Your colours in `:root { … }` win in both orders, but not from inside a layer, see [Theming](/guides/theming#map-a-site-palette-without-tailwind-css).
 
 ## Rules for bare elements
 
@@ -98,13 +98,13 @@ Put your stylesheet into a layer. Rules without a layer then win over it, and th
 @import url("/css/site.css") layer(site);
 ```
 
-The components were unchanged afterwards. Load all of your own CSS this way and not only a part, so that your rules keep their order among themselves. A rule with `!important` still wins.
+The components were unchanged afterwards. Load all of your own CSS this way and not only a part, so that your rules keep their order among themselves. Your values for the colours of the library, such as `--color-primary`, are the exception: keep them in a file outside the layer, or they have no effect. A rule with `!important` still wins.
 
 ## Bootstrap
 
 Tried with Bootstrap 5.3.
 
-**React, plain HTML and the other compiled packages work beside it.** Inside the components only small things changed, such as the legend of a group of chips that takes the full width. Bare elements that you put into a component, such as a label or a link, look as Bootstrap wants.
+**React and plain HTML work beside it.** Inside the components only small things changed, such as the legend of a group of chips that takes the full width. Bare elements that you put into a component, such as a label or a link, look as Bootstrap wants.
 
 **Vue and Blade do not fit on the same page.** 26 of 62 elements of a Vue page changed. A primary button turned blue, and buttons lost their round corners. In the other direction, an open Bootstrap `collapse` became invisible.
 
@@ -140,7 +140,7 @@ The components turn dark with `class="dark"` or `data-theme="dark"` on `<html>`,
 | Set `class="dark"` themselves, with a `@custom-variant dark` | Nothing wrong, as long as `theme-head` is not there. It sets a second theme beside yours | Leave out `dark-variant.css`, `theme-head` and the theme switch |
 | Use another name, such as Bootstrap's `data-bs-theme` | Light components on a dark page | Set `data-theme` with the same script |
 
-Each row but the last was tried with a light and a dark computer. [Theming](/guides/theming#dark-mode) has the script for the head of a page, and the colours.
+[Theming](/guides/theming#dark-mode) has the script for the head of a page, and the colours.
 
 ## Content Security Policy
 
@@ -207,6 +207,12 @@ If your layout has the theme head, give it the nonce. Without it the stored them
 
 `<x-ispa::strings />` needs no nonce, because it holds data and no script. Add the hosts that your pages use, such as one for fonts. This policy is for the built files: `npm run dev` loads from another address.
 
+**Your own `onclick` attributes stop working** under this policy, because a nonce does not cover them. In Laravel Breeze this is the link "Log Out", which then ends on an error page. In `resources/views/layouts/navigation.blade.php`, replace its `onclick="…"` in both places:
+
+```blade
+x-on:click.prevent="$el.closest('form').submit()"
+```
+
 ### Style attributes
 
 **You see,** without `style-src-attr 'unsafe-inline'`: a Blade dialog that is only as wide as its text, 171 px in place of 400 px. In plain HTML, progress bars, selects and stars with a wrong size.
@@ -214,10 +220,6 @@ If your layout has the theme head, give it the nonce. Without it the stored them
 **The cause:** the markup has a `style` attribute for sizes that you choose, and the policy blocks it. A style that a script sets later is allowed, which is why Vue and React in the browser need nothing. Pages of Vue and React from a server had such attributes too. In the test they looked the same after the script had started.
 
 A `style` attribute runs no script, so this is a much smaller opening than `'unsafe-inline'` for scripts.
-
-### What was not measured
-
-Components that load something from outside, such as a video or a map, need its host in `frame-src` and `img-src`. Svelte and Astro were not measured, nor was the nonce of Next.js.
 
 ## Pages drawn on a server
 
@@ -246,8 +248,6 @@ export async function render() {
 
 Add your stylesheet and your script as before. With an older version, or with a package that still says `document is not defined`, upgrade first.
 
-**Not tried:** a Nuxt application, server components of React outside Next.js, streaming, and SvelteKit or Astro for this page.
-
 ## Over the end of the year
 
 **You see:** `npm update` or `composer update` finds nothing new in January.
@@ -255,6 +255,23 @@ Add your stylesheet and your script as before. With an older version, or with a 
 **The cause:** the first number of a version is the year. The range `^2026.12.27` takes no version of 2027.
 
 **Do this:** write exact numbers, and change all iSPA Element packages together, after reading [Upgrading](/guides/upgrading#a-caret-range-stops-at-the-end-of-the-year).
+
+## Known limits
+
+**There is no solution for these:**
+
+- Vue and Blade do not work with Tailwind CSS 3, and not on one page with Bootstrap.
+- Blade needs `'unsafe-eval'` in a Content Security Policy.
+
+**These were not tested:**
+
+- Firefox and Safari. All results of this page come from Chromium.
+- Nuxt, SvelteKit, and pages that a server sends in parts (streaming).
+- Svelte and Astro beside other CSS and under a policy. Their CSS has the same form as that of React and plain HTML.
+- The nonce of Next.js. The test allowed inline scripts with `'unsafe-inline'`.
+- Components that load something from outside, such as a video or a map, under a policy. They need its address in `frame-src` or `img-src`.
+- `@tailwindcss/forms` with the Vue package.
+- The dark mode of Bootstrap (`data-bs-theme`) together with `data-theme`.
 
 ## Next steps
 

@@ -46,7 +46,8 @@ In `resources/css/app.css`, put these lines directly after `@import 'tailwindcss
 
 - **The order matters.** Your own `@theme` comes after these lines, so your colours win where both have the same name, such as `--color-primary`.
 - **Keep the line with `src`.** Tailwind does not read folders that git ignores, and `vendor` is one. Without the line a date picker shows its days in one column.
-- Leave out `dark-variant.css` only if your CSS has a `@custom-variant dark` of its own.
+- **Do your pages use `dark:` and follow the computer?** With `dark-variant.css` they follow the theme of the library instead. Step 5 has the line that sets it.
+- Leave out `dark-variant.css` if your CSS has a `@custom-variant dark` of its own.
 
 ### Your rules for bare elements
 
@@ -440,7 +441,7 @@ While the form is on its way it has the attribute `data-sending`. Put this into 
     <div class="mt-2 max-h-40 overflow-y-auto">
         <template x-for="company in found" :key="company.id">
             <label class="flex items-center gap-2 py-1 text-sm">
-                <input type="radio" name="company_id" :value="company.id" x-model="picked" class="accent-primary">
+                <input type="radio" name="company_id" :value="company.id" x-model="picked" class="accent-primary text-primary">
                 <span x-text="company.name"></span>
             </label>
         </template>
@@ -460,11 +461,11 @@ The form posts the id of the company, an old answer never replaces a newer one, 
 
 ## Known limits
 
-- The file `app.css` grows, because Tailwind writes the classes of all components. In the test project it grew from 12 kB to 34 kB with gzip, and the script from 19 kB to 98 kB.
+- The file `app.css` grows, because Tailwind writes the classes of all components. In the test project it grew from 12 kB to 34 kB with gzip, and the script from 19 kB to 97 kB.
 - The tokens add a focus ring to every element that has none of its own, also on your old pages.
 - No component of the Blade package asks your server while a person types; step 13 has a field that you write yourself. There is no chart in Blade.
 - The Blade package needs `'unsafe-eval'` in a Content Security Policy, see [the test](/guides/existing-project#content-security-policy).
-- Livewire: a button with `wire:click` and an input with `wire:model.live` were tried with Livewire 4.4, and the start of the script with Livewire 3 too. The other components were not tried with Livewire.
+- Livewire: a button with `wire:click` and an input with `wire:model.live` were tried with Livewire 4.4, and the start of the script with Livewire 3 too. A select or a switch inside a Livewire component loses its choice at the next request. Put it into `<div wire:ignore>`, and bind it with `x-model="$wire.city"`. The other components were not tried with Livewire.
 - This guide was run word for word in Chromium, with Laravel 13, Breeze 2 and SQLite.
 
 More is in [Browser support and known limits](/guides/browser-support).

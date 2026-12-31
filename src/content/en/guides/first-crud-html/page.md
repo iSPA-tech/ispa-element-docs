@@ -684,7 +684,7 @@ More is in [Troubleshooting](/guides/troubleshooting).
 
 ## Limits
 
-- **The page needs its script.** Without JavaScript it shows no products. If it has to work without, let your server draw the rows and send the forms.
+- **The page needs its script.** Without JavaScript it shows no products. If it has to work without, your server has to draw the rows and receive the forms.
 - **A message leaves after 6 seconds,** also while the pointer is on it, and it has no close button. The toasts of the Vue and React packages can do more.
 - **The search and the page are not in the address.** A reload starts again on page 1, and Back leaves the page.
 - **The server has to check everything again.** It also has to know who may do what. The page only spares people a request.

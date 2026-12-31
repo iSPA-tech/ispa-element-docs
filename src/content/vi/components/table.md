@@ -39,7 +39,7 @@ Mỗi ô ưu tiên hiện slot `bodyCell` nếu slot đó có nội dung cho c�
 
 ## Ô trong Blade
 
-Trong Blade, `@ispaCell('key') ... @endIspaCell` đặt bên trong thẻ table đóng vai trò slot `bodyCell` của một cột. Bạn viết được mọi cú pháp Blade ở đó. Nội dung được render cho từng hàng, với `$record`, `$value`, `$index` cùng các biến của trang, và `{{ }}` vẫn escape như mọi nơi khác. Nếu đặt directive này ngoài thẻ table, bạn sẽ gặp lỗi.
+Trong Blade, `@ispaCell('key') ... @endIspaCell` đặt bên trong thẻ table chính là slot `bodyCell` của một cột. Bạn viết được mọi cú pháp Blade ở đó. Nội dung được render cho từng hàng, với `$record`, `$value`, `$index` cùng các biến của trang, và `{{ }}` vẫn escape như mọi nơi khác. Nếu đặt directive này ngoài thẻ table, bạn sẽ gặp lỗi.
 
 Một cách khác là prop `cells`, gồm các hàm đặt theo key của cột. Kết quả của hàm được escape, trừ khi đó là một `Htmlable`, chẳng hạn một view. Nếu cùng một cột có cả hai thì `@ispaCell` được ưu tiên.
 
@@ -56,7 +56,7 @@ Cách truyền paginator này có từ bản 2026.12.26. Với bản cũ hơn, h
 
 ## Hành vi
 
-- **Phân trang.** Mỗi trang có mười bản ghi, trừ khi `pagination` là `false`. Nếu `total` lớn hơn số bản ghi bạn truyền vào, bảng hiểu là server đã phân trang và hiện đúng các bản ghi đó, còn nếu không thì bảng tự cắt danh sách thành từng trang. Khi mọi bản ghi vừa trong một trang, phần phân trang được ẩn. Kích thước của phần này đi theo bảng (`xs` cho small và middle). `pagination.keepOnResize` quyết định giữ lại gì sau khi đổi kích thước trang, như ở [pagination](pagination.md).
+- **Phân trang.** Mỗi trang có mười bản ghi, trừ khi `pagination` là `false`. Nếu `total` lớn hơn số bản ghi bạn truyền vào, bảng hiểu là server đã phân trang và hiện đúng các bản ghi đó, còn nếu không thì bảng tự cắt danh sách thành từng trang. Phần phân trang được ẩn khi không có gì để chia trang. Kích thước của phần này đi theo bảng (`xs` cho small và middle). `pagination.keepOnResize` quyết định giữ lại gì sau khi đổi kích thước trang, như ở [pagination](pagination.md).
 - **Event change.** `change(pagination, filters, sorter, { action, currentDataSource })` được phát khi người dùng đổi trang, đổi kích thước trang hoặc đổi cách sắp xếp, với `sorter = { column, columnKey, field, order }`. `pagination.onChange(page, pageSize)` cũng được gọi.
 - **Sắp xếp.** Khi người dùng bấm vào tiêu đề của cột sắp xếp được, hoặc nhấn Enter hay Space trên nút sắp xếp, cột lần lượt chuyển sang tăng dần, giảm dần rồi bỏ sắp xếp. Với `sorter: true`, bảng không tự sắp xếp mà để server làm. Nếu đang ở trang sau, bảng quay về trang 1.
 - **Chọn hàng.** `rowSelection.selectedRowKeys` giữ cả key của các trang khác, nên lựa chọn vẫn còn khi người dùng chuyển trang. `onChange(keys, rows)` đưa ra các hàng thuộc mọi trang đã xem. Checkbox ở tiêu đề chọn tất cả các hàng của trang hiện tại, trừ những hàng bị vô hiệu hóa.

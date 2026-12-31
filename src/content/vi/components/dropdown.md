@@ -1,16 +1,16 @@
 ---
-summary: "Menu hoặc panel khác, mở ra bên cạnh một phần tử khi rê chuột, nhấp hoặc nhấp chuột phải."
+summary: "Menu hoặc panel mở ra bên cạnh một phần tử khi người dùng rê chuột, bấm hoặc bấm chuột phải vào phần tử đó."
 keyboard:
-  - "Enter, Space hoặc mũi tên xuống khi đang ở phần tử kích hoạt: mở panel và chuyển focus đến mục menu khả dụng đầu tiên."
-  - "Mũi tên xuống khi phần tử kích hoạt đang mở: chuyển focus vào menu."
-  - "đóng panel và trả focus về phần tử kích hoạt"
-  - "đóng panel và chuyển sang phần tử kế tiếp"
+  - "Khi focus ở phần tử kích hoạt: mở panel và chuyển focus đến mục menu khả dụng đầu tiên."
+  - "Khi focus ở phần tử kích hoạt và panel đang mở: chuyển focus vào menu."
+  - "Đóng panel và trả focus về phần tử kích hoạt."
+  - "Đóng panel và chuyển sang phần tử kế tiếp."
 reduced:
-  - "hiện ngay lập tức"
+  - "Hiện ngay lập tức."
 ---
 # Dropdown
 
-Bọc quanh phần tử sẽ mở panel. Slot `overlay` chứa một `i-menu`. Menu đó có giao diện của dropdown: padding 4px, bo góc 8px và có bóng. Mỗi mục có padding 5px 12px và chiều cao dòng 22px.
+Bạn đặt phần tử dùng để mở panel vào trong dropdown, và đặt một `i-menu` vào slot `overlay`. Menu đó nhận giao diện của dropdown với padding 4px, bo góc 8px và có bóng, mỗi mục có padding 5px 12px và chiều cao dòng 22px.
 
 ```vue
 <i-dropdown :trigger="['click']" placement="bottomRight">
@@ -25,17 +25,17 @@ Bọc quanh phần tử sẽ mở panel. Slot `overlay` chứa một `i-menu`. M
 </i-dropdown>
 ```
 
-`trigger` nhận một tên hoặc một mảng tên. `v-model` giữ trạng thái mở. Khi bạn truyền `v-model`, dropdown chuyển sang chế độ controlled, nghĩa là trang quyết định trạng thái mở. Dropdown không thêm phần tử nào bao quanh phần tử kích hoạt.
+`trigger` nhận một tên hoặc một mảng tên. `v-model` giữ trạng thái mở, và khi bạn truyền `v-model` thì trang quyết định panel mở hay đóng (chế độ controlled). Dropdown không thêm phần tử nào quanh phần tử kích hoạt.
 
 ## Hành vi
 
-- Khi rê chuột vào, panel mở sau 0,15 giây. Khi con trỏ rời khỏi cả phần tử kích hoạt lẫn panel, panel đóng sau 0,1 giây. Con trỏ có thể nằm yên trên panel.
-- Nhấp để bật hoặc tắt panel. Nhấp chuột phải (`contextmenu`) mở panel tại vị trí con trỏ.
-- Nhấp ra ngoài, Escape hoặc Tab đều đóng panel. Nhấp vào một mục menu cũng đóng panel, kể cả khi trình xử lý nhấp của trang bị lỗi.
-- Nhấp chuột mở menu và giữ focus ở phần tử kích hoạt. Nếu mở bằng bàn phím, focus chuyển đến mục khả dụng đầu tiên.
-- Khi dropdown nằm trong một dialog đang mở, panel cũng được đặt bên trong dialog đó. Nhờ vậy panel không bị dialog che khuất.
-- Không có mũi tên chỉ hướng, giống như tooltip và popconfirm.
+- Với kiểu rê chuột, panel mở sau 0,15 giây và đóng 0,1 giây sau khi con trỏ rời khỏi cả phần tử kích hoạt lẫn panel. Vì vậy người dùng di chuyển con trỏ vào panel được mà panel không đóng.
+- Với kiểu bấm, mỗi cú bấm mở hoặc đóng panel. Còn khi bấm chuột phải (`contextmenu`), panel mở ngay tại vị trí con trỏ.
+- Panel đóng khi người dùng bấm ra ngoài, nhấn Escape hoặc Tab. Bấm vào một mục menu cũng đóng panel, kể cả khi hàm xử lý click của trang ném lỗi.
+- Khi mở menu bằng chuột, focus vẫn ở phần tử kích hoạt. Khi mở bằng bàn phím, focus chuyển đến mục khả dụng đầu tiên.
+- Nếu dropdown nằm trong một dialog đang mở, panel cũng được đặt bên trong dialog đó để không bị che khuất.
+- Panel không có mũi tên chỉ hướng, giống như tooltip và popconfirm.
 
 ## Lớp expressive
 
-Khi `data-motion="expressive"`, dropdown mờ dần và phóng to từ điểm neo (`animate-pop-in`, 160ms). Gốc phóng to theo `data-placement`, nên panel bị lật lên phía trên điểm neo sẽ phóng ra từ cạnh dưới. Khi `data-look="expressive"`, menu có nền mờ kiểu kính (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Dropdown không có hiệu ứng khi đóng: panel bị gỡ ngay, nên không còn panel mờ dở dang nào.
+Khi có `data-motion="expressive"`, dropdown hiện dần và phóng to từ phía phần tử kích hoạt (`animate-pop-in`, 160ms). Điểm gốc của hiệu ứng đi theo `data-placement`, nên khi panel lật lên phía trên, nó lớn dần từ dưới lên. Khi có `data-look="expressive"`, menu có bề mặt kính mờ (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Dropdown không có hiệu ứng khi đóng mà được gỡ ngay, nên không để lại một panel đang mờ dở.

@@ -1,8 +1,8 @@
 ---
-summary: "Ô nhập văn bản có gợi ý. Gợi ý hiện ra khi người dùng gõ, nhưng người dùng vẫn có thể nhập bất kỳ nội dung nào."
+summary: "Ô nhập văn bản hiện gợi ý trong lúc người dùng gõ, nhưng vẫn nhận bất kỳ nội dung nào."
 keyboard:
-  - "Mở danh sách gợi ý. Nhấn mũi tên xuống hoặc lên để chuyển sang gợi ý kế tiếp hoặc gợi ý trước đó."
-  - "Đưa gợi ý đang được chọn vào ô nhập mà không gửi biểu mẫu. Nếu chưa chọn gợi ý nào hoặc danh sách đang đóng, Enter sẽ do biểu mẫu xử lý."
+  - "Mở danh sách gợi ý. Khi danh sách đang mở: chuyển sang gợi ý kế tiếp hoặc trước đó."
+  - "Đưa gợi ý đang được đánh dấu vào ô nhập mà không gửi form. Nếu không có gợi ý nào được đánh dấu hoặc danh sách đang đóng, phím Enter do form xử lý."
   - "Đóng danh sách gợi ý và giữ nguyên nội dung đã gõ."
   - "Đóng danh sách gợi ý và chuyển focus sang phần tử kế tiếp."
 reduced:
@@ -10,19 +10,19 @@ reduced:
 ---
 # Auto-complete
 
-Đây là một ô nhập văn bản có gợi ý. `v-model` giữ phần văn bản. Người dùng có thể chọn một gợi ý, hoặc gõ bất kỳ nội dung nào họ muốn.
+Auto-complete là một ô nhập văn bản có thêm danh sách gợi ý. Người dùng có thể chọn một gợi ý hoặc gõ bất kỳ nội dung nào, và `v-model` giữ nội dung của ô.
 
-- `options`: một danh sách chuỗi, hoặc các đối tượng `{ value, label }`. Khi người dùng chọn một gợi ý, `value` của gợi ý đó được đưa vào ô nhập và component phát ra `select`. Các giá trị phải là duy nhất.
-- `filterOption`: `true` (mặc định) giữ lại các gợi ý có chứa chữ đã gõ. Bạn cũng có thể truyền một hàm `(input, option)` để tự quyết định gợi ý nào được giữ. Nếu đặt `false`, component hiển thị gợi ý đúng như bạn đưa vào. Cách này phù hợp khi gợi ý lấy từ máy chủ qua sự kiện `search`.
-- `optionsFor`: khi `filterOption` là false, là chuỗi mà danh sách `options` hiện tại được tìm theo, giống như ở [select](select.md#tim-kiem-tren-server). Khi người dùng đã gõ sang nội dung khác, các gợi ý bị vô hiệu hóa. Dù có prop này hay không, sau khi gõ vẫn chưa có gợi ý nào được chọn, nên phím Enter sẽ gửi đúng nội dung đã gõ cho form.
-- Trong khi bộ gõ đang soạn chữ (Telex tiếng Việt, pinyin), văn bản vẫn lọc các gợi ý, còn các phím của bộ gõ không chọn gợi ý nào. `search` mang văn bản khi việc soạn kết thúc hoặc đã tạm dừng 400 ms, mỗi văn bản một lần, như ở [select](select.md#van-ban-cua-bo-go). `update:modelValue` và `change` mang từng bước, nên giá trị luôn là văn bản đang hiển thị, và một lần submit giữa chừng một từ sẽ gửi đúng văn bản đó.
-- Danh sách chỉ hiện khi có gợi ý để hiển thị.
-- `allowClear` thêm một nút xóa nhanh nội dung ô nhập. Nút này không nằm trong thứ tự Tab.
+- `options`: danh sách các chuỗi, hoặc các object `{ value, label }`. Khi người dùng chọn một gợi ý, `value` của gợi ý đó được đưa vào ô nhập và component phát `select`. Các `value` không được trùng nhau.
+- `filterOption`: `true` (mặc định) giữ lại những gợi ý có chứa chữ đã gõ. Bạn cũng có thể truyền một hàm `(input, option)` để tự quyết định. Nếu gợi ý lấy từ server qua event `search`, hãy đặt `false` để component hiển thị đúng danh sách bạn đưa vào.
+- `optionsFor`: dùng khi `filterOption` là false, cho biết `options` là kết quả của từ khóa nào, giống như ở [select](select.md#tim-kiem-tren-server). Khi người dùng đã gõ sang nội dung khác, các gợi ý cũ bị vô hiệu hóa. Dù có prop này hay không, sau khi người dùng gõ, không gợi ý nào được đánh dấu sẵn, nên phím Enter gửi form với đúng nội dung đã gõ.
+- Khi bộ gõ đang ghép chữ (Telex tiếng Việt, pinyin), danh sách vẫn được lọc theo nội dung đang gõ, và các phím của bộ gõ không chọn nhầm gợi ý nào. `search` được phát khi từ đã gõ xong hoặc khi bộ gõ đang ghép chữ mà nội dung không đổi trong 400 ms, và mỗi nội dung chỉ được báo một lần, giống như ở [select](select.md#van-ban-cua-bo-go). Còn `update:modelValue` và `change` được phát ở từng bước, nên giá trị luôn trùng với nội dung đang hiển thị. Nếu form được gửi khi từ còn gõ dở, dữ liệu gửi đi chính là nội dung đó.
+- Danh sách chỉ hiện khi có gợi ý.
+- `allowClear` thêm một nút để xóa nội dung của ô. Phím Tab không dừng ở nút này.
 
-Các phím Home, End và Page Up/Page Down di chuyển con trỏ trong ô nhập, như mọi ô nhập văn bản khác. Chỉ có phím mũi tên và Enter điều khiển danh sách gợi ý.
+Các phím Home, End, Page Up và Page Down di chuyển con trỏ trong ô như ở mọi ô nhập văn bản khác. Chỉ có phím mũi tên và Enter tác động đến danh sách gợi ý.
 
-Component báo sự thay đổi và sự kiện blur cho form item thông qua tùy chọn plugin `formField`, giống như `i-input`. Thông báo mà form item hiển thị là phần mô tả của ô nhập gốc (`aria-describedby`).
+Giống `i-input`, component báo cho form item mỗi khi giá trị thay đổi và khi ô mất focus, qua tùy chọn plugin `formField`. Thông báo lỗi của form item được gắn làm mô tả cho input gốc (`aria-describedby`).
 
 ## Lớp expressive
 
-Với `data-motion="expressive"`, bảng gợi ý mờ dần và phóng to từ vị trí neo (`animate-pop-in`, 160ms). Gốc phóng to đi theo `data-placement`, nên khi bảng bị lật lên phía trên, nó sẽ phóng ra từ cạnh dưới. Với `data-look="expressive"`, bảng có nền kính mờ (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Bảng không có hiệu ứng thoát. Khi đóng, bảng biến mất ngay, nên không để lại một bảng đang mờ dở. Tám gợi ý đầu tiên hiện dần, mỗi gợi ý cách nhau 15ms.
+Khi có `data-motion="expressive"`, danh sách gợi ý hiện dần và phóng to từ phía ô nhập (`animate-pop-in`, 160ms). Điểm gốc của hiệu ứng đi theo `data-placement`, nên khi danh sách lật lên phía trên, nó lớn dần từ dưới lên. Tám gợi ý đầu tiên cũng lần lượt hiện dần, cách nhau 15ms. Khi có `data-look="expressive"`, danh sách có bề mặt kính mờ (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Danh sách không có hiệu ứng khi đóng mà được gỡ ngay, nên không để lại một danh sách đang mờ dở.

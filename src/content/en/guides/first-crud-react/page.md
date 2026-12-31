@@ -1,6 +1,6 @@
 ---
 title: Your first CRUD with React
-description: From an empty folder to a list of products that you can search, page, add, edit and delete, with the errors of a server at the fields.
+description: From an empty folder to a React application with a list of products that you can search, page, add, edit and delete, with the errors of a server at the fields.
 ---
 
 You build one page that manages products: a table with search and pages, a dialog to add and edit, and a question before a delete. The page talks to a small server, so you also see the slow, empty and failed states, and a value that only the server can refuse.

@@ -1,6 +1,6 @@
 ---
 title: CRUD đầu tiên với React
-description: Làm một trang danh sách sản phẩm từ thư mục trống, có tìm kiếm, phân trang, thêm, sửa, xóa và hiển thị lỗi của server ngay tại trường bị lỗi.
+description: Làm một trang danh sách sản phẩm bằng React từ thư mục trống, có tìm kiếm, phân trang, thêm, sửa, xóa và hiển thị lỗi của server ngay tại trường bị lỗi.
 ---
 
 Trong bài này, bạn sẽ làm một trang quản lý sản phẩm gồm bảng có tìm kiếm và phân trang, hộp thoại dùng để thêm và sửa, cùng bước hỏi lại trước khi xóa. Trang lấy dữ liệu từ một server nhỏ, nhờ vậy bạn thấy được giao diện khi đang tải, khi danh sách trống, khi có lỗi, và cả khi một giá trị không hợp lệ mà chỉ server mới biết.

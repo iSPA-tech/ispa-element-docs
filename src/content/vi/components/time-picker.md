@@ -1,57 +1,57 @@
 ---
-summary: "Trường chọn giờ trong ngày, với các cột giờ, phút và giây. Hỗ trợ đồng hồ 12 hoặc 24 giờ và các bước nhảy."
+summary: "Ô nhập để chọn một giờ trong ngày từ các cột giờ, phút và giây, theo đồng hồ 12 hoặc 24 giờ và có thể đặt bước nhảy."
 keyboard:
-  - "trong trường nhập: mở panel và di chuyển vào đó, đến ngày đang chọn hoặc ngày đầu tiên được phép chọn"
-  - "trong trường nhập: xác nhận văn bản đã nhập, hoặc mở panel"
-  - "đóng panel, bỏ bản nháp và văn bản đã gõ rồi trả focus về trường. Trong trường khi panel đang đóng: bỏ văn bản đã gõ chưa trở thành giá trị"
-  - "trong trường nhập: đóng panel và đi tiếp. Trong panel: đến điểm dừng kế tiếp hoặc trước đó (từng cột, Now, OK); đi quá điểm cuối hoặc điểm đầu thì panel đóng và focus đi tiếp từ trường nhập"
-  - "trong một cột: chuyển đến lựa chọn trước hoặc sau"
-  - "chuyển đến cột trước hoặc sau"
-  - "trong một cột: đi đến lựa chọn đầu tiên và cuối cùng"
-  - "chọn lựa chọn đang được focus"
+  - "Khi focus ở ô nhập, nhấn mũi tên xuống để mở bảng chọn và di chuyển vào đó. Focus đến giờ đang chọn, hoặc lựa chọn đầu tiên chọn được."
+  - "Khi focus ở ô nhập, nhấn Enter để xác nhận nội dung đã gõ, hoặc để mở bảng chọn."
+  - "Nhấn Escape để đóng bảng chọn, bỏ bản nháp cùng nội dung đã gõ và trả focus về ô nhập. Khi focus ở ô nhập và bảng chọn đang đóng: bỏ nội dung đã gõ nếu nội dung đó chưa trở thành giá trị."
+  - "Tab hoặc Shift+Tab. Ở ô nhập: đóng bảng chọn và chuyển focus đi tiếp. Trong bảng chọn: đến điểm dừng kế tiếp hoặc trước đó (từng cột, Now, OK). Khi đi quá điểm dừng cuối hoặc đầu, bảng chọn đóng lại và focus đi tiếp từ ô nhập."
+  - "Trong một cột, nhấn mũi tên lên hoặc xuống để đến lựa chọn trước hoặc sau."
+  - "Nhấn mũi tên trái hoặc phải để đến cột trước hoặc sau."
+  - "Trong một cột, nhấn Home hoặc End để đến lựa chọn đầu tiên hoặc cuối cùng."
+  - "Nhấn Enter hoặc Space để chọn lựa chọn đang được focus."
 reduced:
-  - "hiện ra ngay lập tức"
+  - "Bảng chọn hiện ra ngay lập tức."
 ---
 # Time picker
 
-Các cột hiển thị được quyết định bởi `format`. `HH:mm` có giờ và phút. `HH:mm:ss` thêm giây. Khi bật `use12Hours` (hoặc có token `A` hay `a` trong `format`), panel thêm một cột AM và PM.
+Bảng chọn có những cột nào là do `format` quyết định. Với `HH:mm`, bảng có cột giờ và cột phút, còn `HH:mm:ss` có thêm cột giây. Khi bạn bật `use12Hours` (hoặc `format` có token `A` hay `a`), bảng có thêm cột AM và PM.
 
 ## Bản nháp, xác nhận và hủy
 
-Panel làm việc trên một bản nháp: không có event nào được phát trong lúc đang chọn.
+Bảng chọn làm việc trên một bản nháp, nên trong lúc người dùng đang chọn, component chưa phát event nào.
 
-- **Xác nhận.** Khi không có nút **OK**, cú bấm hoàn tất lựa chọn (một ngày, hoặc ngày thứ hai của một khoảng) sẽ xác nhận và đóng panel. Khi có nút **OK**, **OK** xác nhận, và phím Enter trong trường cũng vậy: Enter nhận giá trị hợp lệ đã gõ và lựa chọn đã thực hiện trong panel đang mở. Một preset là một lựa chọn hoàn chỉnh và được xác nhận ngay. Một khoảng được xác nhận một lần, với cả hai đầu.
-- **Hủy.** Escape đóng panel, bỏ bản nháp và văn bản đã gõ; trường hiện lại giá trị đã xác nhận và nhận focus. Khi panel đang đóng, Escape trong trường cũng bỏ văn bản đã gõ theo cách đó. Ngoài ra không có thao tác nào khác là hủy: control nào có ý định hủy thì phải nói rõ là hủy.
-- **Rời đi.** Nhấn Tab ra khỏi control, rời khỏi trường của control và bấm ra ngoài được xử lý như nhau, dù bấm vào đâu: một nút, một trường khác hay vùng trống của trang. Lựa chọn đầy đủ và hợp lệ được xác nhận trước khi cú bấm thực hiện việc của nó, và văn bản đã gõ được đọc. Nửa cặp, hoặc giá trị bị từ chối, vẫn nằm trong trường, được đánh dấu không hợp lệ kèm lý do. Lệnh submit từ script cũng được xử lý như vậy. Di chuyển giữa hai trường của một khoảng vẫn giữ bản nháp, chuyển sang cửa sổ khác cũng vậy.
-- **Cảm ứng.** Ngón tay chỉ có tác dụng khi được nhấc lên. Thao tác cuộn trang không được tính là một cú bấm: panel vẫn mở và lựa chọn giữ nguyên.
-- **Đã bị từ chối thì ở đâu cũng bị từ chối.** Giá trị bị chặn đều bị từ chối bởi **OK**, Enter, thao tác rời đi và lệnh submit, dù được gõ tay hay được chọn.
-- **Clear** xác nhận ngay một giá trị rỗng. `change` được phát một lần cho mỗi lần xác nhận và không bao giờ cho một bản nháp đã hủy.
+- **Xác nhận.** Khi không có nút **OK**, cú bấm hoàn tất lựa chọn (một ngày, hoặc ngày thứ hai của một khoảng) sẽ xác nhận và đóng bảng chọn. Khi có nút **OK**, người dùng xác nhận bằng nút **OK** hoặc bằng phím Enter trong ô nhập. Phím Enter nhận cả giá trị hợp lệ đã gõ lẫn lựa chọn đã thực hiện trong bảng đang mở. Preset là một lựa chọn hoàn chỉnh nên được xác nhận ngay. Một khoảng chỉ được xác nhận một lần, với cả hai đầu.
+- **Hủy.** Phím Escape đóng bảng chọn, bỏ bản nháp và nội dung đã gõ, sau đó ô nhập hiện lại giá trị đã xác nhận và nhận focus. Khi bảng chọn đang đóng, Escape trong ô nhập cũng bỏ nội dung đã gõ như vậy. Ngoài Escape, không có thao tác nào khác được hiểu là hủy. Nếu một nút có mục đích hủy, nút đó phải ghi rõ là hủy.
+- **Rời đi.** Nhấn Tab ra khỏi component, rời khỏi ô nhập và bấm ra ngoài đều được xử lý như nhau, dù người dùng bấm vào một nút, một trường khác hay vùng trống của trang. Lựa chọn đầy đủ và hợp lệ được xác nhận trước khi cú bấm có tác dụng, và nội dung đã gõ cũng được đọc. Nếu mới có một nửa cặp giá trị, hoặc giá trị không được chấp nhận, nội dung vẫn nằm trong ô và được đánh dấu không hợp lệ kèm lý do. Khi script gửi form, component cũng xử lý như vậy. Còn khi người dùng di chuyển giữa hai ô của một khoảng, hoặc chuyển sang cửa sổ khác, bản nháp vẫn được giữ.
+- **Cảm ứng.** Thao tác chạm chỉ có tác dụng khi người dùng nhấc ngón tay lên. Nếu ngón tay đang cuộn trang thì không được tính là một cú bấm, nên bảng chọn vẫn mở và lựa chọn giữ nguyên.
+- **Giá trị bị chặn thì cách nào cũng không được nhận.** Dù giá trị đó được gõ tay hay được chọn, component đều không chấp nhận, bất kể người dùng bấm **OK**, nhấn Enter, rời khỏi ô hay gửi form.
+- **Clear** xác nhận ngay một giá trị rỗng. Event `change` được phát một lần cho mỗi lần xác nhận và không bao giờ phát cho bản nháp đã hủy.
 
 ## Giá trị
 
-- Giá trị dayjs trả về dưới dạng dayjs. Chuỗi có `valueFormat` trả về dưới dạng chuỗi, ví dụ `'18:30'`. `Date` trả về dưới dạng `Date`. Khi chưa có giá trị: nếu đã đặt `valueFormat`, kết quả là chuỗi; nếu không, kết quả là giá trị dayjs của hôm nay tại thời điểm đó.
-- Giá trị chuỗi không đi kèm `valueFormat` được đọc và ghi theo `format`.
-- Chọn trong một cột sẽ thay đổi bản nháp. **OK** xác nhận bản nháp và đóng panel. **Now** đặt giờ hiện tại, lùi về đúng các bước nhảy.
-- `hourStep`, `minuteStep` và `secondStep` ẩn các lựa chọn nằm giữa các bước nhảy.
+- Giá trị trả về có cùng kiểu với giá trị bạn truyền vào. Truyền dayjs thì nhận lại dayjs, truyền chuỗi kèm `valueFormat` thì nhận lại chuỗi (ví dụ `'18:30'`), còn truyền `Date` thì nhận lại `Date`. Khi chưa có giá trị, kết quả là chuỗi nếu đã đặt `valueFormat`, nếu không thì là dayjs của ngày hôm nay với giờ vừa chọn.
+- Nếu giá trị là chuỗi mà không có `valueFormat`, component đọc và ghi chuỗi đó theo `format`.
+- Mỗi lần người dùng chọn trong một cột, bản nháp thay đổi. **OK** xác nhận bản nháp và đóng bảng chọn. **Now** đặt giờ hiện tại, lùi về bước nhảy gần nhất.
+- `hourStep`, `minuteStep` và `secondStep` ẩn những lựa chọn nằm giữa các bước nhảy.
 
 ## Bàn phím
 
-Từ trường nhập, phím ArrowDown đưa focus vào các cột. ArrowLeft và ArrowRight đổi cột. Các mũi tên lên và xuống di chuyển bên trong cột. Tab và Shift+Tab đi từ cột này sang cột khác rồi đến **Now** và **OK**, nên có thể xác nhận giờ chỉ bằng bàn phím. Nhấn Tab quá điểm dừng cuối thì panel đóng và focus đi tiếp từ trường nhập. Giá trị nằm giữa các bước nhảy không chọn gì trong cột của nó, và điểm dừng là lựa chọn đầu tiên.
+Từ ô nhập, người dùng nhấn mũi tên xuống để đi vào các cột. Trong bảng chọn, mũi tên trái và phải chuyển cột, còn mũi tên lên và xuống di chuyển bên trong cột. Tab và Shift+Tab đi từ cột này sang cột khác rồi đến **Now** và **OK**, nên người dùng có thể xác nhận giờ mà chỉ dùng bàn phím. Khi nhấn Tab qua điểm dừng cuối, bảng đóng lại và focus đi tiếp từ ô nhập. Nếu giá trị nằm giữa hai bước nhảy, trong cột tương ứng không có lựa chọn nào được chọn và focus dừng ở lựa chọn đầu tiên.
 
 ## Nhập tay
 
-Khi nhấn Enter hoặc rời khỏi trường, văn bản được đọc theo `format`. Văn bản không đúng định dạng hoặc giờ không tồn tại (`10:75`) vẫn nằm trong trường, được đánh dấu không hợp lệ, với `ispa.timepicker.invalid` ở bên dưới. Văn bản gõ trong lúc panel đang mở cũng được đọc như vậy khi Tab hoặc một cú bấm ra ngoài đóng panel.
+Khi người dùng nhập tay, component đọc nội dung theo `format` lúc họ nhấn Enter hoặc rời khỏi ô. Nội dung không khớp hoặc giờ không tồn tại (`10:75`) vẫn nằm trong ô, được đánh dấu không hợp lệ kèm dòng chữ `ispa.timepicker.invalid` bên dưới. Nội dung gõ trong lúc bảng chọn đang mở cũng được đọc như vậy khi phím Tab hoặc một cú bấm ra ngoài đóng bảng.
 
 ## Văn bản không được chấp nhận
 
-Giá trị không kèm ngày, chẳng hạn `02:30`, không chịu ảnh hưởng của việc đổi giờ: nó được gửi đúng như đang hiển thị, vào bất kỳ ngày nào trong năm. Giá trị `Date` hoặc dayjs có kèm ngày, nên giờ bị ngày đó bỏ qua sẽ bị từ chối.
+Ở những nơi có đổi giờ mùa hè, một ngày trong năm có thể bị mất một giờ. Giá trị không kèm ngày, chẳng hạn `02:30`, không bị ảnh hưởng và luôn được gửi đúng như đang hiển thị, dù là ngày nào trong năm. Còn giá trị `Date` hoặc dayjs có kèm ngày, nên component không chấp nhận giờ mà ngày đó không có.
 
-Áp dụng như [date picker](date-picker.md#van-ban-khong-duoc-chap-nhan): model giữ giờ được chấp nhận gần nhất, form không được gửi, và `textError` báo cho trang không dùng form. Giờ gõ tay giữ nguyên ngày của giá trị; khi chưa có giá trị thì lấy ngày hôm nay.
+Nội dung lỗi được xử lý giống như ở [date picker](date-picker.md#van-ban-khong-duoc-chap-nhan). Model giữ giờ được chấp nhận gần nhất, form không được gửi, và nếu trang không dùng form thì bạn biết lỗi qua `textError`. Khi người dùng gõ giờ, ngày của giá trị được giữ nguyên, còn nếu chưa có giá trị thì component lấy ngày hôm nay.
 
 ## Flutter
 
-`showIspaTimePicker` mở các bánh xe chọn giờ từ bất kỳ thành phần nào bấm được, và trả về giờ mà người dùng xác nhận bằng OK, hoặc null khi bị đóng.
+`showIspaTimePicker` mở các cột cuộn chọn giờ từ bất kỳ thành phần nào bấm được. Hàm trả về giờ mà người dùng đã xác nhận bằng OK, hoặc null nếu họ đóng lại.
 
 ## Lớp expressive
 
-Panel bật ra từ trường nhập. Khi bật các công tắc opt-in, panel dùng bề mặt mờ kính (frosted).
+Bảng chọn bật ra từ ô nhập và dùng bề mặt kính mờ khi bạn bật các công tắc expressive.
