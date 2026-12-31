@@ -39,7 +39,7 @@ Panel làm việc trên một bản nháp: không có gì được phát ra tron
 
 ## Panel
 
-- Phần đầu panel có các nút chuyển năm và tháng trước, sau. Ngoài ra có một nút cho tháng và một nút cho năm. Hai nút này mở lưới tháng và lưới năm, và khi bạn kích hoạt chúng bằng bàn phím, focus chuyển vào lưới đó. Picker kiểu `month`, `quarter` hoặc `year` bắt đầu ở đúng lưới đó.
+- Phần đầu panel có các nút chuyển năm và tháng trước, sau. Ngoài ra có một nút cho tháng và một nút cho năm. Hai nút này mở lưới tháng và lưới năm. Tên của nút là nội dung đang hiện, còn `title` cho biết nút dùng để làm gì. Khi bạn kích hoạt chúng bằng bàn phím, focus chuyển vào lưới đó. Picker kiểu `month`, `quarter` hoặc `year` bắt đầu ở đúng lưới đó.
 - Tên tháng, tên thứ và ngày đầu tuần lấy từ `Intl` và `locale` của plugin.
 - `disabledDate(current)` nhận một giá trị dayjs. Nếu dayjs chưa được nạp, nó nhận một `Date`. Ngày bị vô hiệu hóa có `aria-disabled` và không thể chọn. Bàn phím vẫn có thể di chuyển đến ngày đó.
 - Trong HTML, Astro và Svelte, `min` và `max` của input gốc cũng chặn ngày theo cách này, kể cả với ngày gõ tay và khi có `novalidate`.

@@ -34,6 +34,8 @@ Trong React không có form: trang tự kiểm tra giá trị, ví dụ bằng `
 
 Khi không có `validateTrigger`, các quy tắc chạy lúc blur, nên không có lỗi nào hiện ngay ở ký tự đầu tiên; sau khi item đã hiện một thông báo, chúng cũng chạy khi giá trị thay đổi. Nội dung lỗi thay đổi được đọc một lần qua một vùng live lịch sự (polite).
 
+Trong Vue, thông báo không bao giờ đẩy một nút ra khỏi vị trí con trỏ. Rời khỏi một trường cũng là lúc người dùng nhấn vào phần tử tiếp theo, nên nếu thông báo hiện ngay, nút bên dưới form bị đẩy xuống trước khi họ nhả chuột và cú bấm bị mất. Các quy tắc vẫn chạy lúc blur; những gì item và phần tóm tắt lỗi hiển thị chỉ thay đổi khi cú nhấn đã xong, sau sự kiện click. Nếu người dùng nhả chuột ở chỗ khác thì không có thao tác nào được thực hiện, và thông báo vẫn hiện. Khi không có cú nhấn nào, chẳng hạn lúc dùng bàn phím hoặc khi kết quả kiểm tra đến muộn, thông báo hiện ngay. `errors`, `validate()` và thao tác gửi form không phải chờ. Trong các adapter khác, trang tự đặt thông báo: nếu đặt lúc blur, trang phải chừa sẵn chỗ cho thông báo, hoặc đặt lúc `change`.
+
 ## Tùy chọn
 
 - `required` hiện dấu sao. Nếu có `name` nhưng chưa có quy tắc bắt buộc nào, item sẽ tự thêm một quy tắc.

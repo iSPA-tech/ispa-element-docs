@@ -47,7 +47,7 @@ notification.destroy()
 - `close(key)` và việc thay thế theo key cũng có tác dụng với một thông báo đang chờ. Đóng nó sẽ gọi `onClose` của nó, dù nó chưa từng hiện ra.
 - Một thông báo có cùng loại, tiêu đề và mô tả với một thông báo đang hiện hoặc đang chờ sẽ không được thêm lần nữa: thông báo đầu tiên hiện `×2` (được đọc là "2 times"), giữ nguyên vị trí và placement, và bộ đếm thời gian của nó chạy lại từ đầu; mọi `onClose` đều được gọi khi nó biến mất. Thông báo có `key`, `btn`, có tiêu đề hoặc mô tả là VNode, hoặc có `merge: false` không bao giờ được gộp vào thông báo khác.
 - Trên màn hình cảm ứng, vuốt sang phải sẽ bỏ qua thông báo.
-- Bộ đếm thời gian dừng khi con trỏ nằm trên thông báo, hoặc khi focus nằm bên trong thông báo; mỗi điều kiện có tác dụng độc lập.
+- Bộ đếm thời gian dừng khi con trỏ chuột hoặc bút nằm trên thông báo, hoặc khi focus nằm bên trong thông báo; mỗi điều kiện có tác dụng độc lập. Một lần chạm không làm bộ đếm dừng.
 - Khi một modal dialog đang mở, host nằm bên trong dialog trên cùng (dưới dạng popover thủ công, nên khung của dialog không làm nó bị lệch hay bị cắt), và quay về chỗ cũ khi dialog đóng. Mọi thứ bên ngoài modal dialog đang mở đều bị che và inert, nên nhờ cách này, thông báo phát ra khi lưu thất bại vẫn đọc được và các nút của nó vẫn bấm được. Nhấn Escape trên một thông báo không đóng dialog.
 - Escape bỏ qua thông báo đang có focus. Focus sẽ chuyển sang thông báo kế tiếp, hoặc quay về vị trí trước đó.
 - Trên điện thoại, mọi vị trí đều rộng hết chiều ngang, ở phía trên hoặc phía dưới màn hình.

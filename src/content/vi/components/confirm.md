@@ -55,6 +55,14 @@ Blade không có thẻ `confirm`. `@ispa-tech/element-alpine` cung cấp cùng h
 <x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="'Delete this post?'">Delete</x-ispa::button>
 ```
 
+Muốn có tiêu đề và chữ riêng trên nút OK, hãy truyền một object với các tùy chọn của `$ispaConfirm`:
+
+```blade
+<x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="{ title: 'Delete this post?', content: 'It cannot be restored.', okText: 'Delete' }">Delete</x-ispa::button>
+```
+
+Giá trị này là một biểu thức Alpine. Vì vậy, chữ do người dùng nhập không được là toàn bộ giá trị, cũng không được nằm trong dấu nháy khi chưa escape, vì nội dung đó có thể chạy như mã lệnh. Khi giá trị đến từ PHP, hãy để Laravel viết object, nhờ đó dấu nháy trong tiêu đề vẫn chỉ là chữ: `x-ispa-confirm.danger="{{ Js::from(['title' => 'Delete '.$post->title.'?', 'okText' => 'Delete']) }}"`.
+
 Trong script, `$ispaConfirm` trả về một promise được resolve với `true` khi bấm OK và `false` khi bấm Cancel hoặc nhấn Escape:
 
 ```html
