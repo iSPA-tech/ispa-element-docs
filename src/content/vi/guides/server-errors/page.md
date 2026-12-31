@@ -9,7 +9,7 @@ Có những giá trị đã qua hết các rule trên trình duyệt mà server 
 { "message": "The email is taken.", "errors": { "email": ["The email is taken."] } }
 ```
 
-Phần lớn trang này dành cho Vue. Phần dành cho [React](#react), [Blade](#blade) và [HTML thuần](#html-thuan) nằm ở cuối trang.
+Phần đầu trang dành cho Vue, sau đó là [React](#react), [Blade](#blade) và [HTML thuần](#html-thuan).
 
 Trong Vue, từ bản 2026.12.24, `IForm` có phương thức `setFieldErrors(errors, values)` để hiển thị những lỗi này tại đúng trường. Bạn truyền nguyên object `errors` vào mà không cần chuyển đổi.
 
@@ -40,12 +40,12 @@ async function save(values: Record<string, unknown>) {
       const result = form.value?.setFieldErrors(errors, values)
       const other = Object.values(result?.unknown ?? {}).flat()
       const late = !result || Object.keys(result.stale).length > 0
-      notice.value = [...other, late ? 'Nội dung đã thay đổi trong lúc lưu. Vui lòng lưu lại.' : ''].join(' ').trim()
+      notice.value = [...other, late ? 'The form changed while it was saved. Save again.' : ''].join(' ').trim()
     } else if (!response.ok) {
-      notice.value = 'Không lưu được. Vui lòng thử lại.'
+      notice.value = 'Saving failed. Try again.'
     }
   } catch {
-    notice.value = 'Không kết nối được với server. Vui lòng thử lại.'
+    notice.value = 'The server could not be reached. Try again.'
   } finally {
     saving.value = false
   }
@@ -55,9 +55,9 @@ async function save(values: Record<string, unknown>) {
 <template>
   <IForm ref="form" :model="model" layout="vertical" @finish="save">
     <IAlert v-if="notice" variant="danger" :message="notice" />
-    <IFormItem label="Họ tên" name="name"><IInput v-model="model.name" /></IFormItem>
+    <IFormItem label="Name" name="name"><IInput v-model="model.name" /></IFormItem>
     <IFormItem label="Email" name="email"><IInput v-model="model.email" /></IFormItem>
-    <IButton native-type="submit" variant="primary" :loading="saving">Lưu</IButton>
+    <IButton native-type="submit" variant="primary" :loading="saving">Save</IButton>
   </IForm>
 </template>
 ```
@@ -105,62 +105,49 @@ Nếu model có trường `id`, form cũng dựa vào đó để nhận ra một
 
 ## React
 
-Bản React không có component form, nên bạn giữ các thông báo trong state và truyền từng thông báo vào `error` của `IFormItem` tương ứng:
+`setErrors` của hook [useIspaForm](/guides/react-form) nhận nguyên object `errors`. Hook này có trong package từ bản 2026.12.28:
 
 ```tsx
-import { IAlert, IButton, IFormItem, IInput } from '@ispa-tech/element-react'
-import { useState, type FormEvent } from 'react'
+import { IAlert, IButton, IFormItem, IInput, useIspaForm } from '@ispa-tech/element-react'
+import { useState } from 'react'
 
-export function MemberForm() {
-  const [email, setEmail] = useState('')
-  const [errors, setErrors] = useState<Record<string, string[]>>({})
+export function MemberForm({ onSaved }: { onSaved: () => void }) {
   const [notice, setNotice] = useState('')
-  const [saving, setSaving] = useState(false)
-
-  async function save(event: FormEvent) {
-    event.preventDefault()
-    if (saving) return
-    setSaving(true)
-    setErrors({})
-    setNotice('')
-    try {
-      const response = await fetch('/api/members', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email }),
-      })
-      if (response.status === 422) setErrors((await response.json()).errors)
-      else setNotice(response.ok ? 'Saved.' : 'Saving failed. Try again.')
-    } catch {
-      setNotice('The server could not be reached. Try again.')
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  // Without this, an error of a field that the form does not have would be shown nowhere.
-  const other = Object.entries(errors).flatMap(([name, messages]) => (name === 'email' ? [] : messages))
+  const form = useIspaForm({
+    initial: { email: '' },
+    fields: { email: { label: 'Email' } },
+    async onSubmit(values, { setErrors }) {
+      setNotice('')
+      try {
+        const response = await fetch('/api/members', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(values),
+        })
+        if (response.ok) return onSaved()
+        if (response.status !== 422) return setNotice('Saving failed. Try again.')
+        const { unknown, stale } = setErrors((await response.json()).errors)
+        const late = Object.keys(stale).length ? ['The form changed while it was saved. Save again.'] : []
+        setNotice([...Object.values(unknown).flat(), ...late].join(' '))
+      } catch {
+        setNotice('The server could not be reached. Try again.')
+      }
+    },
+  })
 
   return (
-    <form noValidate onSubmit={save}>
-      {[...other, notice].filter(Boolean).map((text) => <IAlert key={text}>{text}</IAlert>)}
-      <IFormItem label="Email" htmlFor="email" error={errors.email?.[0]}>
-        <IInput
-          id="email"
-          value={email}
-          onChange={(event) => {
-            setEmail(event.target.value)
-            setErrors((old) => ({ ...old, email: [] })) // the message goes when its field changes
-          }}
-        />
-      </IFormItem>
-      <IButton type="submit" variant="primary" loading={saving}>Save</IButton>
+    <form {...form.props}>
+      {notice && <IAlert variant="danger">{notice}</IAlert>}
+      <IFormItem {...form.item('email')}><IInput {...form.control('email')} /></IFormItem>
+      <IButton type="submit" variant="primary" loading={form.pending}>Save</IButton>
     </form>
   )
 }
 ```
 
-Trang [CRUD đầu tiên với React](/guides/first-crud-react) có một hộp thoại hoàn chỉnh, gồm cả phần chuyển focus đến trường đầu tiên bị lỗi. Nếu dùng một thư viện form, bạn cũng chỉ cần truyền thông báo của thư viện đó vào `error`.
+`unknown` và `stale` có nghĩa giống như bên Vue. Focus chuyển tới trường đầu tiên bị lỗi, và thông báo biến mất khi trường đó thay đổi.
+
+**Nếu bạn dùng thư viện form hoặc tự quản lý state,** hãy truyền thông báo vào `error` của `IFormItem`. Khi đó, mã của bạn phải tự gỡ thông báo và hiển thị những lỗi không thuộc trường nào.
 
 ## Blade
 
@@ -171,7 +158,54 @@ Có hai trường hợp phải thêm một thuộc tính, cả hai được gi�
 - Khi một trang có nhiều form trùng tên trường, mỗi form cần `form-key` để chỉ form vừa gửi hiển thị lỗi.
 - Form nằm trong hộp thoại cần `:open` để hộp thoại mở lại khi server báo lỗi.
 
-Nếu script của bạn tự gửi form bằng `fetch`, phản hồi 422 sẽ ở dạng JSON. Các trường Blade không có phương thức nào để hiển thị phản hồi này, nên bạn phải tự ghi thông báo vào trang, hoặc để form được gửi theo cách thông thường.
+### Form Blade do script gửi
+
+Có lúc trang phải giữ nguyên, ví dụ khi một hộp thoại đang mở trên một danh sách dài. Khi đó script của bạn gửi form bằng `fetch`, và nếu dữ liệu không hợp lệ, Laravel trả về JSON. Từ bản 2026.12.28, `$ispaErrors` của plugin Alpine đưa các lỗi này về đúng form item. Bạn phải tự gọi hàm này, còn form gửi theo cách thông thường thì không cần đến nó.
+
+```blade
+<x-ispa::form method="post" :action="route('members.store')" novalidate send-once x-data="memberForm" x-on:submit.prevent="$dispatch('ispa-send-wait', send($el))">
+    <p role="alert" class="mb-4 text-danger-ink" x-show="notice" x-text="notice" x-cloak></p>
+    <x-ispa::form-item name="name" label="Name" html-for="name"><x-ispa::input id="name" name="name" /></x-ispa::form-item>
+    <x-ispa::form-item name="email" label="Email" html-for="email"><x-ispa::input id="email" name="email" /></x-ispa::form-item>
+    <x-ispa::button native-type="submit" variant="primary">Save</x-ispa::button>
+</x-ispa::form>
+```
+
+Trong file JavaScript chính, trước `Alpine.start()`:
+
+```js
+Alpine.data('memberForm', () => ({
+  notice: '',
+  async send(form) {
+    this.notice = ''
+    const sent = new FormData(form)
+    try {
+      const answer = await fetch(form.action, { method: 'POST', body: sent, headers: { Accept: 'application/json' } })
+      if (answer.status === 422) {
+        const { unknown, stale } = this.$ispaErrors((await answer.json()).errors, { sent, form })
+        const late = Object.keys(stale).length ? ['The form changed while it was saved. Save again.'] : []
+        this.notice = [...Object.values(unknown).flat(), ...late].join(' ')
+      } else if (answer.ok) location.assign((await answer.json()).url)
+      else this.notice = answer.status === 419 ? 'This page is too old. Load it again.' : 'Nothing was saved. Try again.'
+    } catch {
+      this.notice = 'The server could not be reached. Try again.'
+    }
+  },
+}))
+```
+
+Controller vẫn kiểm tra dữ liệu như mọi khi, và khi thành công thì trả về JSON, ở đây là địa chỉ của trang tiếp theo: `return ['url' => route('members.index')];`.
+
+- **Tên của lỗi chính là tên của form item,** kể cả tên có dấu chấm như `rows.0.price`. Lỗi của một phần tử trong danh sách, chẳng hạn `tags.0`, được hiển thị ở trường `tags`.
+- **Focus** chuyển tới trường đầu tiên bị lỗi theo thứ tự trên trang. Nếu trường nằm trong panel hay tab đang đóng thì panel, tab đó được mở trước.
+- **Thông báo được gỡ** khi trường của nó thay đổi, ở lần gọi tiếp theo, và khi form được reset. `$ispaErrors({})` gỡ tất cả.
+- **`sent` là dữ liệu bạn đã gửi.** Nhờ nó, thông báo cho một trường đã bị sửa trong lúc chờ sẽ không được hiển thị mà được trả lại trong `stale`. `unknown` chứa những lỗi không có form item tương ứng.
+- **Nhiều form trên một trang** không lẫn vào nhau, kể cả khi trùng tên trường. Lỗi được đưa vào `form` bạn truyền, hoặc vào form bao quanh phần tử. Mỗi trường cần có `id` riêng.
+- **`ispa-send-wait` kèm promise** giúp `send-once` vẫn có tác dụng, nên form không gửi thêm lần nào cho tới khi có phản hồi.
+
+Mỗi form chỉ nên gửi theo một cách. Thông báo do lần tải trang trước ghi ra vẫn nằm ở trường mà phản hồi mới không nhắc đến.
+
+Ngoài Alpine, đây là một hàm thông thường: bạn `import { showFormErrors } from '@ispa-tech/element-alpine'` rồi gọi `showFormErrors(form, errors, sent)`.
 
 ## HTML thuần
 
@@ -190,7 +224,7 @@ function showErrors(form, errors) {
 ```
 
 - `<ispa-form>` bao quanh thẻ `<form>`, như trong phần [Form](/getting-started/html#form).
-- Trường có thuộc tính `data-message` sẽ hiển thị nội dung của thuộc tính này thay cho thông báo của server. Với trường mà server có thể báo lỗi, bạn nên dùng thuộc tính của từng loại kiểm tra, chẳng hạn `data-value-missing`.
+- Từ bản 2026.12.28, trường có thuộc tính `data-message` cũng hiển thị thông báo của server. Ở các bản trước, nội dung của thuộc tính này chiếm chỗ của thông báo đó, nên với trường mà server có thể báo lỗi, bạn hãy dùng thuộc tính của từng loại kiểm tra, chẳng hạn `data-value-missing`.
 - Lỗi có tên không khớp với trường nào sẽ không được hiển thị, nên bạn cần tự đưa lỗi đó lên phía trên form.
 
 Bài [CRUD đầu tiên với HTML thuần](/guides/first-crud-html#5-viet-script) có đủ mã nguồn của cả trang.

@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-File README trong thư mục này ghi rõ những chỗ ứng dụng phải tự xử lý vì package React chưa hỗ trợ, chẳng hạn component form.
+Các form dùng hook của package React, xem [Form trong React](/guides/react-form). File README trong thư mục này ghi rõ những phần ứng dụng tự làm vì package chưa có sẵn.
 
 ## Giới hạn
 

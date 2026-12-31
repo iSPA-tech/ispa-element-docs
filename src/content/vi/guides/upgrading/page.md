@@ -26,12 +26,12 @@ Nếu dự án còn có `@ispa-tech/element-contracts` hoặc skill dành cho co
 Từ bản 2026.12.26, `@ispa-tech/element-codemod` giúp giữ một số phiên bản iSPA Element thống nhất trong toàn bộ dự án, kể cả các workspace. Bạn chạy công cụ trong thư mục dự án:
 
 ```bash
-npx @ispa-tech/element-codemod check                            # dự án đang dùng gì, số phiên bản lệch ở đâu
-npx @ispa-tech/element-codemod upgrade --version 2027.1.1 --dry-run   # những gì sẽ đổi và cần xử lý; chưa ghi gì
-npx @ispa-tech/element-codemod upgrade --version 2027.1.1       # ghi package.json và in ra lệnh cài đặt
-# tự chạy lệnh cài đặt vừa được in ra: lệnh này ghi lockfile
+npx @ispa-tech/element-codemod check                            # what the project has, and where the numbers disagree
+npx @ispa-tech/element-codemod upgrade --version 2027.1.1 --dry-run   # what would change, and what to act on; nothing is written
+npx @ispa-tech/element-codemod upgrade --version 2027.1.1       # writes package.json and prints the install command
+# run the printed install command yourself: it writes the lock file
 npx @ispa-tech/element-codemod verify
-git diff                                                        # xem lại, kiểm thử rồi commit: công cụ không commit
+git diff                                                        # review, test, commit: the tool commits nothing
 ```
 
 Trong ví dụ, `2027.1.1` là phiên bản bạn muốn chuyển đến. Khi viết số phiên bản, đừng thêm số 0 ở đầu tháng và số thứ tự, vì công cụ không chấp nhận dạng `2027.01.01`.
@@ -43,6 +43,68 @@ Trong ví dụ, `2027.1.1` là phiên bản bạn muốn chuyển đến. Khi vi
 - Exit code `0` nghĩa là mọi thứ khớp nhau, `1` là có chỗ không khớp, còn `2` là công cụ dừng lại hoặc chạy lỗi.
 
 Các tùy chọn khác như `--offline`, `--json` và `--report` được mô tả trong [README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme).
+
+## Thay đổi trong bản 2026.12.28
+
+Với ứng dụng web, bạn không phải sửa mã. Các tùy chọn mới đều tắt cho tới khi bạn dùng. Nếu có test, hãy xem hai mục đầu tiên, còn nếu có ứng dụng trên điện thoại thì xem phần cuối.
+
+- **Danh sách của select** mang tên theo nhãn của trường, trong Vue, React và Blade. Trước đây danh sách mang tên theo placeholder. Test nào đang tìm `getByLabel('Country')` có thể gặp hai phần tử, khi đó bạn dùng `getByRole('combobox', { name: 'Country' })`.
+- **Thông báo dưới trường** bắt đầu thấp hơn 2 px, riêng Blade thấp hơn 6 px, nên ảnh chụp trong test có thể khác đi.
+- **Blade và package npm `@ispa-tech/element-alpine`** phải nâng cùng lúc, vì view mới cần script mới.
+
+**Tính năng mới, dùng khi bạn cần:**
+
+| Nội dung | Ở đâu | Xem |
+| --- | --- | --- |
+| Bảng hiển thị nhãn và giá trị khi khung hẹp: `stack`, `fold`, `label`, `caption` | Vue, React, Blade | [Bảng trên điện thoại và trong drawer](/guides/responsive-table) |
+| Hook cho form: `useIspaForm` | React | [Form trong React](/guides/react-form) |
+| Chỉ nạp phần style bạn dùng: `@ispa-tech/element-react/styled` | React | [Chỉ nạp phần style bạn dùng](/getting-started/react#chi-nap-phan-style-ban-dung) |
+| Select hỏi ứng dụng của bạn: `remote` | Blade | [Chọn từ nhiều bản ghi trong Blade](/guides/blade-remote-select) |
+| Lỗi của phản hồi 422 hiện tại các trường: `$ispaErrors` | Blade | [Hiển thị lỗi từ server trong form](/guides/server-errors#form-blade-do-script-gui) |
+| Các định dạng khác khi gõ: `inputFormats` | Vue, React, Blade | [Ngày và giờ](/guides/dates#cac-dinh-dang-khac-khi-go) |
+| Không cần `'unsafe-eval'` khi dùng `@alpinejs/csp` | Blade | [Blade không cần unsafe-eval](/guides/existing-project#blade-khong-can-unsafe-eval) |
+| `destroyOnClose` trên modal | React | [Form và hộp thoại khi đang lưu](/getting-started/react#form-va-hop-thoai-khi-dang-luu) |
+| `routeLinks` cho router của ứng dụng | React, Vue | [Next.js](/getting-started/react#next-js) |
+| Cấp tiêu đề của alert: `headingLevel` | Vue, React, Svelte, Astro, Blade | [Alert](/components/alert) |
+
+**Những phần bạn tự làm trước đây và giờ có thể bỏ:**
+
+- Blade: dòng `@source` cho `element-blade/src`, và rule CSS tạo viền focus cho checkbox và radio khi dùng cùng `@tailwindcss/forms`.
+- Blade: ô tìm kiếm kèm radio dùng thay select khi có nhiều bản ghi.
+- React: state tự viết cho giá trị, thông báo và trạng thái bận của nút trong form.
+- Vue, React, Blade: danh sách card thứ hai dành cho điện thoại đặt bên cạnh bảng.
+- Tailwind CSS 3 dùng `element-css`: bản sao file CSS trong thư mục public.
+
+### React Native và Flutter
+
+Không có tên nào thay đổi. Các phần dưới đây hoạt động khác trước, nên bạn hãy rà lại trong ứng dụng:
+
+| Phần | Trước đây | Bây giờ | Trong mã của bạn |
+| --- | --- | --- | --- |
+| Popconfirm khi thao tác thất bại, cả hai | Popconfirm đóng lại, trông như đã thành công | Popconfirm vẫn mở để người dùng thử lại | Tự hiển thị lỗi. Bỏ đoạn mã mở lại popconfirm |
+| Popconfirm có `danger`, Flutter | Focus ban đầu ở nút OK | Focus ở nút Cancel | Test nào nhấn Enter để xóa thì phải sửa |
+| Modal trong lúc việc của OK đang chạy, cả hai | Cancel và Back đóng được modal, dù công việc vẫn có thể thành công | Hai nút này không làm gì cho tới khi công việc xong | Đặt giới hạn thời gian cho request. Nếu vẫn muốn đóng, trong React Native bạn đặt `open`, còn trong Flutter dùng `Navigator.pop` |
+| Ô số, React Native | Một button có thể lưu con số cũ | Khi bấm một button của package, số đang gõ được nhận trước | Với `Pressable` tự viết, gọi `Keyboard.dismiss()` trong `onPressIn` |
+| Ô số, Flutter | Dấu phẩy thập phân bị mất | `12,5` được hiểu là 12.5 | Bỏ `parser` nếu bạn viết nó chỉ để xử lý dấu phẩy |
+| Date picker nhận giá trị UTC, Flutter | Kết quả trả về là giờ địa phương có cùng số giờ trên đồng hồ | Kết quả trả về ở UTC, đúng ngày và giờ đã hiển thị | Xem bên dưới |
+| Editable text nhận giá trị khác trong lúc đang sửa, cả hai | Nội dung có thể bị lưu vào bản ghi mới | Việc sửa kết thúc | Cho mỗi bản ghi một `key` riêng |
+
+**Nếu ứng dụng Flutter của bạn đang tự bù múi giờ,** hãy kiểm tra lại đoạn mã đó. Khi bạn truyền cho `IDatePicker` hoặc `IRangePicker` một giá trị UTC, kết quả trả về giờ đã đúng sẵn:
+
+```dart
+// Give and take UTC. No correction is needed any more.
+IDatePicker(value: meeting, showTime: true, onChanged: (picked) => setState(() => meeting = picked));
+```
+
+| Cách bù của bạn | Với bản 2026.12.28 |
+| --- | --- |
+| `DateTime.utc(picked.year, picked.month, picked.day, picked.hour, picked.minute)` | Vẫn đúng. Bạn có thể bỏ |
+| `picked.toUtc().add(picked.timeZoneOffset)` | Vẫn đúng, vì offset của một giá trị UTC bằng 0. Bạn có thể bỏ |
+| `picked.toUtc().add(DateTime.now().timeZoneOffset)` | **Nay đã sai.** Thời gian bị dịch thêm một lần nữa. Hãy bỏ |
+
+Giá trị theo giờ địa phương vẫn cho kết quả theo giờ địa phương như trước. Muốn hiển thị một thời điểm UTC theo đồng hồ của người dùng, bạn truyền `value.toLocal()` và gửi đi `picked.toUtc()`.
+
+Các thay đổi này đã được thử trên simulator của iOS và Android, nhưng chưa thử trên điện thoại thật, với bàn phím tiếng Việt thật hay với trình đọc màn hình.
 
 ## Thay đổi trong bản 2026.12.27
 

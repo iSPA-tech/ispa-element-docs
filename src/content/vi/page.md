@@ -95,7 +95,7 @@ Package `@ispa-tech/element-contracts` chứa tên prop, event và slot của m�
 
 - Mọi component đều đang ở giai đoạn beta. Component đã được phát hành và kiểm tra, nhưng tên gọi và cách hoạt động vẫn có thể thay đổi giữa các phiên bản. Xem [Tình trạng và hỗ trợ](/support).
 - Số component ở mỗi package một khác. React, HTML, Svelte và Astro có đủ những component mà phần lớn các trang cần, nhưng chưa có menu, upload hay biểu đồ.
-- Bản Blade chưa có biểu đồ. Bản React không có component form tự kiểm tra dữ liệu mà chỉ hiển thị lỗi do thư viện form của bạn đưa vào.
+- Bản Blade chưa có biểu đồ. Bản React có hook cho form nhưng không có component form. Bảng chuyển sang dạng xếp dọc trên điện thoại chỉ có ở Vue, React và Blade.
 - Số phiên bản gồm năm, tháng và số thứ tự, không theo semantic version. Bạn nên cài cố định một phiên bản và đọc [ghi chú nâng cấp](/guides/upgrading) trước khi đổi sang bản khác.
 - Việc kiểm thử tự động chỉ chạy trên Chromium. Bạn nên mở thử các trang quan trọng của mình trên Safari và Firefox. Xem [Trình duyệt được hỗ trợ và giới hạn đã biết](/guides/browser-support).
 - Từ bản 2026.12.27, component Vue đã render được trên server, nhưng chưa có ứng dụng Nuxt nào được thử.

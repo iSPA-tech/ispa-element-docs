@@ -22,9 +22,9 @@ Một phụ huynh gọi đến hỏi lớp gốm thứ Ba còn chỗ không. Tro
 
 {% screenshot name="courses-list" alt="Danh sách khóa học với ô tìm kiếm, hai bộ lọc, thanh số chỗ ở từng dòng và số trang" caption="Trang 2 của danh sách khóa học. Các số trang là liên kết do Laravel tạo." /%}
 
-{% screenshot name="courses-enrol" alt="Hộp thoại ghi danh với hai học viên tìm được và lựa chọn giữa một chỗ trong lớp và danh sách chờ" caption="Ghi danh. Server trả kết quả tìm học viên bằng một đoạn Blade." /%}
+{% screenshot name="courses-enrol" alt="Hộp thoại ghi danh với hai học viên tìm được và lựa chọn giữa một chỗ trong lớp và danh sách chờ" caption="Ghi danh. Trong lúc bạn gõ tên, select hỏi server để tìm học viên." /%}
 
-{% screenshot name="courses-phone" alt="Ba màn hình của ứng dụng trên điện thoại: hôm nay, một khóa học và hộp thoại ghi danh" caption="Trên điện thoại, bảng được thay bằng các thẻ." /%}
+{% screenshot name="courses-phone" alt="Ba màn hình của ứng dụng trên điện thoại: hôm nay, một khóa học và hộp thoại ghi danh" caption="Trên điện thoại, mỗi dòng của bảng thành một khối gồm các cặp nhãn và giá trị." /%}
 
 ## Laravel và component phối hợp ra sao
 

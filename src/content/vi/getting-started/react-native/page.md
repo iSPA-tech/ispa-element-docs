@@ -114,7 +114,7 @@ export function DeleteOrder({ remove }: { remove: () => Promise<void> }) {
 }
 ```
 
-Button OK giữ trạng thái đang xử lý cho tới khi promise của `onOk` hoàn tất. Bạn có thể gọi `toast` ở bất cứ đâu, kể cả bên ngoài component, miễn là ứng dụng có một `IToaster`.
+Button OK giữ trạng thái đang xử lý cho tới khi promise của `onOk` hoàn tất, và trong thời gian đó người dùng không đóng được hộp thoại. Nếu promise bị reject, hộp thoại vẫn mở, nên bạn hãy hiển thị lỗi và đặt giới hạn thời gian cho request. Bạn có thể gọi `toast` ở bất cứ đâu, kể cả bên ngoài component, miễn là ứng dụng có một `IToaster`.
 
 ## Chế độ tối và màu của bạn
 

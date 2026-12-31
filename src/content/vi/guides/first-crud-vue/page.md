@@ -15,7 +15,7 @@ Máy của bạn cần có Node.js 22.12 trở lên kèm npm. Bạn cũng nên t
 npm create vite@latest my-products -- --template vue-ts --no-interactive
 cd my-products
 npm install
-npm install --save-exact @ispa-tech/element-vue@2026.12.27 @ispa-tech/element-tokens@2026.12.27 dayjs
+npm install --save-exact @ispa-tech/element-vue@2026.12.28 @ispa-tech/element-tokens@2026.12.28 dayjs
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 
@@ -458,5 +458,6 @@ Bạn xem thêm các trường hợp khác ở trang [Xử lý sự cố](/guide
 ## Bước tiếp theo
 
 - **Dùng API của bạn.** Bạn chỉ cần sửa `src/api.ts`. Nếu API viết bằng Laravel, một controller lọc theo `search`, trả về `Product::paginate(5)` và gọi `$request->validate()` là đã có đúng định dạng này. Trong model, hãy đặt cast `float` cho `price` để giá được trả về ở dạng số. API thật cần có đăng nhập và phải tự kiểm tra mọi quyền.
-- **Đưa nội dung tìm kiếm vào địa chỉ trang** để nút Back và liên kết chia sẻ hoạt động đúng, đồng thời hiển thị danh sách dạng thẻ trên điện thoại. [Starter kit cho Vue](/starters#vue) đã làm sẵn cả hai việc.
+- **Đưa nội dung tìm kiếm vào địa chỉ trang** để nút Back và liên kết chia sẻ hoạt động đúng. [Starter kit cho Vue](/starters#vue) đã làm sẵn việc này.
+- **Cần thêm cột?** Xem [Bảng trên điện thoại và trong drawer](/guides/responsive-table), ở đó mỗi bản ghi hiển thị thành các cặp nhãn và giá trị khi bảng bị hẹp.
 - Tra cứu các component khác ở [trang component](/components), và đổi sang màu của bạn theo hướng dẫn ở trang [Theming](/guides/theming).

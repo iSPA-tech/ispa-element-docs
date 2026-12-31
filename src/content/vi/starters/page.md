@@ -52,7 +52,7 @@ php artisan serve
 ## Có sẵn những gì
 
 - Bố cục có thanh điều hướng, giao diện sáng và tối, dùng được từ chiều rộng 360 px.
-- Danh sách có tìm kiếm và phân trang.
+- Danh sách có tìm kiếm và phân trang. Trên điện thoại, bảng hiển thị mỗi bản ghi thành các cặp nhãn và giá trị.
 - Thêm và sửa trong hộp thoại, xóa sau khi người dùng xác nhận.
 - Kiểm tra dữ liệu tại từng trường, kể cả lỗi do server trả về.
 - Trạng thái trống và trạng thái lỗi có nút thử lại, riêng bản Vue và React có thêm trạng thái đang tải.
