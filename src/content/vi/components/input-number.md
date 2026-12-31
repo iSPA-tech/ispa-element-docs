@@ -26,12 +26,13 @@ reduced:
 
 | Adapter | Trong lúc gõ | Khi rời ô hoặc nhấn Enter | Gửi mà không qua hai thao tác trên (`requestSubmit()` trong script) |
 |---|---|---|---|
-| Vue, React, React Native, Flutter | số ngoài khoảng không được báo lên; giá trị giữ ở số hợp lệ gần nhất | giá trị thành giới hạn gần nhất và được báo lên | giá trị hợp lệ gần nhất, không phải văn bản trong ô |
+| Vue, React | số ngoài khoảng không được báo lên; giá trị giữ ở số hợp lệ gần nhất trước đó | giá trị thành giới hạn gần nhất và được báo lên | giống như khi rời ô |
+| React Native, Flutter | như trên | như trên | không có form: giá trị hợp lệ gần nhất trước đó, không phải văn bản trong ô |
 | Blade với Alpine | tương tự đối với `change` và `x-model` | văn bản thành giới hạn gần nhất | văn bản đúng như đã gõ |
 | Blade không có JavaScript | không làm gì | không làm gì | văn bản đúng như đã gõ: `min` và `max` chỉ được công bố cho trình đọc màn hình |
 | Svelte, Astro, HTML | không làm gì | không làm gì | ô `type="number"` gốc: trình duyệt chặn lần submit và nêu lý do, trừ khi form có `novalidate` |
 
-- Ở hai dòng đầu, giá trị ngoài giới hạn do trang đưa vào được hiện đúng như vậy, và bị sửa ngay khi người dùng đi qua ô, kể cả khi không gõ gì.
+- Ở ba dòng đầu, giá trị ngoài giới hạn do trang đưa vào được hiện đúng như vậy, và bị sửa ngay khi người dùng đi qua ô, kể cả khi không gõ gì.
 - Muốn để rule hoặc server quyết định giá trị nào được phép, hãy bỏ `min` và `max` rồi đưa giới hạn vào rule. Khi đó các nút tăng giảm và phím mũi tên cũng không còn giới hạn.
 
 ## Bước nhảy

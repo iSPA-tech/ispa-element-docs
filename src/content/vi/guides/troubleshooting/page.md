@@ -22,7 +22,7 @@ Mỗi mục dưới đây là một lỗi bạn có thể gặp với phiên b�
 
 Đường dẫn được tính từ `resources/css/app.css`. Laravel lưu lại view đã biên dịch, nên trang có thể vẫn hiển thị đúng nhờ bản build cũ dù dòng `@source` đang sai. Hãy chạy `php artisan view:clear` trước khi build rồi kiểm tra lại.
 
-**HTML thuần.** Component được dùng qua class, ví dụ `class="ispa-pagination"`, lấy style từ `@ispa-tech/element-css/<name>.css`. Script của `@ispa-tech/element-html` chỉ cần cho các custom element, ví dụ `<ispa-dialog>`.
+**HTML thuần.** Component được dùng qua class, ví dụ `class="ispa-pagination"`, lấy style từ `@ispa-tech/element-css/<name>.css`. Script của `@ispa-tech/element-html` cần cho các custom element, ví dụ `<ispa-dialog>`, và cho một số component được dùng qua class: nút đóng của alert, tag hoặc badge, các nút trong ô nhập, toggle button, và trạng thái đang xử lý để chặn lần bấm thứ hai.
 
 ## `<i-button>` hiện ra như văn bản thường, console báo "Failed to resolve component"
 
@@ -34,7 +34,7 @@ Hãy import component theo tên ngay trong file dùng nó, hoặc cài plugin m�
 import { IButton } from '@ispa-tech/element-vue'
 ```
 
-Import theo tên còn giúp bundle nhỏ hơn. Ở ví dụ `vue-admin-list`, khi chuyển từ plugin sang import theo tên, JavaScript giảm từ 812 kB xuống 345 kB.
+Import theo tên còn giúp bundle nhỏ hơn. Ở ví dụ `vue-admin-list`, JavaScript nặng 814 kB khi dùng plugin và 345 kB khi import theo tên, tính trước khi nén (250 kB và 110 kB với gzip).
 
 ## Button hiển thị sai kiểu mà không có cảnh báo
 

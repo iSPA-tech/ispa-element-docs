@@ -4,7 +4,7 @@ import { createLoader } from 'simple-functional-loader'
 import * as path from 'path'
 import * as url from 'url'
 
-import { getPage, listSlugs, locales } from '../lib/content/pages.mjs'
+import { getPage, isRealPage, listSlugs, locales } from '../lib/content/pages.mjs'
 
 const __filename = url.fileURLToPath(import.meta.url)
 const slugify = slugifyWithCounter()
@@ -56,6 +56,7 @@ export default function withSearch(nextConfig = {}) {
             let slugs = listSlugs()
             let data = locales.flatMap((locale) =>
               slugs.flatMap((slug) => {
+                if (!isRealPage(locale, slug)) return []
                 let page = getPage(locale, slug)
                 if (!page) return []
                 let ast = Markdoc.parse(page.markdown)
@@ -71,56 +72,9 @@ export default function withSearch(nextConfig = {}) {
             return `
               import FlexSearch from 'flexsearch'
 
-              let sectionIndex = new FlexSearch.Document({
-                tokenize: 'full',
-                document: {
-                  id: 'url',
-                  index: 'content',
-                  store: ['title', 'pageTitle', 'locale'],
-                },
-                context: {
-                  resolution: 9,
-                  depth: 2,
-                  bidirectional: true
-                }
-              })
+              import { createSearch } from '../lib/search-core.mjs'
 
-              let data = ${JSON.stringify(data)}
-
-              for (let { url, sections, locale } of data) {
-                for (let [title, hash, content] of sections) {
-                  sectionIndex.add({
-                    url: url + (hash ? ('#' + hash) : ''),
-                    title,
-                    content: [title, ...content].join('\\n'),
-                    pageTitle: hash ? sections[0][0] : undefined,
-                    locale,
-                  })
-                }
-              }
-
-              export function search(query, options = {}) {
-                let { localeScope, ...searchOptions } = options
-                let result = sectionIndex.search(query, {
-                  ...searchOptions,
-                  enrich: true,
-                })
-                if (result.length === 0) {
-                  return []
-                }
-                let items = result[0].result.map((item) => ({
-                  url: item.id,
-                  title: item.doc.title,
-                  pageTitle: item.doc.pageTitle,
-                  locale: item.doc.locale,
-                }))
-
-                if (typeof localeScope === 'string') {
-                  items = items.filter((item) => item.locale === localeScope)
-                }
-
-                return items
-              }
+              export const search = createSearch(FlexSearch, ${JSON.stringify(data)})
             `
           }),
         ],

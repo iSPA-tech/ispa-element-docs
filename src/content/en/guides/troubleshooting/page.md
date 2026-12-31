@@ -22,7 +22,7 @@ Each entry below is a fault that you can meet with a released version. The cause
 
 The paths count from `resources/css/app.css`. Laravel keeps compiled views, so a page can look right from an old build while the source line is wrong. Run `php artisan view:clear` before you build and check again.
 
-**Plain HTML.** A component that is used through a class, such as `class="ispa-pagination"`, gets its styles from `@ispa-tech/element-css/<name>.css`. The script of `@ispa-tech/element-html` is needed only for the custom elements, such as `<ispa-dialog>`.
+**Plain HTML.** A component that is used through a class, such as `class="ispa-pagination"`, gets its styles from `@ispa-tech/element-css/<name>.css`. The script of `@ispa-tech/element-html` is needed for the custom elements, such as `<ispa-dialog>`, and for some components that are used through a class: the close button of an alert, a tag or a badge, the buttons in a field, the toggle button, and the busy state that stops a second press.
 
 ## `<i-button>` shows as plain text, and the console says "Failed to resolve component"
 
@@ -34,7 +34,7 @@ Import the component by name in the file that uses it, or install the plugin onc
 import { IButton } from '@ispa-tech/element-vue'
 ```
 
-Importing by name also keeps the bundle small. In the example `vue-admin-list`, moving from the plugin to named imports took the JavaScript from 812 kB to 345 kB.
+Importing by name also keeps the bundle small. In the example `vue-admin-list`, the JavaScript is 814 kB with the plugin and 345 kB with named imports, before compression (250 kB and 110 kB with gzip).
 
 ## A button has the wrong look and nothing warns
 

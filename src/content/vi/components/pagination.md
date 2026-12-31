@@ -34,7 +34,7 @@ Khi có tối đa bảy trang, tất cả đều được hiện (tối đa năm
   | Vue | `item` | Trang 3, trang chứa mục 41 |
   | React, Svelte, React Native, Flutter | `page` | Trang 5, bắt đầu từ mục 81 |
   | Blade | Trang 1 | Trang 1 |
-  | Astro, HTML | Không có ô chọn kích thước trang | |
+  | Astro, HTML | Không có bộ chọn kích thước | |
 
 - **Vue.** Kích thước trang mới giữ lại mục đầu tiên đang hiển thị: trang mới là trang chứa mục đó. Đây là mặc định riêng của Vue.
 - Những gì được báo khi đổi kích thước. Chỉ tải dữ liệu một lần, từ lời gọi cuối cùng trong danh sách:
@@ -43,12 +43,12 @@ Khi có tối đa bảy trang, tất cả đều được hiện (tối đa năm
   - **Flutter** gọi `onPageSizeChanged`, sau đó `onChanged` nếu trang đổi, cả hai trước lần build tiếp theo. Hãy giữ trang và kích thước ở hai trường rồi tải sau khi có cả hai. Trong Flutter, tùy chọn này là enum `IPaginationKeep`.
   - **Blade** gửi một request GET với kích thước mới. Trang không được gửi kèm, tức là trang 1. Với `keep-on-resize`, trang cũng được gửi và do Alpine điền vào; không có JavaScript thì là trang 1.
   - Chọn lại kích thước đang dùng thì không báo gì.
-- `ITable` nhận `keepOnResize` trong object `pagination`, trừ Flutter vì table ở đó không có ô chọn kích thước.
+- `ITable` nhận `keepOnResize` trong object `pagination`, trừ Flutter vì table ở đó không có bộ chọn kích thước.
 - Bấm vào trang hiện tại không phát event nào. Trang hiện tại có `aria-current="page"`.
 - Khi các nút trang không vừa trên một dòng, dạng simple được vẽ.
 - Nút trước, các trang và nút sau nằm trên cùng một dòng. Khi dòng tổng số không vừa bên cạnh, nó chiếm một dòng riêng, và bộ chọn kích thước được xuống dòng nguyên khối. Việc đo này và dạng simple cho chỗ hẹp có trong Vue; các web adapter khác xuống dòng theo từng mục.
 - Chế độ `simple` hiện nút trước, một ô nhập số trang, "/ total" và nút sau. Nhấn Enter trong ô nhập để đến trang đã nhập; số trang không tồn tại sẽ đưa đến trang gần nhất, còn văn bản không phải là số thì bị bỏ.
-- Trang vượt quá trang cuối sẽ hiển thị trang cuối. Component không phát event nào cho việc này: giá trị của trang giữ nguyên cho đến khi người dùng di chuyển. Server có bộ lọc cũng nhận giá trị cũ đó, nên hãy gửi trang 1 khi đổi bộ lọc, và giới hạn trang của request ở trang cuối: địa chỉ mà người đọc lưu lại có thể chỉ tới một trang không còn nữa.
+- Trang vượt quá trang cuối sẽ hiển thị trang cuối. Component không phát event nào cho việc này: giá trị do trang giữ không đổi cho đến khi người đọc chuyển trang. Máy chủ có lọc dữ liệu cũng nhận giá trị cũ đó, nên hãy gửi trang 1 khi bộ lọc thay đổi, và giới hạn số trang của request ở trang cuối: địa chỉ mà người đọc lưu lại có thể trỏ tới một trang không còn tồn tại.
 
 ## Lớp expressive
 

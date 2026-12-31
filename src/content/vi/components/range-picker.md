@@ -23,6 +23,7 @@ Component này dùng chung lịch với date picker, nhưng có các khác biệ
 - Khi ngày kết thúc còn đang chọn, các ngày nằm giữa ngày bắt đầu và ngày đang được rê chuột hoặc focus sẽ hiện như một khoảng đã chọn.
 - Chỉ hiện một lịch, không hiện hai lịch cạnh nhau. Cách này vừa với điện thoại. Các nút tháng và năm giúp bạn đến bất kỳ tháng nào. Các khoảng chọn nhanh được đặt qua `presets`.
 - Có thể nhập tay vào từng trường. Khi focus chuyển sang trường còn lại, ngày chọn tiếp theo sẽ đặt vào đầu đó. Văn bản được đọc khi nhấn Enter và khi rời khỏi trường, kể cả lúc panel đang mở. Một đầu được nhập trong khi đầu kia còn thiếu vẫn nằm trong trường của nó và chưa phải là giá trị: không có gì được phát ra và không có gì được gửi đi cho đến khi biết đầu còn lại. Khi focus rời khỏi control, đầu còn thiếu được đánh dấu với `ispa.rangepicker.incomplete`. Một đầu được nhập sai thứ tự so với đầu chưa thay đổi sẽ chờ trong trường của nó cho đến khi đầu kia được nhập hoặc focus rời khỏi control.
+- Văn bản không đúng định dạng hoặc là một ngày bị vô hiệu hóa vẫn nằm trong trường, được đánh dấu không hợp lệ, kèm lý do bên dưới.
 - Khi có `showTime`, khoảng chỉ được xác nhận bằng nút **OK**, và chỉ khi cả hai đầu đều đã có ngày và giờ.
 
 ## Bản nháp, xác nhận và hủy
@@ -30,7 +31,7 @@ Component này dùng chung lịch với date picker, nhưng có các khác biệ
 Panel làm việc trên một bản nháp: không có gì được phát ra trong lúc đang chọn.
 
 - **Xác nhận.** Khi không có nút **OK**, cú bấm hoàn tất lựa chọn (một ngày, hoặc ngày thứ hai của một khoảng) sẽ xác nhận và đóng panel. Khi có nút **OK**, **OK** xác nhận, và phím Enter trong trường cũng vậy: Enter nhận giá trị hợp lệ đã gõ và lựa chọn đã thực hiện trong panel đang mở. Một preset là một lựa chọn hoàn chỉnh và được xác nhận ngay. Một khoảng được xác nhận một lần, với cả hai đầu.
-- **Hủy.** Escape đóng panel, bỏ bản nháp và văn bản đã gõ; trường hiện lại giá trị đã xác nhận và nhận focus. Khi panel đang đóng, Escape trong trường cũng bỏ văn bản đã gõ theo cách đó. Ngoài ra không có thao tác nào khác là hủy: điều khiển nào có ý định hủy thì phải tự thực hiện.
+- **Hủy.** Escape đóng panel, bỏ bản nháp và văn bản đã gõ; trường hiện lại giá trị đã xác nhận và nhận focus. Khi panel đang đóng, Escape trong trường cũng bỏ văn bản đã gõ theo cách đó. Ngoài ra không có thao tác nào khác là hủy: control nào có ý định hủy thì phải nói rõ là hủy.
 - **Rời đi.** Nhấn Tab ra khỏi control, rời khỏi trường của control và bấm ra ngoài được xử lý như nhau, dù bấm vào đâu: một nút, một trường khác hay vùng trống của trang. Lựa chọn đầy đủ và hợp lệ được xác nhận trước khi cú bấm thực hiện việc của nó, và văn bản đã gõ được đọc. Nửa cặp, hoặc giá trị bị từ chối, vẫn nằm trong trường, được đánh dấu không hợp lệ kèm lý do. Lệnh submit từ script cũng được xử lý như vậy. Di chuyển giữa hai trường của một khoảng vẫn giữ bản nháp, chuyển sang cửa sổ khác cũng vậy.
 - **Cảm ứng.** Ngón tay chỉ có tác dụng khi được nhấc lên. Thao tác cuộn trang không được tính là một cú bấm: panel vẫn mở và lựa chọn giữ nguyên.
 - **Đã bị từ chối thì ở đâu cũng bị từ chối.** Giá trị bị chặn đều bị từ chối bởi **OK**, Enter, thao tác rời đi và lệnh submit, dù được gõ tay hay được chọn.

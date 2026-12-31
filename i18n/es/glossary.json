@@ -1,0 +1,400 @@
+{
+    "version": 2,
+    "register": "Neutral Spanish for an international reader. Instructions address the reader as \"tú\" with the imperative (\"instala\", \"importa\"). No regional words, no \"vosotros\".",
+    "terms": [
+        {
+            "source": "component",
+            "target": "componente"
+        },
+        {
+            "source": "form",
+            "target": "formulario"
+        },
+        {
+            "source": "loading state",
+            "target": "estado de carga"
+        },
+        {
+            "source": "permissions",
+            "target": "permisos"
+        },
+        {
+            "source": "workflow",
+            "target": "flujo de trabajo"
+        },
+        {
+            "source": "approval",
+            "target": "aprobación"
+        },
+        {
+            "source": "draft",
+            "target": "borrador"
+        },
+        {
+            "source": "screen reader",
+            "target": "lector de pantalla"
+        },
+        {
+            "source": "focus",
+            "target": "foco",
+            "note": "keyboard focus: \"el foco\"; verb \"enfocar\" or \"recibir el foco\""
+        },
+        {
+            "source": "reduced motion",
+            "target": "movimiento reducido"
+        },
+        {
+            "source": "dialog",
+            "target": "diálogo"
+        },
+        {
+            "source": "button",
+            "target": "botón"
+        },
+        {
+            "source": "table",
+            "target": "tabla"
+        },
+        {
+            "source": "row",
+            "target": "fila"
+        },
+        {
+            "source": "theme",
+            "target": "tema"
+        },
+        {
+            "source": "design token",
+            "target": "token de diseño"
+        },
+        {
+            "source": "package",
+            "target": "paquete"
+        },
+        {
+            "source": "page (of results)",
+            "target": "página"
+        },
+        {
+            "source": "date picker",
+            "target": "selector de fecha"
+        },
+        {
+            "source": "Strings (section of a component page)",
+            "target": "Textos",
+            "note": "the label the site shows"
+        },
+        {
+            "source": "spinner",
+            "target": "indicador de carga"
+        },
+        {
+            "source": "flag (in code)",
+            "target": "variable de control"
+        },
+        {
+            "source": "label",
+            "target": "etiqueta"
+        },
+        {
+            "source": "request (HTTP)",
+            "target": "petición",
+            "note": "\"solicitud de cierre\" stays for a close request"
+        },
+        {
+            "source": "expandable rows",
+            "target": "filas expandibles"
+        },
+        {
+            "source": "Expressive (layer, section heading)",
+            "target": "Capa expresiva"
+        },
+        {
+            "source": "time (timestamp)",
+            "target": "instante",
+            "note": "\"hora\" only for the time of day"
+        },
+        {
+            "source": "select, dropdown, tag (component names)",
+            "target": "select, dropdown, tag",
+            "note": "component names stay in English"
+        },
+        {
+            "source": "OK, Cancel (default button strings)",
+            "target": "OK, Cancel",
+            "note": "default strings of components stay in English"
+        },
+        {
+            "source": "form item",
+            "target": "elemento de formulario",
+            "note": "in prose; the component name and the title of its page stay in English"
+        },
+        {
+            "source": "range",
+            "target": "rango",
+            "note": "a range of dates, times or values; not \"intervalo\""
+        },
+        {
+            "source": "preset",
+            "target": "ajuste predefinido"
+        },
+        {
+            "source": "slate",
+            "target": "slate",
+            "note": "the name of the color scale stays in English"
+        },
+        {
+            "source": "admin",
+            "target": "panel de administración",
+            "note": "the administration interface of a site; not \"la administración\""
+        },
+        {
+            "source": "not supported",
+            "target": "no se admite",
+            "note": "for a feature, value or platform that the component does not handle"
+        },
+        {
+            "source": "assistive technology",
+            "target": "tecnologías de asistencia"
+        },
+        {
+            "source": "live region",
+            "target": "región dinámica",
+            "note": "first use on a page: \"región dinámica (live region)\""
+        },
+        {
+            "source": "old input",
+            "target": "datos de entrada anteriores",
+            "note": "Laravel old input; first use on a page: \"datos de entrada anteriores (old input)\""
+        },
+        {
+            "source": "trigger",
+            "target": "elemento activador",
+            "note": "the element that opens a popover, tooltip, dropdown or popconfirm; not \"disparador\""
+        },
+        {
+            "source": "default slot",
+            "target": "slot predeterminado"
+        },
+        {
+            "source": "move on (Tab key)",
+            "target": "pasa al control siguiente",
+            "note": "keyboard rows: what Tab does when it leaves the component"
+        },
+        {
+            "source": "agent skill",
+            "target": "skill para agentes"
+        },
+        {
+            "source": "plain select, native select",
+            "target": "select nativo",
+            "note": "the HTML select element; \"select simple\" would read as single choice"
+        },
+        {
+            "source": "form element (HTML form)",
+            "target": "formulario",
+            "note": "the HTML <form>; \"elemento de formulario\" is kept for the form item"
+        },
+        {
+            "source": "calm (motion preset)",
+            "target": "sereno",
+            "note": "the calm motion preset: \"el ajuste predefinido sereno\"; not \"calmado\""
+        },
+        {
+            "source": "video",
+            "target": "video",
+            "note": "without accent (neutral Spanish); not \"vídeo\""
+        },
+        {
+            "source": "leave the field (Tab or Shift+Tab)",
+            "target": "sale del campo",
+            "note": "when the row covers both Tab and Shift+Tab; \"pasa al control siguiente\" only for Tab alone"
+        },
+        {
+            "source": "path (SVG icon path)",
+            "target": "trazado",
+            "note": "the SVG path data of an icon: \"trazado SVG\"; \"ruta\" only for a URL or file path"
+        },
+        {
+            "source": "visually hidden",
+            "target": "oculto visualmente",
+            "note": "text that only assistive technology reads; not \"oculto a la vista\""
+        },
+        {
+            "source": "spring (easing)",
+            "target": "de rebote",
+            "note": "\"efecto de rebote\", \"curva de rebote\"; not \"de resorte\" or \"muelle\"; the token name `spring` stays as code"
+        },
+        {
+            "source": "dashboard",
+            "target": "panel de control",
+            "note": "an application screen of figures; not \"tablero\" or \"dashboard\""
+        }
+    ],
+    "keep": "API names (props, events, slots, methods), package names, CSS classes, file names, key names (Escape, Tab, Enter) and string keys stay exactly as in the source, also outside code.",
+    "doNotTranslate": [
+        "iSPA Element"
+    ],
+    "forbidden": [
+        {
+            "term": "vosotros",
+            "reason": "regional form"
+        },
+        {
+            "term": "vuestro",
+            "reason": "regional form"
+        },
+        {
+            "term": "vuestra",
+            "reason": "regional form"
+        },
+        {
+            "term": "ordenador",
+            "reason": "regional: write \"equipo\" or \"computadora\""
+        }
+    ],
+    "punctuation": "Straight double quotes \" \" in prose.",
+    "concepts": [
+        {
+            "concept": "Dropdown and Select",
+            "rule": "Two components. Select is a form field that chooses options; Dropdown is a menu or panel that opens beside an element. As component names both stay in English (\"un select\", \"el dropdown\"). The Spanish words in \"terms\" are only for a sentence that describes what the thing is. \"lista desplegable\" would be read as a select field: do not use it for Dropdown.",
+            "registry": [
+                "components/select",
+                "components/dropdown"
+            ],
+            "terms": [
+                {
+                    "source": "Select (described, not named)",
+                    "target": "campo de selección"
+                },
+                {
+                    "source": "Dropdown (described, not named)",
+                    "target": "menú desplegable"
+                }
+            ]
+        },
+        {
+            "concept": "Modal and Drawer",
+            "rule": "Two components on a native modal dialog element. Modal is a dialog over the page; Drawer is a panel that slides in from an edge. As component names both stay in English. \"diálogo\" is the dialog role or the Modal; never call a Drawer a \"modal\" or a Modal a \"panel lateral\".",
+            "registry": [
+                "components/modal",
+                "components/drawer"
+            ],
+            "terms": [
+                {
+                    "source": "Modal (described, not named)",
+                    "target": "diálogo modal"
+                },
+                {
+                    "source": "Drawer (described, not named)",
+                    "target": "panel lateral"
+                }
+            ]
+        },
+        {
+            "concept": "focus management",
+            "rule": "Where keyboard focus goes and returns. \"foco\" is always keyboard focus, never attention or emphasis. Keep moving focus, trapping focus inside a dialog and returning focus to the opener as three different things.",
+            "terms": [
+                {
+                    "source": "focus management",
+                    "target": "gestión del foco"
+                },
+                {
+                    "source": "move focus",
+                    "target": "mover el foco"
+                },
+                {
+                    "source": "focus trap, keeps focus inside",
+                    "target": "mantener el foco dentro"
+                },
+                {
+                    "source": "return focus",
+                    "target": "devolver el foco"
+                },
+                {
+                    "source": "focus ring, focus outline",
+                    "target": "contorno de foco"
+                }
+            ]
+        },
+        {
+            "concept": "when a field is created and where a field stands",
+            "rule": "The moment a field or item was created is a time; its position is its place in the form, list or table. Never translate one as the other: \"order\" of fields means position unless the source names a time.",
+            "terms": [
+                {
+                    "source": "creation time",
+                    "target": "momento de creación"
+                },
+                {
+                    "source": "position, order (of a field)",
+                    "target": "posición, orden"
+                }
+            ]
+        },
+        {
+            "concept": "approval and publication",
+            "rule": "Approval is a person agreeing; publication makes something live. Keep them apart.",
+            "terms": [
+                {
+                    "source": "approval",
+                    "target": "aprobación"
+                },
+                {
+                    "source": "publication, publish",
+                    "target": "publicación, publicar"
+                }
+            ]
+        },
+        {
+            "concept": "pause, revoke, disable",
+            "rule": "A pause is temporary; a revoke is permanent; a disabled control or feature stays in place and cannot be used. For a control, \"disabled\" is \"deshabilitado\".",
+            "terms": [
+                {
+                    "source": "pause",
+                    "target": "pausar"
+                },
+                {
+                    "source": "revoke",
+                    "target": "revocar"
+                },
+                {
+                    "source": "disabled (control)",
+                    "target": "deshabilitado"
+                },
+                {
+                    "source": "disable (feature)",
+                    "target": "desactivar"
+                }
+            ]
+        },
+        {
+            "concept": "permission and role",
+            "rule": "A permission is one allowed action; a role is a named set of permissions.",
+            "terms": [
+                {
+                    "source": "permission",
+                    "target": "permiso"
+                },
+                {
+                    "source": "role",
+                    "target": "rol"
+                }
+            ]
+        },
+        {
+            "concept": "backup and restore",
+            "rule": "A backup is the stored copy; a restore writes it back.",
+            "terms": [
+                {
+                    "source": "backup",
+                    "target": "copia de seguridad"
+                },
+                {
+                    "source": "restore",
+                    "target": "restaurar, restauración"
+                }
+            ]
+        }
+    ],
+    "conceptRule": "A concept names things that must stay apart in a translation. \"registry\" lists the component pages whose contract (src/generated/contracts/<id>.md) is the definition: read it there, it is not copied here."
+}

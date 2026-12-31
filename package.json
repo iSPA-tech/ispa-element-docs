@@ -20,6 +20,8 @@
         "check:snapshot": "node scripts/sync-contracts.mjs --check && node scripts/sync-examples.mjs --check && node scripts/check-groups.mjs",
         "check:ai": "npm run check:snapshot && node scripts/build-ai.mjs --check",
         "check:site": "node scripts/check-site.mjs",
+        "check:i18n": "node scripts/check-locale.mjs es",
+        "check:i18n:release": "node scripts/check-locale.mjs es --release",
         "test": "node --test scripts/test/*.test.mjs"
     },
     "browserslist": "defaults, not ie <= 11",

@@ -24,15 +24,17 @@ export function Callout({
     title,
     children,
     type = 'note',
+    lang,
 }: {
     title: string
     children: React.ReactNode
     type?: keyof typeof styles
+    lang?: string
 }) {
     const IconComponent = icons[type]
 
     return (
-        <div className={clsx('callout my-8 flex rounded-3xl p-6', styles[type].container)}>
+        <div lang={lang} className={clsx('callout my-8 flex rounded-3xl p-6', styles[type].container)}>
             <IconComponent className="h-8 w-8 flex-none" />
             <div className="ml-4 flex-auto">
                 <p className={clsx('m-0 font-display text-xl', styles[type].title)}>{title}</p>

@@ -71,7 +71,7 @@ Bạn tự viết markup, nên nội dung có trên trang trước khi script ch
 
 | Loại | Component | Khi không có script |
 | --- | --- | --- |
-| Chỉ gồm class | Button, badge, tag, card, steps, timeline, tiến độ, số liệu, phân trang, checkbox, radio, switch, đánh giá sao và một số component khác | Không có gì khác |
+| Chỉ gồm class | Button, badge, tag, card, steps, timeline, tiến độ, số liệu, phân trang, checkbox, radio, switch, đánh giá sao và một số component khác | Vẫn như vậy, chỉ khác là nút đóng của tag và badge không có tác dụng, và button đang xử lý vẫn nhận lượt bấm |
 | Phần tử có sẵn của trình duyệt, được hỗ trợ thêm | Modal và drawer (`<dialog>`), popover, collapse (`<details>`), ô nhập chữ, ô số | Vẫn mở và gửi giá trị được. Thiếu lớp nền tối, phần khóa cuộn trang và các button trong ô nhập. |
 | Thẻ bao quanh phần tử có sẵn | Select có tìm kiếm, ô chọn ngày giờ, slider, tab, table, tree, lightbox, popconfirm | Phần tử có sẵn vẫn hoạt động: select và lịch của trình duyệt, danh sách thường, liên kết tới ảnh |
 | Thẻ tự vẽ nội dung | Nút copy, tooltip, mã QR, số đếm, đồng hồ đếm ngược | Không được vẽ. Mã QR, số đếm và đồng hồ đếm ngược hiện phần bạn viết bên trong thẻ. |
