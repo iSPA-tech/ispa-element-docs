@@ -26,14 +26,14 @@ export function DocsLayout({
 
     return (
         <>
-            <div className="min-w-0 max-w-2xl flex-auto px-4 py-16 lg:max-w-none lg:pl-8 lg:pr-0 xl:px-16">
+            <main className="min-w-0 max-w-2xl flex-auto px-4 py-16 lg:max-w-none lg:pl-8 lg:pr-0 xl:px-16">
                 <article className={'main-content'}>
                     <DocsHeader title={title} titleLang={contentLang} />
                     <Prose lang={contentLang}>{children}</Prose>
                 </article>
                 <PrevNextLinks />
                 {locale && !contentLang && <TranslationNote locale={locale} />}
-            </div>
+            </main>
             {!wide && <TableOfContents tableOfContents={collectSections(nodes)} contentLang={contentLang} />}
         </>
     )

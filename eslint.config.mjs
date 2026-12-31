@@ -21,7 +21,7 @@ delete legacyConfig.rules['vue/multi-word-component-names']
 
 export default [
     {
-        ignores: ['.next/**', 'node_modules/**', 'out/**', 'dist/**'],
+        ignores: ['.next/**', 'node_modules/**', 'out/**', 'dist/**', 'public/showcase/**'],
     },
     {
         files: ['*.js', '*.cjs', '*.mjs'],

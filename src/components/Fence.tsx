@@ -8,7 +8,7 @@ export function Fence({ children, language }: { children: string; language: stri
     return (
         <Highlight code={children.trimEnd()} language={language} theme={{ plain: {}, styles: [] }}>
             {({ className, style, tokens, getTokenProps }) => (
-                <pre className={className} style={style}>
+                <pre tabIndex={0} className={className} style={style}>
                     <code>
                         {tokens.map((line, lineIndex) => (
                             <Fragment key={lineIndex}>

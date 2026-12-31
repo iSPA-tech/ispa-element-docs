@@ -100,7 +100,7 @@ IButton(variant: IButtonVariant.primary, onPressed: save, child: const Text('Sav
 
 Las tablas de las páginas de componentes usan los nombres del contrato. Así los escribe cada plataforma:
 
-| | Vue | Blade | React | Svelte | Astro y HTML puro |
+| Qué | Vue | Blade | React | Svelte | Astro y HTML puro |
 | --- | --- | --- | --- | --- | --- |
 | Valor | `v-model` | `model-value`, `x-model` | `value` y `onChange` | `bind:value` | El valor del campo nativo |
 | Abrir un modal | `v-model` | `$dispatch('ispa-dialog-open', { id })` | `open` y `onClose` | `bind:open` | Un botón con `commandfor`, o `showModal()` |
@@ -110,7 +110,7 @@ Las tablas de las páginas de componentes usan los nombres del contrato. Así lo
 
 Los dos paquetes para aplicaciones móviles:
 
-| | React Native | Flutter |
+| Qué | React Native | Flutter |
 | --- | --- | --- |
 | Valor | `value` y `onChange` | `value` y `onChanged` |
 | Abrir un modal | `open` y `onClose` | `IModal.show` o `IModal.confirm` |

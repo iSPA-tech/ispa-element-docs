@@ -143,7 +143,7 @@ IButton(variant: IButtonVariant.primary, onPressed: save, child: const Text('Sav
 
 Bảng trên trang component dùng tên trong contract. Mỗi nền tảng viết như sau:
 
-| | Vue | Blade | React | Svelte | Astro và HTML thuần |
+| Mục | Vue | Blade | React | Svelte | Astro và HTML thuần |
 | --- | --- | --- | --- | --- | --- |
 | Giá trị | `v-model` | `model-value`, `x-model` | `value` và `onChange` | `bind:value` | Giá trị của ô nhập gốc |
 | Mở modal | `v-model` | `$dispatch('ispa-dialog-open', { id })` | `open` và `onClose` | `bind:open` | Button có `commandfor`, hoặc `showModal()` |
@@ -153,7 +153,7 @@ Bảng trên trang component dùng tên trong contract. Mỗi nền tảng viế
 
 Hai package cho ứng dụng điện thoại viết như sau:
 
-| | React Native | Flutter |
+| Mục | React Native | Flutter |
 | --- | --- | --- |
 | Giá trị | `value` và `onChange` | `value` và `onChanged` |
 | Mở modal | `open` và `onClose` | `IModal.show` hoặc `IModal.confirm` |

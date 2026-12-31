@@ -65,7 +65,7 @@ const nodes = {
 
             return new Tag(
                 'div',
-                { class: 'overflow-x-auto' },
+                { class: 'overflow-x-auto', tabindex: '0' },
                 [new Tag('table', attributes, node.transformChildren(config))]
             )
         },
