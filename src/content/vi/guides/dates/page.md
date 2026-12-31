@@ -7,7 +7,7 @@ Phần lớn lỗi về ngày tháng đến từ một sự nhầm lẫn: một 
 
 ## Giá trị mà picker trả về
 
-| | Giá trị | Cách lấy chuỗi `2027-03-01` |
+| Framework | Giá trị | Cách lấy chuỗi `2027-03-01` |
 | --- | --- | --- |
 | Vue | Một giá trị `dayjs`, hoặc một chuỗi nếu bạn đặt `value-format` | `value-format="YYYY-MM-DD"` |
 | React | Một `Date` theo múi giờ của trình duyệt, hoặc `null` | Một hàm nhỏ, xem phần [React](#react) |

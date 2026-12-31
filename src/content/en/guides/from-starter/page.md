@@ -21,7 +21,7 @@ Write `react` or `laravel-blade` in place of `vue`. Then start it as the README 
 
 ## 2. Give it your name
 
-| | Vue and React | Laravel Blade |
+| To change | Vue and React | Laravel Blade |
 | --- | --- | --- |
 | Name on the page | Search for `Riverside Cycling Club` in `index.html` and `src` | `APP_NAME` in `.env` and in `.env.example` |
 | Name of the project | `name` in `package.json` | `name` in `composer.json` and `package.json` |

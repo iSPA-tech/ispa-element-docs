@@ -7,7 +7,7 @@ Most faults with dates come from one mix-up: a **day**, such as a birthday, is t
 
 ## What a picker gives you
 
-| | Value | To get the text `2027-03-01` |
+| Framework | Value | To get the text `2027-03-01` |
 | --- | --- | --- |
 | Vue | A `dayjs` value, or a text when you set `value-format` | `value-format="YYYY-MM-DD"` |
 | React | A `Date` in the time zone of the browser, or `null` | A small function, see [React](#react) |

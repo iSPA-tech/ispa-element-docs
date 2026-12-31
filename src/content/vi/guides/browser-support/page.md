@@ -20,7 +20,7 @@ Với collapse HTML thuần có các panel dùng chung `name`, mỗi lúc chỉ 
 
 Các bài test chạy tự động. Firefox và WebKit là các bản build của công cụ kiểm thử Playwright. WebKit là engine của Safari, không phải chính trình duyệt Safari.
 
-| | Chromium | Firefox | WebKit |
+| Nội dung kiểm thử | Chromium | Firefox | WebKit |
 | --- | --- | --- | --- |
 | Mọi ví dụ của Vue, React, Blade, HTML và Svelte: sáng và tối, 375 px, bàn phím, giảm chuyển động, axe | Sau mỗi thay đổi | Không | Không |
 | Những gì trường và form gửi đi, chẳng hạn ngày gõ tay, phản hồi đến muộn và gửi hai lần | Sau mỗi thay đổi | Trước khi phát hành | Trước khi phát hành |

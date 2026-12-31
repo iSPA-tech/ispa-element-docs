@@ -20,7 +20,7 @@ In a plain HTML collapse whose panels share a `name`, one panel stays open at a 
 
 The tests are automatic. Firefox and WebKit are the builds of the test tool Playwright. WebKit is the engine of Safari, not Safari itself.
 
-| | Chromium | Firefox | WebKit |
+| Checks | Chromium | Firefox | WebKit |
 | --- | --- | --- | --- |
 | Every example of Vue, React, Blade, HTML and Svelte: light and dark, 375 px, keyboard, reduced motion, axe | On every change | No | No |
 | What fields and forms send, such as typed dates, late answers and double submits | On every change | Before the release | Before the release |

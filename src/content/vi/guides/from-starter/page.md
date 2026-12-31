@@ -21,7 +21,7 @@ Thay `vue` bằng `react` hoặc `laravel-blade` nếu cần. Sau đó khởi đ
 
 ## 2. Đặt tên của bạn
 
-| | Vue và React | Laravel Blade |
+| Cần sửa | Vue và React | Laravel Blade |
 | --- | --- | --- |
 | Tên trên trang | Tìm `Riverside Cycling Club` trong `index.html` và `src` | `APP_NAME` trong `.env` và `.env.example` |
 | Tên dự án | `name` trong `package.json` | `name` trong `composer.json` và `package.json` |
