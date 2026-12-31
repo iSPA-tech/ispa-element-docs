@@ -43,3 +43,6 @@ next-env.d.ts
 /public/llms-full.txt
 /public/api/
 /public/en/
+
+# written by scripts/build-offline.mjs
+/.offline/
