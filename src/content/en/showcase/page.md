@@ -1,39 +1,36 @@
 ---
 title: Showcase
-description: Applications built with iSPA Element that you can open and use, with their source code.
+description: Three complete applications built with iSPA Element for Vue, React and Laravel Blade, with their screens, their source code and their limits.
 ---
 
-These applications run in your browser. They use the released packages, their data is invented, and they have no server and no account. What you change stays in your browser.
+Three applications show the components in daily work: a library, a project team and a training centre. Each is built only from the released packages, and all their data is invented.
+
+They are demonstrations, not products. None has a login, and none has been used by a real organization. Two of them run in your browser. The Laravel application needs a server, so you see it here in pictures and run it on your own computer.
 
 ## Library Management
 
-A lending desk for a small library, made with Vue. [Open Library Management](https://element.ispa.tech/showcase/library/), or read [its source code](https://github.com/iSPA-tech/ispa-element/tree/main/examples/library-management).
+The lending desk of a small library: lend, return and renew books, look after readers, and see what is due today.
 
-| Screen | What it is for |
-| --- | --- |
-| Today | Loans that are overdue or due today, with Return and Renew |
-| Lend a book | Choose a reader and a book, check the dates, and add a reader on the spot |
-| Loans and returns | Search by reader, card, title or ISBN |
-| Books | Search and filter, add, edit and delete |
-| Readers | Accounts, the books on loan, the history, and blocking |
+{% application id="library" brief=true alt="The screen Today of the library, with figures at the top and the overdue loans below" /%}
 
-Some things to try:
+## Project Tasks
 
-- Under **Demo tools**, let the server answer slowly or let it fail, and look at what each screen does.
-- Empty the library to see the empty states. **Reset demo data** brings everything back.
-- Add a reader with an email address that another reader has. The refusal of the server is shown at its field.
-- Return a book with the keyboard. The focus goes to the next loan.
+Projects and tasks of a small team, as a list and as a board, with priorities, due dates and the person who does the work.
 
-The application is in English. It is a preview, and it was tested in Chromium only.
+{% application id="projects" brief=true alt="The task board, with columns from To do to Done" /%}
 
-## Admin list
+## Course Registration
 
-One list with filters, a table and an edit form, made with Vue, in English and Vietnamese. [Open the admin list](https://examples-element.ispa.tech/demo/admin-list/), or read [its source code](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list).
+The desk of a training centre: find a course, enrol a student, keep the limit of seats, and give a free seat to the next person in line.
 
-**Simulate** at the top makes the requests slow or lets them fail. The filters, the page and the form keep their state.
+{% application id="courses" brief=true alt="The page of a course, with its seats, its students and its waiting list" /%}
 
-## Smaller applications
+## Smaller examples
+
+One list with filters, a table and an edit form, made with Vue, in English and Vietnamese: [open the admin list](https://examples-element.ispa.tech/demo/admin-list/), or read [its source code](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list).
 
 The repository also has small applications for [React](https://github.com/iSPA-tech/ispa-element/tree/main/examples/react-admin-list), [Next.js](https://github.com/iSPA-tech/ispa-element/tree/main/examples/next), [Astro](https://github.com/iSPA-tech/ispa-element/tree/main/examples/astro) and [SvelteKit](https://github.com/iSPA-tech/ispa-element/tree/main/examples/sveltekit). They are not online; run them on your own computer.
 
-To begin a project of your own, take a [starter](/starters).
+## Begin your own
+
+These applications are large. To begin a project, copy a [starter](/starters), which has one list and one form. For a single screen, look at the [patterns](/patterns).

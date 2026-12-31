@@ -1,8 +1,9 @@
 import withSearch from './src/markdoc/search.mjs'
 
-const showcase = '/showcase/library'
+// Single page applications with addresses of their own (scripts/sync-showcase.mjs).
+const showcases = ['/showcase/library', '/showcase/projects']
 // Applications that run in the browser alone. The pages of this site frame them, and nobody else does.
-const applications = [showcase, '/showcase/playground', '/showcase/patterns']
+const applications = [...showcases, '/showcase/playground', '/showcase/patterns']
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
@@ -10,17 +11,23 @@ const nextConfig = {
     outputFileTracingRoot: process.cwd(),
     async rewrites() {
         return {
-            // The showcase is a single page application in `public/showcase/library` (scripts/sync-showcase.mjs). Its files are served as
-            // they are; every other address under it is a screen, which index.html draws.
-            afterFiles: [showcase, `${showcase}/:path((?!assets/).*)`].map((source) => ({ source, destination: `${showcase}/index.html` })),
+            // The files of a showcase are served as they are; every other address under it is a screen, which its index.html draws.
+            afterFiles: showcases.flatMap((showcase) =>
+                [showcase, `${showcase}/:path((?!assets/).*)`].map((source) => ({ source, destination: `${showcase}/index.html` }))
+            ),
         }
+    },
+    async redirects() {
+        // The Laravel application needs a server and is not online, so its address leads to the page about it.
+        return [{ source: '/showcase/courses', destination: '/en/showcase/courses', permanent: false }]
     },
     async headers() {
         return applications.flatMap((application) => [
             {
                 source: `${application}/:path*`,
                 headers: [
-                    // A preview: the owner decides when search engines may list it.
+                    // The pages about the applications are for search engines. The applications have an address for every search,
+                    // filter and record, and none of those is worth a search result.
                     { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
                     { key: 'X-Content-Type-Options', value: 'nosniff' },
                     { key: 'Referrer-Policy', value: 'no-referrer' },
