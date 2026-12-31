@@ -5,14 +5,18 @@ description: Usa los componentes como componentes anónimos de Blade en una apli
 
 El adaptador de Blade convierte los componentes en componentes anónimos de Blade (`<x-ispa::button>`) con las mismas props, el mismo marcado y las mismas clases que los componentes de Vue (`<i-button>`). El comportamiento procede de Alpine.js, a través de `@ispa-tech/element-alpine`.
 
-Necesitas PHP 8.3 con `ext-intl`, Laravel 12 o 13, Tailwind CSS 4 con `@ispa-tech/element-tokens` y Alpine.js 3.
+Necesitas PHP 8.3 con `ext-intl`, Laravel 12 o 13, Tailwind CSS 4.2 con `@ispa-tech/element-tokens` y Alpine.js 3. Un proyecto nuevo de Laravel ya trae Tailwind CSS y Vite.
+
+Esta página explica la configuración y las opciones. Para construir una página completa desde un proyecto vacío, sigue [Tu primer CRUD con Laravel Blade](/guides/first-crud-blade), o copia el [proyecto inicial de Blade](/starters#laravel-blade).
 
 ## Instalación
 
 ```bash
-composer require ispa-tech/element-blade
-npm install alpinejs @ispa-tech/element-alpine @ispa-tech/element-tokens
+composer require ispa-tech/element-blade:<version>
+npm install --save-exact alpinejs @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
 ```
+
+Sustituye `<version>` por un mismo número para los tres paquetes, como `2026.12.27`. El más reciente está al principio de las [versiones publicadas](https://github.com/iSPA-tech/ispa-element/releases), allí con una `v` que debes omitir. Fíjalo y guarda `composer.lock` y el lockfile de npm en el repositorio. Las versiones son fechas de calendario, no versiones semánticas: un rango con `^` acepta todas las versiones posteriores del año, y las vistas de una versión están escritas para el script de esa misma versión. Actualízalos juntos, después de leer [Actualización](/guides/upgrading).
 
 El proveedor de servicios se descubre automáticamente.
 
@@ -23,9 +27,14 @@ En el archivo CSS principal, añade los tokens y haz que Tailwind lea las vistas
 ```css
 @import "tailwindcss";
 @import "@ispa-tech/element-tokens";
+@import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
+
+Si tu proyecto ya tiene páginas y CSS, lee primero [Un proyecto con su propio CSS](/getting-started/packages#un-proyecto-con-su-propio-css): estas líneas cambian el aspecto de los elementos sin clase.
+
+La línea de `dark-variant.css` hace que la variante `dark:` de Tailwind siga el tema de la página. Sin ella, una página oscura en un equipo configurado en modo claro conserva líneas de tabla blancas y tags claros. Omítela si tu proyecto declara su propia variante `dark`.
 
 La segunda línea `@source` abarca la interfaz que el plugin de Alpine construye desde JavaScript. Consérvala aunque las vistas de Blade contengan la mayoría de esas mismas clases: sin ella, el diálogo de `$ispaConfirm` y `x-ispa-confirm` se abre en la esquina superior izquierda de la página, con el ancho justo de su texto y sobre un fondo mucho más tenue.
 
@@ -52,7 +61,31 @@ Si en cambio cargas Alpine como un script estático, carga antes el archivo IIFE
 
 Pon `<x-ispa::strings />` una sola vez en el layout. Escribe, en el idioma de la aplicación, los textos que necesita la interfaz construida con JavaScript (los botones OK y Cancel de `$ispaConfirm` y el botón de descartar de `$ispaNotify`). Sin él, esos textos están en inglés.
 
+## Configura el layout
+
+Estas son las partes que necesita un layout, por ejemplo en `resources/views/components/layout.blade.php`, que una página usa como `<x-layout>`:
+
+```blade
+<head>
+    <x-ispa::theme-head />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-bg text-ink">
+    <x-ispa::theme-switch />
+    {{ $slot }}
+    <x-ispa::strings />
+    <x-ispa::toast />
+    @if (session('status'))
+        <div x-data x-init="$ispaToast.success(@js(session('status')))"></div>
+    @endif
+</body>
+```
+
+`theme-head` aplica el tema guardado antes de que se pinte la página por primera vez, y `bg-bg text-ink` colorean la página en los dos temas. El último bloque muestra como toast el mensaje flash de una redirección, como `->with('status', 'Saved.')`.
+
 ## Usa un componente
+
+En este ejemplo, `$periods` y la ruta `posts.create` representan los tuyos:
 
 ```html
 <x-ispa::alert variant="success" title="Saved" dismissible>Your changes are saved.</x-ispa::alert>
@@ -91,6 +124,20 @@ El botón OK de un modal cierra el diálogo al instante. Para guardar antes, pas
 
 El diálogo se cierra cuando la promesa se cumple y sigue abierto cuando se rechaza, así que muestra tú el error. `fetch` no rechaza la promesa ante un estado de error, y por eso el ejemplo lanza una excepción. Con `ok-form`, el formulario se envía cuando la promesa se cumple.
 
+**Un formulario que Laravel valida.** Envíalo con OK y vuelve a abrir el diálogo después de un rechazo. Aquí `posts.store` es tu propia ruta:
+
+```blade
+<x-ispa::button id="add-button" x-data x-on:click="$dispatch('ispa-dialog-open', { id: 'add' })">Add a post</x-ispa::button>
+
+<x-ispa::modal id="add" title="Add a post" ok-text="Save" ok-form="add-form" opener="add-button" :open="$errors->any()">
+    <x-ispa::form id="add-form" method="post" :action="route('posts.store')" send-once>
+        <x-ispa::form-item name="title" label="Title" html-for="title">
+            <x-ispa::input id="title" name="title" :value="old('title')" />
+        </x-ispa::form-item>
+    </x-ispa::form>
+</x-ispa::modal>
+```
+
 **Enviar una sola vez.** Desde la versión 2026.12.25, `send-once` en un formulario deja pasar el primer envío y detiene los siguientes hasta que la página se sustituye: un doble clic, Enter después de un clic, otro botón de envío, `requestSubmit()`. El botón pulsado conserva su nombre y su valor. `send-once="5000"` permite volver a enviar el formulario después de cinco segundos, para una descarga o una respuesta que deja la página en su sitio. No detiene `form.submit()` y no aporta idempotencia en el servidor.
 
 **Formularios con los mismos nombres de campo.** Laravel guarda los datos de entrada anteriores (old input) en una sola lista plana, así que una bolsa de errores con nombre (named error bag) no mantiene separados dos formularios. `form-key` sí lo hace: después de una petición rechazada, solo el formulario que se envió muestra sus errores y lo que se escribió. El controlador se queda como está, pero tiene que redirigir con los datos de entrada, como hace `$request->validate()`.
@@ -104,7 +151,37 @@ El diálogo se cierra cuando la promesa se cumple y sigue abierto cuando se rech
 </x-ispa::form>
 ```
 
+**Un drawer** funciona como un modal, con los mismos eventos y `ok-form`. Usa un modal para una pregunta o un formulario cortos, y un drawer para más campos o para ver detalles junto a la lista.
+
 **Errores, diálogos y subidas.** `error-bag` indica la bolsa de errores que lee un formulario, para `validateWithBag`. Un diálogo que está abierto después de una recarga admite `opener`, el id del control que recibe el foco cuando se cierra. Un control de subida con `action` rechaza el envío mientras un archivo todavía se está subiendo. El repositorio tiene [una guía con un controlador y una vista](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/forms.md).
+
+## Pregunta antes de una acción
+
+Blade no tiene una etiqueta `confirm`; el plugin de Alpine proporciona el diálogo. Pon `x-ispa-confirm` en un botón de envío o en un enlace. El clic pregunta primero: Cancel lo detiene y OK lo deja pasar. Añade `.danger` para que el botón OK sea rojo. El elemento debe estar dentro de un componente de Alpine, así que añade `x-data` si no lo está: sin él, el clic pasa y no se pregunta nada.
+
+```blade
+<x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="'Delete this post?'">Delete</x-ispa::button>
+```
+
+En un script, `$ispaConfirm` devuelve una promesa que se resuelve con `true` al pulsar OK y con `false` al pulsar Cancel o Escape:
+
+```html
+<button type="button" x-data x-on:click="await $ispaConfirm({ title: 'Publish now?', content: 'Readers see it at once.', okText: 'Publish' }) && publish()">Publish</button>
+```
+
+Las opciones son `title`, `content`, `okText`, `cancelText`, `danger` y `confirmText`. No son las opciones del `confirm()` de Vue: no existen `okType`, `onOk` ni `onCancel`. El foco empieza en OK y, con `danger`, en Cancel, para que Enter no elimine nada. Para una pregunta pequeña junto a un botón, usa `popconfirm`.
+
+## Una página de registros de Eloquent
+
+El `data-source` de una tabla recibe un paginador tal como es:
+
+```blade
+<x-ispa::table row-key="id" :columns="[['key' => 'title', 'title' => 'Title', 'dataIndex' => 'title']]" :data-source="$posts" />
+```
+
+Con `$posts = Post::paginate(10)`, el total, el tamaño de página y el parámetro de página salen del paginador, y los enlaces conservan los demás parámetros de la consulta. Una clave `pagination` que indiques tú tiene prioridad. `simplePaginate()` y `cursorPaginate()` no tienen total: la tabla dibuja las filas sin números de página, así que pon `{{ $posts->links() }}` debajo.
+
+Esto funciona a partir de la versión 2026.12.26. En una versión anterior, un paginador dibuja diez filas vacías: pasa `$posts->items()` con `:pagination="['total' => $posts->total(), 'pageSize' => $posts->perPage()]"`.
 
 ## Componentes en una celda de tabla
 

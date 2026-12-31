@@ -29,7 +29,7 @@ A través de una referencia de plantilla (template ref):
   comprobación, por una persona o por código, está entre ellos y no se ha comprobado. `finish` no tiene valores así, de modo que guarda los de `finish`.
   En Vue, un selector de fecha u hora con [un texto que no ha aceptado](date-picker.md#texto-no-aceptado) hace que se rechace, porque el modelo sigue teniendo el valor anterior. A un selector que está en un elemento sin
   nombre, o fuera de cualquier elemento, solo lo consulta una llamada sin `names`, y su entrada en `errorFields` tiene el nombre `[]`. A un selector que `v-if` ha quitado no se le consulta: llama a `validate()` antes de que un asistente cambie de paso.
-  En Vue, una llamada lee primero el texto de un campo de fecha u hora, también el del que tiene el foco. Deja el texto de un campo numérico o de color que tiene el foco tal como está escrito, y un tag que se está escribiendo en un select, y comprueba el valor que tiene el modelo; un envío también lee antes esos.
+  En Vue, una llamada lee primero el texto de un campo de fecha u hora, también el del que tiene el foco. Deja el texto de un campo numérico o de color que tiene el foco tal como está escrito, y un tag que se está escribiendo en un select, porque viene la siguiente tecla. Cuando ese texto representa un valor distinto del que hay en el modelo (un número fuera de sus límites, un texto que no es un número, un tag que no se ha introducido), la llamada se rechaza con una entrada para el campo en `errorFields` y `outOfDate: false`, así que una página que guarda después de `await validate()` no puede guardar el valor anterior. El propio campo no muestra ningún error, porque una página puede llamar a esto con cada tecla: muestra el mensaje de la entrada, o deja que un botón de guardar envíe el formulario, que lee primero el texto.
 - `resetFields(names?)` devuelve cada campo al valor que tenía cuando se montó y borra su mensaje.
 - `clearValidate(names?)` borra los mensajes, en Vue también los de `setFieldErrors`.
 - `scrollToField(name)` desplaza la vista hasta el campo.
@@ -211,6 +211,41 @@ Cuando el propio `id` es un campo del formulario, editarlo cuenta como otro regi
 `getFieldErrors(names?)` da lo que los campos muestran en este momento, en el orden de la página: `[{ name, errors, source }]`. `source` es `rule`, o `server` para un error de
 `setFieldErrors`. Dentro de un `computed` sigue a los campos, así que una página puede construir su propio resumen. Un campo cuyas reglas se están ejecutando en este momento no tiene ningún error de regla.
 
+## Formas de enviar
+
+Lo que cada forma pregunta antes de enviar el formulario. "Nativo" es `required`, `type`, `min` y similares; "selector" es un selector de fecha u hora que rechazó su texto; "reglas" son las del `IForm` de Vue;
+"ocupado" es un botón de envío que está en `loading`; "una vez" es `sendOnce` de Blade.
+
+| Forma | Evento `submit` | Nativo | Selector | Reglas | Ocupado | Una vez | Botón en los datos |
+|---|---|---|---|---|---|---|---|
+| Clic en un botón de envío, también uno fuera del formulario con `form="<id>"` | sí | se pregunta | se pregunta | se pregunta | detenido | retenido | su `name` y `value` |
+| Enter en un campo | sí | se pregunta | se pregunta | se pregunta | detenido, sin evento | retenido | el primer botón de envío del formulario |
+| `requestSubmit()` | sí | se pregunta | se pregunta | se pregunta | detenido | retenido | ninguno, o el botón que se le pase |
+| `novalidate` en el formulario | sí | **se omite** | se pregunta | se pregunta | detenido | retenido | como arriba |
+| Un botón con `formnovalidate` | sí | **se omite** | **se omite** | se pregunta | detenido | retenido | su `name` y `value` |
+| `form.submit()` en un script | **no** | **se omite** | **se omite** | **se omite** | **no se detiene** | **ni retenido ni contado** | ninguno |
+
+- `formnovalidate` y `form.submit()` no son lo mismo. El primero es un envío real que omite las comprobaciones del navegador, para "Save as draft": los manejadores se ejecutan, y un formulario no se puede enviar dos veces con él.
+  El segundo pasa por delante de todos los listeners, así que nada de esta biblioteca ni de la página puede verlo. Usa `requestSubmit()` en un script.
+- Una subida sin terminar se comporta como un selector que rechaza: donde eso se omite, el formulario se envía sin el archivo.
+- Cuando una comprobación nativa rechaza, el navegador no genera ningún evento `submit`, y tampoco lo hace para un selector sin `novalidate`. Con `novalidate`, y para un selector en un elemento con nombre del `IForm` de Vue, el evento llega y el envío se detiene después. Las reglas de `IForm` se ejecutan después del evento y dan `finishFailed`.
+- **El servidor lo vuelve a comprobar todo**, haga lo que haga la página: cada campo, también los que un borrador puede dejar vacíos, y el permiso para hacerlo. Donde un duplicado causa daño, rechaza él mismo la segunda petición
+  (un índice único, o una clave que se guarda con la primera petición). Un script, una segunda pestaña y una página sin JavaScript esquivan todo lo anterior.
+
+## Valores que pone el navegador
+
+Un navegador rellena campos sin que se pulse ninguna tecla: un gestor de contraseñas, Atrás y, en Firefox, una recarga. Para el autocompletado envía `input` y `change`, y cada campo toma el valor. Cuando vuelve a abrir una página no envía **ningún** evento, así que
+los componentes miran por sí mismos, y lo que se muestra, se envía y se conserva es un solo valor:
+
+- **El control nativo tiene el valor** (HTML, Astro, Svelte, Blade sin `x-model`, React y Vue con solo `defaultValue`): el valor restaurado se queda, y se dibuja para él un contador, una pista o una fila elegida.
+- **La página tiene el valor** (`v-model`, `x-model`, `value` en React): el valor de la página se vuelve a escribir en el campo. Para conservar lo que se escribió, la página guarda su propio borrador.
+- Un control que envía a través de un input oculto (switch, select, selectores y árbol en Blade) empieza de nuevo con el valor del servidor. Lo mismo pasa con una contraseña: ningún navegador la repone.
+- Solo se toca un control que el navegador ha cambiado, y solo en una página que se ha vuelto a abrir. Una página que se abre de la forma habitual se queda como está: un valor cuya opción, nodo o límite llega más tarde, o ya no existe, se queda en el modelo,
+  y un campo en el que la persona está escribiendo mientras arrancan los scripts no se reescribe ni se ajusta. Un campo que tiene el foco en ese momento después de Atrás conserva el texto del navegador hasta la siguiente tecla.
+- No se genera `input`, `change` ni `submit` por ello, así que un filtro que envía al cambiar no envía después de Atrás. Un error que el servidor escribió junto a un campo se queda hasta el siguiente envío.
+- Una página de la caché de avance y retroceso vuelve tal como se dejó, con sus valores y mensajes.
+- Vue y un `value` de React no leen lo que hay en un campo antes de que su script haya arrancado: un autocompletado temprano en el HTML de un servidor se pierde. En un formulario de inicio de sesión, da `defaultValue` en React, y deja que el script lo dibuje en Vue.
+
 ## Resumen de errores
 
 Con `errorSummary`, un envío fallido coloca un recuadro en la parte superior del formulario. Su encabezado (`ispa.form.error-summary`,
@@ -235,7 +270,7 @@ campo visible con ese nombre; si no, la parte enfocable del elemento con `data-f
 Tres props que solo tiene el formulario de Blade. La guía `packages/blade/docs/forms.md` tiene un controlador y una vista.
 
 - `sendOnce` (predeterminado `false`): el primer envío se realiza y los siguientes se detienen hasta que la página se sustituye, vengan por donde vengan (un clic, Enter,
-  `requestSubmit()`); `form.submit()` no genera ningún evento y no se detiene. No se deshabilita nada, así que el botón pulsado conserva su nombre y su valor. La validación del
+  `requestSubmit()`, un botón con `formnovalidate`); `form.submit()` no genera ningún evento y no se detiene ni se cuenta. No se deshabilita nada, así que el botón pulsado conserva su nombre y su valor. La validación del
   navegador y un envío que un listener impide no retienen el formulario, ni tampoco un botón con `formmethod="dialog"`. Una página recuperada de la caché de avance y retroceso puede volver a enviar,
   y también una de la que la persona al final no salió cuando se le preguntó (`beforeunload`). `1` y `0` significan activado y desactivado. Un número mayor libera el formulario después de esa cantidad de milisegundos, para una respuesta que deja la página donde está; una respuesta en un frame de la página lo libera cuando el frame se ha cargado,
   y una en otra pestaña, después de un segundo. Una página que envía el formulario ella misma lanza `ispa-send-wait` con su promesa como `detail`: el formulario queda retenido hasta que la promesa termina (se resuelve o se rechaza). `ispa-send-again` lo libera de

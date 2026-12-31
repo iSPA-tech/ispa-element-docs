@@ -35,7 +35,7 @@ Un campo para un solo número. `v-model` contiene un número, o `null` cuando el
 | React Native, Flutter | lo mismo | lo mismo | no hay formulario: el último valor dentro del rango, no el texto del campo |
 | Blade con Alpine | lo mismo para `change` y `x-model` | el texto pasa a ser el límite más cercano | el texto tal como se ha escrito |
 | Blade sin JavaScript | nada | nada | el texto tal como se ha escrito: `min` y `max` solo se anuncian |
-| Svelte, Astro, HTML | nada | nada | un `type="number"` nativo: el navegador rechaza el envío y dice por qué, salvo que el formulario tenga `novalidate` |
+| Svelte, Astro, HTML | nada | nada | un `type="number"` nativo: el navegador rechaza el envío y dice por qué, salvo que el formulario tenga `novalidate` o el botón `formnovalidate` |
 
 - En las tres primeras filas, un valor que la página asigna fuera de los límites se muestra tal cual, y se corrige en cuanto la persona pasa por el campo, también sin escribir.
 - Para que sea una regla o el servidor quien diga qué está permitido, no pongas `min` ni `max` y da los límites a la regla. En ese caso, los botones de paso y las teclas de flecha tampoco tienen límite.

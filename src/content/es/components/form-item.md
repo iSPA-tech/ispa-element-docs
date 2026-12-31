@@ -56,6 +56,12 @@ ejecuta las mismas reglas, y pasa el mensaje como `error`.
 Sin un `validateTrigger`, las reglas se ejecutan al perder el foco, así que no aparece ningún error con la primera letra; una vez que el elemento ha mostrado un
 mensaje, también se ejecutan con cada cambio. Un texto de error que cambia se anuncia una vez mediante una región dinámica (live region) de tipo polite.
 
+En Vue, un mensaje nunca aparta un botón de debajo del puntero. Salir de un campo forma parte de la pulsación sobre lo siguiente, así que un mensaje que apareciera al instante
+empujaría hacia abajo el botón que está bajo el formulario antes de soltar, y el clic se perdería. Las reglas se ejecutan al perder el foco; lo que dibujan el elemento y el resumen de errores cambia cuando
+la pulsación ha terminado, después de su clic. Con una pulsación que termina en otro sitio no se hace nada, y el mensaje aparece entonces también. Cuando no se está pulsando nada, como con el
+teclado o con una comprobación que responde más tarde, aparece al instante. `errors`, `validate()` y un envío no esperan. En los demás adaptadores, la página define el mensaje:
+si lo define al perder el foco, tiene que dejarle espacio, o definirlo al producirse `change`.
+
 ## Opciones
 
 - `required` muestra el asterisco; con un `name` y sin ninguna regla de obligatoriedad, añade una.

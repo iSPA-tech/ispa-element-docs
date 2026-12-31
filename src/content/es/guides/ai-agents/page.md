@@ -5,6 +5,18 @@ description: Instala la skill para agentes de iSPA Element, o entrega a un agent
 
 Cuando uses Claude Code, Codex u otro agente de IA para crear una interfaz, puedes dejar que el agente consulte directamente la API de iSPA Element para el framework y la versión que estás usando. Así el agente tiene una base para elegir componentes, props, eventos y la forma de integrarlos. Todos los archivos para agentes están en inglés.
 
+## El camino más corto
+
+1. **Empieza con un [proyecto inicial](/starters)** si el proyecto es nuevo. Cada uno tiene un `AGENTS.md` con los comandos, la estructura y el lugar donde están los nombres de los componentes. Los proyectos iniciales de Vue y React también traen el paquete de contratos, así que un agente puede consultar un componente sin red. Claude Code lee `CLAUDE.md`; crea ese archivo con la única línea `@AGENTS.md`.
+2. **En un proyecto existente,** instala el paquete de contratos y la skill, como se describe más abajo.
+3. **Pide una pantalla cada vez,** y [revisa el resultado](#revisa-lo-que-escribe-el-agente).
+
+| Lo que usa el agente | Para qué sirve |
+| --- | --- |
+| La skill con su script `element-lookup` | Conoce la versión instalada, encuentra un componente para una necesidad, imprime su API y revisa archivos. Es la mejor opción cuando tu agente puede usar skills |
+| El registro de `@ispa-tech/element-contracts` | Los nombres de todos los componentes como archivos JSON en `node_modules`, para un agente sin skills |
+| `llms.txt` en este sitio | Un agente que no puede leer tu proyecto, como un chat en el navegador. Describe la versión más reciente, no la que tienes instalada |
+
 ## Instala el paquete de contratos
 
 El paquete `@ispa-tech/element-contracts` contiene los contratos y el registro de componentes. Con él, un agente lee los datos sin conexión a la red y para la versión que tiene instalada tu proyecto. Instálalo como dependencia de desarrollo, exactamente en la misma versión que tus paquetes adaptadores, como `@ispa-tech/element-vue` o `@ispa-tech/element-react`. Sustituye `<version>` por ese número:
@@ -76,6 +88,21 @@ A continuación, añade un párrafo breve a `AGENTS.md`, porque es posible que C
 
 Una carpeta copiada no se actualiza sola. Para actualizarla, elimina la carpeta antigua y `/tmp/ispa-element`, vuelve a obtener el repositorio y copia la nueva. Para quitar la skill, elimina la carpeta. La versión de una copia está escrita al principio de su `SKILL.md`.
 
+## Ejecuta la consulta por tu cuenta
+
+El script de la skill también responde a las personas. En la carpeta raíz de tu proyecto, con la skill copiada en `.claude/skills` como se indica arriba:
+
+```bash
+LOOKUP=.claude/skills/ispa-element/scripts/element-lookup.mjs
+node $LOOKUP adapters                            # the installed packages, and whether the contracts have the same number
+node $LOOKUP find "choose a date range"          # the components for a need
+node $LOOKUP show pagination                     # import line, props, events and slots in your framework
+node $LOOKUP pattern "server pagination"         # tested source for a behaviour that many screens have
+node $LOOKUP check src/App.vue                   # names and values that the installed version does not have
+```
+
+En Codex, la carpeta es `.agents/skills`. En un proyecto con más de un framework, añade `--adapter vue`, `react` o `blade`.
+
 ## Usa los datos sin la skill
 
 Un agente también puede usar los datos con unas pocas líneas en el archivo de instrucciones de tu proyecto (`AGENTS.md` o `CLAUDE.md`):
@@ -105,9 +132,13 @@ La plataforma es una de estas: `vue`, `blade`, `react`, `html`, `astro`, `svelte
 
 En un archivo de plataforma, `source` indica de dónde provienen los nombres. Con `registry`, se leyeron del código fuente de esa plataforma. Con `contract`, el registro no tiene entrada: el contrato usa los nombres de la API de Vue, así que el agente debe revisar los ejemplos y los tipos del paquete instalado.
 
-## Ejemplos de prompts
+## Cómo pedirlo
 
-Indica la página o el archivo y el framework, y pide al agente que diga qué no pudo confirmar.
+Una buena petición dice cinco cosas: la página o el archivo, el framework, de dónde vienen los datos, qué estados esperas y cómo tiene que comprobar el agente su trabajo. Pídele que diga qué no pudo confirmar.
+
+> Añade a esta aplicación una página "Suppliers", como la página de miembros. La API es `GET /api/suppliers?search=&page=`, que responde `{ "rows": [], "total": 0 }`, y `POST`, `PUT` y `DELETE` con el estado 422 para los campos rechazados. Muestra los estados de carga, vacío y de fallo. Consulta cada componente para la versión instalada antes de usarlo. Después ejecuta la compilación y las pruebas de navegador, abre la página a 390 px y dime qué no pudiste comprobar.
+
+Peticiones más cortas para tareas sueltas:
 
 - "Crea en Vue una página de lista de productos con una tabla, filtros y paginación, usando iSPA Element. Consulta la API de cada componente para la versión instalada antes de escribir código."
 - "Porta este formulario de Vue a React. Primero enumera cómo se llama en React cada prop y cada evento de Vue, e indica qué nombres no puedes hacer corresponder y qué partes no tiene React."
@@ -136,4 +167,13 @@ Un agente que trabaja sin la skill no recibe ninguna advertencia, así que compa
 
 ## Revisa lo que escribe el agente
 
-En un proyecto TypeScript, como uno con React, la comprobación de tipos informa de muchos nombres que no existen. No es una revisión completa: una plantilla de Vue puede aceptar un atributo desconocido sin dar error, y las vistas Blade y el HTML puro no tienen ninguna comprobación de tipos. Puedes reducir ambos huecos: consulta [Comprueba los nombres de props en las plantillas de Vue](/guides/vue-type-check) y [Comprueba las vistas Blade durante el desarrollo](/guides/blade-check). Abre la página y compara los nombres con la referencia.
+En un proyecto TypeScript, como uno con React, la comprobación de tipos informa de muchos nombres que no existen. No es una revisión completa: una plantilla de Vue puede aceptar un atributo desconocido sin dar error, y las vistas Blade y el HTML puro no tienen ninguna comprobación de tipos. Puedes reducir ambos huecos: consulta [Comprueba los nombres de props en las plantillas de Vue](/guides/vue-type-check) y [Comprueba las vistas Blade durante el desarrollo](/guides/blade-check).
+
+Un agente puede escribir una página que parece terminada y no lo está. Repasa esta lista antes de aceptarla:
+
+1. Ejecuta la compilación y las pruebas de tu proyecto.
+2. Ejecuta `check` del script sobre los archivos cambiados, consulta [Ejecuta la consulta por tu cuenta](#ejecuta-la-consulta-por-tu-cuenta). Un ERROR es un nombre o un valor que tu versión no tiene.
+3. Abre la página, también a 390 px y en el tema oscuro, y úsala una vez solo con el teclado.
+4. Prueba lo que suele olvidarse: una búsqueda sin resultados, un valor que el servidor rechaza, un servidor detenido y dos pulsaciones rápidas en Save.
+5. Lee los cambios. Busca una segunda biblioteca de componentes, marcado copiado en lugar de un componente, colores fijos en lugar de los tokens y un paquete de iSPA Element con otro número.
+6. Revisa tú el servidor. Un botón oculto no protege nada: cada petición necesita su propia comprobación del inicio de sesión y de los valores.

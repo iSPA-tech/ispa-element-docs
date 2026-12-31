@@ -40,9 +40,9 @@ El slot predeterminado es lo que abre el diálogo de archivos: un botón o, con 
 
 Con un `action`, el formulario envía la respuesta del servidor para cada archivo terminado. Mientras un archivo todavía se está subiendo, el formulario se rechaza: el motivo
 aparece debajo de la lista y nombra los archivos, y el foco va al botón o a la zona para soltar. Cuando la subida termina, o cuando se quita
-el archivo, el formulario se puede volver a enviar. Sin lista (`:show-upload-list="false"`), un botón junto al motivo cancela las subidas. Un panel cerrado o una pestaña que contenga el control de subida se abre para mostrar el motivo. `novalidate` en el formulario no influye; un botón con `formnovalidate` envía el formulario tal como está, sin el archivo. Un archivo cuya subida
+el archivo, el formulario se puede volver a enviar. Sin lista (`:show-upload-list="false"`), un botón junto al motivo cancela las subidas. Un panel cerrado o una pestaña que contenga el control de subida se abre para mostrar el motivo. `novalidate` en el formulario no influye; un botón con `formnovalidate` omite esta comprobación y envía el formulario sin el archivo, con su evento `submit`. Un archivo cuya subida
 ha fallado no retiene el formulario: permanece en la lista con su motivo y **no se envía**, y lo mismo ocurre con uno cuya respuesta no tiene `path`, `url` ni `id`.
-`form.submit()` en un script no pregunta nada y no se rechaza. En Vue los estados están en `fileList`, y la página decide.
+`form.submit()` en un script no genera ningún evento, así que nada puede rechazarlo. En Vue los estados están en `fileList`, y la página decide.
 
 ## Sin action en Blade
 

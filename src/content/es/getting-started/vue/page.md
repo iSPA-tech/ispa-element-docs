@@ -3,19 +3,33 @@ title: Primeros pasos con Vue
 description: Instala el adaptador de Vue 3, los tokens de diseño y la línea source de Tailwind.
 ---
 
-El paquete de Vue tiene todos los componentes: {% component-count platform="vue" /%}. Necesita Vue 3.5 o posterior y Tailwind CSS 4.2 o posterior. Los componentes están pensados para una aplicación que se ejecuta en el navegador. Su renderizado en un servidor, como hace Nuxt, no forma parte de las comprobaciones.
+El paquete de Vue tiene todos los componentes: {% component-count platform="vue" /%}. Necesita Vue 3.5 o posterior y Tailwind CSS 4.2 o posterior. A partir de la versión 2026.12.27 los componentes también se pueden dibujar en un servidor, como hace Nuxt. Las comprobaciones los dibujan con el renderizador de servidor de Vue y dejan que una página en el navegador tome el control del marcado. Una aplicación Nuxt no forma parte de las comprobaciones.
+
+Esta página explica la configuración y las opciones. Para construir una página completa desde una carpeta vacía, sigue [Tu primer CRUD con Vue](/guides/first-crud-vue).
 
 ## Instalación
 
 ```bash
-npm install @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
+npm install --save-exact @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 ```
 
 Los selectores de fecha usan `dayjs`.
 
+En una aplicación, `--save-exact` escribe la versión exacta en `package.json`; guarda también el lockfile en el repositorio. Las versiones son fechas de calendario, no versiones semánticas: un rango con `^` acepta todas las versiones posteriores del año, incluidas las que cambian el comportamiento. Actualiza a propósito, todos los paquetes de iSPA Element a la vez, después de leer [Actualización](/guides/upgrading).
+
 ## Configura Tailwind
 
-Los componentes llevan sus estilos como clases de utilidad de Tailwind, así que Tailwind tiene que analizar el paquete. Si tu proyecto todavía no tiene Tailwind, primero [instálalo con el plugin de Vite](https://tailwindcss.com/docs/installation/using-vite). En tu archivo CSS principal:
+Los componentes llevan sus estilos como clases de utilidad de Tailwind, así que Tailwind tiene que analizar el paquete. Si tu proyecto todavía no tiene Tailwind, ejecuta `npm install --save-dev tailwindcss @tailwindcss/vite` y añade su plugin a `vite.config.ts`:
+
+```ts
+import tailwindcss from '@tailwindcss/vite'
+import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vite'
+
+export default defineConfig({ plugins: [vue(), tailwindcss()] })
+```
+
+En tu archivo CSS principal, que en un proyecto Vite nuevo es `src/style.css`:
 
 ```css
 @import "tailwindcss";
@@ -23,6 +37,8 @@ Los componentes llevan sus estilos como clases de utilidad de Tailwind, así que
 @import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
+
+Si tu proyecto ya tiene páginas y CSS, lee primero [Un proyecto con su propio CSS](/getting-started/packages#un-proyecto-con-su-propio-css): estas líneas cambian el aspecto de los elementos sin clase.
 
 Ajusta la ruta relativa de la línea `@source` según dónde esté tu archivo CSS. La línea abarca `dist/index.js` y `dist/classes.txt`. El segundo archivo enumera todas las clases de Tailwind que aparecen en el código fuente de los componentes, extraídas con el analizador del propio Tailwind, para que no se pierdan las clases construidas a partir de bindings y mapas de clases.
 
@@ -50,6 +66,16 @@ const saving = ref(false)
 ```
 
 En una plantilla, `<IButton>` y `<i-button>` son el mismo componente. Las páginas de componentes usan la segunda forma.
+
+Todos los campos se enlazan con `v-model`, incluido el select. Si vienes de Ant Design Vue, ten en cuenta que de forma predeterminada `v-model:value` no produce ni un error ni un aviso: el valor simplemente nunca se escribe. Con [`checkUnknownProps`](/guides/vue-type-check), `vue-tsc` lo señala.
+
+Una lista de columnas que se escribe aparte necesita su tipo. Sin él, `align` y `fixed` se convierten en simples cadenas y la comprobación de tipos falla:
+
+```ts
+import { type TableColumn } from '@ispa-tech/element-vue'
+
+const columns: TableColumn[] = [{ title: 'Stock', dataIndex: 'stock', align: 'right' }]
+```
 
 Las props, los slots y los eventos de cada componente están en su página, dentro de [Componentes](/components). Los ejemplos en vivo de esas páginas son los mismos archivos que ejecuta el control de calidad.
 
@@ -144,6 +170,43 @@ app.provide(ISPA_ELEMENT_CONFIG, {
 })
 ```
 
+## Mensajes, preguntas y tema
+
+`message` y `confirm` son funciones que llamas desde cualquier sitio. Cada una necesita su contenedor una sola vez, cerca de la raíz de la aplicación. Sin él no se muestra nada, y la consola no dice nada.
+
+```html
+<script setup lang="ts">
+import { IConfirm, IThemeSwitch, IToast } from '@ispa-tech/element-vue'
+</script>
+
+<template>
+  <IToast />
+  <IConfirm />
+  <IThemeSwitch />
+</template>
+```
+
+Con el plugin, las etiquetas son `<i-toast />`, `<i-confirm />` y `<i-theme-switch />`, sin la importación.
+
+El selector de tema recuerda la elección. Aplícala en el punto de entrada, antes de montar la aplicación:
+
+```ts
+import { applyTheme, readTheme } from '@ispa-tech/element-vue'
+
+applyTheme(readTheme())
+```
+
+El adaptador exporta estas dos funciones desde la versión 2026.12.26. En una versión anterior, impórtalas desde `@ispa-tech/element-core` y añade ese paquete a tus dependencias con la misma versión.
+
+Los componentes no colorean la página. Dale los colores de los tokens en tu CSS:
+
+```css
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+```
+
 ## Formularios y diálogos que guardan
 
 Mientras un botón de envío de un formulario está en `loading`, el formulario no se vuelve a enviar: otro botón de envío, la tecla Enter en un campo y `requestSubmit()` no hacen nada. El clic que activa `loading` sí envía el formulario. Si tu código activa `loading` para hacer una comprobación y después llama él mismo a `requestSubmit()`, desactiva `loading` antes de esa llamada.
@@ -156,7 +219,60 @@ Un modal funciona igual. Mientras `confirm-loading` es true, el botón OK está 
 </IModal>
 ```
 
-**Valores escritos.** Una fecha u hora que no se puede leer y, desde la versión 2026.12.25, un texto de color erróneo impiden el envío de `IForm`, con el motivo en el campo. Una pulsación en el botón de guardar confirma la elección hecha en un selector abierto. Para las opciones que vienen de un servidor, pasa `options-for`; consulta la página de [select](/components/select).
+**Valores escritos.** Una fecha u hora que no se puede leer y, desde la versión 2026.12.25, un texto de color erróneo impiden el envío de `IForm`, con el motivo en el campo. Una pulsación en el botón de guardar confirma la elección hecha en un selector abierto. [Fechas y horas](/guides/dates) explica más.
+
+**Errores del servidor.** `IForm` muestra en los campos los errores de una respuesta 422; consulta [Muestra en un formulario los errores del servidor](/guides/server-errors).
+
+**Un drawer** funciona como un modal: `v-model` lo abre. Usa un modal para una pregunta o un formulario cortos, y un drawer para más campos o para ver detalles junto a la lista.
+
+## Búsqueda en un servidor
+
+Un select puede consultar tu servidor mientras la persona escribe. `:filter-option="false"` deja el filtrado al servidor. `options-for` indica a qué texto responden las `options`, para que no se pueda elegir un resultado de una búsqueda anterior. Mantén ambos en un solo valor:
+
+```vue
+<script setup lang="ts">
+import { ISelect } from '@ispa-tech/element-vue'
+import { ref } from 'vue'
+
+type Person = { value: number; label: string }
+
+const props = defineProps<{ find: (query: string) => Promise<Person[]> }>()
+const person = defineModel<number | null>({ default: null })
+const answer = ref<{ query: string; people: Person[] }>({ query: '', people: [] })
+const loading = ref(false)
+let latest = 0
+
+async function search(query: string) {
+  const request = ++latest
+  loading.value = true
+  let people: Person[] = []
+  try {
+    people = await props.find(query)
+  } catch {
+    // Nothing was found out: the list stays empty.
+  }
+  // A newer search has started: this answer comes too late.
+  if (request !== latest) return
+  answer.value = { query, people }
+  loading.value = false
+}
+</script>
+
+<template>
+  <ISelect
+    v-model="person"
+    aria-label="Person"
+    show-search
+    :filter-option="false"
+    :options="answer.people"
+    :options-for="answer.query"
+    :loading="loading"
+    @search="search"
+  />
+</template>
+```
+
+`search` se emite cuando se termina una palabra, o cuando el texto lleva 400 ms sin cambiar mientras un método de entrada lo compone. Añade una espera propia si tu servidor la necesita. Para mostrar el nombre de una elección guardada, pon a esa persona en `people` desde el principio. El [proyecto inicial de Vue](/starters#vue) lo hace en `src/components/CoachSelect.vue`.
 
 ## Importación automática
 
@@ -188,6 +304,8 @@ test: { server: { deps: { inline: [/@ispa-tech\/element-/] } } }
 
 ## Siguientes pasos
 
+- [Tu primer CRUD con Vue](/guides/first-crud-vue): una lista, un diálogo y un servidor, archivo por archivo.
+- [Proyecto inicial de Vue](/starters#vue): lo mismo como una aplicación que puedes copiar.
 - [Una lista de administración](https://examples-element.ispa.tech/demo/admin-list/) creada con este paquete: filtros, una tabla, un formulario de edición y peticiones lentas y fallidas, en inglés y vietnamita. El [código fuente](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list) está en el repositorio.
 - [Temas](/guides/theming): asigna tu paleta a los tokens.
 - [Capa expresiva](/guides/expressive): activa más movimiento y profundidad.

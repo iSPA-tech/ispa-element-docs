@@ -18,7 +18,13 @@ Un campo de texto de una sola línea. `v-model` contiene su texto.
 - `change` e `input` llevan el evento nativo, en cada pulsación de tecla: una página que
   lee `$event.target.value` sigue funcionando.
 - Mientras un método de entrada está componiendo (Telex vietnamita, pinyin), no se emite nada hasta que termina la composición. El campo conserva el
-  texto que se está componiendo cuando se vuelve a renderizar, y un Enter que confirma la composición no cuenta como búsqueda.
+  texto que se está componiendo cuando se vuelve a renderizar, y un Enter que confirma la composición no cuenta como búsqueda. Un campo que pierde el foco
+  en medio de una palabra emite el texto tal como está. En React, `onChange` se ejecuta con cada pulsación de tecla, como hace React, y `onPressEnter`
+  y `onSearch` dejan fuera el Enter del método de entrada.
+  Limitación en Vue: un envío en medio de una composición con el foco todavía en el campo, como con `requestSubmit()` en un script, envía el texto anterior a ella.
+- Un teclado sin composición (UniKey, el teclado vietnamita de macOS en algunos campos) corrige una palabra borrando y escribiendo: cada paso es
+  un evento propio. Una página que busca con `input` espera un momento, o descarta las respuestas de textos anteriores.
+- El texto nunca se reescribe a otra forma de Unicode: lo que se pegó es lo que se envía.
 - `pressEnter` lleva el evento de teclado. Con `type="search"`, Enter, el botón de búsqueda y el botón de borrar
   emiten además `search` con el texto.
 - `defaultValue` es el texto inicial cuando no hay ningún valor enlazado.

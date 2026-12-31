@@ -22,7 +22,7 @@ Los ejemplos de los paquetes de Vue, Blade, React, HTML y Svelte se abren en Chr
 
 La lista de la sección Referencia de cada página de componente muestra qué comprobaciones se le aplican.
 
-En Vue, Blade y React, las comprobaciones se ejecutan con cada cambio en el código. En HTML, Svelte y los bloques de Shopify se inician manualmente antes de publicar una versión. Los componentes de Astro no tienen una ejecución propia: una prueba compara lo que generan con los ejemplos de HTML.
+En Vue, Blade, React, HTML y Svelte, las comprobaciones se ejecutan con cada cambio en el código. En los bloques de Shopify se inician manualmente antes de publicar una versión. Los componentes de Astro no tienen una ejecución propia: una prueba compara lo que generan con los ejemplos de HTML.
 
 ## Teclado
 
@@ -48,7 +48,9 @@ Con la [capa expresiva](/guides/expressive) se aplica la misma regla. La capa nu
 
 ## Navegadores y lectores de pantalla
 
-Las comprobaciones se ejecutan solo en Chromium. No sustituyen una prueba con un lector de pantalla, ni una prueba en Safari y Firefox. Prueba allí también las páginas que te importen.
+Las comprobaciones anteriores se ejecutan solo en Chromium. No sustituyen una prueba con un lector de pantalla, ni una prueba en Safari y Firefox. Prueba allí también las páginas que te importen.
+
+Algunos conjuntos de pruebas también se ejecutan en Firefox y en WebKit, el motor de Safari, antes de publicar una versión. [Compatibilidad con navegadores y límites conocidos](/guides/browser-support) tiene la tabla.
 
 ## React Native y Flutter
 
@@ -76,4 +78,4 @@ Cuando es un servidor el que escribe la página, los componentes están en el HT
 | Blade | La página se puede leer y sus formularios envían sus valores. La directiva reveal nunca oculta un elemento que ya está en pantalla. |
 | HTML, Astro, Svelte | Los campos, los select y los campos de fecha son los del navegador, y envían su valor. La [página de HTML](/getting-started/html) enumera lo que falta en cada tipo de componente. |
 | React en Next.js | La página se puede leer. Los campos responden cuando React se ha iniciado. Los modales y los drawers no están en el HTML. |
-| Vue | La aplicación dibuja la página en el navegador, así que no hay nada antes de que se ejecute el script. El renderizado en un servidor, como hace Nuxt, no forma parte de las comprobaciones. |
+| Vue | La aplicación dibuja la página en el navegador, así que no hay nada antes de que se ejecute el script. Un servidor puede dibujarla antes, como hace Nuxt; un panel abierto y un diálogo siguen necesitando el script. |

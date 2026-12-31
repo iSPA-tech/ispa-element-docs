@@ -16,8 +16,8 @@ Guarda esto como un archivo y ábrelo en un navegador:
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>iSPA Element</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.25/dist/element.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.25/dist/element.iife.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.27/dist/element.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.27/dist/element.iife.js" defer></script>
   </head>
   <body>
     <span class="ispa-badge ispa-badge--success ispa-badge--md">Paid</span>
@@ -52,7 +52,7 @@ Mantén la versión en la dirección, para que una nueva publicación no cambie 
 **Con un bundler:**
 
 ```bash
-npm install @ispa-tech/element-html
+npm install --save-exact @ispa-tech/element-html
 ```
 
 ```js

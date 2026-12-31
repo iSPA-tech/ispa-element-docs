@@ -121,7 +121,7 @@ Package `@ispa-tech/element-contracts` chứa tên props, event và slot của m
 - Blade chưa có biểu đồ. React không có component form tự kiểm tra dữ liệu, mà hiển thị lỗi do thư viện form của dự án cung cấp.
 - Số phiên bản được đặt theo ngày tháng, không phải semantic version. Bạn nên ghim đúng một phiên bản và đọc [ghi chú nâng cấp](/guides/upgrading) trước khi đổi.
 - Kiểm thử trên trình duyệt chạy bằng Chromium. Với những trang quan trọng, bạn nên mở thử trên Safari và Firefox. Xem [Trình duyệt được hỗ trợ và giới hạn đã biết](/guides/browser-support).
-- Component Vue được làm cho ứng dụng chạy trong trình duyệt. Việc render phía server chưa được kiểm thử.
+- Từ bản 2026.12.27, component Vue render được trên server, nhưng chưa có ứng dụng Nuxt nào được thử.
 
 {% callout title="Phiên bản" %}
 Số phiên bản đi theo lịch, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.27`. Các package của một bản phát hành có cùng số. Hãy cập nhật chúng cùng lúc.

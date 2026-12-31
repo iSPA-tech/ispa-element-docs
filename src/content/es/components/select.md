@@ -100,6 +100,21 @@ mismo vale para una página que construye el array en su plantilla, como con `:o
 una respuesta.
 Con `filterOption` en true o como función, el select filtra por sí mismo y nada de esto se aplica.
 
+### Texto de un método de entrada
+
+Un teclado Telex vietnamita o un teclado pinyin puede componer una palabra antes de que sea definitiva. Durante ese tiempo, el campo muestra el texto y el select filtra sus propias
+opciones con él, en todos los paquetes web.
+
+- `search` (`onSearch` en React) no sigue cada paso. Lleva el texto cuando la composición termina, al instante, o cuando el texto lleva
+  400 ms sin cambiar en medio de ella. Cada texto llega una vez. En Android, la mayoría de los teclados componen cada palabra, también en inglés: una persona que escribe `heron` y espera obtiene resultados.
+- Después de esa pausa, la respuesta se lista, y se puede elegir con Enter cuando la composición ha terminado, o con una pulsación.
+- Lo que un servidor encontró para el texto anterior no se toma con Enter, también cuando esa respuesta llega durante la composición.
+- Una tecla que pertenece al método de entrada (Enter, Escape, las flechas) no elige nada, no añade ningún tag y no cierra nada, y un separador termina un tag solo cuando la
+  composición ha terminado.
+- Las letras se comparan por lo que son y no por cómo se guardan sus signos diacríticos: "Đặng" encuentra un nombre cuyos signos se guardan separados, como en un nombre de archivo de macOS. El texto en sí
+  se transmite tal como se escribió. `optionsFor` se compara del mismo modo.
+- En Vue y Blade los signos cuentan: `dang` no encuentra "Đặng". React, HTML, Svelte y Astro sí lo encuentran. Una función `filterOption` puede decidir otra cosa.
+
 React: `onSearch` informa de lo que se escribe y se borra. No hay ningún evento de apertura ni de cierre, y el botón de borrar y una elección vacían el texto sin
 `onSearch`; en Vue, el botón de borrar emite `search` con un texto vacío. Una página que quiera recuperar la lista completa después de una elección la carga en `onChange`.
 

@@ -55,7 +55,7 @@ notification.destroy()
   llaman cuando desaparece. Una con `key`, con `btn`, con un VNode como título o descripción, o con `merge: false` nunca se
   acumula sobre otra.
 - En una pantalla táctil, deslizar hacia la derecha la descarta.
-- El temporizador de una notificación se detiene mientras el puntero está sobre ella o el foco está dentro; el puntero y el foco la retienen de forma independiente.
+- El temporizador de una notificación se detiene mientras un ratón o un lápiz está sobre ella o el foco está dentro; el puntero y el foco la retienen de forma independiente. Un toque en la pantalla no lo detiene.
 - Mientras hay un diálogo modal abierto, el contenedor vive dentro del diálogo que está encima (como un popover manual, de modo que la caja del diálogo no lo mueve
   ni lo recorta) y vuelve a su sitio cuando el diálogo se cierra. Todo lo que queda fuera de un diálogo modal abierto está tapado e inerte, así que esto es lo que
   permite que un mensaje lanzado por un guardado fallido se pueda leer y sus botones se puedan usar. Pulsar Escape en un mensaje no cierra el diálogo.

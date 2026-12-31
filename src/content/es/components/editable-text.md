@@ -38,5 +38,5 @@ formulario.
 El indicador de carga gira solo mientras se guarda y permanece quieto con movimiento reducido. Nada más se mueve.
 
 Escape solo se captura mientras se está editando el campo; en los demás casos llega al drawer o al diálogo que rodea al componente.
-Un Enter que confirma un carácter de un método de entrada no guarda. Salir de la ventana no guarda, y un guardado fallido
+Un Enter que confirma un carácter de un método de entrada no guarda, y un Escape que lo descarta no cierra el campo. Salir de la ventana no guarda, y un guardado fallido
 no le quita el foco a otro campo.

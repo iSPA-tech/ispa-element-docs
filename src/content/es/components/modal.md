@@ -45,7 +45,9 @@ el modal.
   cierra de forma nativa (un segundo gesto de retroceso, un formulario con `method="dialog"`), el componente solicita cerrar y
   vuelve a mostrar el diálogo si la página lo mantiene abierto. El bloqueo del desplazamiento siempre se libera con el último cierre.
 - Escape cierra una capa cada vez: un panel, un popconfirm o un tooltip que esté dentro se cierra primero.
-- Al abrirse, el navegador mueve el foco al primer control del interior; al cerrarse, el foco vuelve al
+- Al abrirse, el navegador mueve el foco al primer control del interior. Blade: un diálogo que el servidor envía abierto de nuevo
+  con campos rechazados empieza en el primero de ellos (`aria-invalid`), salvo que algo dentro tenga `autofocus`.
+- Al cerrarse, el foco vuelve al
   control que lo abrió, también cuando este se pulsó con el ratón en un navegador que no da el foco a un botón pulsado
   (Safari). Ese control es el que tenía el foco cuando se abrió el diálogo; cuando nada lo tenía, o solo algo que rodea al
   botón, es el último botón pulsado. Cuando la página abre el diálogo por su cuenta y no se había pulsado nada, el

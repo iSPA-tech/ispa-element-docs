@@ -121,7 +121,7 @@ The package `@ispa-tech/element-contracts` has the names of every component for 
 - Blade has no chart. React has no form component that checks fields: it shows the errors that your form library gives it.
 - A version is a date, not a semantic version. Pin the exact number, and read the [upgrade notes](/guides/upgrading) before you change it.
 - The browser checks run in Chromium. Try the pages that matter to you in Safari and Firefox. See [Browser support and known limits](/guides/browser-support).
-- The Vue components are made for applications that run in the browser. Rendering them on a server is not checked.
+- The Vue components can be drawn on a server from 2026.12.27, but no Nuxt application was tested.
 
 {% callout title="Versions" %}
 Releases use calendar versions: the year, the month and the count of releases in that month, such as `2026.12.27`. All packages of one release have the same number. Update them together.

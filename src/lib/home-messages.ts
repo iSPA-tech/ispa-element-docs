@@ -71,7 +71,7 @@ const en = {
         copied: 'Copied',
         guide: '{name}: setup guide',
         needs: {
-            vue: 'The only package with every component. Needs Vue 3.5 and Tailwind CSS 4.2, or later. Server rendering, as in Nuxt, is not checked.',
+            vue: 'The only package with every component. Needs Vue 3.5 and Tailwind CSS 4.2, or later. A Nuxt application was not tested.',
             blade: 'Blade components for Laravel 12 and 13, drawn by the server, with Alpine.js for the behaviour. Needs PHP 8.3 and Tailwind CSS 4.2.',
             react: 'Works with React 18 or later and in the App Router of Next.js. The styles come compiled, so the page needs no Tailwind.',
             html: 'One stylesheet and one script. No build step, no framework and no Tailwind.',
@@ -189,7 +189,7 @@ const en = {
             'Blade has no chart. React has no form component that checks fields: it shows the errors that your form library gives it.',
             'A version is a date, not a semantic version. Pin the exact number, and read the upgrade notes before you change it.',
             'The browser checks run in Chromium. Try the pages that matter to you in Safari and Firefox.',
-            'The Vue components are made for applications that run in the browser. Rendering them on a server is not checked.',
+            'The Vue components can be drawn on a server from 2026.12.27, but no Nuxt application was tested.',
         ],
         more: 'Upgrade notes and the limits of each release',
     },
@@ -290,7 +290,7 @@ const vi: HomeMessages = {
         copied: 'Đã sao chép',
         guide: 'Hướng dẫn thiết lập {name}',
         needs: {
-            vue: 'Đây là package duy nhất có đủ mọi component. Dự án cần Vue 3.5 và Tailwind CSS 4.2 trở lên. Việc render phía server, chẳng hạn bằng Nuxt, chưa được kiểm thử.',
+            vue: 'Đây là package duy nhất có đủ mọi component. Dự án cần Vue 3.5 và Tailwind CSS 4.2 trở lên. Chưa có ứng dụng Nuxt nào được thử.',
             blade: 'Component Blade cho Laravel 12 và 13, do server render, phần hành vi dùng Alpine.js. Dự án cần PHP 8.3 và Tailwind CSS 4.2.',
             react: 'Dùng được với React 18 trở lên và App Router của Next.js. Package có sẵn CSS đã dựng nên trang không cần Tailwind.',
             html: 'Gồm một file CSS và một file script. Trang không cần bước build, framework hay Tailwind.',
@@ -413,7 +413,7 @@ const vi: HomeMessages = {
             'Blade chưa có biểu đồ. React không có component form tự kiểm tra dữ liệu, mà hiển thị lỗi do thư viện form của dự án cung cấp.',
             'Số phiên bản được đặt theo ngày tháng, không phải semantic version. Bạn nên ghim đúng một phiên bản và đọc ghi chú nâng cấp trước khi đổi.',
             'Kiểm thử trên trình duyệt chạy bằng Chromium. Với những trang quan trọng, bạn nên mở thử trên Safari và Firefox.',
-            'Component Vue được làm cho ứng dụng chạy trong trình duyệt. Việc render phía server chưa được kiểm thử.',
+            'Từ bản 2026.12.27, component Vue render được trên server, nhưng chưa có ứng dụng Nuxt nào được thử.',
         ],
         more: 'Ghi chú nâng cấp và giới hạn của từng bản phát hành',
     },
@@ -459,7 +459,7 @@ const es: HomeMessages = {
         demo: 'Ver una demostración',
         starter: 'Usar un proyecto inicial',
         caption:
-            'Esta lista funciona aquí mismo, con datos inventados y el paquete de React. Cierra una solicitud con la nota vacía o busca «dang».',
+            'Esta lista funciona aquí mismo, con datos inventados y el paquete de React. Cierra una solicitud con la nota vacía o busca "dang".',
     },
     live: {
         title: 'Solicitudes de reparación',
@@ -512,7 +512,7 @@ const es: HomeMessages = {
         copied: 'Copiado',
         guide: '{name}: guía de configuración',
         needs: {
-            vue: 'El único paquete con todos los componentes. Necesita Vue 3.5 y Tailwind CSS 4.2 o posteriores. La renderización en el servidor, como en Nuxt, no se comprueba.',
+            vue: 'El único paquete con todos los componentes. Necesita Vue 3.5 y Tailwind CSS 4.2 o posteriores. No se ha probado con una aplicación de Nuxt.',
             blade: 'Componentes Blade para Laravel 12 y 13, generados en el servidor, con Alpine.js para el comportamiento. Necesita PHP 8.3 y Tailwind CSS 4.2.',
             react: 'Funciona con React 18 o posterior y en el App Router de Next.js. Los estilos vienen compilados, así que la página no necesita Tailwind.',
             html: 'Una hoja de estilos y un script. Sin compilación, sin framework y sin Tailwind.',
@@ -523,7 +523,7 @@ const es: HomeMessages = {
                 'Bloques para el editor de temas, dentro de una aplicación propia. Todavía no se han probado en una tienda real.',
         },
         shopifyInstall:
-            'Descarga element-shopify-{version}.zip de las versiones publicadas\ny copia la carpeta «element» en extensions/ de tu aplicación.',
+            'Descarga element-shopify-{version}.zip de las versiones publicadas\ny copia la carpeta "element" en extensions/ de tu aplicación.',
         nativeText:
             'Hay paquetes para React Native ({rn} componentes) y Flutter ({flutter}). Tienen su propia hoja de ruta.',
         compare: 'Comparar todos los paquetes',
@@ -564,17 +564,17 @@ const es: HomeMessages = {
             {
                 title: 'Respuestas que llegan tarde',
                 text: 'Un select que busca en un servidor no ofrece los resultados del texto anterior como respuesta al nuevo.',
-                href: '/guides/upgrading',
+                href: '/guides/upgrading#busqueda-en-el-servidor',
             },
             {
                 title: 'Guardar dos veces',
                 text: 'Mientras el botón de envío está en estado de carga, una segunda pulsación o Enter no envía nada. En un diálogo, OK sigue ocupado hasta que termina tu promesa. El servidor aún debe rechazar un duplicado que cause daño.',
-                href: '/getting-started/vue',
+                href: '/getting-started/vue#formularios-y-dialogos-que-guardan',
             },
             {
                 title: 'Vietnamita, chino y otros métodos de entrada',
                 text: 'El Enter que termina una palabra no elige además una opción, ni guarda, ni busca.',
-                href: '/guides/upgrading',
+                href: '/guides/upgrading#metodos-de-entrada',
             },
             {
                 title: 'Errores del servidor',
@@ -631,11 +631,11 @@ const es: HomeMessages = {
     limits: {
         title: 'Antes de elegirla',
         items: [
-            'Los adaptadores son distintos. React, HTML, Svelte y Astro tienen los componentes que usa la mayoría de las páginas; no tienen, por ejemplo, menú, subida de archivos ni gráficos.',
+            'Los adaptadores son distintos. React, HTML, Svelte y Astro tienen los componentes que usa la mayoría de las páginas; no tienen, por ejemplo, menú, carga de archivos ni gráficos.',
             'Blade no tiene gráficos. React no tiene un componente de formulario que valide los campos: muestra los errores que le da tu biblioteca de formularios.',
             'Una versión es una fecha, no una versión semántica. Fija el número exacto y lee las notas de actualización antes de cambiarlo.',
             'Las comprobaciones en el navegador se ejecutan en Chromium. Prueba en Safari y Firefox las páginas que te importan.',
-            'Los componentes de Vue están hechos para aplicaciones que se ejecutan en el navegador. Su renderización en el servidor no se comprueba.',
+            'Los componentes de Vue se pueden renderizar en un servidor desde la versión 2026.12.27, pero no se ha probado ninguna aplicación de Nuxt.',
         ],
         more: 'Notas de actualización y límites de cada versión',
     },

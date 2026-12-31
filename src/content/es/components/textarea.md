@@ -15,7 +15,9 @@ Un campo de texto para varias líneas. `v-model` contiene su texto.
 - `showCount` muestra debajo del campo el número de caracteres, y el límite cuando hay `maxlength`. Los caracteres se
   cuentan como los cuenta una persona.
 - `change` e `input` llevan el evento nativo en cada pulsación de tecla. No se
-  emite nada mientras un método de entrada está componiendo, y un renderizado en ese momento conserva el texto que se está componiendo.
+  emite nada mientras un método de entrada está componiendo, y un renderizado en ese momento conserva el texto que se está componiendo. Un campo que pierde el foco en
+  medio de una palabra emite el texto tal como está.
+  Limitación en Vue: un envío en medio de una composición con el foco todavía en el campo, como con `requestSubmit()` en un script, envía el texto anterior a ella.
 
 Una fila mide 22px y la caja añade 10px, así que una fila es tan alta como un control `base` (32px).
 

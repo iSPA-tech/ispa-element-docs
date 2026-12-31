@@ -33,7 +33,9 @@ Un treeview de WAI-ARIA: una sola parada de tabulación, las teclas de flecha mu
 - `check(checkedKeys, { checked, node, checkedNodes })`: al marcar un padre se marcan todos los nodos que están debajo de él; un padre está
   marcado cuando lo están todos sus hijos, y marcado a medias cuando solo lo están algunos. Un nodo deshabilitado, y todo lo que hay debajo de él, conserva
   su estado cuando se hace clic en un padre; ese padre permanece marcado a medias hasta que el nodo deshabilitado también esté marcado, y un segundo
-  clic desmarca los nodos que marcó el primero. Una clave marcada que no está en `treeData` (su nodo aún no se ha cargado) permanece en la lista.
+  clic desmarca los nodos que marcó el primero. Una clave marcada que no está en `treeData` (su nodo aún no se ha cargado) permanece en la lista, salvo que
+  `parentKeys` indique que está debajo del nodo que se desmarca: consulta "Claves marcadas que no están cargadas". `unplacedKeys` en la información son
+  las claves marcadas de las que nada dice dónde están (Vue, React).
   Una clave que el servidor ha eliminado nunca obtiene un nodo, y la persona no puede quitarla. Cuando el servidor rechace esas claves, descártalas cuando todo esté cargado:
   `checkedKeys = checkedKeys.filter((key) => allKeys.has(key))`.
 - `expand(expandedKeys, { expanded, node })`.
@@ -48,8 +50,45 @@ ya tiene hijos no se carga. Si la promesa se rechaza, el nodo se vuelve a cerrar
 se actualizan los datos se vuelve a cargar.
 
 En Blade, con `load-url` y un `name`, una clave de `checked-keys` cuyo nodo aún no se ha cargado se envía desde el principio, también sin script; cuando
-llega el nodo, es su propia casilla la que decide. El árbol no puede saber bajo qué nodo está una clave así, en ningún paquete: desmarcar un padre que no está cargado
-deja marcadas las claves guardadas que están debajo de él. Abre primero el nodo, o deja que el servidor las descarte. Sin `load-url`, una clave sin nodo no se envía.
+llega el nodo, es su propia casilla la que decide. Sin `load-url`, una clave sin nodo no se envía; sin un `name`, solo está en la lista del evento `check`.
+
+## Claves marcadas que no están cargadas
+
+Un árbol que carga sus hijos contiene claves guardadas cuyos nodos no tiene. No puede saber bajo qué nodo está una clave así, y nunca descarta una que no
+conoce. **Sin `parentKeys`, desmarcar un padre que no está cargado deja marcadas las claves guardadas que están debajo de él, y se vuelven a enviar.** En un árbol de
+permisos, eso es un permiso que la persona cree haber quitado. `data-unplaced` en el árbol es el número de estas claves, y no está cuando no hay ninguna.
+
+`parentKeys` es el padre de cada clave marcada que no está cargada, `{ 'books.write': 'books' }`. Un padre que tampoco está cargado necesita también una entrada. Con él:
+
+- el padre se muestra marcado a medias antes de abrirlo;
+- un clic que desmarca el padre, o un nodo superior, quita la clave. Una clave bajo un nodo deshabilitado se queda;
+- una clave sin entrada, o con una que no lleva a ningún nodo, se queda y cuenta en `data-unplaced`. Una clave que el servidor ha eliminado es una de estas;
+- donde un nodo está cargado, cuenta el propio árbol y no la entrada, así que una entrada antigua no hace daño después de mover un nodo.
+
+Para permisos en Laravel, una consulta da las entradas, y solo las de las claves marcadas van a la página:
+
+```blade
+<x-ispa::tree name="rights" checkable load-url="/rights/children" :tree-data="$roots"
+  :checked-keys="$role->rights->pluck('id')->all()" :parent-keys="Right::pluck('parent_id', 'id')" />
+```
+
+```vue
+<i-tree v-model:checked-keys="form.rights" checkable :tree-data="nodes" :load-data="load" :parent-keys="role.parentKeys" />
+```
+
+Lo que el árbol no conoce, no lo puede enviar ni mostrar:
+
+- Marcar un padre que no está cargado envía solo la clave del padre. Representa todo lo que hay debajo, así que el servidor concede los permisos que hay debajo, o
+  la página carga antes el nodo. Cuando el nodo se carga, sus hijos quedan marcados.
+- No se sabe que un hijo deshabilitado que no está cargado está deshabilitado: el servidor comprueba lo que una persona puede cambiar.
+- Una página que filtra `treeData` deja nodos fuera. Un padre cuyos hijos restantes están todos marcados está marcado, y representa también a los ocultos. Filtra
+  el árbol solo para lectura, o envía las claves de las hojas.
+
+Una página que no debe guardar mientras algo sea incierto entrega `parentKeys` y retiene el formulario mientras el árbol tenga `data-unplaced`.
+
+En el paquete HTML y en lo que se construye sobre él, una clave así es `<input type="hidden" data-part="unloaded" name="rights" value="books.write">`, en el `<li>` de su
+padre, o directamente en la etiqueta cuando no se conoce el padre. Los componentes de Svelte y Astro los escriben a partir de `parentKeys`. La página añade la casilla del nodo
+sin `checked`: el árbol le da el estado del input.
 
 ## Teclado
 

@@ -52,6 +52,32 @@ botón, para un mensaje que la persona debe dar por leído. Escape lo sigue cerr
 `update(options)` lo modifica mientras está abierto. Un diálogo lanzado antes de que el contenedor esté montado se abre cuando
 el contenedor aparece. Un segundo diálogo lanzado mientras hay uno abierto se muestra encima; el primero vuelve cuando aquel se cierra.
 
+## Blade y Alpine
+
+Blade no tiene un tag `confirm`. `@ispa-tech/element-alpine` ofrece el mismo diálogo de dos formas. Pon `x-ispa-confirm` en un botón de envío o en un enlace: el
+clic pregunta primero, Cancel lo detiene y OK lo deja pasar. `.danger` pone OK en rojo. El elemento tiene que estar dentro de un componente de Alpine, así que añade `x-data`
+cuando no lo esté: sin uno, el clic pasa y no se pregunta nada.
+
+```blade
+<x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="'Delete this post?'">Delete</x-ispa::button>
+```
+
+Para un título y un texto propios en OK, entrega un objeto con las opciones de `$ispaConfirm`:
+
+```blade
+<x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="{ title: 'Delete this post?', content: 'It cannot be restored.', okText: 'Delete' }">Delete</x-ispa::button>
+```
+
+El valor es una expresión de Alpine, así que un texto que haya escrito una persona nunca debe ser el valor completo ni ir sin escapar dentro de sus comillas: podría ejecutarse como código. Con valores de PHP, deja que Laravel escriba el objeto, para que una comilla en un título siga siendo texto: `x-ispa-confirm.danger="{{ Js::from(['title' => 'Delete '.$post->title.'?', 'okText' => 'Delete']) }}"`.
+
+En un script, `$ispaConfirm` devuelve una promesa que se resuelve con `true` al pulsar OK y con `false` al pulsar Cancel o Escape:
+
+```html
+<button type="button" x-data x-on:click="await $ispaConfirm({ title: 'Publish now?', content: 'Readers see it at once.', okText: 'Publish' }) && publish()">Publish</button>
+```
+
+Las opciones son `title`, `content`, `okText`, `cancelText`, `danger` y `confirmText`. No hay `okType`, `onOk` ni `onCancel`.
+
 ## Escribe para confirmar
 
 ```ts
@@ -68,7 +94,7 @@ confirm({
 Con `confirmText`, el diálogo muestra un campo de texto debajo del mensaje, con la etiqueta "Type my-site to confirm" (la cadena
 `ispa.confirm.type-to-confirm`, con el texto en negrita). El foco empieza en el campo y no en OK. OK permanece
 deshabilitado hasta que el contenido del campo, sin los espacios de ambos extremos, sea igual a `confirmText` sin los espacios de ambos extremos; la coincidencia es exacta,
-incluidas las mayúsculas y minúsculas. Enter en el campo confirma solo cuando el texto coincide y antes de eso no hace nada. Un `confirmText` que
+incluidas las mayúsculas y minúsculas. No importa cómo estén guardados los signos diacríticos de una letra. Enter en el campo confirma solo cuando el texto coincide y antes de eso no hace nada; un Enter que termina una palabra de un método de entrada no hace nada. Un `confirmText` que
 queda vacío tras quitar los espacios no pide nada. Cada diálogo empieza con el campo vacío. En Alpine la opción es la misma:
 `$ispaConfirm({ ..., confirmText })`. La variante `danger` es la combinación esperada.
 

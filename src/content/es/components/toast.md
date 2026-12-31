@@ -73,7 +73,7 @@ cuando aparece el contenedor.
   (se lee como "2 times") y su temporizador vuelve a empezar. Su función de cierre cierra ese único mensaje, y se llama a todos los
   `onClose`. Un mensaje con `key`, con un VNode como contenido, con `action` o de tipo `loading` nunca se acumula
   en otro, y `merge: false` en la forma de objeto mantiene un mensaje por separado.
-- El temporizador de un mensaje se detiene mientras el puntero está encima o el foco está dentro, y continúa con el
+- El temporizador de un mensaje se detiene mientras un ratón o un lápiz está encima o el foco está dentro, y continúa con el
   tiempo que quedaba. Las dos condiciones son independientes (que el puntero salga no lo reanuda si el foco sigue dentro), y un
   mensaje reemplazado por key las conserva.
 - Un mensaje con una acción permanece al menos 10 segundos (una duración mayor se respeta, `0` lo mantiene hasta que se descarta), y

@@ -3,6 +3,114 @@ title: Actualización
 description: Cómo se numeran las versiones de iSPA Element, qué acepta un rango de versiones y qué cambia después de la 2026.12.18.
 ---
 
+Una actualización tiene cuatro pasos:
+
+1. Lee las secciones de esta página sobre las versiones que hay entre la tuya y la nueva. Primero están los cambios más recientes y después los anteriores, en su orden.
+2. Haz commit de tu trabajo, para poder volver atrás.
+3. Pon **todos** los paquetes de iSPA Element en exactamente el mismo número, con la herramienta de abajo o a mano.
+4. Compila, ejecuta tus pruebas y revisa las páginas con formularios, diálogos y fechas. La mayoría de los cambios de comportamiento están ahí.
+
+En un proyecto Laravel con Blade, el paquete de Composer y los paquetes de npm van juntos. La herramienta solo cambia los paquetes de npm:
+
+```bash
+composer require ispa-tech/element-blade:<version>
+npm install --save-exact @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
+php artisan view:clear
+npm run build
+```
+
+Si el proyecto también tiene `@ispa-tech/element-contracts`, o la skill para agentes de programación, actualízalos al mismo número.
+
+## Actualizar con la herramienta
+
+A partir de la versión 2026.12.26, `@ispa-tech/element-codemod` mantiene sincronizada la versión de iSPA Element de un proyecto y de sus workspaces. Ejecútalo en la carpeta del proyecto:
+
+```bash
+npx @ispa-tech/element-codemod check                            # what the project has, and where the numbers disagree
+npx @ispa-tech/element-codemod upgrade --version 2027.1.1 --dry-run   # what would change, and what to act on; nothing is written
+npx @ispa-tech/element-codemod upgrade --version 2027.1.1       # writes package.json and prints the install command
+# run the printed install command yourself: it writes the lock file
+npx @ispa-tech/element-codemod verify
+git diff                                                        # review, test, commit: the tool commits nothing
+```
+
+`2027.1.1` representa la versión a la que pasas. Escríbela sin ceros iniciales: `2027.01.01` se rechaza.
+
+- La actualización fija `dependencies`, `devDependencies` y `optionalDependencies` en el número exacto. Solo cambia los archivos `package.json` y no ejecuta ninguna instalación. Hasta que ejecutes el comando que imprime, `check` indica que el archivo de bloqueo está desactualizado.
+- `undo` restaura los archivos `package.json`. Restaurar el archivo de bloqueo te toca a ti, con git o con otra instalación.
+- Solo se informa de esto, nunca se cambia: `peerDependencies`; las entradas `workspace:`, `file:`, `link:`, de git, de URL, de alias y `catalog:`; `overrides` y `resolutions`; el paquete de Composer `ispa-tech/element-blade`; el paquete de Flutter `ispa_element`; los archivos de bloqueo.
+- Los cambios sin commit en un manifiesto o en un archivo de bloqueo, o una carpeta sin git, detienen la actualización. `--allow-dirty` sigue adelante.
+- El código de salida `0` significa que todo está bien, `1` que algo no coincide y `2` que la herramienta se negó o falló.
+
+El [readme del paquete](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) tiene las demás opciones, como `--offline`, `--json` y `--report`.
+
+## Cambios en 2026.12.27
+
+Nada de tu código tiene que cambiar. Una prueba quizá sí: mira los dos primeros puntos.
+
+- **El mes y el año en la cabecera de un calendario se nombran según lo que muestran**, como "December" y "2026", en Vue, React, HTML y Blade. "Choose a month" y "Choose a year" son ahora su descripción. Una prueba que busque estos botones por el nombre antiguo tiene que usar el nuevo.
+- **Un botón de enlace se subraya bajo el puntero** y conserva su color. En el tema oscuro, el color anterior tenía muy poco contraste.
+- **Vue en un servidor.** El select, el auto-complete, el cascader, el dropdown, el popover, el popconfirm, el tooltip y los selectores de fecha y hora detenían un servidor, como con Nuxt, con `document is not defined`. Ahora se pueden dibujar ahí, y la página se hace cargo del marcado en el navegador. Un panel abierto, un diálogo y un drawer se siguen dibujando solo en el navegador.
+- **Formularios de Vue.** Un clic en Cancel ya no se pierde cuando el foco estaba en un campo no válido. El mensaje aparece cuando la pulsación ha terminado, así que no puede desplazar el botón.
+- **Diálogos de Blade.** Un modal o un drawer que vuelve del servidor con campos rechazados empieza con el foco en el primero de ellos. Un elemento con `autofocus` sigue teniendo prioridad.
+- **Listeners de Blade.** Un listener tuyo con un nombre que el propio componente usa, como `x-on:ispa-dialog-open.window` en un modal, ya no desactiva el del componente. Se ejecutan los dos.
+- **Preguntas en Blade.** `x-ispa-confirm` también recibe un objeto, para un título, un texto y las palabras de los botones: `x-ispa-confirm.danger="{ title: 'Delete this post?', content: 'It cannot be restored.', okText: 'Delete' }"`.
+- **Formularios de Blade.** El marcado del slot `help` de un elemento de formulario se dibuja como marcado.
+- **Blade en el tema oscuro.** Los campos elegidos, las barras, los puntos y los iconos de estado son más claros, para que destaquen sobre una card.
+- **Pantallas táctiles.** Un toque en un toast o en una notificación ya no los deja en la página para siempre, en Vue, React y Blade.
+
+## Cambios en 2026.12.26
+
+### Métodos de entrada
+
+Esto trata del texto que un método de entrada compone antes de que sea definitivo, como Telex en vietnamita o pinyin.
+
+- **Enter y Escape que solo terminan una palabra no hacen nada más**, tampoco en Safari, que envía esa tecla después de que la palabra haya terminado. Antes, esa tecla podía elegir una opción, añadir un tag, tomar una sugerencia, guardar un texto editado, confirmar un diálogo, buscar, cambiar la página de una paginación o cerrar una lista, un selector, un popover, un tooltip o un diálogo. Esto vale para Vue, React, Svelte, HTML puro, Astro y Blade con Alpine.
+- **La búsqueda espera a la palabra.** En Vue, React y Blade, un select, un auto-complete y un cascader ya no llaman a `search` (`onSearch`) en cada paso. La llamada llega cuando la palabra está terminada, o cuando el texto lleva 400 ms sin cambiar, una vez por cada texto. Una respuesta al texto anterior no se toma con Enter.
+- En Vue, el texto de un input o de un textarea ya no se pierde cuando una persona sale del campo en medio de una palabra y el navegador no termina antes la composición.
+- Un nombre se encuentra por sus letras, sin importar cómo estén guardados sus signos diacríticos: "Đặng" encuentra un nombre guardado con los signos separados (NFD). `confirmText` y `optionsFor` comparan del mismo modo. El texto se transmite tal como se escribió.
+
+Queda una limitación en Vue: un envío desde un script, como `requestSubmit()`, mientras todavía se está componiendo una palabra en el campo con el foco, envía el texto anterior a ella.
+
+### Formularios
+
+**`validate()` de un formulario de Vue ya no se resuelve con el valor anterior** mientras el campo con el foco contenga un texto que representa otro valor: un número fuera de sus límites, un texto que no es un número, un color que aún no se ha tomado o un tag que no se ha introducido. Se rechaza con una entrada para el campo, "Finish typing in this field first", y deja el texto como está. Un envío lee primero ese texto, como antes.
+
+### Confirm en Blade y Alpine
+
+`$ispaConfirm({ danger: true })` y `x-ispa-confirm.danger` empiezan con el foco en Cancel, como hace `confirm` en Vue y React. Antes, el foco estaba en OK, así que Enter confirmaba la acción destructiva. Una prueba o un script que pulse Enter para confirmar tiene que pulsar OK.
+
+### Árboles cuyos hijos se cargan más tarde
+
+Una clave guardada cuyo nodo no está cargado sigue marcada cuando se desmarca su padre, a menos que el árbol sepa dónde está. El nuevo `parentKeys` (`parent-keys` en Blade) indica el padre de cada una de esas claves: el padre se muestra entonces marcado a medias, y desmarcarlo quita la clave. `data-unplaced` en el árbol es el número de claves marcadas que el árbol no puede situar. Consulta la página de [tree](/components/tree).
+
+Además: el árbol de Astro ahora envía una clave marcada cuyo nodo no está en `items`, cuando antes la omitía, y los árboles de HTML puro, Astro y Svelte vuelven a dibujar sus filas cuando se restablece el formulario.
+
+### Tablas
+
+- En Vue y Blade, un control que recibe el foco ya no queda oculto detrás de una columna fija. El `scroll-padding` que hayas añadido para ello ya no es necesario.
+- En Blade, `data-source` admite un paginador de Laravel. Antes dibujaba diez filas vacías. Consulta [Primeros pasos con Blade](/getting-started/blade#una-pagina-de-registros-de-eloquent).
+
+### El tema al arrancar
+
+`element-vue` y `element-react` exportan `applyTheme` y `readTheme`, así que la línea de arranque no necesita ninguna importación de `@ispa-tech/element-core`. La importación antigua sigue funcionando.
+
+### Campos de código y de contraseña en Alpine
+
+`ispaOtp` e `ispaPasswordStrength` siguen un restablecimiento de su formulario.
+
+### Atrás, recarga y autocompletado
+
+Un navegador que vuelve a abrir una página pone los valores anteriores en los campos del HTML del servidor y no envía ningún evento por ello. Un campo podía entonces mostrar un valor y enviar otro. Ahora decide la parte que tiene el valor:
+
+- En HTML, Astro, Svelte, Blade sin `x-model`, y en Vue y React con solo un valor predeterminado, se toma el valor restaurado.
+- En Vue con `v-model`, React con `value` y Blade con `x-model`, el campo vuelve a mostrar el valor de la página.
+- Un switch, un select o un selector de Blade, y cualquier otro control que envía a través de un input oculto, empieza con el valor del servidor.
+
+No se emite `input` ni `change` por ello, así que no esperes ninguno después de Atrás. Una página que se abre de la forma habitual se comporta como antes.
+
+En Blade, el texto que un gestor de contraseñas o una persona rápida introduce antes de que hayan arrancado los scripts ahora cuenta y se puede borrar. En Vue con `v-model` y React con `value`, el valor de la página sigue sustituyendo ese texto, como hacen estos frameworks con un campo nativo.
+
 ## Números de versión
 
 Todos los paquetes llevan el mismo número, `YYYY.M.N`: el año, el mes y un contador que aumenta con cada publicación de ese mes. El mes y el contador no llevan cero inicial. `2027.1.1` es una versión; `2027.01.01` no lo es, y npm la rechaza.

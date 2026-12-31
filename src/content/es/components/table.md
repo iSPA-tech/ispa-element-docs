@@ -43,6 +43,19 @@ cuerpo dibuja las hojas (una hoja dentro de un grupo también puede ordenar). Un
 `@ispaCell('key') ... @endIspaCell` dentro de la etiqueta es el slot `bodyCell` de una columna: cualquier código Blade, dibujado para cada fila con `$record`, `$value` y `$index`, y con las variables de la
 página. `{{ }}` escapa como en todas partes. Fuera de la etiqueta de una tabla es un error. Tiene prioridad sobre la prop `cells`, funciones por clave de columna cuyo resultado se escapa salvo que sea `Htmlable`, como lo es una vista.
 
+## Páginas del servidor en Blade
+
+`data-source` recibe un paginador de Laravel tal como es, y sus elementos son las filas.
+
+```blade
+<x-ispa::table row-key="id" :columns="$columns" :data-source="$posts" />
+```
+
+Un `LengthAwarePaginator` (`paginate()`) también da el total, el tamaño de página, la página actual y el nombre del parámetro de página, así que se puede omitir `pagination`.
+Una clave que `pagination` sí indique tiene prioridad, y `false` no dibuja ninguna. Un `Paginator` o un `CursorPaginator` (`simplePaginate()`,
+`cursorPaginate()`) no tiene total: la tabla dibuja las filas y ningún número de página, y `{{ $posts->links() }}` debajo de ella da los botones de anterior y siguiente.
+Esto empieza en la versión 2026.12.26; antes, pasa `$posts->items()` con `total` y `pageSize`.
+
 ## Comportamiento
 
 - **Paginación.** Diez registros por página, salvo que `pagination` sea `false`. Con un `total` superior al número de registros
@@ -65,7 +78,10 @@ página. `{{ }}` escapa como en todas partes. Fuera de la etiqueta de una tabla 
 - **Celdas recortadas.** Una celda recortada de una columna con `ellipsis` puede recibir el foco; entonces ajusta las líneas para mostrar todo su texto.
 - **Expansión.** El slot `expandedRowRender` añade una columna de expansión de 48px. Los registros con `children` son filas en árbol,
   con una sangría de 15px por nivel y el botón de expandir en la primera columna.
-- **Columnas fijas.** Las columnas fijas son sticky; se muestra una sombra en el borde mientras la tabla está desplazada.
+- **Columnas fijas.** Las columnas fijas son sticky; se muestra una sombra en el borde mientras la tabla está desplazada. Un control que recibe el foco se desplaza para salir de detrás de ellas, mediante un
+  `scroll-padding` del ancho de las columnas fijas de cada lado, y la tabla se queda donde está para un control de una columna fija. Sin script, Blade usa
+  los anchos en píxeles de las columnas. Los lados son los de la pantalla, también de derecha a izquierda. Una página que fija celdas por su cuenta, como en un adaptador
+  sin `fixed`, define ella misma el scroll padding.
 - **Sin datos.** Se muestra `i-empty` en su aspecto simple con márgenes de 32px, el
   texto `locale.emptyText` o el slot `emptyText`.
 - **Carga.** Mientras `loading` muestra el indicador de carga, la tabla permanece en su sitio, atenuada e `inert`: nada en ella admite un

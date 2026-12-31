@@ -5,15 +5,19 @@ description: Instala los componentes de React y sus estilos compilados, y úsalo
 
 El paquete de React tiene {% component-count platform="react" /%} componentes para React 18 y posterior. Sus estilos vienen compilados, así que el proyecto no necesita Tailwind CSS ni ningún reset de CSS. Los tipos de TypeScript forman parte del paquete.
 
+Esta página explica la configuración y las opciones. Para construir una página completa desde una carpeta vacía, sigue [Tu primer CRUD con React](/guides/first-crud-react), o copia el [proyecto inicial de React](/starters#react).
+
 ## Instalación
 
 ```bash
-npm install @ispa-tech/element-react @ispa-tech/element-css
+npm install --save-exact @ispa-tech/element-react @ispa-tech/element-css
 ```
+
+En una aplicación, `--save-exact` escribe la versión exacta en `package.json`; guarda también el lockfile en el repositorio. Las versiones son fechas de calendario, no versiones semánticas: un rango con `^` acepta todas las versiones posteriores del año, incluidas las que cambian el comportamiento. Además, el adaptador exige exactamente su misma versión de `@ispa-tech/element-css`. Actualiza ambos a la vez, a propósito, después de leer [Actualización](/guides/upgrading).
 
 ## Carga los estilos
 
-Importa la hoja de estilos una sola vez, donde arranca tu aplicación. Contiene los tokens y todos los componentes, unos 30 kB con gzip:
+Importa la hoja de estilos una sola vez, donde arranca tu aplicación. Contiene los tokens y todos los componentes, unos 37 kB con gzip:
 
 ```ts
 import '@ispa-tech/element-css/all.css'
@@ -24,6 +28,13 @@ Sin una hoja de estilos, los componentes funcionan, pero no tienen apariencia.
 {% callout title="Solo los estilos que usas" %}
 Para una página más ligera, importa `tokens.css` una vez y los archivos de los componentes que uses, como `button.css`. Algunos componentes necesitan más de un archivo: un modal, por ejemplo, también necesita `button.css`. El [readme del paquete](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) enumera los archivos de cada componente.
 {% /callout %}
+
+Si tu propia página usa Tailwind CSS 4 y quieres utilidades como `bg-surface` y `text-ink`, instala `@ispa-tech/element-tokens` con la misma versión y añádelo después de Tailwind:
+
+```css
+@import "tailwindcss";
+@import "@ispa-tech/element-tokens";
+```
 
 ## Usa un componente
 
@@ -60,6 +71,45 @@ export function Profile() {
 - Pasa al árbol y a la tabla un array nuevo cuando cambien sus datos. El árbol no ve un cambio dentro del array anterior.
 - No hay ningún componente de formulario que compruebe los campos. `IFormItem` muestra la etiqueta, la indicación y el `error` que le pases, así que cualquier biblioteca de formularios funciona con él.
 
+## Mensajes, preguntas y tema
+
+`message` y `confirm` son funciones que llamas desde cualquier sitio. Cada una necesita su contenedor una sola vez, cerca de la raíz de la aplicación. Sin él no se muestra nada, y la consola no dice nada.
+
+```tsx
+import { IConfirm, IThemeSwitch, IToast } from '@ispa-tech/element-react'
+
+export function Hosts() {
+  return (
+    <>
+      <IToast />
+      <IConfirm />
+      <IThemeSwitch />
+    </>
+  )
+}
+```
+
+El selector de tema recuerda la elección. En una aplicación que se dibuja en el navegador, aplícala en el punto de entrada, antes de `createRoot(…).render(…)`:
+
+```ts
+import { applyTheme, readTheme } from '@ispa-tech/element-react'
+
+applyTheme(readTheme())
+```
+
+El adaptador exporta estas dos funciones desde la versión 2026.12.26. En una versión anterior, impórtalas desde `@ispa-tech/element-core` y añade ese paquete a tus dependencias con la misma versión. Una página que dibuja un servidor necesita en su lugar un script en `<head>`; consulta [Temas](/guides/theming#modo-oscuro).
+
+Los componentes no colorean la página. Dale los colores de los tokens en tu CSS:
+
+```css
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+```
+
+En TypeScript, declara como `ITableColumn<Row>[]` una lista de columnas que se escriba aparte, donde `Row` es el tipo de tus registros.
+
 ## Formularios y diálogos que guardan
 
 Mientras un botón de envío de un formulario está en `loading`, el formulario no se vuelve a enviar: otro botón de envío, la tecla Enter en un campo y `requestSubmit()` no hacen nada, y `onSubmit` no se ejecuta. El clic que activa `loading` sí envía el formulario. Si tu código activa `loading` para hacer una comprobación y después llama él mismo a `requestSubmit()`, desactiva `loading` antes de esa llamada.
@@ -82,7 +132,9 @@ El `onOk` de un modal puede devolver una promesa. Hasta que se resuelva o se rec
 
 Cuando la promesa se rechaza, el diálogo sigue abierto y vuelve a funcionar. Muestra tú mismo el error y pon un límite de tiempo a la petición, porque una promesa que nunca se resuelve ni se rechaza deja el diálogo abierto.
 
-**Fechas que no se pueden leer.** Desde la versión 2026.12.25, un selector de fecha u hora conserva en el campo el texto rechazado, con el motivo, y detiene el envío del formulario. Una página sin formulario obtiene el motivo de `onTextError` y guarda solo mientras el motivo está vacío.
+**Fechas que no se pueden leer.** Desde la versión 2026.12.25, un selector de fecha u hora conserva en el campo el texto rechazado, con el motivo, y detiene el envío del formulario. Una página sin formulario obtiene el motivo de `onTextError` y guarda solo mientras el motivo está vacío. El valor es un `Date`; [Fechas y horas](/guides/dates) muestra cómo enviar un día sin perder ninguno.
+
+**Errores del servidor.** Pasa el mensaje a `error` de `IFormItem`; consulta [Muestra en un formulario los errores del servidor](/guides/server-errors#react).
 
 ## Búsqueda en un servidor
 

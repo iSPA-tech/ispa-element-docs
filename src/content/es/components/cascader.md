@@ -38,7 +38,7 @@ reduced:
 ## Búsqueda
 
 Con `showSearch`, al escribir se listan las rutas cuyas etiquetas contienen el texto (`Japan / Osaka`), sin distinguir mayúsculas de minúsculas. Enter elige la
-ruta resaltada. `showSearch` puede ser `{ filter(inputValue, path) }`; la ruta es un array con las opciones. Con
+ruta resaltada. Mientras un método de entrada está componiendo, sus teclas no eligen nada, y `search` espera a que termine o a una pausa de 400 ms. `showSearch` puede ser `{ filter(inputValue, path) }`; la ruta es un array con las opciones. Con
 `changeOnSelect`, también se listan las ramas. Cuando no hay coincidencias se muestra `notFoundContent`.
 
 ## Capa expresiva

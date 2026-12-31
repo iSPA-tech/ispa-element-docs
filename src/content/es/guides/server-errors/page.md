@@ -1,13 +1,17 @@
 ---
-title: Muestra los errores del servidor en un formulario de Vue
-description: Coloca los errores de campo de una respuesta 422 de Laravel en los campos de IForm, informa a la persona de lo que no se pudo mostrar y descarta las respuestas tardías.
+title: Muestra los errores del servidor en un formulario
+description: Coloca los errores de campo de una respuesta 422 de Laravel en los campos en Vue, React y Blade, informa a la persona de lo que no se pudo mostrar y descarta las respuestas tardías.
 ---
 
-Un servidor puede rechazar valores que todas las reglas del navegador habían aceptado, por ejemplo porque un nombre ya está en uso. Desde la versión 2026.12.24, `IForm` tiene el método `setFieldErrors(errors, values)`, que muestra esos errores en sus campos. Recibe el objeto `errors` de una respuesta 422 de Laravel tal como es.
+Un servidor puede rechazar valores que todas las reglas del navegador habían aceptado, por ejemplo porque un nombre ya está en uso. Laravel responde a una petición así con el estado 422 y este JSON, y cualquier otro servidor puede hacer lo mismo:
 
-Esta página trata sobre Vue. React no tiene un componente de formulario: pasa el mensaje a `IFormItem` mediante su prop `error`. En Blade, `x-ispa::form-item` lee por sí mismo la bolsa de errores (error bag).
+```json
+{ "message": "The email is taken.", "errors": { "email": ["The email is taken."] } }
+```
 
-En Blade, los formularios de una misma página con los mismos nombres de campo necesitan `form-key`, para que solo el formulario que se envió muestre los errores; consulta [Blade](/getting-started/blade#formularios-y-dialogos-que-guardan).
+La mayor parte de esta página trata sobre Vue. [React](#react) y [Blade](#blade) están al final.
+
+En Vue, `IForm` tiene desde la versión 2026.12.24 el método `setFieldErrors(errors, values)`, que muestra esos errores en sus campos. Recibe el objeto `errors` tal como es.
 
 ## Un ejemplo completo
 
@@ -98,3 +102,73 @@ function edit(member: Member) {
 ```
 
 El formulario también reconoce que se trata de otro registro por su `id`, cuando el modelo tiene uno. Las reglas completas están en la referencia del [formulario](/components/form).
+
+## React
+
+React no tiene un componente de formulario. Guarda los mensajes en el estado y pasa cada uno a la prop `error` de su `IFormItem`:
+
+```tsx
+import { IAlert, IButton, IFormItem, IInput } from '@ispa-tech/element-react'
+import { useState, type FormEvent } from 'react'
+
+export function MemberForm() {
+  const [email, setEmail] = useState('')
+  const [errors, setErrors] = useState<Record<string, string[]>>({})
+  const [notice, setNotice] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  async function save(event: FormEvent) {
+    event.preventDefault()
+    if (saving) return
+    setSaving(true)
+    setErrors({})
+    setNotice('')
+    try {
+      const response = await fetch('/api/members', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      if (response.status === 422) setErrors((await response.json()).errors)
+      else setNotice(response.ok ? 'Saved.' : 'Saving failed. Try again.')
+    } catch {
+      setNotice('The server could not be reached. Try again.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  // Without this, an error of a field that the form does not have would be shown nowhere.
+  const other = Object.entries(errors).flatMap(([name, messages]) => (name === 'email' ? [] : messages))
+
+  return (
+    <form noValidate onSubmit={save}>
+      {[...other, notice].filter(Boolean).map((text) => <IAlert key={text}>{text}</IAlert>)}
+      <IFormItem label="Email" htmlFor="email" error={errors.email?.[0]}>
+        <IInput
+          id="email"
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value)
+            setErrors((old) => ({ ...old, email: [] })) // the message goes when its field changes
+          }}
+        />
+      </IFormItem>
+      <IButton type="submit" variant="primary" loading={saving}>Save</IButton>
+    </form>
+  )
+}
+```
+
+[Tu primer CRUD con React](/guides/first-crud-react) tiene un diálogo completo, que además mueve el foco al primer campo con un error. Aquí también encaja una biblioteca de formularios: pasa su mensaje a `error`.
+
+## Blade
+
+No hay nada que conectar. Después de un rechazo, Laravel devuelve a la persona a la página, `x-ispa::form-item` muestra el mensaje de su `name` y el campo tiene lo que se escribió. El controlador solo tiene que validar con `$request->validate()` o con un form request.
+
+Dos casos necesitan un atributo más, y [Formularios y diálogos que guardan](/getting-started/blade#formularios-y-dialogos-que-guardan) explica ambos:
+
+- Varios formularios con los mismos nombres de campo en una página necesitan `form-key`, para que solo el formulario que se envió muestre los errores.
+- Un formulario en un diálogo necesita `:open`, para que el diálogo vuelva a estar abierto después del rechazo.
+
+Un formulario que tu propio script envía con `fetch` recibe la respuesta 422 como JSON. Los campos de Blade no tienen ningún método que la muestre: escribe tú los mensajes en la página, o deja que el formulario se envíe de la forma normal.

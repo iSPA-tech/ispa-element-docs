@@ -8,7 +8,7 @@ El paquete de Svelte tiene {% component-count platform="svelte" /%} componentes 
 ## Instalación
 
 ```bash
-npm install @ispa-tech/element-svelte
+npm install --save-exact @ispa-tech/element-svelte
 ```
 
 No hay que configurar nada más. Cada componente trae su propia hoja de estilos, y Vite solo pone en una página las de los componentes que esta muestra. Un script de 48 kB con gzip se carga cuando la página ya está disponible, y solo cuando la página tiene un componente que lo necesita.

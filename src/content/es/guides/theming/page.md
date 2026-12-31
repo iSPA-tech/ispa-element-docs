@@ -121,7 +121,7 @@ Con Tailwind CSS, úsalos como clases de utilidad: `bg-surface`, `text-ink-muted
 
 En una aplicación para teléfonos, los componentes siguen la configuración del teléfono. Esta sección trata de los paquetes web.
 
-Pon `class="dark"` o `data-theme="dark"` en `<html>`, o en un elemento que rodee los componentes. Los valores oscuros solo sustituyen las variables semánticas, así que los componentes no llevan prefijos `dark:`.
+Pon `class="dark"` o `data-theme="dark"` en `<html>`, o en un elemento que rodee los componentes. Los valores oscuros solo sustituyen las variables semánticas, así que los componentes no llevan prefijos `dark:`. El selector de tema de los paquetes define `data-theme`; una prueba o un estilo tuyo debe buscar ese atributo.
 
 Si lo pones en un elemento que rodea los componentes, piensa en lo que se abre sobre la página. Los paquetes de Vue y React dibujan los modales, drawers, popovers, tooltips, popconfirms y calendarios al final de `<body>`, fuera de ese elemento. En Vue, la lista de un select y un dropdown también están ahí. Todos conservan el tema de la página, así que una página que sea oscura por completo necesita la clase en `<html>`.
 

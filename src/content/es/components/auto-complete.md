@@ -20,6 +20,9 @@ Un campo de texto con sugerencias. `v-model` contiene el texto: la persona puede
   texto escrito, las sugerencias están deshabilitadas. Con o sin él, escribir no deja ninguna sugerencia activa, así que Enter envía el texto al formulario.
 - La lista solo se muestra mientras hay algo que sugerir.
 - `allowClear` añade un botón que vacía el campo; no es una parada de tabulación.
+- Mientras un método de entrada está componiendo (Telex vietnamita, pinyin), el texto filtra las sugerencias, y sus teclas no toman ninguna. `search` lleva el texto
+  cuando la composición termina o lleva 400 ms en pausa, una vez por cada texto, como en el [select](select.md#texto-de-un-metodo-de-entrada). `update:modelValue`
+  y `change` llevan cada paso, así que el valor es siempre el texto que se muestra, y un envío en medio de una palabra lo envía.
 
 Home, End y las teclas de página mueven el cursor de texto, como en cualquier campo de texto: solo las flechas y Enter manejan la lista.
 

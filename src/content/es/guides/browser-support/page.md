@@ -1,0 +1,65 @@
+---
+title: Compatibilidad con navegadores y límites conocidos
+description: Los navegadores que necesitan los paquetes web, qué se prueba en cada navegador, qué no ha probado nadie y qué no hace la biblioteca.
+---
+
+Esta página trata sobre la versión 2026.12.27. Mantiene separadas tres cosas: lo que necesita un paquete, lo que se probó y lo que no.
+
+## Lo que necesitan los paquetes
+
+| Paquete | Navegadores |
+| --- | --- |
+| React, HTML puro, Astro, Svelte y el CSS compilado | Chrome 114, Firefox 128, Safari 17 o posteriores |
+| Vue y Blade | Como mínimo, los [navegadores de Tailwind CSS 4](https://tailwindcss.com/docs/compatibility) |
+
+Estas son las versiones más antiguas para las que está escrito el código. No son una lista de navegadores en los que se hayan probado todos los componentes.
+
+En un collapse de HTML puro cuyos paneles comparten un `name`, solo queda abierto un panel a la vez a partir de Chrome 120, Firefox 130 y Safari 17.2. En versiones anteriores, pueden quedar abiertos varios.
+
+## Qué se prueba
+
+Las pruebas son automáticas. Firefox y WebKit son las compilaciones de la herramienta de pruebas Playwright. WebKit es el motor de Safari, no Safari en sí.
+
+| Comprobaciones | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| Todos los ejemplos de Vue, React, Blade, HTML y Svelte: claro y oscuro, 375 px, teclado, movimiento reducido, axe | En cada cambio | No | No |
+| Lo que envían los campos y los formularios, como fechas escritas, respuestas tardías y envíos dobles | En cada cambio | Antes de la versión | Antes de la versión |
+| Diálogos superpuestos: foco, Tab, Escape | En cada cambio | Antes de la versión | Antes de la versión |
+
+Las ejecuciones en Firefox y WebKit encontraron una sola diferencia: el paso con Shift+Tab en Firefox, descrito más abajo. Seis casos de la segunda fila, como los de la caché de páginas, se ejecutaron solo en Chromium.
+
+Los [proyectos iniciales](/starters), las aplicaciones de las [demostraciones](/showcase) y los tutoriales de este sitio solo se probaron en Chromium.
+
+## Lo que no se probó
+
+- Un Safari instalado, ni ningún navegador en un iPhone o un iPad.
+- Lectores de pantalla, como VoiceOver y NVDA.
+- Los teclados y métodos de entrada de un sistema operativo, como Telex, UniKey y Gboard. Sus eventos se imitaron en las pruebas.
+- Los gestores de contraseñas y el autocompletado de un navegador. También se imitaron.
+- Una aplicación Nuxt. Los componentes solo se dibujaron con el renderizador de servidor de Vue.
+
+"No probado" no significa "roto". Prueba las páginas que te importan con los navegadores y dispositivos de tus usuarios, y [informa de lo que encuentres](https://github.com/iSPA-tech/ispa-element/issues/new/choose).
+
+## Límites conocidos
+
+**Navegadores**
+
+- En Firefox, Shift+Tab desde el primer control del diálogo superior sale del diálogo durante un paso y va a la barra de herramientas del navegador. Un `<dialog>` nativo hace lo mismo. No se llega a la página de detrás.
+
+**Componentes**
+
+- Solo Vue tiene todos los componentes. React, HTML puro, Astro y Svelte no tienen menu, dropdown, upload ni chart. Blade no tiene chart. Cada [página de componente](/components) indica sus plataformas.
+- React no tiene un componente de formulario que compruebe los campos. `IFormItem` muestra el mensaje que le pasas, consulta [Muestra los errores del servidor en un formulario](/guides/server-errors#react).
+- Un select puede obtener sus opciones de un servidor mientras una persona escribe en Vue y React, no en Blade, HTML, Svelte ni Astro.
+- Un selector de fecha lee solo el formato que muestra, consulta [Fechas y horas](/guides/dates).
+- El ancho de una columna de tabla es un único número para todos los anchos de pantalla.
+
+**Formularios**
+
+- Un botón ocupado y `send-once` detienen la mayoría de los envíos dobles. `form.submit()` en un script los esquiva. Donde un duplicado cause daño, el servidor tiene que rechazarlo.
+- En Vue, un envío desde un script mientras todavía se está componiendo una palabra envía el texto anterior a esa palabra.
+
+**Proyectos**
+
+- El CSS compilado no pasa por una compilación con Tailwind CSS 3, consulta [Solución de problemas](/guides/troubleshooting#tailwind-css-3-se-detiene-en).
+- Una versión es una fecha, no una versión semántica. [Actualización](/guides/upgrading) enumera lo que cambia.
