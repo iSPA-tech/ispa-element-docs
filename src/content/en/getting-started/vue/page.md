@@ -15,7 +15,7 @@ npm install --save-exact @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 
 The date pickers use `dayjs`.
 
-In an application, `--save-exact` writes the exact version into `package.json`; commit the lockfile too. Versions are calendar dates, not semantic versions: a `^` range takes every later release of the year, including releases that change behaviour. Upgrade on purpose, all iSPA Element packages together, after reading [Upgrading](/guides/upgrading).
+In an application, `--save-exact` writes the exact version into `package.json`; commit the lockfile too. The numbers are not semantic versions. `2026.12.27` is the year, the month and a counter, so a `^` range takes every later release of the year, including releases that change behaviour. Upgrade on purpose, all iSPA Element packages together, after reading [Upgrading](/guides/upgrading).
 
 ## Set up Tailwind
 

@@ -27,8 +27,12 @@
         "platform-switch": { "translate": [], "control": ["id"], "selfClosing": true },
         "playground": { "translate": [], "control": [], "selfClosing": true },
         "pattern-gallery": { "translate": [], "control": [], "selfClosing": true },
+        "pattern-filter": { "translate": [], "control": [], "selfClosing": true },
         "component-count": { "translate": [], "control": ["platform"], "selfClosing": true },
         "registry-reference": { "translate": [], "control": [], "selfClosing": true },
+        "application": { "translate": ["alt"], "control": ["id", "brief"], "selfClosing": true },
+        "screenshot": { "translate": ["alt", "caption"], "control": ["name"], "selfClosing": true },
+        "walkthrough": { "translate": ["label", "caption"], "control": ["name"], "selfClosing": true },
         "quick-links": { "translate": [], "control": [] },
         "quick-link": {
             "translate": ["title", "description"],

@@ -58,7 +58,7 @@ The versions are the lowest ones. The npm packages install `@ispa-tech/element-c
 
 ## Look for your components first
 
-Only Vue has every component. The packages without Tailwind have the ones that most pages use: buttons, forms, date pickers, tables, dialogs, tabs, status and progress. They have no menu, dropdown, upload or chart, for example. Toasts are there in Vue, Blade, React, plain HTML, React Native and Flutter.
+Only Vue has every component. The packages without Tailwind have the ones that most pages use: buttons, forms, date pickers, tables, dialogs, tabs, status and progress. They have no menu, dropdown, upload or chart, for example. Toasts are there in Vue, Blade, React, React Native and Flutter. The HTML package has their styles only, and [the tutorial for plain HTML](/guides/first-crud-html#5-write-the-script) shows the few lines of script around them.
 
 Each page under [Components](/components) names the platforms of the component below its title, and shows the examples of the platform you choose.
 
@@ -96,7 +96,7 @@ Two things go wrong without a warning, because neither the build nor the browser
 - **Your rules for bare elements reach the components.** A rule such as `button { … }`, `input { … }` or `table { … }` outside a cascade layer wins over the classes of the components, so a delete button takes your brand colour and a field gets two borders.
 - **The setup reaches your pages.** `@import "tailwindcss"` resets headings, lists, buttons and fields. `@ispa-tech/element-tokens` sets a focus ring on every element. The packages with compiled CSS bring no such reset.
 
-Put your present rules for bare elements inside a wrapper, and undo the reset there:
+Put your present rules for bare elements inside a wrapper, and undo the reset there. If these pages use Tailwind utilities already, leave out the line with `all: revert`: it takes the utilities away too, and the pages lose their layout.
 
 ```css
 /* after the setup lines */
@@ -114,7 +114,6 @@ Put your present rules for bare elements inside a wrapper, and undo the reset th
 Then put `class="old-pages"` on the parts of the page that have no component of iSPA Element: the old header, and the `<main>` of the old pages. Leave it off the new pages. Rules for `html`, `body` and your own classes stay outside, as they are.
 
 - Do not put the class on `<body>`. Dialogs, questions and messages are drawn at the end of `<body>`, and your rules would reach them again.
-- If old pages use Tailwind utilities already, leave out the line with `all: revert`, because it takes the utilities away too.
 - Take a picture of each old page before and after. In a test project with three pages, 28 pictures were identical afterwards, in light and dark, at 390 and 1280 px.
 
 ## One button on each platform
@@ -197,7 +196,7 @@ All npm packages, the Blade package and the Flutter package have the same versio
 npm install --save-exact @ispa-tech/element-react@latest @ispa-tech/element-css@latest
 ```
 
-An application pins the exact version and commits its lockfile. The number is a date, not a semantic version: a `^` range takes every later release of the same year, including releases that change behaviour, and none of the next year. `--save-exact` writes the number without a range; for Composer, name the number, as in `composer require ispa-tech/element-blade:<version>`.
+An application pins the exact version and commits its lockfile. The number is the year, the month and a counter, not a semantic version: a `^` range takes every later release of the same year, including releases that change behaviour, and none of the next year. `--save-exact` writes the number without a range; for Composer, name the number, as in `composer require ispa-tech/element-blade:<version>`.
 
 The Flutter package is updated with `flutter pub upgrade ispa_element`. The Shopify extension carries the number of the release it belongs to. The Mendix widgets have a version number of their own.
 

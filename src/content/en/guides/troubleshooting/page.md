@@ -26,7 +26,7 @@ The paths count from `resources/css/app.css`. Laravel keeps compiled views, so a
 
 **React.** The styles come from a file that the application imports once, in its entry: `import '@ispa-tech/element-css/all.css'`.
 
-**Plain HTML.** A component that is used through a class, such as `class="ispa-pagination"`, gets its styles from `@ispa-tech/element-css/<name>.css`. The script of `@ispa-tech/element-html` is needed for the custom elements, such as `<ispa-dialog>`, and for some components that are used through a class: the close button of an alert, a tag or a badge, the buttons in a field, the toggle button, and the busy state that stops a second press.
+**Plain HTML.** With `@ispa-tech/element-html`, all styles are in its one file `element.css`, so check that the page loads it. If you use `@ispa-tech/element-css` alone, each component that is used through a class, such as `class="ispa-pagination"`, has its own file, `@ispa-tech/element-css/<name>.css`. The script of `@ispa-tech/element-html` is needed for the custom elements, such as `<ispa-dialog>`, and for some components that are used through a class: the close button of an alert, a tag or a badge, the buttons in a field, the toggle button, and the busy state that stops a second press.
 
 ## Tailwind CSS 3 stops at `@layer base`
 

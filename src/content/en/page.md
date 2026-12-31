@@ -7,7 +7,7 @@ iSPA Element is an open source component library for Vue, Laravel Blade, React, 
 
 ## Choose your framework
 
-All packages follow the same contracts and carry the same version number. They do not all have the same components:
+The library has {% component-count platform="vue" /%} components. Vue has all of them, and every other package has a part. All packages follow the same contracts and carry the same version number:
 
 | Framework | Components | Priority of the project |
 | --- | --- | --- |
@@ -16,46 +16,22 @@ All packages follow the same contracts and carry the same version number. They d
 | [React](/getting-started/react) | {% component-count platform="react" /%} | Second |
 | [HTML](/getting-started/html) | {% component-count platform="html" /%} | Second |
 | [Alpine.js](/getting-started/blade) | The behavior of the Blade components | Second |
-| [Svelte](/getting-started/svelte) | {% component-count platform="svelte" /%} | As projects need it |
-| [Astro](/getting-started/astro) | {% component-count platform="astro" /%} | As projects need it |
-| [Shopify](/getting-started/shopify) | Blocks for the theme editor | As projects need it |
-| [React Native](/getting-started/react-native) | {% component-count platform="react-native" /%} | A roadmap of its own |
-| [Flutter](/getting-started/flutter) | {% component-count platform="flutter" /%} | A roadmap of its own |
+| [Svelte](/getting-started/svelte) | {% component-count platform="svelte" /%} | Extended when a project needs more |
+| [Astro](/getting-started/astro) | {% component-count platform="astro" /%} | Extended when a project needs more |
+| [Shopify](/getting-started/shopify) | Blocks for the theme editor | Extended when a project needs more |
+| [React Native](/getting-started/react-native) | {% component-count platform="react-native" /%} | At a pace of its own |
+| [Flutter](/getting-started/flutter) | {% component-count platform="flutter" /%} | At a pace of its own |
 
-{% quick-links %}
-
-{% quick-link title="Choose a package" icon="lightbulb" href="/getting-started/packages" description="What each package needs, how many components it has, and how they differ." /%}
-
-{% quick-link title="Components" icon="plugins" href="/components" description="Every component, with live examples, props, keyboard map and ARIA." /%}
-
-{% quick-link title="Vue" icon="installation" href="/getting-started/vue" description="Every component, in the Tailwind build of your application." /%}
-
-{% quick-link title="Blade + Alpine" icon="presets" href="/getting-started/blade" description="Components for Laravel views, with Alpine for behavior." /%}
-
-{% quick-link title="React and Next.js" icon="installation" href="/getting-started/react" description="Components with compiled styles, for client and server components." /%}
-
-{% quick-link title="Plain HTML" icon="presets" href="/getting-started/html" description="One stylesheet and one script, without a build step." /%}
-
-{% quick-link title="Astro" icon="installation" href="/getting-started/astro" description="Plain HTML from the server, with only the styles a page needs." /%}
-
-{% quick-link title="Svelte and SvelteKit" icon="installation" href="/getting-started/svelte" description="Components for Svelte 5, with bindings and form actions." /%}
-
-{% quick-link title="Shopify" icon="presets" href="/getting-started/shopify" description="26 blocks for the theme editor, inside an app of your own." /%}
-
-{% quick-link title="Mendix" icon="presets" href="/getting-started/mendix" description="Pluggable widgets for Studio Pro." /%}
-
-{% quick-link title="React Native" icon="installation" href="/getting-started/react-native" description="Native components for Android and iOS, with or without Expo." /%}
-
-{% quick-link title="Flutter" icon="installation" href="/getting-started/flutter" description="Widgets for Material apps, Cupertino apps and apps with neither." /%}
-
-{% /quick-links %}
+For Mendix, there are [widgets for Studio Pro](/getting-started/mendix). [Where to begin](/getting-started/where-to-begin) has a way in for an existing Laravel project, a new Vue project, a React application and a page without a framework.
 
 ## Try a whole application
 
-- [Library Management](https://element.ispa.tech/showcase/library/): a lending desk with loans, returns, books and readers. It runs in the browser with invented data and a fake server.
-- [Admin list](https://examples-element.ispa.tech/demo/admin-list/): filters, a table, an edit form, and slow and failed requests, in English and Vietnamese.
+- [Library Management](/showcase/library), made with Vue: a lending desk with loans, returns, books and readers.
+- [Project Tasks](/showcase/projects), made with React: the tasks of a small team, as a list and as a board.
+- [Course Registration](/showcase/courses), made with Laravel Blade: courses, students, a limit of seats and a waiting list. It needs a server, so you run it on your own computer.
+- [Admin list](https://examples-element.ispa.tech/demo/admin-list/), made with Vue: one page with filters, a table and an edit form, in English and Vietnamese.
 
-See [Showcase](/showcase) for what each one shows and for the source code.
+All data in them is invented. See [Showcase](/showcase) for what each one shows and for the source code.
 
 ## Start from a working page
 
@@ -67,7 +43,7 @@ npx degit iSPA-tech/element-starters/vue my-app
 
 A starter has no login and no access control. See [Starters](/starters).
 
-To build such a page yourself from an empty folder, follow a tutorial: [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) or [Laravel Blade](/guides/first-crud-blade).
+To build such a page yourself from an empty folder, follow a tutorial: [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react), [Laravel Blade](/guides/first-crud-blade) or [plain HTML](/guides/first-crud-html). To add the library to a project that has pages already, read [An existing project](/guides/existing-project) or [An existing Laravel project](/guides/existing-laravel). For one screen, copy a [pattern](/patterns).
 
 ## What is in the library
 
@@ -117,15 +93,14 @@ The package `@ispa-tech/element-contracts` has the names of every component for 
 
 ## Before you choose it
 
-- The adapters differ. React, HTML, Svelte and Astro have the components that most pages use: no menu, upload or chart, for example.
+- Every component is in beta. It is released and checked, but its names and behaviour can still change with a release. See [Status and support](/support).
+- The packages differ. React, HTML, Svelte and Astro have the components that most pages use, but no menu, upload or chart, for example.
 - Blade has no chart. React has no form component that checks fields: it shows the errors that your form library gives it.
-- A version is a date, not a semantic version. Pin the exact number, and read the [upgrade notes](/guides/upgrading) before you change it.
+- A version is the year, the month and a counter, not a semantic version. Pin the exact number, and read the [upgrade notes](/guides/upgrading) before you change it.
 - The browser checks run in Chromium. Try the pages that matter to you in Safari and Firefox. See [Browser support and known limits](/guides/browser-support).
 - The Vue components can be drawn on a server from 2026.12.27, but no Nuxt application was tested.
 
-{% callout title="Versions" %}
-Releases use calendar versions: the year, the month and the count of releases in that month, such as `2026.12.27`. All packages of one release have the same number. Update them together.
-{% /callout %}
+All packages of one release have the same number. Update them together.
 
 ## Open source, MIT license
 

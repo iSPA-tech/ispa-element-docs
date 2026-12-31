@@ -13,7 +13,7 @@ This page explains the setup and the options. To build a whole page from an empt
 npm install --save-exact @ispa-tech/element-react @ispa-tech/element-css
 ```
 
-In an application, `--save-exact` writes the exact version into `package.json`; commit the lockfile too. Versions are calendar dates, not semantic versions: a `^` range takes every later release of the year, including releases that change behaviour. The adapter also asks for exactly its own version of `@ispa-tech/element-css`. Upgrade both together, on purpose, after reading [Upgrading](/guides/upgrading).
+In an application, `--save-exact` writes the exact version into `package.json`; commit the lockfile too. The numbers are not semantic versions. `2026.12.27` is the year, the month and a counter, so a `^` range takes every later release of the year, including releases that change behaviour. The adapter also asks for exactly its own version of `@ispa-tech/element-css`. Upgrade both together, on purpose, after reading [Upgrading](/guides/upgrading).
 
 ## Load the styles
 

@@ -42,7 +42,14 @@ Keep the version in the address, so that a new release does not change your page
 
 ## Install
 
-**On your own server.** Copy `element.css` and `element.iife.js` from the `dist` folder of the npm package to your site:
+**On your own server.** Fetch the npm package once, and copy its two files to your site, here into the folder `assets`:
+
+```bash
+npm install --save-exact @ispa-tech/element-html@2026.12.27
+cp node_modules/@ispa-tech/element-html/dist/element.css node_modules/@ispa-tech/element-html/dist/element.iife.js assets/
+```
+
+The page then loads them from there:
 
 ```html
 <link rel="stylesheet" href="/assets/element.css" />

@@ -12,11 +12,11 @@ This page explains the setup and the options. To build a whole page from an empt
 ## Install
 
 ```bash
-composer require ispa-tech/element-blade:<version>
-npm install --save-exact alpinejs @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
+composer require ispa-tech/element-blade:2026.12.27
+npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
 ```
 
-Replace `<version>` with one number for the three packages, such as `2026.12.27`. The newest one is at the top of the [releases](https://github.com/iSPA-tech/ispa-element/releases), there with a `v` that you leave out. Pin it, and commit `composer.lock` and the npm lockfile. Versions are calendar dates, not semantic versions: a `^` range takes every later release of the year, and the views of one release are written for the script of that release. Upgrade them together, after reading [Upgrading](/guides/upgrading).
+The three packages need the same number. The newest one is at the top of the [releases](https://github.com/iSPA-tech/ispa-element/releases), there with a `v` that you leave out. Pin it, and commit `composer.lock` and the npm lockfile. The numbers are not semantic versions. `2026.12.27` is the year, the month and a counter, so a `^` range takes every later release of the year, and the views of one release are written for the script of that release. Upgrade them together, after reading [Upgrading](/guides/upgrading).
 
 The service provider is discovered automatically.
 
@@ -63,22 +63,34 @@ Put `<x-ispa::strings />` once in the layout. It writes the texts that JavaScrip
 
 ## Set up the layout
 
-These are the parts that a layout needs, for example in `resources/views/components/layout.blade.php`, which a page uses as `<x-layout>`:
+This is a complete layout. Save it as `resources/views/components/layout.blade.php`, and use it in a page as `<x-layout title="Posts">`. If you have a layout already, add the lines that begin with `<x-ispa::`, the last block, and the classes of `<body>`:
 
 ```blade
+@props(['title'])
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $title }}</title>
     <x-ispa::theme-head />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-bg text-ink">
-    <x-ispa::theme-switch />
-    {{ $slot }}
+    <header class="flex items-center justify-between px-4 py-3">
+        <a href="/">{{ config('app.name') }}</a>
+        <x-ispa::theme-switch variant="toggle" />
+    </header>
+    <main class="px-4 py-6">
+        {{ $slot }}
+    </main>
     <x-ispa::strings />
     <x-ispa::toast />
     @if (session('status'))
         <div x-data x-init="$ispaToast.success(@js(session('status')))"></div>
     @endif
 </body>
+</html>
 ```
 
 `theme-head` applies the stored theme before the first paint, and `bg-bg text-ink` colour the page for both themes. The last block shows the flash message of a redirect, such as `->with('status', 'Saved.')`, as a toast.
@@ -127,16 +139,22 @@ The dialog closes when the promise fulfils and stays open when it rejects, so sh
 **A form that Laravel validates.** Send it with OK, and open the dialog again after a refusal. Here `posts.store` is your own route:
 
 ```blade
+@php($refused = \IspaTech\Element\Blade\Support::refused('add-post'))
+
 <x-ispa::button id="add-button" x-data x-on:click="$dispatch('ispa-dialog-open', { id: 'add' })">Add a post</x-ispa::button>
 
-<x-ispa::modal id="add" title="Add a post" ok-text="Save" ok-form="add-form" opener="add-button" :open="$errors->any()">
-    <x-ispa::form id="add-form" method="post" :action="route('posts.store')" send-once>
+<x-ispa::modal id="add" title="Add a post" ok-text="Save" ok-form="add-form" opener="add-button" :open="$refused">
+    <x-ispa::form id="add-form" form-key="add-post" method="post" :action="route('posts.store')" send-once>
         <x-ispa::form-item name="title" label="Title" html-for="title">
-            <x-ispa::input id="title" name="title" :value="old('title')" />
+            <x-ispa::input id="title" name="title" />
         </x-ispa::form-item>
     </x-ispa::form>
 </x-ispa::modal>
 ```
+
+- `Support::refused('add-post')` is true when the form with this `form-key` was sent and came back. `$errors->any()` is not enough: it also opens this dialog when another form of the page was refused.
+- The field shows its message and what was typed by itself. You do not write `@error` or `old()`.
+- After a refusal, Cancel only closes the dialog, and the refused text is still in it when it opens again. [The dialog of the tutorial](/guides/first-crud-blade#6-write-the-dialog) has the line that puts this right, and one dialog for adding and editing.
 
 **Send once.** Since 2026.12.25, `send-once` on a form lets the first submit pass and stops the next ones until the page is replaced: a double click, Enter after a click, another submit button, `requestSubmit()`. The pressed button keeps its name and value. `send-once="5000"` opens the form again after five seconds, for a download or an answer that leaves the page in place. It does not stop `form.submit()`, and it is no idempotency on the server.
 
