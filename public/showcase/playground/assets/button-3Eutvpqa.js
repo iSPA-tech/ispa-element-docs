@@ -1,0 +1,1 @@
+import{K as e,O as t,W as n,_ as r,d as i,h as a,y as o,z as c}from"./vue-FU3kC6TZ.js";import{s}from"./dist-BBuUsf-Q.js";var l=r({__name:`button`,props:{p:{}},setup(r){return(l,u)=>(t(),i(n(s),e(o(r.p)),{default:c(()=>[...u[0]||=[a(`Save`,-1)]]),_:1},16))}});export{l as default};

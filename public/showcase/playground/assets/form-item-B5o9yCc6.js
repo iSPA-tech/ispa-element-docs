@@ -1,0 +1,1 @@
+import{C as e,O as t,W as c,_ as r,d as i,g as a,z as o}from"./vue-FU3kC6TZ.js";import{f as s,n}from"./dist-BBuUsf-Q.js";var l=r({__name:`form-item`,props:{p:{}},setup(r){return(l,u)=>(t(),i(c(s),e({label:`Name`,"html-for":`name`,help:`As on the card`},r.p),{default:o(()=>[a(c(n),{id:`name`})]),_:1},16))}});export{l as default};

@@ -1,0 +1,1 @@
+import{C as e,O as t,V as n,W as o,_ as i,d as a}from"./vue-FU3kC6TZ.js";import{r}from"./dist-BBuUsf-Q.js";var s=i({__name:`switch`,props:{p:{}},setup(i){let s=n(!0);return(n,c)=>(t(),a(o(r),e({modelValue:s.value,"onUpdate:modelValue":c[0]||=e=>s.value=e,title:`Two-step sign-in`},i.p),null,16,[`modelValue`]))}});export{s as default};

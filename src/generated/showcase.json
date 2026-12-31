@@ -1,14 +1,14 @@
 {
   "library": {
-    "commit": "75889b42b0264fc070aba7863ec6593f89ab4a9d",
-    "element": "2026.12.26"
+    "commit": "29950aadc0b7bc53f2497f94e9f707a7a325cb3c",
+    "element": "2026.12.27"
   },
   "playground": {
-    "commit": "c757a0269542bb51cf709f82f487a1e47775f982",
-    "element": "2026.12.26"
+    "commit": "29950aadc0b7bc53f2497f94e9f707a7a325cb3c",
+    "element": "2026.12.27"
   },
   "patterns": {
-    "commit": "fcb52a12c7dd2710690073dab95ff102f6f343fa",
-    "element": "2026.12.26"
+    "commit": "29950aadc0b7bc53f2497f94e9f707a7a325cb3c",
+    "element": "2026.12.27"
   }
 }

@@ -1,0 +1,1 @@
+import{O as e,W as u,_ as n,g as r,h as c,o,p as a,z as l}from"./vue-FU3kC6TZ.js";import{i,s,t}from"./dist-BBuUsf-Q.js";var d=n({__name:`toast`,props:{p:{}},setup(n){return(d,f)=>(e(),a(o,null,[r(u(t)),r(u(s),{onClick:f[0]||=e=>u(i)[n.p.message??`success`](`The post is saved`,n.p.duration)},{default:l(()=>[...f[1]||=[c(`Save`,-1)]]),_:1})],64))}});export{d as default};
