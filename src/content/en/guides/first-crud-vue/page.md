@@ -252,7 +252,7 @@ async function save(values: Record<string, unknown>) {
 ```
 
 - `rules` are checked in the browser before `finish` runs. They spare the person a request; the server still checks everything.
-- `setFieldErrors` puts the messages of the server under the fields. [Show server errors in a Vue form](/guides/server-errors) has the details.
+- `setFieldErrors` puts the messages of the server under the fields. [Show server errors in a form](/guides/server-errors) has the details.
 - When saving fails, the dialog stays open and keeps what was typed.
 
 ## 6. Write the page
