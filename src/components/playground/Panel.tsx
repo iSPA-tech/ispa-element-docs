@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useCallback, useEffect, useId, useRef } from 'react'
+import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useTheme } from 'next-themes'
@@ -41,7 +41,9 @@ function Note({ text }: { text: string }) {
 
 export function Panel() {
     const query = useSearchParams()
-    const state = read(new URLSearchParams(query))
+    const [state, setState] = useState(() => read(new URLSearchParams(window.location.search)))
+    // A link to this page changes the address too. `query` can be a step behind quick changes; the address itself is not.
+    useEffect(() => setState(read(new URLSearchParams(window.location.search))), [query])
     const { component, framework, values } = state
     const { resolvedTheme } = useTheme()
     const theme = state.theme ?? (resolvedTheme === 'dark' ? 'dark' : 'light')
@@ -53,7 +55,9 @@ export function Panel() {
 
     // The address keeps the choice, so that it can be shared. It is not a new page in the history.
     function change(next: Partial<State>) {
+        // Through `read`, which completes the values of another component.
         const text = write({ ...state, ...next }).toString()
+        setState(read(new URLSearchParams(text)))
         window.history.replaceState(null, '', text ? `?${text}` : pathname)
     }
 

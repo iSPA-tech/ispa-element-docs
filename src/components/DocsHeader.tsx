@@ -20,7 +20,7 @@ export function DocsHeader({ title, titleLang }: { title?: string; titleLang?: s
     return (
         <header className="mb-9 space-y-1">
             {section && (
-                <p className="font-display text-sm font-medium text-sky-500">{section}</p>
+                <p className="font-display text-sm font-medium text-sky-700 dark:text-sky-400">{section}</p>
             )}
             {title && (
                 <h1 lang={titleLang} className="font-display text-3xl tracking-tight text-slate-900 dark:text-white">
