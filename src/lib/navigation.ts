@@ -25,6 +25,8 @@ const staticSections: Navigation[] = [
         links: [
             { title: 'Overview', href: '/' },
             { title: 'Choose a package', href: '/getting-started/packages' },
+            { title: 'Showcase', href: '/showcase' },
+            { title: 'Starters', href: '/starters' },
         ],
     },
     {
@@ -62,6 +64,16 @@ const staticSections: Navigation[] = [
         ],
     },
 ]
+
+/** The links in the header of the home page, which has no sidebar. */
+export function getSiteLinks(locale: SiteLocale) {
+    return [
+        { title: 'Docs', href: '/getting-started/packages' },
+        { title: 'Components', href: '/components' },
+        { title: 'Showcase', href: '/showcase' },
+        { title: 'Starters', href: '/starters' },
+    ].map(({ title, href }) => ({ title: localizeNavigationTitle(title, locale), href: withLocale(href, locale) }))
+}
 
 function buildSections(components: ComponentNavItem[]): Navigation[] {
     // The server sends the components in the order of the groups (getComponentNav).

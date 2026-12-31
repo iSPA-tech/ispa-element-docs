@@ -435,7 +435,8 @@ function useSearchProps() {
     }
 }
 
-export function Search() {
+/** `compact`: a narrower field for a header that also has links, and only the icon where the links leave no space. */
+export function Search({ compact = false }: { compact?: boolean }) {
     const [modifierKey, setModifierKey] = useState<string>()
     const { buttonProps, dialogProps } = useSearchProps()
     const pathname = usePathname()
@@ -449,15 +450,28 @@ export function Search() {
         <>
             <button
                 type="button"
-                className="group flex h-6 w-6 items-center justify-center sm:justify-start md:h-auto md:w-80 md:flex-none md:rounded-lg md:py-2.5 md:pl-4 md:pr-3.5 md:text-sm md:ring-1 md:ring-slate-200 md:hover:ring-slate-300 dark:md:bg-slate-800/75 dark:md:ring-inset dark:md:ring-white/5 dark:md:hover:bg-slate-700/40 dark:md:hover:ring-slate-500 lg:w-96"
+                className={clsx(
+                    'group flex h-6 w-6 items-center justify-center sm:justify-start md:h-auto md:flex-none md:rounded-lg md:py-2.5 md:pl-4 md:pr-3.5 md:text-sm md:ring-1 md:ring-slate-200 md:hover:ring-slate-300 dark:md:bg-slate-800/75 dark:md:ring-inset dark:md:ring-white/5 dark:md:hover:bg-slate-700/40 dark:md:hover:ring-slate-500',
+                    compact ? 'md:w-64 max-xl:lg:w-auto max-xl:lg:px-3 xl:w-56' : 'md:w-80 lg:w-96'
+                )}
                 {...buttonProps}
             >
                 <SearchIcon className="h-5 w-5 flex-none fill-slate-400 group-hover:fill-slate-500 dark:fill-slate-500 md:group-hover:fill-slate-400" />
-                <span className="sr-only md:not-sr-only md:ml-2 md:text-slate-500 md:dark:text-slate-400">
+                <span
+                    className={clsx(
+                        'sr-only md:not-sr-only md:ml-2 md:truncate md:text-slate-500 md:dark:text-slate-400',
+                        compact && 'max-xl:lg:sr-only'
+                    )}
+                >
                     {getLocaleMessages(locale).searchPlaceholder}
                 </span>
                 {modifierKey && (
-                    <kbd className="ml-auto hidden font-medium text-slate-400 dark:text-slate-500 md:block">
+                    <kbd
+                        className={clsx(
+                            'ml-auto hidden font-medium text-slate-400 dark:text-slate-500 md:block',
+                            compact && 'max-xl:lg:hidden'
+                        )}
+                    >
                         <kbd className="font-sans">{modifierKey}</kbd>
                         <kbd className="font-sans">K</kbd>
                     </kbd>

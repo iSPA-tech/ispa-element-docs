@@ -5,13 +5,13 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
-import { Hero } from '@/components/Hero'
 import { LanguageSelector } from '@/components/LanguageSelector'
 import { Logo } from '@/components/Logo'
 import { MobileNavigation } from '@/components/MobileNavigation'
 import { Navigation } from '@/components/Navigation'
 import { Search } from '@/components/Search'
 import { ThemeSelector } from '@/components/ThemeSelector'
+import { getSiteLinks } from '@/lib/navigation'
 import {
     getLocaleMessages,
     resolveLocaleFromPathname,
@@ -27,7 +27,7 @@ function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
     )
 }
 
-function Header() {
+function Header({ isHomePage }: { isHomePage: boolean }) {
     const [isScrolled, setIsScrolled] = useState(false)
     const pathname = usePathname()
     const { locale } = resolveLocaleFromPathname(pathname)
@@ -48,24 +48,48 @@ function Header() {
     return (
         <header
             className={clsx(
-                'sticky top-0 z-50 flex flex-none flex-wrap items-center justify-between bg-white px-4 py-5 shadow-md shadow-slate-900/5 transition duration-500 dark:shadow-none sm:px-6 lg:px-8',
+                // On a phone the header has two rows. The home page gives that space back while a person reads.
+                isHomePage ? 'max-sm:relative sm:sticky' : 'sticky',
+                'top-0 z-50 flex flex-none flex-wrap items-center justify-between bg-white px-4 py-5 shadow-md shadow-slate-900/5 transition duration-500 dark:shadow-none sm:px-6 lg:px-8',
                 isScrolled
                     ? 'dark:bg-slate-900/95 dark:backdrop-blur dark:[@supports(backdrop-filter:blur(0))]:bg-slate-900/75'
                     : 'dark:bg-transparent'
             )}
         >
             <div className="mr-6 flex lg:hidden">
-                <MobileNavigation />
+                <MobileNavigation siteLinks={isHomePage ? getSiteLinks(locale) : undefined} />
             </div>
-            <div className="relative flex flex-grow basis-0 items-center">
-                <Link href={withLocale('/', locale)} aria-label={messages.homeAriaLabel}>
+            <div className={clsx('relative flex items-center', isHomePage ? 'flex-auto' : 'flex-grow basis-0')}>
+                <Link href={withLocale('/', locale)} aria-label={`iSPA Element, ${messages.homeAriaLabel}`} className="flex-none">
                     <Logo />
                 </Link>
+                {/* The documentation pages have these links in their sidebar. */}
+                {isHomePage && (
+                    <nav aria-label={messages.siteNavigationLabel} className="hidden lg:block">
+                        <ul role="list" className="ml-7 flex gap-5 text-sm font-medium leading-6 xl:ml-10 xl:gap-7">
+                            {getSiteLinks(locale).map((link) => (
+                                <li key={link.href}>
+                                    <Link
+                                        href={link.href}
+                                        className="whitespace-nowrap rounded-sm text-slate-700 hover:text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 dark:text-slate-300 dark:hover:text-sky-400"
+                                    >
+                                        {link.title}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                )}
             </div>
-            <div className="-my-5 mr-6 sm:mr-8 md:mr-0">
-                <Search key={locale} />
+            <div className={clsx('-my-5 mr-6 sm:mr-8', isHomePage ? 'lg:mx-5 xl:mx-6' : 'md:mr-0')}>
+                <Search key={locale} compact={isHomePage} />
             </div>
-            <div className="relative flex basis-0 justify-end gap-6 max-sm:basis-full max-sm:items-center max-sm:justify-start max-sm:pt-3 sm:gap-8 md:flex-grow">
+            <div
+                className={clsx(
+                    'relative flex justify-end gap-6 max-sm:basis-full max-sm:items-center max-sm:justify-start max-sm:pt-3 sm:gap-8',
+                    isHomePage ? 'sm:items-center lg:gap-5 xl:gap-6' : 'basis-0 md:flex-grow'
+                )}
+            >
                 <LanguageSelector className="relative z-10" />
                 <ThemeSelector className="relative z-10" />
                 <Link
@@ -83,14 +107,21 @@ function Header() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname()
-    const { locale } = resolveLocaleFromPathname(pathname)
     const isHomePage = stripLocalePrefix(pathname) === '/'
+
+    // The home page has the whole width and brings its own sections and footer.
+    if (isHomePage) {
+        return (
+            <div className="flex w-full min-w-0 flex-col">
+                <Header isHomePage />
+                {children}
+            </div>
+        )
+    }
 
     return (
         <div className="flex w-full flex-col">
-            <Header />
-
-            {isHomePage && <Hero locale={locale} />}
+            <Header isHomePage={false} />
 
             <div className="relative mx-auto flex w-full max-w-8xl flex-auto justify-center sm:px-2 lg:px-8 xl:px-12">
                 <div className="hidden lg:relative lg:block lg:flex-none">

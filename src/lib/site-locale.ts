@@ -11,9 +11,6 @@ export type LocaleMessages = {
     themeLightLabel: string
     themeDarkLabel: string
     themeSystemLabel: string
-    heroDescription: string
-    heroPrimaryActionLabel: string
-    heroSecondaryActionLabel: string
     notFoundTitle: string
     notFoundDescription: string
     notFoundBackLabel: string
@@ -21,6 +18,7 @@ export type LocaleMessages = {
     githubAriaLabel: string
     openNavigationLabel: string
     closeNavigationLabel: string
+    siteNavigationLabel: string
 }
 
 export const siteLocales: SiteLocale[] = ['en', 'vi', 'es']
@@ -46,6 +44,10 @@ const navigationTitleMap: Record<string, Record<SiteLocale, string>> = {
     Introduction: { en: 'Introduction', vi: 'Giới thiệu', es: 'Introducción' },
     Overview: { en: 'Overview', vi: 'Tổng quan', es: 'Descripción general' },
     'Choose a package': { en: 'Choose a package', vi: 'Chọn package', es: 'Elige un paquete' },
+    Docs: { en: 'Docs', vi: 'Tài liệu', es: 'Docs' },
+    Components: { en: 'Components', vi: 'Component', es: 'Componentes' },
+    Showcase: { en: 'Showcase', vi: 'Ứng dụng mẫu', es: 'Demostraciones' },
+    Starters: { en: 'Starters', vi: 'Starter kit', es: 'Proyectos iniciales' },
     'Getting started': { en: 'Getting started', vi: 'Bắt đầu', es: 'Primeros pasos' },
     'React and Next.js': { en: 'React and Next.js', vi: 'React và Next.js', es: 'React y Next.js' },
     'Plain HTML': { en: 'Plain HTML', vi: 'HTML thuần', es: 'HTML puro' },
@@ -96,10 +98,6 @@ const localeMessages: Record<SiteLocale, LocaleMessages> = {
         themeLightLabel: 'Light',
         themeDarkLabel: 'Dark',
         themeSystemLabel: 'System',
-        heroDescription:
-            'iSPA Element is an open source (MIT) component library for admin interfaces, websites and phone apps. One set of tokens, behavior contracts and motion rules drives the components for Vue, Laravel Blade, React, Astro, Svelte, plain HTML, Shopify, Mendix, React Native and Flutter.',
-        heroPrimaryActionLabel: 'Get started',
-        heroSecondaryActionLabel: 'View on GitHub',
         notFoundTitle: 'Page not found',
         notFoundDescription: 'Sorry, the page you tried to visit does not exist.',
         notFoundBackLabel: 'Return home',
@@ -107,6 +105,7 @@ const localeMessages: Record<SiteLocale, LocaleMessages> = {
         githubAriaLabel: 'GitHub repository',
         openNavigationLabel: 'Open navigation',
         closeNavigationLabel: 'Close navigation',
+        siteNavigationLabel: 'Main',
     },
     vi: {
         languageLabel: 'Ngôn ngữ',
@@ -119,10 +118,6 @@ const localeMessages: Record<SiteLocale, LocaleMessages> = {
         themeLightLabel: 'Sáng',
         themeDarkLabel: 'Tối',
         themeSystemLabel: 'Hệ thống',
-        heroDescription:
-            'iSPA Element là thư viện component mã nguồn mở (MIT) cho giao diện quản trị, website và ứng dụng điện thoại. Các component cho Vue, Laravel Blade, React, Astro, Svelte, HTML thuần, Shopify, Mendix, React Native và Flutter dùng chung một bộ token, contract mô tả hành vi và quy tắc chuyển động.',
-        heroPrimaryActionLabel: 'Bắt đầu',
-        heroSecondaryActionLabel: 'Xem trên GitHub',
         notFoundTitle: 'Không tìm thấy trang',
         notFoundDescription: 'Xin thứ lỗi, trang bạn truy cập không tồn tại.',
         notFoundBackLabel: 'Quay lại trang chủ',
@@ -130,6 +125,7 @@ const localeMessages: Record<SiteLocale, LocaleMessages> = {
         githubAriaLabel: 'Kho mã trên GitHub',
         openNavigationLabel: 'Mở điều hướng',
         closeNavigationLabel: 'Đóng điều hướng',
+        siteNavigationLabel: 'Chính',
     },
     es: {
         languageLabel: 'Idioma',
@@ -142,10 +138,6 @@ const localeMessages: Record<SiteLocale, LocaleMessages> = {
         themeLightLabel: 'Claro',
         themeDarkLabel: 'Oscuro',
         themeSystemLabel: 'Sistema',
-        heroDescription:
-            'iSPA Element es una biblioteca de componentes de código abierto (MIT) para interfaces de administración, sitios web y aplicaciones móviles. Un mismo conjunto de tokens, contratos de comportamiento y reglas de movimiento rige los componentes para Vue, Laravel Blade, React, Astro, Svelte, HTML puro, Shopify, Mendix, React Native y Flutter.',
-        heroPrimaryActionLabel: 'Empezar',
-        heroSecondaryActionLabel: 'Ver en GitHub',
         notFoundTitle: 'Página no encontrada',
         notFoundDescription: 'Lo sentimos, la página que intentas visitar no existe.',
         notFoundBackLabel: 'Volver al inicio',
@@ -153,6 +145,7 @@ const localeMessages: Record<SiteLocale, LocaleMessages> = {
         githubAriaLabel: 'Repositorio en GitHub',
         openNavigationLabel: 'Abrir la navegación',
         closeNavigationLabel: 'Cerrar la navegación',
+        siteNavigationLabel: 'Principal',
     },
 }
 

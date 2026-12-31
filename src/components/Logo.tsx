@@ -7,7 +7,7 @@ export function Logo({ className }: { className?: string }) {
                 <path d="M9 10h14M9 16h10M9 22h14" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
             <span className="font-display text-lg tracking-tight">
-                iSPA <span className="text-sky-500">Element</span>
+                iSPA <span className="text-sky-700 dark:text-sky-500">Element</span>
             </span>
         </span>
     )

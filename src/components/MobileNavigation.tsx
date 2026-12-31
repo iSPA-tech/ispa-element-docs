@@ -50,7 +50,7 @@ function CloseOnNavigation({ close }: { close: () => void }) {
   return null
 }
 
-export function MobileNavigation() {
+export function MobileNavigation({ siteLinks }: { siteLinks?: Array<{ title: string; href: string }> }) {
   let [isOpen, setIsOpen] = useState(false)
   let pathname = usePathname()
   let { locale } = resolveLocaleFromPathname(pathname)
@@ -95,10 +95,25 @@ export function MobileNavigation() {
             >
               <CloseIcon className="h-6 w-6 stroke-slate-500" />
             </button>
-            <Link href={withLocale('/', locale)} className="ml-6" aria-label={messages.homeAriaLabel}>
+            <Link href={withLocale('/', locale)} className="ml-6" aria-label={`iSPA Element, ${messages.homeAriaLabel}`}>
               <Logo />
             </Link>
           </div>
+          {siteLinks && (
+            <ul role="list" className="mt-6 border-b border-slate-200 px-1 pb-4 dark:border-slate-700">
+              {siteLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={onLinkClick}
+                    className="block py-1.5 font-display text-lg text-slate-900 dark:text-white"
+                  >
+                    {link.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <Navigation className="mt-5 px-1" onLinkClick={onLinkClick} />
         </Dialog.Panel>
       </Dialog>
