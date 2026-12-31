@@ -9,7 +9,8 @@ const tutorials = [
   { label: 'React', href: '/guides/first-crud-react' },
   { label: 'Laravel Blade', href: '/guides/first-crud-blade' },
 ]
-const bladeForms = { label: 'Forms and dialogs that save, in Blade', href: '/getting-started/blade#forms-and-dialogs-that-save' }
+// Without an anchor: the ids of the headings differ between the languages.
+const bladeForms = { label: 'Forms and dialogs that save, in Blade', href: '/getting-started/blade' }
 const bladeTutorial = { label: 'Your first CRUD with Laravel Blade', href: '/guides/first-crud-blade' }
 const serverErrors = { label: 'Show server errors in a form', href: '/guides/server-errors' }
 const dates = { label: 'Dates and times', href: '/guides/dates' }

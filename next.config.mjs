@@ -9,6 +9,8 @@ const applications = [...showcases, '/showcase/playground', '/showcase/patterns'
 const nextConfig = {
     // Pin the tracing root to this project: a stray lockfile in a parent folder would otherwise be picked up.
     outputFileTracingRoot: process.cwd(),
+    // src/proxy.ts does this redirect: the start of an application keeps its final slash, every other address loses it.
+    skipTrailingSlashRedirect: true,
     async rewrites() {
         return {
             // The files of a showcase are served as they are; every other address under it is a screen, which its index.html draws.
