@@ -82,12 +82,40 @@ The React Native and Flutter packages have no CSS at all. Their colours come fro
 Nothing has to be rewritten. The components can stand beside your present ones, and you can change one page at a time.
 
 1. **Look at your Tailwind CSS.** Vue and Blade need version 4.2. With version 3, [upgrade it first](https://tailwindcss.com/docs/upgrade-guide), or use a package with compiled CSS.
-2. **Without Tailwind in the project,** know that `@import "tailwindcss"` also resets the headings, lists and buttons of your existing pages. The compiled packages reset nothing.
+2. **Protect your existing pages.** Styles of your own can change the components, and `@import "tailwindcss"` resets the headings, lists and buttons of your pages. The [next section](#a-project-with-its-own-css) keeps the two apart.
 3. **Install and set up** as the guide of your framework says, and put one button on one page. If it has its colours, the setup is right.
 4. **Choose who sets the theme.** The components turn dark with `class="dark"` or `data-theme="dark"` on `<html>`. If your project already has a dark mode, let it set one of the two. If it declares a `dark` variant of its own, leave out `dark-variant.css`.
 5. **Set your colours** in the [tokens](/guides/theming), so that old and new parts look alike.
 
 If the project uses Ant Design Vue, `@ispa-tech/element-codemod` lists its components and rewrites many of them, see its [readme](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme).
+
+### A project with its own CSS
+
+Two things go wrong without a warning, because neither the build nor the browser reports them:
+
+- **Your rules for bare elements reach the components.** A rule such as `button { … }`, `input { … }` or `table { … }` outside a cascade layer wins over the classes of the components, so a delete button takes your brand colour and a field gets two borders.
+- **The setup reaches your pages.** `@import "tailwindcss"` resets headings, lists, buttons and fields. `@ispa-tech/element-tokens` sets a focus ring on every element. The packages with compiled CSS bring no such reset.
+
+Put your present rules for bare elements inside a wrapper, and undo the reset there:
+
+```css
+/* after the setup lines */
+:where(.old-pages) {
+  /* What the reset of Tailwind took away. */
+  :where(:not(svg, svg *, img, video, canvas, iframe)) { all: revert; }
+
+  /* Your rules for bare elements, moved in here unchanged. */
+  * { box-sizing: border-box; }
+  h2 { font-size: 1.3rem; }
+  button { background: #a8326b; color: white; border-radius: 999px; }
+}
+```
+
+Then put `class="old-pages"` on the parts of the page that have no component of iSPA Element: the old header, and the `<main>` of the old pages. Leave it off the new pages. Rules for `html`, `body` and your own classes stay outside, as they are.
+
+- Do not put the class on `<body>`. Dialogs, questions and messages are drawn at the end of `<body>`, and your rules would reach them again.
+- If old pages use Tailwind utilities already, leave out the line with `all: revert`, because it takes the utilities away too.
+- Take a picture of each old page before and after. In a test project with three pages, 28 pictures were identical afterwards, in light and dark, at 390 and 1280 px.
 
 ## One button on each platform
 

@@ -38,6 +38,8 @@ Trong file CSS chính, là `src/style.css` với dự án Vite mới, thêm:
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
 
+Nếu dự án đã có trang và CSS riêng, hãy đọc [Dự án có CSS riêng](/getting-started/packages#du-an-co-css-rieng) trước, vì các dòng này làm thay đổi kiểu mặc định của các thẻ HTML.
+
 Hãy sửa đường dẫn tương đối của dòng `@source` cho đúng với vị trí file CSS của bạn. Dòng này trỏ tới `dist/index.js` và `dist/classes.txt`. File thứ hai liệt kê mọi class Tailwind có trong mã nguồn component. Danh sách này do chính bộ quét của Tailwind tạo ra, nên các class được tạo từ binding và class map cũng không bị sót.
 
 Dòng `dark-variant.css` giúp `dark:` của Tailwind đổi theo theme của trang, như giải thích ở phần [Dark mode](#dark-mode). Nếu dự án đã khai báo variant `dark` riêng, hãy bỏ dòng này.

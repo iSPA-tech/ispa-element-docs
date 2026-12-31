@@ -32,6 +32,8 @@ In the CSS entry, add the tokens, and let Tailwind read the package views and th
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
+If your project has pages and CSS already, read [A project with its own CSS](/getting-started/packages#a-project-with-its-own-css) first: these lines change the look of bare elements.
+
 The `dark-variant.css` line makes Tailwind's `dark:` follow the theme of the page. Without it, a dark page on a computer that is set to light keeps white table lines and light tags. Leave it out if your project declares a `dark` variant of its own.
 
 The second `@source` line covers the interface that the Alpine plugin builds from JavaScript. Keep it even though the Blade views contain most of the same classes: without it the dialog of `$ispaConfirm` and `x-ispa-confirm` opens in the top left corner of the page, only as wide as its text, over a much fainter backdrop.

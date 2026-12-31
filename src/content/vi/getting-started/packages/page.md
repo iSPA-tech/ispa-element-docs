@@ -82,12 +82,40 @@ Package React Native và Flutter hoàn toàn không có CSS. Màu của hai pack
 Bạn không phải viết lại phần nào. Các component dùng được bên cạnh những component hiện có, và bạn có thể chuyển đổi từng trang một.
 
 1. **Kiểm tra phiên bản Tailwind CSS.** Vue và Blade cần bản 4.2. Nếu đang dùng bản 3, hãy [nâng cấp Tailwind trước](https://tailwindcss.com/docs/upgrade-guide), hoặc dùng một package có CSS dựng sẵn.
-2. **Nếu dự án chưa có Tailwind,** hãy lưu ý rằng `@import "tailwindcss"` cũng đặt lại kiểu của tiêu đề, danh sách và button trên các trang hiện có. Các package có CSS dựng sẵn không đặt lại gì.
+2. **Giữ nguyên các trang hiện có.** CSS riêng của bạn có thể làm thay đổi component, còn `@import "tailwindcss"` đặt lại kiểu của tiêu đề, danh sách và button trên các trang của bạn. [Phần tiếp theo](#du-an-co-css-rieng) hướng dẫn cách tách hai bên.
 3. **Cài đặt và thiết lập** theo hướng dẫn cho framework của bạn, rồi đặt một button lên một trang. Nếu button có màu, phần thiết lập đã đúng.
 4. **Chọn nơi quyết định theme.** Các component chuyển sang giao diện tối khi `<html>` có `class="dark"` hoặc `data-theme="dark"`. Nếu dự án đã có dark mode, hãy để phần đó đặt một trong hai giá trị này. Nếu dự án đã khai báo variant `dark` riêng, hãy bỏ `dark-variant.css`.
 5. **Đặt màu của bạn** qua các [token](/guides/theming), để phần cũ và phần mới trông giống nhau.
 
 Nếu dự án dùng Ant Design Vue, `@ispa-tech/element-codemod` liệt kê các component đang dùng và tự chuyển đổi nhiều component trong số đó, xem [readme](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) của package (tiếng Anh).
+
+### Dự án có CSS riêng
+
+Có hai vấn đề dễ bị bỏ sót, vì cả quá trình build lẫn trình duyệt đều không cảnh báo:
+
+- **Quy tắc cho thẻ HTML của bạn tác động lên component.** Những quy tắc như `button { … }`, `input { … }` hoặc `table { … }` nằm ngoài cascade layer sẽ được ưu tiên hơn các class của component. Khi đó, nút xóa mang màu thương hiệu của bạn và ô nhập có hai đường viền.
+- **Phần thiết lập tác động lên các trang của bạn.** `@import "tailwindcss"` đặt lại kiểu của tiêu đề, danh sách, button và ô nhập. `@ispa-tech/element-tokens` đặt khung focus cho mọi phần tử. Các package có CSS dựng sẵn không đặt lại kiểu theo cách này.
+
+Hãy đưa các quy tắc hiện có cho thẻ HTML vào trong một class bao ngoài, đồng thời hủy phần đặt lại ở đó:
+
+```css
+/* after the setup lines */
+:where(.old-pages) {
+  /* What the reset of Tailwind took away. */
+  :where(:not(svg, svg *, img, video, canvas, iframe)) { all: revert; }
+
+  /* Your rules for bare elements, moved in here unchanged. */
+  * { box-sizing: border-box; }
+  h2 { font-size: 1.3rem; }
+  button { background: #a8326b; color: white; border-radius: 999px; }
+}
+```
+
+Sau đó đặt `class="old-pages"` lên những phần không dùng component của iSPA Element: phần đầu trang cũ và thẻ `<main>` của các trang cũ. Các trang mới không dùng class này. Quy tắc cho `html`, `body` và các class của riêng bạn vẫn để bên ngoài như trước.
+
+- Không đặt class này lên `<body>`. Hộp thoại, câu hỏi xác nhận và thông báo được dựng ở cuối `<body>`, nên các quy tắc cũ sẽ lại tác động lên chúng.
+- Nếu các trang cũ đã dùng utility của Tailwind, hãy bỏ dòng có `all: revert`, vì dòng này hủy cả các utility đó.
+- Hãy chụp ảnh từng trang cũ trước và sau khi thay đổi để so sánh. Trong một dự án thử có ba trang, 28 ảnh chụp ở giao diện sáng và tối, với chiều rộng 390 và 1280 px, đều giống hệt nhau.
 
 ## Cùng một button trên từng nền tảng
 

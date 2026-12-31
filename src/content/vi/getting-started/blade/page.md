@@ -32,6 +32,8 @@ Trong file CSS đầu vào, thêm các token. Sau đó cho Tailwind đọc các 
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
+Nếu dự án đã có trang và CSS riêng, hãy đọc [Dự án có CSS riêng](/getting-started/packages#du-an-co-css-rieng) trước, vì các dòng này làm thay đổi kiểu mặc định của các thẻ HTML.
+
 Dòng `dark-variant.css` giúp `dark:` của Tailwind đổi theo theme của trang. Nếu thiếu, khi trang ở giao diện tối mà máy tính đặt giao diện sáng, đường kẻ của bảng vẫn trắng và tag vẫn có màu sáng. Nếu dự án đã khai báo variant `dark` riêng, hãy bỏ dòng này.
 
 Dòng `@source` thứ hai dành cho phần giao diện mà plugin Alpine dựng bằng JavaScript. View Blade đã chứa phần lớn các class này nhưng bạn vẫn cần giữ dòng đó. Nếu thiếu, hộp thoại của `$ispaConfirm` và `x-ispa-confirm` sẽ hiện ở góc trên bên trái trang, chỉ rộng bằng phần chữ, và lớp nền phía sau mờ đi rất ít.

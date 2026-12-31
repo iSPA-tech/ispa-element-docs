@@ -38,6 +38,8 @@ In your main CSS file, which is `src/style.css` in a new Vite project:
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
 
+If your project has pages and CSS already, read [A project with its own CSS](/getting-started/packages#a-project-with-its-own-css) first: these lines change the look of bare elements.
+
 Adjust the relative path of the `@source` line to where your CSS file lives. The line covers `dist/index.js` and `dist/classes.txt`. The second file lists every Tailwind class found in the component sources, extracted with Tailwind's own scanner, so classes built from bindings and class maps are not missed.
 
 The `dark-variant.css` line makes Tailwind's `dark:` follow the theme of the page, as explained under [Dark mode](#dark-mode). Leave it out if your project declares a `dark` variant of its own.
