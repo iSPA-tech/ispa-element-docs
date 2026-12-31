@@ -37,6 +37,39 @@ Cột có `children` là một nhóm tiêu đề trải rộng trên các cột 
 
 Mỗi ô ưu tiên hiện slot `bodyCell` nếu slot đó có nội dung cho cột. Nếu không có, ô dùng `customRender`, sau cùng mới đến giá trị tại `dataIndex`.
 
+## Trong một khung hẹp
+
+Bảng nhiều cột không vừa với điện thoại, drawer hay một nửa của màn hình chia đôi. Có hai tùy chọn làm bảng thay đổi theo chiều rộng của **chính khung chứa nó**, không theo chiều rộng của cửa sổ. Hai tùy chọn này có trong Vue, React và Blade từ bản phát hành sau 2026.12.27, và chỉ hoạt động khi bạn bật.
+
+```vue
+<i-table
+  stack
+  caption="Members"
+  :columns="[
+    { title: 'Name', dataIndex: 'name', sorter: true },
+    { title: 'Email', dataIndex: 'email', fold: 'lg' },
+    { title: 'Group', dataIndex: 'group' },
+    { title: 'Actions', key: 'actions', label: false },
+  ]"
+  :data-source="rows"
+  row-key="id"
+/>
+```
+
+- **`stack` trên bảng.** Dưới mốc chiều rộng, mỗi bản ghi thành một khối: cột đầu tiên là tên của khối, còn mỗi ô khác nằm trên một dòng cùng nhãn của nó. `true` tương đương `sm`. Các mốc gồm `sm` là 576px, `md` là 768px và `lg` là 992px. Phần tiêu đề thu lại thành một dòng gồm ô chọn tất cả và các nút sắp xếp, hoặc ẩn khỏi màn hình khi không có cả hai.
+- **`fold` trên một cột** (`md` hoặc `lg`). Dưới mốc chiều rộng, ô của cột này rời khỏi cột và nằm bên dưới hàng, kèm nhãn. Các cột khác vẫn là bảng. Tùy chọn này cần CSS subgrid (Chrome 117, Safari 16, Firefox 71). Trình duyệt cũ hơn giữ nguyên mọi cột và cuộn ngang. Bảng có tiêu đề gộp nhóm không dùng được `fold`.
+- **`label` trên một cột** là tên của giá trị ở dạng này. Nếu bạn bỏ trống, bảng dùng `title` khi `title` là chữ. Khi tiêu đề là một hàm, một phần tử hoặc slot `headerCell`, bạn phải đặt `label`. `false` cho ô chiếm cả dòng, phù hợp với các nút. Cột đầu tiên chỉ có nhãn khi bạn đặt cho nó.
+- **`caption`** đặt tên cho bảng để trình đọc màn hình đọc.
+
+Ở mọi chiều rộng, mỗi ô chỉ có mặt một lần trên trang và chỉ CSS thay đổi. Nhờ vậy, khi khung đổi kích thước, các control, trường của form, lựa chọn, thứ tự, trang hiện tại và focus đều giữ nguyên, còn bản render từ server đã đúng trước khi script chạy. Bảng tự ghi các ARIA role của bảng, vì trình duyệt có thể bỏ chúng khi kiểu hiển thị thay đổi. Ô trống không chiếm dòng nào khi bản ghi được xếp dọc.
+
+- Khung của bảng là một CSS container (`container-type: inline-size`), nên nội dung bên trong không quyết định chiều rộng của nó. Nếu phần tử cha chỉ rộng bằng nội dung, chẳng hạn một hàng flex, bạn hãy đặt chiều rộng cho bảng (`flex-1`, `w-full`).
+- Nhãn rộng 7.5rem. Bạn đổi con số này bằng `--ispa-table-label` trên bảng hoặc trên phần tử cha.
+- Cột `fixed` và `scroll.x` chỉ có tác dụng khi bảng đang được vẽ dạng bảng.
+- Trong Vue, `responsive` trên một cột vẫn ẩn cột theo chiều rộng cửa sổ, và khi đó các giá trị của cột không còn ở đâu trên trang. Bạn nên dùng `fold`.
+- Trong Blade, độ rộng các cột khi có `fold` được ghi vào thuộc tính `style`. Vì vậy, Content-Security-Policy từ chối thuộc tính style thì vẫn cho phép `stack` nhưng chặn `fold`.
+- Style của phần này nằm trong bộ token (`tokens.css`) với Vue và Blade, và trong `table.css` với React. Hãy cập nhật chúng cùng lúc với component.
+
 ## Ô trong Blade
 
 Trong Blade, `@ispaCell('key') ... @endIspaCell` đặt bên trong thẻ table chính là slot `bodyCell` của một cột. Bạn viết được mọi cú pháp Blade ở đó. Nội dung được render cho từng hàng, với `$record`, `$value`, `$index` cùng các biến của trang, và `{{ }}` vẫn escape như mọi nơi khác. Nếu đặt directive này ngoài thẻ table, bạn sẽ gặp lỗi.

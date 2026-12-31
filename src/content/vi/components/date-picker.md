@@ -23,6 +23,7 @@ Date picker gồm một ô nhập có thể gõ tay và một bảng lịch mở
 
 - Giá trị trả về có cùng kiểu với giá trị bạn truyền vào. Truyền **dayjs** thì nhận lại dayjs, truyền **chuỗi** thì nhận lại chuỗi viết theo `valueFormat`, còn truyền `Date` thì nhận lại `Date`. Khi chưa có giá trị, kết quả là chuỗi nếu đã đặt `valueFormat`, nếu không thì là dayjs. `dayjs` là một peer tùy chọn và chỉ được nạp khi thực sự cần một giá trị dayjs.
 - `format` là định dạng hiển thị trong ô nhập. Ví dụ `YYYY-MM-DD` cho ngày, `YYYY-MM-DD HH:mm:ss` khi có giờ, `YYYY-MM` cho `month`, `YYYY-[Q]Q` cho `quarter`, `YYYY` cho `year`, và `GGGG-[W]WW` cho `week`. Các token gồm `YYYY YY MM M DD D HH H hh h mm m ss s A a Q WW W GGGG` và `[text]`. Khi người dùng gõ tên tháng (`MMMM`, `MMM`), component đọc được đúng dạng mà ô nhập hiển thị, theo locale của plugin và không phân biệt chữ hoa, chữ thường. Riêng tuần thì chỉ hiển thị chứ không gõ được, nên ô nhập sẽ nhắc người dùng chọn trên lịch. `GGGG` là năm mà tuần ISO thuộc về, chẳng hạn tuần chứa ngày 2025-12-29 là `2026-W01`.
+- `inputFormats` liệt kê những định dạng khác mà người dùng được gõ, chẳng hạn `['D/M/YYYY', 'YYYYMMDD']` bên cạnh `format` là `D MMM YYYY`. Xem mục "Các định dạng khác khi gõ".
 - Giá trị của `week`, `month`, `quarter` hoặc `year` là ngày đầu tiên của khoảng thời gian đó.
 - Khi người dùng chọn một ngày, giờ của giá trị hiện tại được giữ nguyên. Nếu chưa có giá trị, giờ là nửa đêm.
 
@@ -42,10 +43,24 @@ Bảng chọn làm việc trên một bản nháp, nên trong lúc người dùn
 - Phần đầu bảng chọn có các nút chuyển đến năm và tháng trước, sau. Ngoài ra còn một nút cho tháng và một nút cho năm để mở lưới tháng và lưới năm. Tên của hai nút này là nội dung đang hiện, còn `title` cho biết nút dùng để làm gì. Khi người dùng mở bằng bàn phím, focus chuyển luôn vào lưới. Picker kiểu `month`, `quarter` hoặc `year` bắt đầu ngay ở lưới tương ứng.
 - Tên tháng, tên thứ và ngày đầu tuần lấy từ `Intl` và `locale` của plugin.
 - `disabledDate(current)` nhận một giá trị dayjs, hoặc một `Date` nếu dayjs chưa được nạp. Ngày bị vô hiệu hóa có `aria-disabled` và không chọn được, nhưng bàn phím vẫn di chuyển đến được.
-- Trong HTML, Astro và Svelte, `min` và `max` của input gốc cũng chặn ngày theo cách này, kể cả với ngày gõ tay và khi có `novalidate`.
+- Trong HTML, Astro và Svelte, ngày nằm ngoài `min` và `max` của input gốc cũng bị từ chối theo cách này, kể cả ngày gõ tay và khi có `novalidate`.
 - `showTime` (hoặc `{ format, use12Hours, hourStep, minuteStep, secondStep }`) thêm các cột giờ, phút và giây. Khi đó người dùng phải xác nhận bằng nút **OK**. Nếu không có `showTime`, chỉ cần chọn một ngày là giá trị được xác nhận và bảng chọn đóng lại.
 - `presets` có dạng `[{ label, value }]`. Khi người dùng bấm vào một preset, giá trị tương ứng được đặt vào ô. Nút **Today** thay đổi theo lưới đang hiển thị.
 - Khi người dùng nhập tay, component đọc nội dung theo `format` lúc họ nhấn Enter hoặc rời khỏi ô. Nội dung không khớp, giờ không tồn tại (`10:75`) hoặc ngày bị vô hiệu hóa vẫn nằm trong ô, được đánh dấu không hợp lệ kèm lý do bên dưới. Nội dung gõ trong lúc bảng chọn đang mở cũng được đọc như vậy khi phím Tab hoặc một cú bấm ra ngoài đóng bảng. Nếu nội dung có thể hiểu thành hai ngày khác nhau, component báo lỗi chứ không đoán.
+
+## Các định dạng khác khi gõ
+
+Một ô hiện `31 Dec 2026` thì dễ đọc nhưng gõ lại lâu. Trong Vue, React và Blade, `inputFormats` cho biết ô nhập chấp nhận thêm những cách viết ngày nào. Mặc định danh sách này trống, và khi đó component chỉ đọc theo `format`.
+
+- Dù người dùng gõ cách nào, ô vẫn hiển thị theo `format` và giá trị vẫn theo `valueFormat`: khi được đọc, `31/12/2026` trở thành `31 Dec 2026`. Nội dung được dán vào cũng được đọc như nội dung gõ tay.
+- `format` được thử trước. Chỉ khi nội dung không khớp với nó, component mới thử các định dạng còn lại.
+- **Component không đoán.** Thứ tự ngày và tháng lấy từ định dạng mà trang khai báo, không bao giờ lấy theo ngôn ngữ của trang hay của trình duyệt. Khi hai định dạng đọc ra hai ngày khác nhau, như `D/M/YYYY` và `M/D/YYYY` với `01/02/2027`, nội dung bị từ chối. Còn `31/12/2026` chỉ khớp với một trong hai nên được chấp nhận.
+- Ngày không tồn tại (`29/2/2027`), ngày gõ dở và ngày bị chặn đều bị từ chối như mô tả bên dưới, và thông báo nêu `format`.
+- Khi picker có `showTime`, định dạng không có giờ sẽ giữ giờ của giá trị hiện tại, giống như khi chọn ngày trong bảng. Nếu chưa có giá trị, giờ là 00:00.
+- Các ngày này tính theo lịch của trình duyệt. Component không đọc và không chuyển đổi múi giờ.
+- `D` và `M` nhận một hoặc hai chữ số, còn `DD` và `MM` luôn cần đủ hai. `YY` là một năm từ 2000 đến 2099.
+- Picker kiểu `week` không dùng các định dạng này, vì tuần được chọn trong lịch.
+- Trong Blade, khi không có JavaScript, form gửi nội dung đúng như đã gõ. Server nào muốn chấp nhận nội dung đó thì cũng phải đọc được các định dạng này.
 
 ## Văn bản không được chấp nhận
 
@@ -80,6 +95,8 @@ Bảng chọn rộng bằng đúng một lịch, khoảng 17rem, và luôn đư�
 ## Flutter
 
 `showIspaDatePicker` mở lịch từ bất kỳ thành phần nào bấm được, chẳng hạn một hàng trong danh sách. Hàm trả về ngày đã chọn, hoặc null nếu người dùng đóng lịch.
+
+Nếu bạn truyền một giá trị UTC, kết quả trả về cũng ở UTC, đúng ngày và giờ đã hiển thị. Muốn hiển thị theo giờ của người dùng, bạn truyền `value.toLocal()`. "Hôm nay" là ngày hôm nay của người dùng.
 
 ## Lớp expressive
 

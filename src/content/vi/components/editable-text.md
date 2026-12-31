@@ -21,6 +21,8 @@ Dùng cho tiêu đề, tên hoặc nhãn ngắn mà khách đã đăng nhập c�
 - `cancel` chỉ phát khi khách hủy bằng Escape hoặc nút Hủy. Sự kiện này không bao giờ phát sau khi đã lưu.
 - Vùng chạm của mỗi nút là 36px. Ở 320px, ô nhập và hai nút nằm trên cùng một dòng. Khi chữ được phóng to 200%, ô nhập chiếm cả dòng và hai nút nằm cạnh nó.
 
+Trong React Native và Flutter, nếu một `value` khác được truyền vào trong lúc văn bản đang được sửa hoặc đang được lưu, component coi đó là một bản ghi khác. Việc sửa kết thúc, văn bản không được lưu, và kết quả của lần lưu đang chạy bị bỏ qua. Giá trị lúc bắt đầu sửa, văn bản đã hiển thị và văn bản đang gõ đều được coi là cùng một bản ghi. Bạn hãy cho mỗi bản ghi một `key` riêng.
+
 ## Chuyển động
 
 Vòng quay chỉ quay khi đang lưu. Với chế độ giảm chuyển động, vòng quay đứng yên. Không có phần nào khác của component chuyển động.

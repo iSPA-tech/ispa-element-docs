@@ -201,6 +201,56 @@ Khung cập nhật khi người dùng sửa từng lỗi, và biến mất khi k
 
 Trong Blade, `errorSummary` tạo khung ngay trên server, từ bag `$errors` của Laravel. Mỗi trường của một form item bên trong form có thông báo lỗi sẽ thành một liên kết tới `#<field name>`, theo thứ tự của các item. `ispaFormSummary` gắn id của control vào từng liên kết, đưa focus vào tiêu đề khi trang tải xong, và cũng làm hiện trường rồi chuyển focus khi người dùng bấm vào liên kết. Control được chọn là trường đang hiển thị mang tên đó. Nếu không có, đó là phần nhận được focus của phần tử có `data-field="<field name>"`. Form item ghi thuộc tính này lên phần tử gốc của nó (switch, upload), còn select có ô tìm kiếm thì ghi lên input của select.
 
+## React
+
+Với React, package có một hook thay cho component. Hook giữ các giá trị, chạy quy tắc, đặt thông báo vào đúng trường và chỉ gửi một lần. Nó không vẽ gì cả: trang tự viết thẻ `<form>` gốc cùng các item và control, và gửi request bằng thư viện nào tùy bạn. Những gì các mục ở trên viết về Vue không áp dụng cho hook, tất cả đều nằm trong mục này.
+
+```tsx
+import { IButton, IFormItem, IInput, ISelect, useIspaForm } from '@ispa-tech/element-react'
+
+function BookForm({ onSaved }: { onSaved: () => void }) {
+  const [notice, setNotice] = useState('')
+  const form = useIspaForm({
+    initial: { title: '', shelf: null as number | null },
+    fields: { title: { label: 'Title', rules: [{ required: true }] }, shelf: { label: 'Shelf' } },
+    async onSubmit(values, { signal, setErrors }) {
+      setNotice('')
+      const answer = await fetch('/books', { method: 'POST', body: JSON.stringify(values), signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' } })
+      if (answer.ok) return onSaved()
+      if (answer.status !== 422) return setNotice('The book was not saved. Please try again.')
+      const { unknown } = setErrors((await answer.json()).errors)
+      setNotice(Object.values(unknown).flat().join(' '))
+    },
+  })
+  return (
+    <form {...form.props}>
+      {notice && <p role="alert">{notice}</p>}
+      <IFormItem {...form.item('title')}><IInput {...form.control('title')} /></IFormItem>
+      <IFormItem {...form.item('shelf')}><ISelect {...form.control('shelf')} allowClear options={shelves} /></IFormItem>
+      <IButton type="submit" variant="primary" loading={form.pending}>Save</IButton>
+    </form>
+  )
+}
+```
+
+- `initial`: các giá trị đầu tiên. Hook không đọc lại prop này về sau. `reset(values)` đặt bộ giá trị đầu tiên mới, chẳng hạn khi hộp thoại mở cho một bản ghi khác.
+- `fields`: `label` và `rules` theo tên trường. Tên có kiểm tra kiểu: `'address.city'`, `'rows.0.price'`. Nếu bạn khai báo bằng một hàm, hàm nhận các giá trị đang được kiểm tra, dùng cho các dòng lặp và cho quy tắc so sánh hai trường. `trigger` của quy tắc không có ý nghĩa ở đây, và quy tắc `warningOnly` không hiển thị gì.
+- `check(values)`: trả về các thông báo theo tên trường, dành cho trang có hàm hoặc schema riêng. Hàm này chạy cùng với các quy tắc và có thể là hàm bất đồng bộ.
+- `item(name)` đặt trên `IFormItem`, còn `control(name)` đặt trên control bên trong. `checked(name)` dành cho một `ICheckbox` đứng riêng. Select đã xóa lựa chọn cho giá trị `null`. Control có `disabled` vẫn được kiểm tra như các control khác.
+- `set(name, value)` ghi một giá trị, hoặc nhận một hàm tính từ giá trị trước đó. Bạn thêm, xóa và đổi chỗ các dòng bằng cách ghi lại mảng. Thông báo đi theo dòng của nó chừng nào object của dòng vẫn là object cũ. Hãy dùng một key của dòng làm `key`, đừng dùng vị trí.
+- `values`, `pending`, `validate(names?)` (hiển thị thông báo, không chuyển focus, và resolve với `true` khi các giá trị hiện tại đạt), `reset(values?)`.
+
+Hook làm những việc sau:
+
+- Lần gửi đầu tiên hiển thị các thông báo và chuyển focus đến trường lỗi đầu tiên. Từ đó trở đi, trường nào đang có thông báo thì được kiểm tra lại mỗi khi thay đổi. Nếu muốn kiểm tra khi người dùng rời khỏi trường, bạn gọi `validate([name])` trong `onBlur`.
+- `onSubmit` luôn nhận đúng những giá trị đã được kiểm tra. Nếu có gì thay đổi trong lúc một quy tắc bất đồng bộ đang chạy, hook kiểm tra lại, tối đa mười lần. Sau đó `onFailed` nhận `outOfDate: true` mà không kèm lỗi nào, và trang phải thông báo cho người dùng.
+- Trong lúc `onSubmit` chạy, `pending` là true và lần gửi khác không có tác dụng. Trang phải tự bắt lỗi của request. Dù kết quả thế nào, form sau đó cũng sẵn sàng trở lại. Người dùng vẫn sửa được các trường trong lúc chờ. Nếu hộp thoại đóng khi có phản hồi thì phần vừa sửa bị mất, vì vậy hãy vô hiệu hóa các trường nếu điều đó quan trọng.
+- `setErrors` của lần gửi hiển thị những gì server từ chối. Thông báo về một giá trị đã thay đổi trong lúc chờ nằm trong `stale`. Thông báo không có `item` nào trên trang nằm trong `unknown`, và bạn hãy hiển thị nó phía trên form. Thông báo biến mất khi giá trị của nó thay đổi.
+- Khi gọi `reset()` hoặc khi form bị gỡ, lần gửi đang chạy kết thúc: `signal` được abort, `onSubmit` không được gọi nữa và phản hồi đến muộn không được hiển thị. Nút reset của form không làm gì trong lúc form đang `pending`.
+- Trường nằm trong một panel đang đóng của `ICollapse` được mở ra để nhận focus nếu panel có `forceRender`. Nếu không có, panel chưa từng được mở sẽ không chứa trường nào.
+
+Hook không giữ bản nháp, không cảnh báo về thay đổi chưa lưu, và không giữ trạng thái nào bên ngoài component. Để có kiểu dữ liệu, bạn cần TypeScript 5.4 trở lên.
+
 ## Blade
 
 Có ba prop chỉ form Blade mới có. Hướng dẫn `packages/blade/docs/forms.md` có sẵn controller và view.
@@ -208,6 +258,8 @@ Có ba prop chỉ form Blade mới có. Hướng dẫn `packages/blade/docs/form
 - `sendOnce` (mặc định `false`): lần gửi đầu được thực hiện, các lần sau bị chặn cho đến khi trang được thay, dù người dùng gửi bằng cách nào (bấm chuột, Enter, `requestSubmit()`, nút có `formnovalidate`). Riêng `form.submit()` không phát event nên không bị chặn và cũng không được đếm. Không có gì bị vô hiệu hóa, nên nút đã bấm giữ nguyên name và value. Form không bị giữ lại khi trình duyệt báo dữ liệu sai, khi một listener chặn lần gửi, hoặc khi nút có `formmethod="dialog"`. Trang lấy lại từ back/forward cache gửi lại được, và trang mà người dùng chọn ở lại khi được hỏi (`beforeunload`) cũng vậy. Giá trị `1` và `0` là bật và tắt. Số lớn hơn sẽ mở lại form sau số mili giây đó, dành cho trường hợp phản hồi giữ nguyên trang. Nếu phản hồi vào một frame của trang, form mở lại khi frame đã tải xong, còn nếu ở tab khác thì sau một giây. Trang tự gửi form thì dispatch `ispa-send-wait` với promise của nó trong `detail`, và form được giữ cho đến khi promise kết thúc. `ispa-send-again` mở lại form ngay. Trong lúc bị giữ, form có `data-sending`. Tính năng này cần plugin Alpine và không thay thế việc kiểm tra trên server.
 - `formKey` phân biệt các form có trùng tên trường. Form không dùng GET gửi khóa này dưới tên `_ispa_form`. Sau một request bị lỗi và được trả về kèm input, chỉ form có đúng khóa đó hiện lỗi, tóm tắt lỗi và dữ liệu cũ (old input), còn form không có khóa thì không hiện gì trong số này. Nếu trang không dùng khóa nào, mọi thứ vẫn như trước. Form GET bỏ qua khóa. Các trường phải được render bên trong thẻ của form, vì trường nằm trong slot của một component khác rồi mới được chuyển vào form sẽ không biết khóa.
 - `errorBag` là tên error bag mà các item và phần tóm tắt đọc (mặc định `default`). Nếu dùng riêng, prop này chỉ tách lỗi, không tách dữ liệu cũ.
+
+Nếu trang gửi form bằng script, `$ispaErrors(errors, { sent })` của plugin Alpine đưa các lỗi của phản hồi 422 về đúng form item. Hàm này hiểu tên có dấu chấm, ghi cho mỗi trường một dòng thông báo có `role="alert"` và chuyển focus đến trường lỗi đầu tiên. Thông báo được gỡ khi trường của nó thay đổi, ở lần gọi kế tiếp và khi form được reset. Hàm trả về `{ unknown, stale }`: `unknown` là các lỗi không có form item, còn `stale` là các lỗi về một giá trị đã khác với giá trị trong `sent`, tức `FormData` của request. Ngoài Alpine, bạn dùng `showFormErrors(form, errors, sent)`.
 
 ## Quy tắc
 

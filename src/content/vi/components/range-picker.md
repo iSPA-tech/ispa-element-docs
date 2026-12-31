@@ -23,7 +23,7 @@ Range picker dùng chung lịch với date picker, nhưng có những điểm kh
 - Trong lúc chưa chọn ngày kết thúc, các ngày nằm giữa ngày bắt đầu và ngày đang được trỏ chuột hoặc focus sẽ hiện như một khoảng đã chọn.
 - Component chỉ hiện một lịch thay vì hai lịch cạnh nhau, nên vừa với màn hình điện thoại. Người dùng đến được bất kỳ tháng nào bằng các nút tháng và năm. Các khoảng chọn nhanh được đặt qua `presets`.
 - Người dùng có thể gõ tay vào từng ô. Khi focus chuyển sang ô còn lại, ngày chọn tiếp theo sẽ đặt vào đầu đó. Nội dung được đọc khi nhấn Enter và khi rời khỏi ô, kể cả lúc bảng chọn đang mở. Nếu mới gõ một đầu mà đầu kia còn thiếu, nội dung vẫn nằm trong ô và chưa phải là giá trị, nên component chưa phát event và chưa gửi gì cho đến khi biết đầu còn lại. Khi focus rời khỏi component, đầu còn thiếu được đánh dấu với `ispa.rangepicker.incomplete`. Nếu đầu vừa gõ sai thứ tự so với đầu chưa thay đổi, nó chờ trong ô cho đến khi người dùng gõ đầu kia hoặc focus rời khỏi component.
-- Nội dung không đúng định dạng hoặc là một ngày bị vô hiệu hóa vẫn nằm trong ô, được đánh dấu không hợp lệ kèm lý do bên dưới.
+- Nội dung không khớp với `format` hay với định dạng nào trong `inputFormats`, hoặc là một ngày bị vô hiệu hóa, vẫn nằm trong ô, được đánh dấu không hợp lệ kèm lý do bên dưới. `inputFormats` áp dụng cho cả hai đầu, giống như ở [date picker](date-picker.md).
 - Khi có `showTime`, khoảng được xác nhận bằng nút **OK**, sau khi cả hai đầu đều đã có ngày và giờ.
 
 ## Bản nháp, xác nhận và hủy
