@@ -8,7 +8,7 @@ import { Segment } from '@/components/Segment'
 import { platforms } from '@/lib/content/platforms.mjs'
 import { resolveLocaleFromPathname } from '@/lib/site-locale'
 
-const filter = createFilter<Platform>()
+const filter = createFilter(Object.keys(platforms) as Platform[])
 
 const ui = {
     en: { label: 'Show components for', all: 'All', none: 'No component of this group.' },

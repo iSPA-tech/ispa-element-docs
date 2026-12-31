@@ -25,8 +25,10 @@ const ui = {
     },
 }
 
-const filter = createFilter<PatternFramework>()
+// Not from `frameworkNames`: this file and Pattern.tsx import each other, and that name is not there yet.
+const filter = createFilter<PatternFramework>(['vue', 'react', 'blade'])
 export const usePatternFilter = filter.use
+export const showAllPatterns = () => filter.choose('all')
 
 /** Chooses the framework whose patterns the gallery shows. */
 export function PatternFilter() {

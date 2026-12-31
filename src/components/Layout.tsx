@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useAddress } from '@/app/providers'
 import { WarmLink as Link } from '@/components/WarmLink'
-import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
 import { LanguageSelector } from '@/components/LanguageSelector'
@@ -29,7 +29,7 @@ function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 
 function Header() {
     const [isScrolled, setIsScrolled] = useState(false)
-    const pathname = usePathname()
+    const pathname = useAddress()
     const { locale } = resolveLocaleFromPathname(pathname)
     const messages = getLocaleMessages(locale)
 
@@ -97,7 +97,7 @@ function Header() {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
-    const pathname = usePathname()
+    const pathname = useAddress()
     const isHomePage = stripLocalePrefix(pathname) === '/'
 
     // The home page has the whole width and brings its own sections and footer.

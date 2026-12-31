@@ -11,7 +11,7 @@ import {
     useState,
 } from 'react'
 import Highlighter from 'react-highlight-words'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import {
     type AutocompleteApi,
     type AutocompleteCollection,
@@ -22,7 +22,7 @@ import { Dialog } from '@headlessui/react'
 import clsx from 'clsx'
 import { type Result } from '@/markdoc/search.mjs'
 
-import { useNavigation } from '@/app/providers'
+import { useNavigation, useAddress } from '@/app/providers'
 import { findSectionTitleForPath } from '@/lib/navigation'
 import {
     getLocaleMessages,
@@ -49,7 +49,7 @@ function SearchIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 function useAutocomplete({ close }: { close: (autocomplete: Autocomplete) => void }) {
     const id = useId()
     const router = useRouter()
-    const pathname = usePathname()
+    const pathname = useAddress()
     const { locale } = resolveLocaleFromPathname(pathname)
     const messages = getLocaleMessages(locale)
     const [autocompleteState, setAutocompleteState] = useState<
@@ -303,7 +303,7 @@ function CloseOnNavigation({
     close: (autocomplete: Autocomplete) => void
     autocomplete: Autocomplete
 }) {
-    const pathname = usePathname()
+    const pathname = useAddress()
     const searchParams = useSearchParams()
 
     useEffect(() => {
@@ -325,7 +325,7 @@ function SearchDialog({
     const formRef = useRef<React.ElementRef<'form'>>(null)
     const panelRef = useRef<React.ElementRef<'div'>>(null)
     const inputRef = useRef<React.ElementRef<typeof SearchInput>>(null)
-    const pathname = usePathname()
+    const pathname = useAddress()
     const { locale } = resolveLocaleFromPathname(pathname)
     const messages = getLocaleMessages(locale)
 
@@ -441,7 +441,7 @@ function useSearchProps() {
 export function Search() {
     const [modifierKey, setModifierKey] = useState<string>()
     const { buttonProps, dialogProps } = useSearchProps()
-    const pathname = usePathname()
+    const pathname = useAddress()
     const { locale } = resolveLocaleFromPathname(pathname)
 
     useEffect(() => {

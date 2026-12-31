@@ -1,8 +1,9 @@
 'use client'
 
-import { usePathname, useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import clsx from 'clsx'
 
+import { useAddress } from '@/app/providers'
 import {
     defaultSiteLocale,
     getLocaleMessages,
@@ -19,7 +20,7 @@ const localeLabels = {
 }
 
 export function LanguageSelector({ className }: { className?: string }) {
-    const pathname = usePathname()
+    const pathname = useAddress()
     const router = useRouter()
     const { locale, pathname: strippedPathname } = resolveLocaleFromPathname(pathname)
     const messages = getLocaleMessages(locale)

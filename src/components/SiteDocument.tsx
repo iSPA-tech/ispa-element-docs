@@ -25,9 +25,12 @@ const lexend = localFont({
 /** The whole HTML document. The language layout and the 404 page render it, so `lang` is right in the served HTML. */
 export function SiteDocument({
     locale,
+    missing,
     children,
 }: {
     locale: SiteLocale
+    /** The page for an address that does not exist. */
+    missing?: boolean
     children: React.ReactNode
 }) {
     const components = getComponentNav()
@@ -40,7 +43,7 @@ export function SiteDocument({
             suppressHydrationWarning
         >
             <body className="flex min-h-full bg-white dark:bg-slate-900">
-                <Providers components={components}>
+                <Providers components={components} missing={missing}>
                     <Layout>{children}</Layout>
                 </Providers>
             </body>

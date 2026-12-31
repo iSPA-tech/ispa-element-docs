@@ -1,7 +1,7 @@
 /* global Buffer, process */
 // The offline copy: links between files, tags it does not know, its search, its ZIP, and one whole build.
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
@@ -145,7 +145,13 @@ test('the ZIP has the files, and the same bytes each time', () => {
 test('a whole build: every link has its file and anchor, and nothing is loaded from elsewhere', () => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'offline-test-'))
   try {
-    const run = () => execFileSync(process.execPath, ['scripts/build-offline.mjs', '--out', folder, '--date', '2026-12-31'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+    const run = () => {
+      const { status, stdout, stderr } = spawnSync(process.execPath, ['scripts/build-offline.mjs', '--out', folder, '--date', '2026-12-31'], { encoding: 'utf8' })
+      assert.equal(status, 0, stderr)
+      // The script takes these out of the pages, so only its warnings name them.
+      assert.doesNotMatch(stderr, /Unknown tags|Left out of the list|heading that does not exist/)
+      return stdout
+    }
     run()
     const files = fs.readdirSync(folder, { recursive: true }).filter((file) => fs.statSync(path.join(folder, file)).isFile())
     const text = new Map(files.map((file) => [file, fs.readFileSync(path.join(folder, file), 'utf8')]))

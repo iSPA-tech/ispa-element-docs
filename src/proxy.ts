@@ -2,21 +2,17 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 import { defaultSiteLocale, isSiteLocale, withLocale } from '@/lib/site-locale'
+import { tidyPath } from '@/lib/slashes.mjs'
 
 const publicFileRegex = /\.[^/]+$/
-
-/** The start of an application that is built for `/showcase/<app>/`. The router of React draws nothing without the final slash. */
-const applicationStart = /^\/showcase\/(library|projects)$/
 
 export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
 
-    const withoutSlash = pathname.replace(/\/+$/, '')
-    const address = applicationStart.test(withoutSlash) ? `${withoutSlash}/` : withoutSlash || '/'
-    if (address !== pathname) {
-        // Set as a path: `//example.com/`, read as an address, would lead to another host.
+    const path = tidyPath(pathname)
+    if (path !== pathname) {
         const url = new URL(request.url)
-        url.pathname = address
+        url.pathname = path
         return NextResponse.redirect(url, 308)
     }
 

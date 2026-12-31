@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import { Listbox } from '@headlessui/react'
 import clsx from 'clsx'
 
+import { useAddress } from '@/app/providers'
 import { getLocaleMessages, resolveLocaleFromPathname } from '@/lib/site-locale'
 
 function LightIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -45,7 +45,7 @@ function SystemIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 export function ThemeSelector(
   props: React.ComponentPropsWithoutRef<typeof Listbox<'div'>>,
 ) {
-  let pathname = usePathname()
+  let pathname = useAddress()
   let { locale } = resolveLocaleFromPathname(pathname)
   let messages = getLocaleMessages(locale)
   let { theme, setTheme } = useTheme()

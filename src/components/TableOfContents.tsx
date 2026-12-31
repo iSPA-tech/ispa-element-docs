@@ -21,6 +21,8 @@ export function TableOfContents({
     const messages = getLocaleMessages(locale)
 
     const getHeadings = useCallback((tableOfContents: Array<Section>) => {
+        // The space under the header is set on the page (SiteDocument), the rest on the heading.
+        const padding = parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 0
         return tableOfContents
             .flatMap((node) => [node.id, ...node.children.map((child) => child.id)])
             .map((id) => {
@@ -30,7 +32,7 @@ export function TableOfContents({
                 const style = window.getComputedStyle(el)
                 const scrollMt = parseFloat(style.scrollMarginTop)
 
-                const top = window.scrollY + el.getBoundingClientRect().top - scrollMt
+                const top = window.scrollY + el.getBoundingClientRect().top - scrollMt - padding
                 return { id, top }
             })
             .filter((x): x is { id: string; top: number } => x !== null)

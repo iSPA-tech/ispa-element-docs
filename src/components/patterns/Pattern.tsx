@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
-import { usePatternFilter } from '@/components/patterns/PatternFilter'
+import { showAllPatterns, usePatternFilter } from '@/components/patterns/PatternFilter'
 import { resolveLocaleFromPathname } from '@/lib/site-locale'
 
 export type PatternFramework = 'vue' | 'react' | 'blade'
@@ -46,9 +46,16 @@ export function Pattern({
     const names = Object.keys(frameworks) as PatternFramework[]
     const filter = usePatternFilter()
 
-    // A link to a pattern opens it.
+    // A link to a pattern opens it, also when the filter hides it.
     useEffect(() => {
-        const follow = () => window.location.hash === `#${id}` && setOpen(true)
+        const follow = () => {
+            if (window.location.hash !== `#${id}`) return
+            setOpen(true)
+            const heading = document.getElementById(id)
+            if (!heading?.closest('[hidden]')) return
+            showAllPatterns()
+            requestAnimationFrame(() => heading.scrollIntoView())
+        }
         follow()
         window.addEventListener('hashchange', follow)
         return () => window.removeEventListener('hashchange', follow)

@@ -1,8 +1,9 @@
 'use client'
 
 import { Suspense, useCallback, useEffect, useState } from 'react'
+import { useAddress } from '@/app/providers'
 import { WarmLink as Link } from '@/components/WarmLink'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { Dialog } from '@headlessui/react'
 
 import { getLocaleMessages, resolveLocaleFromPathname, withLocale } from '@/lib/site-locale'
@@ -41,7 +42,7 @@ function CloseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 }
 
 function CloseOnNavigation({ close }: { close: () => void }) {
-  let pathname = usePathname()
+  let pathname = useAddress()
   let searchParams = useSearchParams()
 
   useEffect(() => {
@@ -53,7 +54,7 @@ function CloseOnNavigation({ close }: { close: () => void }) {
 
 export function MobileNavigation({ siteLinks }: { siteLinks: Array<{ title: string; href: string }> }) {
   let [isOpen, setIsOpen] = useState(false)
-  let pathname = usePathname()
+  let pathname = useAddress()
   let { locale } = resolveLocaleFromPathname(pathname)
   let messages = getLocaleMessages(locale)
   let close = useCallback(() => setIsOpen(false), [setIsOpen])
