@@ -3,6 +3,24 @@ title: Nâng cấp
 description: Cách đánh số phiên bản của iSPA Element, phạm vi phiên bản chấp nhận những bản nào, và các thay đổi sau bản 2026.12.18.
 ---
 
+Mỗi lần nâng cấp gồm bốn bước:
+
+1. Đọc các phần của trang này dành cho những phiên bản nằm giữa bản của bạn và bản mới. Các thay đổi mới nhất nằm ở đầu, sau đó là các bản cũ hơn theo thứ tự.
+2. Commit những gì đang làm để có thể quay lại.
+3. Đưa **tất cả** package iSPA Element về cùng một số phiên bản chính xác, bằng công cụ bên dưới hoặc tự sửa.
+4. Build, chạy các bài test, và xem lại những trang có form, hộp thoại và ngày tháng. Phần lớn thay đổi về hành vi nằm ở đó.
+
+Trong dự án Laravel dùng Blade, package Composer và các package npm đi cùng nhau. Công cụ chỉ đổi các package npm:
+
+```bash
+composer require ispa-tech/element-blade:<version>
+npm install --save-exact @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
+php artisan view:clear
+npm run build
+```
+
+Nếu dự án còn có `@ispa-tech/element-contracts` hoặc skill dành cho coding agent, hãy cập nhật chúng về cùng số đó.
+
 ## Nâng cấp bằng công cụ
 
 Từ bản 2026.12.26, `@ispa-tech/element-codemod` giữ cho phiên bản iSPA Element trong một dự án và các workspace của dự án khớp nhau. Hãy chạy công cụ trong thư mục dự án:
