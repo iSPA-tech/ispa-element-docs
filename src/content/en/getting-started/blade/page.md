@@ -5,7 +5,9 @@ description: Use the components as anonymous Blade components in a Laravel appli
 
 The Blade adapter turns the components into anonymous Blade components (`<x-ispa::button>`) with the same props, markup and classes as the Vue components (`<i-button>`). Behavior comes from Alpine.js, through `@ispa-tech/element-alpine`.
 
-You need PHP 8.3 with `ext-intl`, Laravel 12 or 13, Tailwind CSS 4 with `@ispa-tech/element-tokens`, and Alpine.js 3.
+You need PHP 8.3 with `ext-intl`, Laravel 12 or 13, Tailwind CSS 4.2 with `@ispa-tech/element-tokens`, and Alpine.js 3. A new Laravel project already has Tailwind CSS and Vite.
+
+This page explains the setup and the options. To build a whole page from an empty project, follow [Your first CRUD with Laravel Blade](/guides/first-crud-blade), or copy the [Blade starter](/starters#laravel-blade).
 
 ## Install
 
@@ -14,7 +16,7 @@ composer require ispa-tech/element-blade:<version>
 npm install --save-exact alpinejs @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
 ```
 
-Replace `<version>` with one number for the three packages, the newest [release](https://github.com/iSPA-tech/ispa-element/releases), and commit `composer.lock` and the npm lockfile. Versions are calendar dates, not semantic versions: a `^` range takes every later release of the year, and the views of one release are written for the script of that release. Upgrade them together, after reading [Upgrading](/guides/upgrading).
+Replace `<version>` with one number for the three packages, such as `2026.12.26`. The newest one is at the top of the [releases](https://github.com/iSPA-tech/ispa-element/releases), there with a `v` that you leave out. Pin it, and commit `composer.lock` and the npm lockfile. Versions are calendar dates, not semantic versions: a `^` range takes every later release of the year, and the views of one release are written for the script of that release. Upgrade them together, after reading [Upgrading](/guides/upgrading).
 
 The service provider is discovered automatically.
 
@@ -25,9 +27,12 @@ In the CSS entry, add the tokens, and let Tailwind read the package views and th
 ```css
 @import "tailwindcss";
 @import "@ispa-tech/element-tokens";
+@import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
+
+The `dark-variant.css` line makes Tailwind's `dark:` follow the theme of the page. Without it, a dark page on a computer that is set to light keeps white table lines and light tags. Leave it out if your project declares a `dark` variant of its own.
 
 The second `@source` line covers the interface that the Alpine plugin builds from JavaScript. Keep it even though the Blade views contain most of the same classes: without it the dialog of `$ispaConfirm` and `x-ispa-confirm` opens in the top left corner of the page, only as wide as its text, over a much fainter backdrop.
 
@@ -56,6 +61,8 @@ Put `<x-ispa::strings />` once in the layout. It writes the texts that JavaScrip
 
 ## Set up the layout
 
+These are the parts that a layout needs, for example in `resources/views/components/layout.blade.php`, which a page uses as `<x-layout>`:
+
 ```blade
 <head>
     <x-ispa::theme-head />
@@ -75,6 +82,8 @@ Put `<x-ispa::strings />` once in the layout. It writes the texts that JavaScrip
 `theme-head` applies the stored theme before the first paint, and `bg-bg text-ink` colour the page for both themes. The last block shows the flash message of a redirect, such as `->with('status', 'Saved.')`, as a toast.
 
 ## Use a component
+
+In this sample, `$periods` and the route `posts.create` stand for your own:
 
 ```html
 <x-ispa::alert variant="success" title="Saved" dismissible>Your changes are saved.</x-ispa::alert>
@@ -139,6 +148,8 @@ The dialog closes when the promise fulfils and stays open when it rejects, so sh
     <x-ispa::button native-type="submit">Reject</x-ispa::button>
 </x-ispa::form>
 ```
+
+**A drawer** works like a modal, with the same events and `ok-form`. Take a modal for a short question or form, and a drawer for more fields or for details beside the list.
 
 **Errors, dialogs and uploads.** `error-bag` names the bag that a form reads, for `validateWithBag`. A dialog that is open after a reload takes `opener`, the id of the control that gets the focus when it closes. An upload with an `action` refuses the submit while a file still goes up. The repository has [a guide with a controller and a view](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/forms.md).
 

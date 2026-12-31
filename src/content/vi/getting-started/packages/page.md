@@ -5,6 +5,16 @@ description: Package iSPA Element nào hợp với dự án của bạn, cần n
 
 Các package dùng chung một bộ token, contract mô tả hành vi và công thức kiểu dáng. Nhờ vậy, một button trông giống nhau, có cùng thao tác bàn phím và cùng thuộc tính ARIA trên mọi nền tảng web. Trong ứng dụng điện thoại, button có cùng hình dáng, còn cách chạm và tên cho trình đọc màn hình theo điện thoại. Các package khác nhau ở cách cài đặt và số component có sẵn.
 
+## Nên chọn package nào
+
+Hãy chọn package của framework bạn đang dùng. Nếu bắt đầu một dự án mới:
+
+- **Laravel dựng trang:** Blade. **Laravel hoặc server khác chỉ trả về JSON:** Vue hoặc React.
+- **Ứng dụng quản trị có nhiều loại màn hình:** Vue, vì đây là package duy nhất có đủ mọi component.
+- **Trang không có bước build,** chẳng hạn một trang PHP hoặc một báo cáo: HTML thuần.
+
+Nếu muốn bắt đầu từ một ứng dụng chạy được, hãy chép một [starter kit](/starters). Nếu muốn học từng bước, hãy tự xây dựng danh sách đầu tiên với [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) hoặc [Laravel Blade](/guides/first-crud-blade).
+
 ## Theo dự án
 
 | Dự án của bạn | Package | Yêu cầu | Component |
@@ -66,6 +76,18 @@ Dự án có Tailwind vẫn dùng được các package có CSS dựng sẵn, v�
 Trong ví dụ trên, `mt-4` có tác dụng ngay vì button không tự đặt margin, còn độ bo góc thì cần dấu chấm than. Với màu sắc, hãy đặt lại [token](/guides/theming) thay vì thêm từng class.
 
 Package React Native và Flutter hoàn toàn không có CSS. Màu của hai package này lấy từ một object theme.
+
+## Thêm vào dự án có sẵn
+
+Bạn không phải viết lại phần nào. Các component dùng được bên cạnh những component hiện có, và bạn có thể chuyển đổi từng trang một.
+
+1. **Kiểm tra phiên bản Tailwind CSS.** Vue và Blade cần bản 4.2. Nếu đang dùng bản 3, hãy [nâng cấp Tailwind trước](https://tailwindcss.com/docs/upgrade-guide), hoặc dùng một package có CSS dựng sẵn.
+2. **Nếu dự án chưa có Tailwind,** hãy lưu ý rằng `@import "tailwindcss"` cũng đặt lại kiểu của tiêu đề, danh sách và button trên các trang hiện có. Các package có CSS dựng sẵn không đặt lại gì.
+3. **Cài đặt và thiết lập** theo hướng dẫn cho framework của bạn, rồi đặt một button lên một trang. Nếu button có màu, phần thiết lập đã đúng.
+4. **Chọn nơi quyết định theme.** Các component chuyển sang giao diện tối khi `<html>` có `class="dark"` hoặc `data-theme="dark"`. Nếu dự án đã có dark mode, hãy để phần đó đặt một trong hai giá trị này. Nếu dự án đã khai báo variant `dark` riêng, hãy bỏ `dark-variant.css`.
+5. **Đặt màu của bạn** qua các [token](/guides/theming), để phần cũ và phần mới trông giống nhau.
+
+Nếu dự án dùng Ant Design Vue, `@ispa-tech/element-codemod` liệt kê các component đang dùng và tự chuyển đổi nhiều component trong số đó, xem [readme](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) của package (tiếng Anh).
 
 ## Cùng một button trên từng nền tảng
 
@@ -153,4 +175,4 @@ Package Flutter được cập nhật bằng `flutter pub upgrade ispa_element`.
 
 ## Trình duyệt
 
-Mục này dành cho các package web. Các package có CSS dựng sẵn chạy trên Chrome 114, Firefox 128 và Safari 17 trở lên. Package Vue và Blade cần tối thiểu [các trình duyệt mà Tailwind CSS 4 hỗ trợ](https://tailwindcss.com/docs/compatibility). Các bài kiểm tra của một bản phát hành chạy trên Chromium. Với những trang quan trọng, bạn nên mở thử trên Safari và Firefox trước khi đăng.
+Mục này dành cho các package web. Các package có CSS dựng sẵn chạy trên Chrome 114, Firefox 128 và Safari 17 trở lên. Package Vue và Blade cần tối thiểu [các trình duyệt mà Tailwind CSS 4 hỗ trợ](https://tailwindcss.com/docs/compatibility). Phần lớn bài kiểm tra chỉ chạy trên Chromium. Với những trang quan trọng, bạn nên mở thử trên Safari và Firefox trước khi đăng. Trang [Trình duyệt được hỗ trợ và giới hạn đã biết](/guides/browser-support) cho biết phần nào đã được kiểm thử ở đâu.

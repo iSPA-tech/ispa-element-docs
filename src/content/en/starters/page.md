@@ -3,7 +3,7 @@ title: Starters
 description: Three small applications to copy and change, for Vue, React and Laravel Blade, with a list, forms and every state of loading.
 ---
 
-A starter is a small application that works from the first minute: a list of the members of an invented club. The three starters have the same screens. They are in one repository, [element-starters](https://github.com/iSPA-tech/element-starters), under the MIT license.
+A starter is a small application that works from the first minute: a list of the members of an invented club. The three starters have the same list and the same dialog. They are in one repository, [element-starters](https://github.com/iSPA-tech/element-starters), under the MIT license.
 
 {% callout title="No login and no access control" type="warning" %}
 A starter has neither. Add both before you put it online.
@@ -33,7 +33,7 @@ npm run dev
 
 ## Laravel Blade
 
-Laravel 13 with SQLite, Blade and Alpine.js, without Livewire. You need PHP 8.3 or later with the SQLite extension, Composer, and Node.js 22.12 or later.
+Laravel 13 with SQLite, Blade and Alpine.js, without Livewire. You need PHP 8.3 or later with the extensions `intl` and `pdo_sqlite`, Composer, and Node.js 22.12 or later.
 
 ```bash
 npx degit iSPA-tech/element-starters/laravel-blade my-app
@@ -43,7 +43,7 @@ composer setup
 php artisan serve
 ```
 
-`composer setup` creates the database, empties it and fills it with invented members. Do not run it on data that you want to keep.
+`composer setup` creates what is missing: `.env`, the database and its tables with invented members, and the built styles. It keeps existing data. `composer reset-database` deletes everything and fills in the invented members again.
 
 ## What you get
 
@@ -51,11 +51,13 @@ php artisan serve
 - A list with search and pages.
 - Adding and editing in a dialog, and deleting after a question.
 - Checks at the fields, also for a refusal that comes from the server.
-- The loading, empty and error states, with a button to try again.
+- The empty and error states, with a button to try again, and in Vue and React the loading state.
 - Browser tests that open the application and use it.
 
 ## Connect your own data
 
-In the Vue and React starters, everything about the data is in `src/api.ts`: the types, invented records and four functions. Keep the functions and replace what is in them with your own requests. The Laravel starter reads its database through a controller and a form request.
+In the Vue and React starters, everything about the data is in `src/api.ts`: the types, invented records and the functions that the pages call. Keep the functions and replace what is in them with your own requests. The Laravel starter reads its database through a controller and a form request.
+
+[From a starter to your own application](/guides/from-starter) goes through every step: your data, a login, your name and colours, going online, and later versions. To write such an application yourself, line by line, follow a tutorial: [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) or [Laravel Blade](/guides/first-crud-blade).
 
 To see larger screens first, open the [showcase](/showcase).

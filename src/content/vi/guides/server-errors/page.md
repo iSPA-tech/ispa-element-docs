@@ -1,13 +1,17 @@
 ---
-title: Hiển thị lỗi từ server trong form Vue
-description: Đưa lỗi của phản hồi Laravel 422 vào đúng trường của IForm, báo cho người dùng những lỗi chưa hiển thị được và bỏ qua phản hồi đến muộn.
+title: Hiển thị lỗi từ server trong form
+description: Đưa lỗi của phản hồi Laravel 422 vào đúng trường trong Vue, React và Blade, báo cho người dùng những lỗi chưa hiển thị được và bỏ qua phản hồi đến muộn.
 ---
 
-Server có thể từ chối những giá trị mà mọi rule trên trình duyệt đã chấp nhận, ví dụ khi tên đã có người dùng. Từ bản 2026.12.24, `IForm` có phương thức `setFieldErrors(errors, values)` để hiển thị các lỗi này tại đúng trường. Phương thức nhận nguyên object `errors` trong phản hồi 422 của Laravel.
+Server có thể từ chối những giá trị mà mọi rule trên trình duyệt đã chấp nhận, ví dụ khi tên đã có người dùng. Với yêu cầu như vậy, Laravel trả về status 422 kèm đoạn JSON dưới đây. Server khác cũng có thể trả lời theo cách này:
 
-Trang này áp dụng cho Vue. React chưa có component form, vì vậy bạn truyền thông báo vào `IFormItem` qua prop `error`. Trong Blade, `x-ispa::form-item` tự đọc error bag.
+```json
+{ "message": "The email is taken.", "errors": { "email": ["The email is taken."] } }
+```
 
-Trong Blade, khi một trang có nhiều form trùng tên trường, hãy dùng `form-key` để chỉ form đã gửi hiện lỗi, xem [Blade](/getting-started/blade#form-va-hop-thoai-khi-dang-luu).
+Phần lớn trang này dành cho Vue. Phần [React](#react) và [Blade](#blade) nằm ở cuối trang.
+
+Trong Vue, từ bản 2026.12.24, `IForm` có phương thức `setFieldErrors(errors, values)` để hiển thị các lỗi này tại đúng trường. Phương thức nhận nguyên object `errors`.
 
 ## Ví dụ hoàn chỉnh
 
@@ -98,3 +102,73 @@ function edit(member: Member) {
 ```
 
 Form cũng nhận biết một bản ghi khác qua `id`, nếu model có trường này. Quy tắc đầy đủ nằm trong tài liệu tham chiếu của [form](/components/form).
+
+## React
+
+React không có component form. Hãy giữ các thông báo trong state và truyền từng thông báo vào `error` của `IFormItem` tương ứng:
+
+```tsx
+import { IAlert, IButton, IFormItem, IInput } from '@ispa-tech/element-react'
+import { useState, type FormEvent } from 'react'
+
+export function MemberForm() {
+  const [email, setEmail] = useState('')
+  const [errors, setErrors] = useState<Record<string, string[]>>({})
+  const [notice, setNotice] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  async function save(event: FormEvent) {
+    event.preventDefault()
+    if (saving) return
+    setSaving(true)
+    setErrors({})
+    setNotice('')
+    try {
+      const response = await fetch('/api/members', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      if (response.status === 422) setErrors((await response.json()).errors)
+      else setNotice(response.ok ? 'Saved.' : 'Saving failed. Try again.')
+    } catch {
+      setNotice('The server could not be reached. Try again.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  // Without this, an error of a field that the form does not have would be shown nowhere.
+  const other = Object.entries(errors).flatMap(([name, messages]) => (name === 'email' ? [] : messages))
+
+  return (
+    <form noValidate onSubmit={save}>
+      {[...other, notice].filter(Boolean).map((text) => <IAlert key={text}>{text}</IAlert>)}
+      <IFormItem label="Email" htmlFor="email" error={errors.email?.[0]}>
+        <IInput
+          id="email"
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value)
+            setErrors((old) => ({ ...old, email: [] })) // the message goes when its field changes
+          }}
+        />
+      </IFormItem>
+      <IButton type="submit" variant="primary" loading={saving}>Save</IButton>
+    </form>
+  )
+}
+```
+
+Trang [CRUD đầu tiên với React](/guides/first-crud-react) có một hộp thoại hoàn chỉnh, có cả phần chuyển focus đến trường đầu tiên bị lỗi. Bạn cũng có thể dùng một thư viện form: chỉ cần truyền thông báo của thư viện vào `error`.
+
+## Blade
+
+Bạn không cần nối gì thêm. Khi yêu cầu bị từ chối, Laravel đưa người dùng trở lại trang trước, `x-ispa::form-item` hiện thông báo ứng với `name` của nó, và trường giữ nguyên nội dung đã nhập. Controller chỉ cần kiểm tra dữ liệu bằng `$request->validate()` hoặc một form request.
+
+Có hai trường hợp cần thêm một thuộc tính, được giải thích trong phần [Form và hộp thoại khi đang lưu](/getting-started/blade#form-va-hop-thoai-khi-dang-luu):
+
+- Khi một trang có nhiều form trùng tên trường, mỗi form cần `form-key`, để chỉ form đã gửi hiện lỗi.
+- Form nằm trong hộp thoại cần `:open`, để hộp thoại mở lại sau khi yêu cầu bị từ chối.
+
+Khi script của bạn tự gửi form bằng `fetch`, phản hồi 422 có dạng JSON. Các trường Blade không có phương thức để hiện phản hồi này: hãy tự ghi thông báo vào trang, hoặc để form được gửi theo cách thông thường.

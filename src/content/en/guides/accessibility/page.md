@@ -48,7 +48,9 @@ Under the [expressive layer](/guides/expressive) the same rule applies. The laye
 
 ## Browsers and screen readers
 
-The checks run in Chromium only. They do not replace a test with a screen reader, or in Safari and Firefox. Try the pages that matter to you there as well.
+The checks above run in Chromium only. They do not replace a test with a screen reader, or in Safari and Firefox. Try the pages that matter to you there as well.
+
+A few sets of tests also run in Firefox and in WebKit, the engine of Safari, before a release. [Browser support and known limits](/guides/browser-support) has the table.
 
 ## React Native and Flutter
 

@@ -3,7 +3,9 @@ title: Xử lý sự cố
 description: Những lỗi dễ mắc khi dùng iSPA Element nhưng khó nhận ra, kèm nguyên nhân và cách sửa.
 ---
 
-Mỗi mục dưới đây là một lỗi bạn có thể gặp với phiên bản đã phát hành. Nguyên nhân được nêu trước, cách sửa nêu sau.
+Mỗi mục dưới đây là một lỗi bạn có thể gặp với phiên bản đã phát hành. Nguyên nhân được nêu trước, cách sửa nêu sau. Hãy tìm trong trang này những từ bạn thấy trên màn hình hoặc trong console.
+
+Trước tiên, hãy kiểm tra hai điều gây ra nhiều lỗi: mọi package iSPA Element có [cùng số phiên bản](#hai-package-i-spa-element-khac-so-phien-ban), và CSS của [framework bạn dùng](/getting-started/packages) đã được nạp.
 
 ## Component hiển thị nhưng không có style
 
@@ -22,7 +24,17 @@ Mỗi mục dưới đây là một lỗi bạn có thể gặp với phiên b�
 
 Đường dẫn được tính từ `resources/css/app.css`. Laravel lưu lại view đã biên dịch, nên trang có thể vẫn hiển thị đúng nhờ bản build cũ dù dòng `@source` đang sai. Hãy chạy `php artisan view:clear` trước khi build rồi kiểm tra lại.
 
+**React.** Phần style đến từ một file mà ứng dụng import một lần, trong file đầu vào: `import '@ispa-tech/element-css/all.css'`.
+
 **HTML thuần.** Component được dùng qua class, ví dụ `class="ispa-pagination"`, lấy style từ `@ispa-tech/element-css/<name>.css`. Script của `@ispa-tech/element-html` cần cho các custom element, ví dụ `<ispa-dialog>`, và cho một số component được dùng qua class: nút đóng của alert, tag hoặc badge, các nút trong ô nhập, toggle button, và trạng thái đang xử lý để chặn lần bấm thứ hai.
+
+## Tailwind CSS 3 dừng ở `@layer base`
+
+Bước build dừng với thông báo "`@layer base` is used but no matching `@tailwind base` directive is present".
+
+**Nguyên nhân.** CSS dựng sẵn dùng `@layer base`, một cascade layer của CSS. Tailwind CSS 3 hiểu tên này là của riêng nó.
+
+**Cách sửa.** Nâng cấp lên Tailwind CSS 4. Khi chưa nâng cấp được, hãy để file này nằm ngoài bước build: chép `node_modules/@ispa-tech/element-css/dist/all.css` vào thư mục public của site và nạp bằng thẻ `<link>`. Riêng package Vue và Blade luôn cần Tailwind CSS 4.2.
 
 ## `<i-button>` hiện ra như văn bản thường, console báo "Failed to resolve component"
 
@@ -48,6 +60,55 @@ Import theo tên còn giúp bundle nhỏ hơn. Ở ví dụ `vue-admin-list`, Ja
 | `html-type="submit"` | Không có tác dụng; thuộc tính bị bỏ qua | `native-type="submit"` |
 
 Hai dòng cuối là cách viết của Ant Design Vue. Package `@ispa-tech/element-codemod` có thể chuyển đổi các chỗ này.
+
+## Gọi `message` hoặc `confirm` nhưng không thấy gì
+
+**Nguyên nhân.** Thiếu component hiển thị chúng. Khi đó lệnh gọi không có tác dụng, và console cũng không báo gì.
+
+**Cách sửa.** Đặt `<IToast />` và `<IConfirm />` một lần ở gần gốc của ứng dụng, trong cả Vue và React. Trong Blade, đặt `<x-ispa::toast />` và `<x-ispa::strings />` vào layout.
+
+## Hộp thoại không mở hoặc không đóng
+
+| Hiện tượng | Nguyên nhân | Cách sửa |
+| --- | --- | --- |
+| React: hộp thoại vẫn mở sau khi bấm Cancel, Escape hoặc OK | Modal và drawer không bao giờ tự đóng | Đổi `open` trong `onClose`, và sau khi xử lý xong trong `onOk` |
+| Vue: bấm OK không đóng hộp thoại, hoặc không đóng được hộp thoại nữa | `confirm-loading` vẫn là `true` | Đặt lại thành `false` khi yêu cầu kết thúc, kể cả khi thất bại |
+| Blade: bấm button không có gì xảy ra | Button nằm ngoài mọi component Alpine | Thêm `x-data` vào button, và dùng `id` của hộp thoại trong `$dispatch('ispa-dialog-open', { id: '…' })` |
+| Blade: hộp thoại đóng trước khi yêu cầu hoàn tất | Nút OK đóng hộp thoại ngay | Truyền promise vào `$event.detail.wait(…)`, xem [Form và hộp thoại khi đang lưu](/getting-started/blade#form-va-hop-thoai-khi-dang-luu) |
+| Blade: sau khi yêu cầu bị từ chối, trang hiện lại mà không có hộp thoại | Trang được tải lại với hộp thoại đóng | Đặt `:open`, như trong [CRUD đầu tiên với Laravel Blade](/guides/first-crud-blade#6-viet-hop-thoai) |
+
+## Bảng lấy bản ghi từ server không có phân trang, hoặc phân trang sai
+
+**Nguyên nhân.** Khi không có `total`, bảng coi các bản ghi nhận được là toàn bộ danh sách và tự chia trang từ đó. Mười bản ghi khi ấy chỉ là một trang.
+
+**Cách sửa.** Truyền `total`, số trang và số dòng mỗi trang cho bảng, rồi tải bản ghi khi trang thay đổi. Trong Vue:
+
+```html
+<ITable :columns="columns" :data-source="rows" row-key="id"
+  :pagination="{ current: page, pageSize: 20, total }" @change="({ current }) => load(current)" />
+```
+
+Bạn cũng có thể tắt phần phân trang của bảng bằng `:pagination="false"` và đặt một `IPagination` bên dưới, như trong [các bài hướng dẫn](/guides/first-crud-vue). Trong Blade, hãy truyền chính paginator vào `data-source`.
+
+Khi bộ lọc thay đổi, hãy yêu cầu trang 1. Nếu không, người dùng sẽ đứng ở trang 4 của một danh sách chỉ có một trang.
+
+## Ngày bị lệch một ngày
+
+**Nguyên nhân.** Một ngày đã bị đổi thành một thời điểm theo UTC, bằng `toISOString()` hoặc `new Date('2027-03-01')`.
+
+**Cách sửa.** Giữ ngày dưới dạng chuỗi `2027-03-01`, xem [Ngày và giờ](/guides/dates).
+
+## Tải lại trang thì gặp lỗi 404
+
+**Nguyên nhân.** Với ứng dụng chạy trong trình duyệt, `/members` không phải là một file trên server.
+
+**Cách sửa.** Cho web server trả về `index.html` với những địa chỉ mà nó không biết. Development server của Vite tự làm việc này, nên lỗi chỉ xuất hiện khi đã đưa lên mạng.
+
+## Laravel trả lời 419 cho `fetch`
+
+**Nguyên nhân.** Yêu cầu không có CSRF token.
+
+**Cách sửa.** Gửi chính form đó bằng `new FormData(form)`: `<x-ispa::form>` đã ghi token vào form. Với yêu cầu không có form, hãy đặt `<meta name="csrf-token" content="{{ csrf_token() }}">` vào layout và gửi giá trị này trong header `X-CSRF-TOKEN`.
 
 ## Thông báo của trình duyệt hiện ra thay cho thông báo của form
 

@@ -5,6 +5,16 @@ description: Which iSPA Element package fits your project, what it needs, and wh
 
 The packages come from one set of tokens, behavior contracts and style recipes. A button has the same look, keyboard behavior and ARIA attributes on every web platform. In a phone app it has the same look, with the touch behavior and the screen reader names of the phone. What differs is how you install a package, and how many components it has.
 
+## Which one to choose
+
+Take the package of the framework that you already use. When you begin something new:
+
+- **Laravel draws the pages:** Blade. **Laravel or another server only answers with JSON:** Vue or React.
+- **An admin application with many kinds of screens:** Vue, because it is the only package with every component.
+- **A page without a build step,** such as a PHP site or a report: plain HTML.
+
+To begin with something that runs, copy a [starter](/starters). To learn step by step, build your first list with [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) or [Laravel Blade](/guides/first-crud-blade).
+
 ## By project
 
 | Your project | Package | Needs | Components |
@@ -66,6 +76,18 @@ A project with Tailwind can use the compiled packages too, with one difference. 
 For the colours, set the [tokens](/guides/theming) instead of single classes.
 
 The React Native and Flutter packages have no CSS at all. Their colours come from a theme object.
+
+## Add it to an existing project
+
+Nothing has to be rewritten. The components can stand beside your present ones, and you can change one page at a time.
+
+1. **Look at your Tailwind CSS.** Vue and Blade need version 4.2. With version 3, [upgrade it first](https://tailwindcss.com/docs/upgrade-guide), or use a package with compiled CSS.
+2. **Without Tailwind in the project,** know that `@import "tailwindcss"` also resets the headings, lists and buttons of your existing pages. The compiled packages reset nothing.
+3. **Install and set up** as the guide of your framework says, and put one button on one page. If it has its colours, the setup is right.
+4. **Choose who sets the theme.** The components turn dark with `class="dark"` or `data-theme="dark"` on `<html>`. If your project already has a dark mode, let it set one of the two. If it declares a `dark` variant of its own, leave out `dark-variant.css`.
+5. **Set your colours** in the [tokens](/guides/theming), so that old and new parts look alike.
+
+If the project uses Ant Design Vue, `@ispa-tech/element-codemod` lists its components and rewrites many of them, see its [readme](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme).
 
 ## One button on each platform
 
@@ -153,4 +175,4 @@ The Flutter package is updated with `flutter pub upgrade ispa_element`. The Shop
 
 ## Browsers
 
-This is about the web packages. The compiled ones work in Chrome 114, Firefox 128 and Safari 17, or later. The Vue and Blade packages need at least the [browsers of Tailwind CSS 4](https://tailwindcss.com/docs/compatibility). The checks of a release run in Chromium. Try the pages that matter to you in Safari and Firefox before you publish them.
+This is about the web packages. The compiled ones work in Chrome 114, Firefox 128 and Safari 17, or later. The Vue and Blade packages need at least the [browsers of Tailwind CSS 4](https://tailwindcss.com/docs/compatibility). Most checks run in Chromium only. Try the pages that matter to you in Safari and Firefox before you publish them. [Browser support and known limits](/guides/browser-support) says what was tested where.

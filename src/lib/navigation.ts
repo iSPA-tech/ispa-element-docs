@@ -50,15 +50,26 @@ const staticSections: Navigation[] = [
         ],
     },
     {
+        title: 'Build an application',
+        links: [
+            { title: 'Your first CRUD with Vue', href: '/guides/first-crud-vue' },
+            { title: 'Your first CRUD with Laravel Blade', href: '/guides/first-crud-blade' },
+            { title: 'Your first CRUD with React', href: '/guides/first-crud-react' },
+            { title: 'From a starter to your own', href: '/guides/from-starter' },
+        ],
+    },
+    {
         title: 'Guides',
         links: [
             { title: 'Theming', href: '/guides/theming' },
             { title: 'Expressive layer', href: '/guides/expressive' },
             { title: 'Accessibility and motion', href: '/guides/accessibility' },
-            { title: 'Server errors in a Vue form', href: '/guides/server-errors' },
+            { title: 'Server errors in a form', href: '/guides/server-errors' },
+            { title: 'Dates and times', href: '/guides/dates' },
             { title: 'Check prop names in Vue', href: '/guides/vue-type-check' },
             { title: 'Check Blade views', href: '/guides/blade-check' },
             { title: 'Troubleshooting', href: '/guides/troubleshooting' },
+            { title: 'Browser support and limits', href: '/guides/browser-support' },
             { title: 'Upgrading', href: '/guides/upgrading' },
             { title: 'Using iSPA Element with AI agents', href: '/guides/ai-agents' },
             { title: 'Tell Codex when to use the skill', href: '/guides/codex-agents-md' },

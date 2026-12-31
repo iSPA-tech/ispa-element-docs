@@ -5,6 +5,8 @@ description: Cài adapter Vue 3, các design token và dòng source của Tailwi
 
 Package Vue có đủ mọi component: {% component-count platform="vue" /%}. Package cần Vue 3.5 trở lên và Tailwind CSS 4.2 trở lên. Component được làm cho ứng dụng chạy trên trình duyệt. Việc render trên server, như với Nuxt, không nằm trong phần kiểm tra.
 
+Trang này giải thích cách thiết lập và các tùy chọn. Để xây dựng cả một trang từ thư mục trống, hãy làm theo [CRUD đầu tiên với Vue](/guides/first-crud-vue).
+
 ## Cài đặt
 
 ```bash
@@ -17,7 +19,17 @@ Với ứng dụng, `--save-exact` ghi đúng một phiên bản vào `package.j
 
 ## Thiết lập Tailwind
 
-Các component mang phần định dạng dưới dạng class tiện ích của Tailwind. Vì vậy Tailwind cần quét được package này. Nếu dự án chưa có Tailwind, trước tiên hãy [cài Tailwind bằng plugin cho Vite](https://tailwindcss.com/docs/installation/using-vite). Trong file CSS chính của bạn, thêm:
+Các component mang phần định dạng dưới dạng class tiện ích của Tailwind. Vì vậy Tailwind cần quét được package này. Nếu dự án chưa có Tailwind, hãy chạy `npm install --save-dev tailwindcss @tailwindcss/vite` và thêm plugin vào `vite.config.ts`:
+
+```ts
+import tailwindcss from '@tailwindcss/vite'
+import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vite'
+
+export default defineConfig({ plugins: [vue(), tailwindcss()] })
+```
+
+Trong file CSS chính, là `src/style.css` với dự án Vite mới, thêm:
 
 ```css
 @import "tailwindcss";
@@ -205,7 +217,60 @@ Modal cũng hoạt động như vậy. Khi `confirm-loading` là true, nút OK �
 </IModal>
 ```
 
-**Nội dung đang gõ.** Ngày hoặc giờ không đọc được, và từ bản 2026.12.25 là cả nội dung màu sai, chặn lần submit của `IForm` kèm lý do tại trường. Lựa chọn trong picker đang mở được xác nhận khi người dùng bấm nút lưu. Với tùy chọn lấy từ server, hãy truyền `options-for`, xem trang [select](/components/select).
+**Nội dung đang gõ.** Ngày hoặc giờ không đọc được, và từ bản 2026.12.25 là cả nội dung màu sai, chặn lần submit của `IForm` kèm lý do tại trường. Lựa chọn trong picker đang mở được xác nhận khi người dùng bấm nút lưu. Trang [Ngày và giờ](/guides/dates) có thêm chi tiết.
+
+**Lỗi từ server.** `IForm` hiện các lỗi của phản hồi 422 tại đúng trường, xem [Hiển thị lỗi từ server trong form](/guides/server-errors).
+
+**Drawer** hoạt động như modal: `v-model` mở drawer. Hãy dùng modal cho một câu hỏi hoặc form ngắn, và dùng drawer khi có nhiều trường hơn hoặc khi cần xem chi tiết bên cạnh danh sách.
+
+## Tìm kiếm trên server
+
+Select có thể hỏi server trong lúc người dùng gõ. `:filter-option="false"` để server tự lọc. `options-for` cho biết `options` đang trả lời nội dung nào, nhờ đó người dùng không chọn nhầm kết quả của lần tìm cũ. Hãy giữ hai thứ trong cùng một giá trị:
+
+```vue
+<script setup lang="ts">
+import { ISelect } from '@ispa-tech/element-vue'
+import { ref } from 'vue'
+
+type Person = { value: number; label: string }
+
+const props = defineProps<{ find: (query: string) => Promise<Person[]> }>()
+const person = defineModel<number | null>({ default: null })
+const answer = ref<{ query: string; people: Person[] }>({ query: '', people: [] })
+const loading = ref(false)
+let latest = 0
+
+async function search(query: string) {
+  const request = ++latest
+  loading.value = true
+  let people: Person[] = []
+  try {
+    people = await props.find(query)
+  } catch {
+    // Nothing was found out: the list stays empty.
+  }
+  // A newer search has started: this answer comes too late.
+  if (request !== latest) return
+  answer.value = { query, people }
+  loading.value = false
+}
+</script>
+
+<template>
+  <ISelect
+    v-model="person"
+    aria-label="Person"
+    show-search
+    :filter-option="false"
+    :options="answer.people"
+    :options-for="answer.query"
+    :loading="loading"
+    @search="search"
+  />
+</template>
+```
+
+`search` được phát khi người dùng gõ xong một từ, hoặc khi nội dung giữ nguyên trong 400 ms trong lúc bộ gõ đang ghép chữ. Nếu server cần, hãy thêm một khoảng chờ riêng. Để hiện tên của lựa chọn đã lưu, hãy đưa sẵn người đó vào `people` lúc đầu. [Starter kit cho Vue](/starters#vue) làm việc này trong `src/components/CoachSelect.vue`.
 
 ## Tự động import
 
@@ -237,6 +302,8 @@ test: { server: { deps: { inline: [/@ispa-tech\/element-/] } } }
 
 ## Bước tiếp theo
 
+- [CRUD đầu tiên với Vue](/guides/first-crud-vue): một danh sách, một hộp thoại và một server, viết từng file một.
+- [Starter kit cho Vue](/starters#vue): cùng nội dung đó dưới dạng ứng dụng để bạn chép về.
 - [Trang danh sách quản trị](https://examples-element.ispa.tech/demo/admin-list/) làm bằng package này: bộ lọc, bảng, form chỉnh sửa, cách xử lý khi yêu cầu chậm hoặc lỗi, có tiếng Anh và tiếng Việt. [Mã nguồn](https://github.com/iSPA-tech/ispa-element/tree/main/examples/vue-admin-list) nằm trong repository.
 - [Theming](/guides/theming): ánh xạ bảng màu của bạn vào các token.
 - [Lớp expressive](/guides/expressive): bật chuyển động và chiều sâu nhiều hơn.

@@ -50,6 +50,8 @@ Token có một quy tắc nền. Với `prefers-reduced-motion: reduce`, mọi a
 
 Các mục kiểm tra trên chỉ chạy trên Chromium. Chúng không thay thế việc dùng thử với trình đọc màn hình, hoặc trên Safari và Firefox. Với những trang quan trọng, bạn nên thử thêm ở những nơi đó.
 
+Một số nhóm bài test còn chạy trên Firefox và trên WebKit, engine của Safari, trước mỗi lần phát hành. Trang [Trình duyệt được hỗ trợ và giới hạn đã biết](/guides/browser-support) có bảng chi tiết.
+
 ## React Native và Flutter
 
 Các bài test vẽ từng component native rồi kiểm tra, không qua trình duyệt và không dùng axe:

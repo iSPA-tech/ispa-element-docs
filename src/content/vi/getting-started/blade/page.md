@@ -5,7 +5,9 @@ description: Dùng component như anonymous Blade component trong ứng dụng L
 
 Adapter Blade biến mỗi component thành một anonymous Blade component (`<x-ispa::button>`). Props, markup và class giống hệt component Vue (`<i-button>`). Phần hành vi đến từ Alpine.js, thông qua `@ispa-tech/element-alpine`.
 
-Bạn cần PHP 8.3 có `ext-intl`, Laravel 12 hoặc 13, Tailwind CSS 4 cùng `@ispa-tech/element-tokens`, và Alpine.js 3.
+Bạn cần PHP 8.3 có `ext-intl`, Laravel 12 hoặc 13, Tailwind CSS 4.2 cùng `@ispa-tech/element-tokens`, và Alpine.js 3. Dự án Laravel mới đã có sẵn Tailwind CSS và Vite.
+
+Trang này giải thích cách thiết lập và các tùy chọn. Để xây dựng cả một trang từ dự án trống, hãy làm theo [CRUD đầu tiên với Laravel Blade](/guides/first-crud-blade), hoặc chép [starter kit cho Blade](/starters#laravel-blade).
 
 ## Cài đặt
 
@@ -14,7 +16,7 @@ composer require ispa-tech/element-blade:<version>
 npm install --save-exact alpinejs @ispa-tech/element-alpine@<version> @ispa-tech/element-tokens@<version>
 ```
 
-Thay `<version>` bằng cùng một số cho cả ba package, là [bản phát hành](https://github.com/iSPA-tech/ispa-element/releases) mới nhất, rồi commit `composer.lock` và lockfile của npm. Số phiên bản được đặt theo ngày tháng, không phải semantic version: khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, và view của bản nào được viết cho script của bản đó. Khi nâng cấp, hãy nâng cả ba cùng lúc, sau khi đã đọc [Nâng cấp](/guides/upgrading).
+Thay `<version>` bằng cùng một số cho cả ba package, ví dụ `2026.12.26`. Số mới nhất nằm ở đầu trang [các bản phát hành](https://github.com/iSPA-tech/ispa-element/releases), ở đó có thêm chữ `v` mà bạn cần bỏ đi. Hãy ghim đúng số này, rồi commit `composer.lock` và lockfile của npm. Số phiên bản được đặt theo ngày tháng, không phải semantic version: khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, và view của bản nào được viết cho script của bản đó. Khi nâng cấp, hãy nâng cả ba cùng lúc, sau khi đã đọc [Nâng cấp](/guides/upgrading).
 
 Service provider được tự động phát hiện.
 
@@ -25,9 +27,12 @@ Trong file CSS đầu vào, thêm các token. Sau đó cho Tailwind đọc các 
 ```css
 @import "tailwindcss";
 @import "@ispa-tech/element-tokens";
+@import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
+
+Dòng `dark-variant.css` giúp `dark:` của Tailwind đổi theo theme của trang. Nếu thiếu, khi trang ở giao diện tối mà máy tính đặt giao diện sáng, đường kẻ của bảng vẫn trắng và tag vẫn có màu sáng. Nếu dự án đã khai báo variant `dark` riêng, hãy bỏ dòng này.
 
 Dòng `@source` thứ hai dành cho phần giao diện mà plugin Alpine dựng bằng JavaScript. View Blade đã chứa phần lớn các class này nhưng bạn vẫn cần giữ dòng đó. Nếu thiếu, hộp thoại của `$ispaConfirm` và `x-ispa-confirm` sẽ hiện ở góc trên bên trái trang, chỉ rộng bằng phần chữ, và lớp nền phía sau mờ đi rất ít.
 
@@ -56,6 +61,8 @@ Nếu bạn nạp Alpine bằng script tĩnh, hãy nạp file IIFE của plugin 
 
 ## Dựng layout
 
+Dưới đây là những phần mà một layout cần có, ví dụ trong `resources/views/components/layout.blade.php`, được các trang dùng qua thẻ `<x-layout>`:
+
 ```blade
 <head>
     <x-ispa::theme-head />
@@ -75,6 +82,8 @@ Nếu bạn nạp Alpine bằng script tĩnh, hãy nạp file IIFE của plugin 
 `theme-head` áp dụng theme đã lưu trước khi trang được vẽ lần đầu, còn `bg-bg text-ink` tô màu trang theo cả hai theme. Khối cuối hiện flash message của một lần chuyển hướng, chẳng hạn `->with('status', 'Saved.')`, dưới dạng toast.
 
 ## Dùng một component
+
+Trong ví dụ này, `$periods` và route `posts.create` là phần của bạn:
 
 ```html
 <x-ispa::alert variant="success" title="Saved" dismissible>Your changes are saved.</x-ispa::alert>
@@ -139,6 +148,8 @@ Hộp thoại đóng khi promise thành công và vẫn mở khi promise bị t�
     <x-ispa::button native-type="submit">Reject</x-ispa::button>
 </x-ispa::form>
 ```
+
+**Drawer** hoạt động như modal, với cùng các event và `ok-form`. Hãy dùng modal cho một câu hỏi hoặc form ngắn, và dùng drawer khi có nhiều trường hơn hoặc khi cần xem chi tiết bên cạnh danh sách.
 
 **Lỗi, hộp thoại và upload.** `error-bag` chỉ định bag mà form đọc, dùng cùng `validateWithBag`. Hộp thoại mở sẵn sau khi tải lại trang nhận `opener`, là id của điều khiển sẽ nhận focus khi hộp thoại đóng. Upload có `action` từ chối lần submit khi tệp còn đang tải lên. Repository có [hướng dẫn kèm controller và view](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/forms.md) (tiếng Anh).
 

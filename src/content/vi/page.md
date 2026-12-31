@@ -67,6 +67,8 @@ npx degit iSPA-tech/element-starters/vue my-app
 
 Starter kit chưa có đăng nhập và phân quyền. Xem [Starter kit](/starters).
 
+Để tự xây dựng một trang như vậy từ thư mục trống, hãy làm theo bài hướng dẫn: [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) hoặc [Laravel Blade](/guides/first-crud-blade).
+
 ## Thư viện gồm những gì
 
 Thư viện được xây dựng trước hết cho màn hình quản trị, vì vậy bảng, form, bộ lọc, hộp thoại và thông báo được đầu tư nhiều nhất. Xem [tất cả component](/components).
@@ -95,7 +97,7 @@ Thư viện được xây dựng trước hết cho màn hình quản trị, vì
 - **Kết quả đến muộn.** Khi select tìm dữ liệu trên server, kết quả của từ khóa trước không được đưa ra như kết quả của từ khóa mới. Xem [Tìm kiếm trên server](/guides/upgrading#tim-kiem-tren-server).
 - **Lưu hai lần.** Khi nút gửi đang ở trạng thái loading, lần bấm thứ hai hoặc phím Enter không gửi thêm yêu cầu. Trong hộp thoại, nút OK giữ trạng thái chờ đến khi promise của bạn kết thúc. Server vẫn cần từ chối những yêu cầu trùng có thể gây hại. Xem [Form và hộp thoại khi đang lưu](/getting-started/vue#form-va-hop-thoai-khi-dang-luu).
 - **Bộ gõ.** Phím Enter dùng để kết thúc một từ tiếng Việt hoặc tiếng Trung không đồng thời chọn mục, lưu hay tìm kiếm. Xem [Bộ gõ](/guides/upgrading#bo-go).
-- **Lỗi từ server.** Bản Vue đặt lỗi trong phản hồi 422 của Laravel vào đúng trường, bản Blade đọc lỗi từ error bag, còn với React bạn truyền nội dung lỗi vào form item. Xem [Hiển thị lỗi từ server trong form Vue](/guides/server-errors).
+- **Lỗi từ server.** Bản Vue đặt lỗi trong phản hồi 422 của Laravel vào đúng trường, bản Blade đọc lỗi từ error bag, còn với React bạn truyền nội dung lỗi vào form item. Xem [Hiển thị lỗi từ server trong form](/guides/server-errors).
 
 ## Bàn phím và khả năng truy cập
 
@@ -118,7 +120,7 @@ Package `@ispa-tech/element-contracts` chứa tên props, event và slot của m
 - Các adapter không giống nhau. React, HTML, Svelte và Astro có những component mà phần lớn trang web cần, nhưng chưa có menu, upload hay biểu đồ.
 - Blade chưa có biểu đồ. React không có component form tự kiểm tra dữ liệu, mà hiển thị lỗi do thư viện form của dự án cung cấp.
 - Số phiên bản được đặt theo ngày tháng, không phải semantic version. Bạn nên ghim đúng một phiên bản và đọc [ghi chú nâng cấp](/guides/upgrading) trước khi đổi.
-- Kiểm thử trên trình duyệt chạy bằng Chromium. Với những trang quan trọng, bạn nên mở thử trên Safari và Firefox.
+- Kiểm thử trên trình duyệt chạy bằng Chromium. Với những trang quan trọng, bạn nên mở thử trên Safari và Firefox. Xem [Trình duyệt được hỗ trợ và giới hạn đã biết](/guides/browser-support).
 - Component Vue được làm cho ứng dụng chạy trong trình duyệt. Việc render phía server chưa được kiểm thử.
 
 {% callout title="Phiên bản" %}

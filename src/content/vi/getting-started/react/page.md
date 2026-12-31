@@ -5,6 +5,8 @@ description: Cài component React cùng CSS dựng sẵn, rồi dùng trong ứn
 
 Package React có {% component-count platform="react" /%} component cho React 18 trở lên. Phần kiểu dáng là CSS dựng sẵn, nên dự án không cần Tailwind CSS hay CSS reset. Package có sẵn kiểu TypeScript.
 
+Trang này giải thích cách thiết lập và các tùy chọn. Để xây dựng cả một trang từ thư mục trống, hãy làm theo [CRUD đầu tiên với React](/guides/first-crud-react), hoặc chép [starter kit cho React](/starters#react).
+
 ## Cài đặt
 
 ```bash
@@ -130,7 +132,9 @@ Khi một nút gửi của form đang ở trạng thái `loading`, form không �
 
 Khi promise bị từ chối (reject), hộp thoại vẫn mở và dùng lại được. Bạn cần tự hiện lỗi. Hãy đặt giới hạn thời gian cho yêu cầu, vì hộp thoại sẽ không đóng được nếu promise không bao giờ kết thúc.
 
-**Ngày không đọc được.** Từ bản 2026.12.25, date picker và time picker giữ nội dung bị từ chối trong trường kèm lý do, và chặn lần submit của form. Trang không dùng form nhận lý do qua `onTextError` và chỉ lưu khi chuỗi này rỗng.
+**Ngày không đọc được.** Từ bản 2026.12.25, date picker và time picker giữ nội dung bị từ chối trong trường kèm lý do, và chặn lần submit của form. Trang không dùng form nhận lý do qua `onTextError` và chỉ lưu khi chuỗi này rỗng. Giá trị là một `Date`; trang [Ngày và giờ](/guides/dates) hướng dẫn cách gửi một ngày mà không bị lệch.
+
+**Lỗi từ server.** Truyền thông báo vào `error` của `IFormItem`, xem [Hiển thị lỗi từ server trong form](/guides/server-errors#react).
 
 ## Tìm kiếm trên server
 
