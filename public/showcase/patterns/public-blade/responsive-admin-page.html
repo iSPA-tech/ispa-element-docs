@@ -7,23 +7,19 @@
     <script type="module" crossorigin src="/showcase/patterns/assets/keep-focus-CsXOK4ds.js"></script>
     <script type="module" crossorigin src="/showcase/patterns/assets/preload-helper-Bpf0qfBR.js"></script>
     <script type="module" crossorigin src="/showcase/patterns/assets/command-filter-BhfjlvHI.js"></script>
-    <script type="module" crossorigin src="/showcase/patterns/assets/blade-main-DnttvPik.js"></script>
-    <link rel="stylesheet" crossorigin href="/showcase/patterns/assets/blade-main-DR38cFN-.css">
+    <script type="module" crossorigin src="/showcase/patterns/assets/blade-main-DEYYWlY0.js"></script>
+    <link rel="stylesheet" crossorigin href="/showcase/patterns/assets/blade-main-C3QM1Syo.css">
   </head>
   <body class="bg-bg text-ink">
 
-<div
-    class="min-h-dvh bg-bg text-ink"
-    x-data="{ collapsed: localStorage.getItem('admin-sidebar') === 'closed' }"
-    x-on:resize.window="window.innerWidth >= 1024 && $dispatch('ispa-dialog-close', { id: 'menu-drawer' })"
->
+<div class="min-h-dvh bg-bg text-ink" x-data="adminShell" x-on:resize.window="widened">
     <a href="#content" class="sr-only rounded-md bg-surface focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-10 focus:px-3 focus:py-2">
         Skip to content
     </a>
     <header class="flex items-center gap-3 border-b border-border bg-surface p-3">
         <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText] lg:hidden" x-on:click="$dispatch('ispa-dialog-open', { id: 'menu-drawer' })"> Menu</button>
         <span class="hidden lg:block">
-            <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" aria-controls="sidebar" x-bind:aria-expanded="!collapsed" x-on:click="collapsed = !collapsed; localStorage.setItem('admin-sidebar', collapsed ? 'closed' : 'open')"> <span x-text="collapsed ? 'Expand sidebar' : 'Collapse sidebar'">Collapse sidebar</span></button>
+            <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" aria-controls="sidebar" x-bind:aria-expanded="expanded" x-on:click="fold"> <span x-text="label">Collapse sidebar</span></button>
         </span>
         <span class="font-semibold">Acme Admin</span>
     </header>

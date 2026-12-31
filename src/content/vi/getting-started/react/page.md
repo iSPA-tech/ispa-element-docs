@@ -17,7 +17,7 @@ Với ứng dụng, `--save-exact` ghi đúng một phiên bản vào `package.j
 
 ## Nạp CSS
 
-Import file CSS một lần, ở nơi ứng dụng khởi động. File này chứa các token và mọi component, khoảng 30 kB sau khi nén gzip:
+Import file CSS một lần, ở nơi ứng dụng khởi động. File này chứa các token và mọi component, khoảng 37 kB sau khi nén gzip:
 
 ```ts
 import '@ispa-tech/element-css/all.css'

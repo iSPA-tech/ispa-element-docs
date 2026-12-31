@@ -17,7 +17,7 @@ In an application, `--save-exact` writes the exact version into `package.json`; 
 
 ## Load the styles
 
-Import the stylesheet once, where your application starts. It holds the tokens and every component, about 30 kB with gzip:
+Import the stylesheet once, where your application starts. It holds the tokens and every component, about 37 kB with gzip:
 
 ```ts
 import '@ispa-tech/element-css/all.css'

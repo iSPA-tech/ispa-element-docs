@@ -325,7 +325,7 @@ One component adds and edits. Create `resources/views/components/product-dialog.
 
 - `form-item` reads the messages of Laravel by itself, and a field takes back what was typed. You do not write `@error` or `old()`.
 - `novalidate` turns the checks of the browser off, so there is one set of rules, in `ProductRequest`.
-- `send-once` lets a double click send one request.
+- `send-once` lets a double click send one request. The form that deletes has it too, so that a second confirmation on a slow connection sends nothing.
 
 ## 7. Write the page
 
@@ -365,7 +365,7 @@ Create `resources/views/products/index.blade.php`:
             @endIspaCell
             @ispaCell('actions')
                 <x-ispa::button :id="'edit-'.$record->id" variant="text" size="sm" :aria-label="'Edit '.$record->name" x-data x-on:click="$dispatch('ispa-dialog-open', { id: 'dialog-product-{{ $record->id }}' })">Edit</x-ispa::button>
-                <x-ispa::form method="delete" :action="route('products.destroy', $record)" class="inline" x-data>
+                <x-ispa::form method="delete" :action="route('products.destroy', $record)" class="inline" x-data send-once>
                     <x-ispa::button native-type="submit" variant="text" size="sm" danger :aria-label="'Delete '.$record->name" x-ispa-confirm.danger="{{ Js::from('Delete '.$record->name.'?') }}">Delete</x-ispa::button>
                 </x-ispa::form>
             @endIspaCell
@@ -411,7 +411,25 @@ While you edit views, run `npm run dev` in a second terminal beside `php artisan
 
 **About the status 422.** A normal form gets a redirect after a refusal, and Laravel carries the messages to the next page. The status 422 with JSON is for requests of a script that send `Accept: application/json`. The same `ProductRequest` answers both.
 
-**Loading and failing.** Laravel sends finished pages, so the browser shows the loading. When something fails, Laravel shows its page for the status 500; a view `resources/views/errors/500.blade.php` replaces it.
+**Loading and failing.** Laravel sends finished pages, so the browser shows the loading. When something fails, Laravel shows its page for the status 500. Create `resources/views/errors/500.blade.php` to replace it with one that offers another try:
+
+```blade
+<x-layout title="Something went wrong">
+    <x-ispa::result status="500" sub-title="Try again in a moment.">
+        <x-slot:extra><x-ispa::button variant="primary" :href="url()->current()">Try again</x-ispa::button></x-slot:extra>
+    </x-ispa::result>
+</x-layout>
+```
+
+With `APP_DEBUG=true` you see the error report of Laravel instead. To show on a slow connection that a page is on its way, put this into the layout:
+
+```blade
+<div x-data="{ loading: false }" x-on:beforeunload.window="loading = true" x-on:pageshow.window="loading = false">
+    <p role="status" x-cloak x-show="loading" class="fixed inset-x-0 top-0 z-50 bg-primary py-1 text-center text-sm text-on-primary">Loading…</p>
+</div>
+```
+
+The style `[x-cloak] { display: none }` keeps the line hidden until Alpine has started. Add it to `resources/css/app.css` if it is not there.
 
 ## If something is wrong
 

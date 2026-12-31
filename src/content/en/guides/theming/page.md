@@ -121,7 +121,7 @@ With Tailwind CSS, use them as utilities: `bg-surface`, `text-ink-muted`, `borde
 
 In a phone app the components follow the setting of the phone. This section is about the web packages.
 
-Put `class="dark"` or `data-theme="dark"` on `<html>`, or on an element around the components. The dark values override the semantic variables only, so components carry no `dark:` prefixes.
+Put `class="dark"` or `data-theme="dark"` on `<html>`, or on an element around the components. The dark values override the semantic variables only, so components carry no `dark:` prefixes. The theme switch of the packages sets `data-theme`; a test or a style of yours should look for that attribute.
 
 On an element around the components, think of what opens over the page. The Vue and React packages draw a modal, a drawer, a popover, a tooltip, a popconfirm and a calendar at the end of `<body>`, outside that element. In Vue the list of a select and a dropdown stand there too. They all keep the theme of the page, so a whole page that is dark needs the class on `<html>`.
 

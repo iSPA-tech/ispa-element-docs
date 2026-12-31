@@ -34,10 +34,12 @@ The browser tests look for some of these texts too. Change them together, so tha
 **Vue and React.** Only `src/api.ts` knows where the data comes from. Above the line `Mock` stand the types, and below it invented records and the functions that the pages call.
 
 1. Change the types to your records, and let `npm run build` show you each place that no longer fits.
-2. Change the columns of the list and the fields of the dialog.
+2. Change the columns of the list, the cards that a phone shows instead, and the fields of the dialog. If the rows get another height, change the two heights of the grey placeholder in the page as well, so that nothing jumps after the first load.
 3. Replace everything below the line `Mock` with requests to your server. The README of the starter has this code, and says what the server has to answer.
 
 You need no server for the first two steps.
+
+A second list is a copy of the first one: the page, the dialog, the functions, the query in the address, the route and the line in the menu. The README of the starter has the steps under "Where things are".
 
 **Laravel Blade.** Follow one record through the application: the migration, the model, the rules in `app/Http/Requests`, the controller, and the views. Change them in this order, and run `composer test` after each. `composer reset-database` deletes all data and creates the tables again.
 

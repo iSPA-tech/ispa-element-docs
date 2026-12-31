@@ -121,7 +121,7 @@ Khi có Tailwind CSS, hãy dùng chúng như các utility: `bg-surface`, `text-i
 
 Trong ứng dụng điện thoại, component theo chế độ của điện thoại. Mục này nói về các package web.
 
-Đặt `class="dark"` hoặc `data-theme="dark"` trên `<html>`, hoặc trên phần tử bao quanh các component. Các giá trị cho chế độ tối chỉ ghi đè biến ngữ nghĩa, nên component không có tiền tố `dark:` nào.
+Đặt `class="dark"` hoặc `data-theme="dark"` trên `<html>`, hoặc trên phần tử bao quanh các component. Các giá trị cho chế độ tối chỉ ghi đè biến ngữ nghĩa, nên component không có tiền tố `dark:` nào. Nút đổi theme của các package đặt `data-theme`, vì vậy test hoặc CSS của bạn nên dựa vào thuộc tính này.
 
 Khi đặt trên phần tử bao quanh, hãy lưu ý những gì mở đè lên trang. Package Vue và React dựng modal, drawer, popover, tooltip, popconfirm và lịch chọn ngày ở cuối `<body>`, nằm ngoài phần tử ấy. Với Vue, danh sách của select và dropdown cũng nằm ở đó. Tất cả đều giữ theme chung của trang, nên nếu cả trang dùng nền tối thì hãy đặt class trên `<html>`.
 

@@ -244,7 +244,7 @@
     },
     {
      "title": "Behaviour",
-     "text": "- Browsers put values back without any event. A field that the browser owns (Blade without `x-model`, HTML, Astro, React `defaultValue`) keeps the value that came back. A field of a page model (`v-model`, `x-model`, `value`) shows the value of the model again.\n- A page from the page cache comes back as it was. `send-once` is open again.\n- `lookup contract form --body` has what each way to submit checks, and what only the server can check."
+     "text": "- Browsers put values back without any event. A field that the browser owns (Blade without `x-model`, HTML, Astro, React `defaultValue`) keeps the value that came back. A field of a page model (`v-model`, `x-model`, `value`) shows the value of the model again.\n- A page from the page cache comes back as it was. `send-once` is open again.\n- [the page of form](/components/form) has what each way to submit checks, and what only the server can check."
     },
     {
      "title": "Accessibility",
@@ -484,11 +484,11 @@
     },
     {
      "title": "Behaviour",
-     "text": "1. List and pages: `lookup pattern server-pagination`; filters: `search-filters-url`; nothing found, failed: `list-states`.\n2. Create and edit: `create-edit-dialog`; errors of a 422: `server-errors`; Laravel forms on one page: `same-field-names`.\n3. Delete: `confirm-delete`. Sending once: `send-once`.\n4. Phone: `responsive-table`, `responsive-admin-page`."
+     "text": "1. List and pages: [server-pagination](#server-pagination); filters: `search-filters-url`; nothing found, failed: `list-states`.\n2. Create and edit: `create-edit-dialog`; errors of a 422: `server-errors`; Laravel forms on one page: `same-field-names`.\n3. Delete: `confirm-delete`. Sending once: `send-once`.\n4. Phone: `responsive-table`, `responsive-admin-page`."
     },
     {
      "title": "Accessibility",
-     "text": "- After a dialog or a delete the focus goes to a control that exists: `lookup pattern focus-after-reload`."
+     "text": "- After a dialog or a delete the focus goes to a control that exists: [focus-after-reload](#focus-after-reload)."
     },
     {
      "title": "Common mistakes",
@@ -831,7 +831,7 @@
     },
     {
      "title": "Common mistakes",
-     "text": "- A key handler of the page without `if (event.isComposing || event.keyCode === 229) return`. The second part is for Safari.\n- Comparing names with `===`: letters can be stored with their marks apart. Compare `text.normalize('NFC')` on both sides, on the server too.\n- Searching at every key without `options-for`: see `lookup pattern remote-select`."
+     "text": "- A key handler of the page without `if (event.isComposing || event.keyCode === 229) return`. The second part is for Safari.\n- Comparing names with `===`: letters can be stored with their marks apart. Compare `text.normalize('NFC')` on both sides, on the server too.\n- Searching at every key without `options-for`: see [remote-select](#remote-select)."
     }
    ]
   },
@@ -1068,7 +1068,7 @@
    "sections": [
     {
      "title": "Dependencies",
-     "text": "- `lookup contract input-number --body` has the table per adapter."
+     "text": "- [the page of input-number](/components/input-number) has the table per adapter."
     },
     {
      "title": "Behaviour",
@@ -1295,7 +1295,7 @@
    "sections": [
     {
      "title": "Dependencies",
-     "text": "- Props: `items`, a list of `{ key, label, href, actions? }`, the first one the home page; `start`, the key of the first page; `appName`.\n- Vue: the content is the default slot (`{ page }`), a button of the page raises `action`. React: `children(page)` and `onAction`.\n- Blade: `items`, `current`, the content as the slot and the buttons as the `actions` slot. It needs the Alpine plugin.\n- The current page is kept here so that the file runs alone: take it from your router instead and put your page in place of the line of text."
+     "text": "- Props: `items`, a list of `{ key, label, href, actions? }`, the first one the home page; `start`, the key of the first page; `appName`.\n- Vue: the content is the default slot (`{ page }`), a button of the page raises `action`. React: `children(page)` and `onAction`.\n- Blade: `items`, `current`, the content as the slot and the buttons as the `actions` slot. It needs the Alpine plugin and `Alpine.data('adminShell', adminShell)` with the script in the comment of the Blade file.\n- The current page is kept here so that the file runs alone: take it from your router instead and put your page in place of the line of text."
     },
     {
      "title": "Behaviour",
@@ -1595,7 +1595,7 @@
     },
     {
      "title": "Common mistakes",
-     "text": "- Calling `setErrors` or `setFieldError`: the method is `setFieldErrors`, in Vue only. `lookup show form --notes` says whether the installed version has it.\n- Handing over a copy of the values (`{ ...values }`), or not reading `unknown` and `stale`: the person then sees nothing.\n- Keying rows by their index: give them the id, so that a message goes with its row.\n- Calling `resetFields` after a refusal: the person loses the input.\n- Keeping the server message after the value changed."
+     "text": "- Calling `setErrors` or `setFieldError`: the method is `setFieldErrors`, in Vue only. [the page of form](/components/form) says whether the installed version has it.\n- Handing over a copy of the values (`{ ...values }`), or not reading `unknown` and `stale`: the person then sees nothing.\n- Keying rows by their index: give them the id, so that a message goes with its row.\n- Calling `resetFields` after a refusal: the person loses the input.\n- Keeping the server message after the value changed."
     }
    ]
   },
@@ -1643,7 +1643,7 @@
     },
     {
      "title": "Behaviour",
-     "text": "- An older answer never replaces a newer one.\n- A new page size starts at page 1. The components differ on their own: Vue keeps the first item in view, React keeps the page number. From 2026.12.24, Blade goes to page 1 (before, it kept the page number), and `keepOnResize` (`item` or `page`) chooses; `lookup show pagination` says whether the installed version has it.\n- A page past the end moves to the last page (Blade: a link to the first).\n- A failed page keeps the rows and offers Retry."
+     "text": "- An older answer never replaces a newer one.\n- A new page size starts at page 1. The components differ on their own: Vue keeps the first item in view, React keeps the page number. From 2026.12.24, Blade goes to page 1 (before, it kept the page number), and `keepOnResize` (`item` or `page`) chooses; [the page of pagination](/components/pagination) says whether the installed version has it.\n- A page past the end moves to the last page (Blade: a link to the first).\n- A failed page keeps the rows and offers Retry."
     },
     {
      "title": "Accessibility",
@@ -1713,7 +1713,7 @@
    "sections": [
     {
      "title": "Dependencies",
-     "text": "- Blade: `@ispaCell`, from 2026.12.25. Vue: the `bodyCell` slot. Other adapters: `lookup show table`."
+     "text": "- Blade: `@ispaCell`, from 2026.12.25. Vue: the `bodyCell` slot. Other adapters: [the page of table](/components/table)."
     },
     {
      "title": "Behaviour",

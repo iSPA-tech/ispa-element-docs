@@ -109,7 +109,8 @@ const files = new Map()
 // comment does not go on a component's reference.
 const withoutCredits = (key, value) =>
   key === 'doc' && typeof value === 'string' ? value.replace(/Ported from [^\n]*License[^\n]*\n?/g, '').trim() || undefined : value
-const json = (file, data) => files.set(file, JSON.stringify(data, withoutCredits, 1) + '\n')
+// The registry leaves the commit open; a reader gets the tag of the documented release.
+const json = (file, data) => files.set(file, JSON.stringify(data, withoutCredits, 1).replaceAll('/blob/<commit>/', `/blob/v${version}/`) + '\n')
 const pages = slugs.map((slug) => ({ slug, key: slug.join('/'), markdown: page(slug), ...getPage('en', slug).frontmatter }))
 for (const p of pages) files.set(markdownPath(p.slug).slice(1), p.markdown)
 

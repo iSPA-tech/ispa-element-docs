@@ -13,6 +13,13 @@ export function sectionsOf(markdown) {
     return Object.fromEntries(parts.flatMap((title, index) => (index % 2 ? [] : [[title.trim(), parts[index + 1].trim()]])))
 }
 
+/** The patterns name commands of the skill for coding agents (`lookup ...`). A reader of the site gets the page that says the same. */
+export function forReaders(text) {
+    return text.replace(/`lookup (pattern|contract|show) ([\w-]+)(?: --\w+)?`/g, (_, kind, name) =>
+        kind === 'pattern' ? `[${name}](#${name})` : `[the page of ${name}](/components/${name})`
+    )
+}
+
 export function patternData(built, library) {
     const folder = path.join(library, built.source)
     const sources = {}
@@ -24,7 +31,7 @@ export function patternData(built, library) {
         const listOf = (value) => value?.match(/^\[(.*)\]$/)?.[1].split(',').map((item) => item.trim()) ?? []
         // A link to another file of the library goes to its repository.
         const absolute = (all, target) => `](${repository}/${path.posix.join(built.source, id, target)})`
-        const sections = sectionsOf(body.replace(/\]\((\.[^)\s]+)\)/g, absolute))
+        const sections = sectionsOf(forReaders(body.replace(/\]\((\.[^)\s]+)\)/g, absolute)))
         const unknown = Object.keys(sections).filter((name) => !shown.includes(name))
         if (unknown.length) throw new Error(`${id}: the gallery does not know the section ${unknown.join(', ')} (scripts/patterns.mjs)`)
         if (!built.groups.includes(group)) throw new Error(`${id}: there is no group ${group}`)

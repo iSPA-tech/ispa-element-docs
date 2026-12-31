@@ -34,10 +34,12 @@ Các bài test trên trình duyệt cũng tìm một số nội dung này. Hãy 
 **Vue và React.** Chỉ `src/api.ts` biết dữ liệu đến từ đâu. Phía trên dòng `Mock` là các kiểu dữ liệu, phía dưới là các bản ghi giả định và những hàm mà các trang gọi.
 
 1. Đổi các kiểu dữ liệu theo bản ghi của bạn, rồi chạy `npm run build` để biết những chỗ không còn khớp.
-2. Đổi các cột của danh sách và các trường của hộp thoại.
+2. Đổi các cột của danh sách, các thẻ hiển thị thay cho bảng trên điện thoại và các trường của hộp thoại. Nếu chiều cao của dòng thay đổi, hãy chỉnh cả hai chiều cao của khung chờ màu xám trong trang, để nội dung không bị nhảy sau lần tải đầu tiên.
 3. Thay toàn bộ phần dưới dòng `Mock` bằng yêu cầu gửi đến server của bạn. README của starter kit có sẵn đoạn mã này và cho biết server cần trả lời những gì.
 
 Hai bước đầu chưa cần đến server.
+
+Muốn có danh sách thứ hai, bạn sao chép danh sách đầu tiên: trang, hộp thoại, các hàm, phần truy vấn trên địa chỉ, route và dòng trong menu. README của starter kit ghi các bước ở mục "Where things are".
 
 **Laravel Blade.** Hãy đi theo đường của một bản ghi trong ứng dụng: migration, model, các quy tắc trong `app/Http/Requests`, controller rồi đến view. Sửa theo đúng thứ tự này và chạy `composer test` sau mỗi phần. `composer reset-database` xóa toàn bộ dữ liệu và tạo lại các bảng.
 

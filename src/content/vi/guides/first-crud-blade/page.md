@@ -325,7 +325,7 @@ Một component dùng cho cả thêm và sửa. Tạo file `resources/views/comp
 
 - `form-item` tự đọc thông báo của Laravel, và mỗi trường tự lấy lại nội dung đã nhập. Bạn không cần viết `@error` hay `old()`.
 - `novalidate` tắt phần kiểm tra của trình duyệt, nhờ đó chỉ có một bộ quy tắc, nằm trong `ProductRequest`.
-- `send-once` giúp một lần bấm đúp chỉ gửi một yêu cầu.
+- `send-once` giúp một lần bấm đúp chỉ gửi một yêu cầu. Form xóa cũng có thuộc tính này, để khi mạng chậm mà người dùng xác nhận lần thứ hai thì không có yêu cầu nào được gửi thêm.
 
 ## 7. Viết trang
 
@@ -365,7 +365,7 @@ Tạo file `resources/views/products/index.blade.php`:
             @endIspaCell
             @ispaCell('actions')
                 <x-ispa::button :id="'edit-'.$record->id" variant="text" size="sm" :aria-label="'Edit '.$record->name" x-data x-on:click="$dispatch('ispa-dialog-open', { id: 'dialog-product-{{ $record->id }}' })">Edit</x-ispa::button>
-                <x-ispa::form method="delete" :action="route('products.destroy', $record)" class="inline" x-data>
+                <x-ispa::form method="delete" :action="route('products.destroy', $record)" class="inline" x-data send-once>
                     <x-ispa::button native-type="submit" variant="text" size="sm" danger :aria-label="'Delete '.$record->name" x-ispa-confirm.danger="{{ Js::from('Delete '.$record->name.'?') }}">Delete</x-ispa::button>
                 </x-ispa::form>
             @endIspaCell
@@ -411,7 +411,25 @@ Khi đang sửa view, hãy chạy `npm run dev` trong cửa sổ terminal thứ 
 
 **Về status 422.** Khi một form thông thường bị từ chối, Laravel chuyển hướng về trang trước và mang theo các thông báo. Status 422 kèm JSON dành cho yêu cầu do script gửi với `Accept: application/json`. Cùng một `ProductRequest` xử lý được cả hai cách.
 
-**Khi đang tải và khi có lỗi.** Laravel gửi về trang đã dựng xong, nên chính trình duyệt cho biết trang đang tải. Khi có lỗi, Laravel hiện trang của status 500; bạn có thể thay trang đó bằng view `resources/views/errors/500.blade.php`.
+**Khi đang tải và khi có lỗi.** Laravel gửi về trang đã dựng xong, nên chính trình duyệt cho biết trang đang tải. Khi có lỗi, Laravel hiện trang của status 500. Bạn tạo view `resources/views/errors/500.blade.php` để thay bằng một trang có nút thử lại:
+
+```blade
+<x-layout title="Something went wrong">
+    <x-ispa::result status="500" sub-title="Try again in a moment.">
+        <x-slot:extra><x-ispa::button variant="primary" :href="url()->current()">Try again</x-ispa::button></x-slot:extra>
+    </x-ispa::result>
+</x-layout>
+```
+
+Khi `APP_DEBUG=true`, bạn sẽ thấy trang báo lỗi của Laravel thay cho trang này. Để người dùng mạng chậm biết trang đang được tải, thêm đoạn sau vào layout:
+
+```blade
+<div x-data="{ loading: false }" x-on:beforeunload.window="loading = true" x-on:pageshow.window="loading = false">
+    <p role="status" x-cloak x-show="loading" class="fixed inset-x-0 top-0 z-50 bg-primary py-1 text-center text-sm text-on-primary">Loading…</p>
+</div>
+```
+
+Quy tắc `[x-cloak] { display: none }` giữ dòng chữ này ẩn cho tới khi Alpine khởi động. Nếu `resources/css/app.css` chưa có quy tắc đó, bạn hãy thêm vào.
 
 ## Khi có lỗi
 
