@@ -2148,11 +2148,11 @@
       "glossaryVersion": 2,
       "review": null,
       "reviewStatus": "machine-translated",
-      "sourceHash": "f3d566f53dc2956c9579dc17ccb4d0cd90c49fe51b925ee470fcbd0322bea04c",
+      "sourceHash": "8a04efb4f894e8920ad145489a569ea7eca5c1e6e63f5a28b15d4e8e1a109726",
       "sourceLocale": "en",
-      "sourceRevision": "bcafc1785dfe79dfdb32aa7ab35e933169851c7d",
+      "sourceRevision": "29ec0ad1c461a0528ecc5caedc828f56efb79122",
       "structureHash": "1f732c21ecd593891afb089e3236e03f3c6225229c730b8b40eddc3f2dcd7dc9",
-      "targetHash": "74b589d2c924abd5b6e025127475205d52b97e94b19187949e32b285653047d9"
+      "targetHash": "1484a011ba5c1b960405a5984e3f98e47a1640c36017c0bf603c91211cccb4e3"
     },
     "patterns": {
       "glossaryVersion": 2,
