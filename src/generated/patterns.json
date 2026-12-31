@@ -1,5 +1,5 @@
 {
- "version": "2026.12.27",
+ "version": "2026.12.28",
  "groups": [
   "Navigation",
   "Data management",
@@ -622,7 +622,7 @@
     },
     {
      "title": "Behaviour",
-     "text": "- From 2026.12.25, in every web adapter a date or time that cannot be read stays in the field with the reason and stops the submit, also with `novalidate`. Without a form, watch `onTextError`, `ontexterror`, `ispa:text-error` or `text-error`. A button with `formnovalidate` skips this check but still raises `submit`, and the rules of a Vue form still run; `form.submit()` in a script skips everything.\n- The values are `YYYY-MM-DD` texts (`value-format`), so they are compared and sent as they are, without a time zone.\n- Text that is no date, a day that does not exist and a past day stay in the field with the reason. The model keeps the last accepted value, and nothing is sent.\n- `finish` gets `{ delivery: 'YYYY-MM-DD', stay: ['YYYY-MM-DD', 'YYYY-MM-DD'] }`.\n- `finishFailed` gets `{ values, errorFields: [{ name, errors }], outOfDate }`. The file lists the reasons above the form. With `outOfDate` the form gave up: submit again.\n- `disabled-date` checks what a person picks or types, not what the page writes. The rules check that too, such as a saved date that has passed.\n- The first and the last day of a stay must differ."
+     "text": "- From 2026.12.25, in every web adapter a date or time that cannot be read stays in the field with the reason and stops the submit, also with `novalidate`. Without a form, watch `onTextError`, `ontexterror`, `ispa:text-error` or `text-error`. A button with `formnovalidate` skips this check but still raises `submit`, and the rules of a Vue form still run; `form.submit()` in a script skips everything.\n- The values are `YYYY-MM-DD` texts (`value-format`), so they are compared and sent as they are, without a time zone.\n- Text that is no date, a day that does not exist and a past day stay in the field with the reason. The model keeps the last accepted value, and nothing is sent.\n- `finish` gets `{ delivery: 'YYYY-MM-DD', stay: ['YYYY-MM-DD', 'YYYY-MM-DD'] }`.\n- `finishFailed` gets `{ values, errorFields: [{ name, errors }], outOfDate }`. The file lists the reasons above the form. With `outOfDate` the form gave up: submit again.\n- In the releases after 2026.12.27, `input-formats` (`inputFormats`) names other ways to type a date, such as `['D/M/YYYY']`. Text that fits two of them as two different days is refused.\n- `disabled-date` checks what a person picks or types, not what the page writes. The rules check that too, such as a saved date that has passed.\n- The first and the last day of a stay must differ."
     },
     {
      "title": "Accessibility",
@@ -748,7 +748,7 @@
     },
     {
      "title": "Behaviour",
-     "text": "- `<x-ispa::modal id=\"add\" :open=\"$errors->any()\" opener=\"add-button\">`: on close the focus goes to the control with that id. A dialog that a press opened still returns it to what was pressed.\n- A refused form with `error-summary` takes the focus to the summary."
+     "text": "- `<x-ispa::modal id=\"add\" :open=\"Support::refused('add')\" opener=\"add-button\">` around a form with `form-key=\"add\"`: on close the focus goes to the control with that id. A dialog that a press opened still returns it to what was pressed.\n- A refused form with `error-summary` takes the focus to the summary."
     },
     {
      "title": "Accessibility",
@@ -793,7 +793,7 @@
    "sections": [
     {
      "title": "Dependencies",
-     "text": "- Props: `initial` (the rows at the start) and `save(values)`, which rejects when it fails.\n- React: no form component, so the checks are in the file."
+     "text": "- Props: `initial` (the rows at the start) and `save(values)`, which rejects when it fails.\n- React: no form component, so the checks are in the file. In the releases after 2026.12.27, `useIspaForm` names a field in a row `rows.0.name` and can hold the rows and their rules."
     },
     {
      "title": "Behaviour",
@@ -1236,12 +1236,12 @@
     }
    },
    "without": [
-    "No Blade version was written: the Blade patterns cover full-page requests only."
+    "No Blade file is needed: the select of Blade has the prop `remote` in the releases after 2026.12.27."
    ],
    "sections": [
     {
      "title": "Dependencies",
-     "text": "- Prop: `search(term, signal)` answering `[{ value, label }]`.\n- Vue and React from 2026.12.25: `ISelect` with `show-search`, `:filter-option=\"false\"`, `@search` and `options-for` (`showSearch`, `filterOption={false}`, `onSearch`, `optionsFor`). `IAutoComplete` of Vue takes `options-for` too. Blade, HTML, Svelte and Astro have no server search of this kind.\n- React 2026.12.24 and older: `ISelect` has no `onSearch`; search in an `IInput` and show the answer in the select."
+     "text": "- Prop: `search(term, signal)` answering `[{ value, label }]`.\n- Vue and React from 2026.12.25: `ISelect` with `show-search`, `:filter-option=\"false\"`, `@search` and `options-for` (`showSearch`, `filterOption={false}`, `onSearch`, `optionsFor`). `IAutoComplete` of Vue takes `options-for` too. HTML, Svelte and Astro have no server search of this kind.\n- Blade, in the releases after 2026.12.27: `<x-ispa::select name=\"student\" remote=\"/students/search\" />` asks `?q=` and takes `[{ value, label }]`; `remote-map` names other keys. The select drops old answers and shows a failure itself. It works for one value and for several, not for tags or groups.\n- React 2026.12.24 and older: `ISelect` has no `onSearch`; search in an `IInput` and show the answer in the select."
     },
     {
      "title": "Behaviour",
@@ -1353,11 +1353,11 @@
    "sections": [
     {
      "title": "Which one",
-     "text": "| Choose | When |\n|---|---|\n| `ScrollTable` | People compare rows, sort, or select many. Columns have to stay in line. One short action, or a menu, fits in the fixed column. |\n| `TableOrCards` | People look for one record, read it and act on it. Two to six fields. Two or three actions, or long text. |\n| Fewer columns | The left out ones are on the page of the record. In Vue and Blade a column takes `responsive` (Blade: `className` with `max-md:hidden`). |\n\nAt 360 px a fixed column of 84 px leaves about 240 px for the others. Two fixed buttons leave half of that: choose cards or a menu."
+     "text": "| Choose | When |\n|---|---|\n| `stack` on the table | People look for one record, and a card with one line for each column is enough. The markup is there once, so an `id` is too. |\n| `ScrollTable` | People compare rows, sort, or select many. Columns have to stay in line. One short action, or a menu, fits in the fixed column. |\n| `TableOrCards` | People look for one record, read it and act on it. Two to six fields. Two or three actions, or long text. |\n| Fewer columns | The left out ones are on the page of the record. In Vue and Blade a column takes `responsive` (Blade: `className` with `max-md:hidden`). |\n\nAt 360 px a fixed column of 84 px leaves about 240 px for the others. Two fixed buttons leave half of that: choose cards or a menu."
     },
     {
      "title": "Dependencies",
-     "text": "- Props: `rows` and `edit(person)`. Blade: `edit` is a function that returns the address of the page.\n- React `ITable` has no `scroll`, `fixed` or `responsive`: `ScrollTable.tsx` holds the last column with Tailwind utilities.\n- Blade: sorting is a link (`?sort=joined&order=ascend`), so the controller sorts."
+     "text": "- Props: `rows` and `edit(person)`. Blade: `edit` is a function that returns the address of the page.\n- In the releases after 2026.12.27, Vue, React and Blade have this in the table: `stack` (cards in a narrow box) and `fold` on a column. Try them first; the files below are for older versions, and for a card with a layout of its own.\n- React `ITable` has no `scroll`, `fixed` or `responsive`: `ScrollTable.tsx` holds the last column with Tailwind utilities.\n- Blade: sorting is a link (`?sort=joined&order=ascend`), so the controller sorts."
     },
     {
      "title": "Behaviour",
@@ -1583,7 +1583,7 @@
    "sections": [
     {
      "title": "Dependencies",
-     "text": "- Prop: `save(values)` rejecting with `{ message, errors: { field: [text] } }`. Blade: the error bag of `$request->validate()`. From 2026.12.25, forms with the same field names need `form-key` (`pattern same-field-names`), `send-once` stops a second submit, and a dialog with the form takes `opener`.\n- The Vue file needs 2026.12.24, the first release whose `IForm` has `setFieldErrors(errors, values?)`. With 2026.12.23 or older, pass `validate-status` and `help` to the items, keep each message with the value that was sent, and hide it when the value differs."
+     "text": "- Prop: `save(values)` rejecting with `{ message, errors: { field: [text] } }`. Blade: the error bag of `$request->validate()`. From 2026.12.25, forms with the same field names need `form-key` (`pattern same-field-names`), `send-once` stops a second submit, and a dialog with the form takes `opener`.\n- The Vue file needs 2026.12.24, the first release whose `IForm` has `setFieldErrors(errors, values?)`. With 2026.12.23 or older, pass `validate-status` and `help` to the items, keep each message with the value that was sent, and hide it when the value differs.\n\n- In the releases after 2026.12.27: React has `useIspaForm`, whose `onSubmit(values, submission)` gives a 422 answer to `submission.setErrors(errors)`, and Blade has `$ispaErrors` for a form that a script sends."
     },
     {
      "title": "Behaviour",

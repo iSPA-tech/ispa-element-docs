@@ -1,0 +1,1 @@
+import{C as e,O as t,V as n,W as r,_ as i,d as a}from"./vue-CaQDMBcf.js";import{u as o}from"./dist-De7Lf3w1.js";var s=i({__name:`pagination`,props:{p:{}},setup(i){let s=n(2);return(n,c)=>(t(),a(r(o),e({modelValue:s.value,"onUpdate:modelValue":c[0]||=e=>s.value=e,total:90},i.p),null,16,[`modelValue`]))}});export{s as default};

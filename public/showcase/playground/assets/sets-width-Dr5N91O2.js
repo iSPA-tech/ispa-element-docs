@@ -1,0 +1,1 @@
+var e=/(?:^|\s)!?(?:[\w-]+:)*(?:w-|size-|flex-|grow|basis-)/,t=(t=``)=>e.test(t);export{t};
