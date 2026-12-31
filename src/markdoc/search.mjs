@@ -73,8 +73,9 @@ export default function withSearch(nextConfig = {}) {
               import FlexSearch from 'flexsearch'
 
               import { createSearch } from '../lib/search-core.mjs'
+              import { otherNames } from '../lib/search-words.mjs'
 
-              export const search = createSearch(FlexSearch, ${JSON.stringify(data)})
+              export const search = createSearch(FlexSearch, ${JSON.stringify(data)}, otherNames)
             `
           }),
         ],

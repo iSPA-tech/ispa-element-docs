@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { WarmLink as Link } from '@/components/WarmLink'
 
 import { Logo } from '@/components/Logo'
 import { fill, type HomeMessages } from '@/lib/home-messages'
@@ -20,6 +20,8 @@ export function Footer({
             items: [
                 [t.packages, '/getting-started/packages'],
                 [t.components, '/components'],
+                [t.patterns, '/patterns'],
+                [t.playground, '/playground'],
                 [t.showcase, '/showcase'],
                 [t.starters, '/starters'],
             ],
@@ -30,6 +32,7 @@ export function Footer({
                 [t.theming, '/guides/theming'],
                 [t.accessibility, '/guides/accessibility'],
                 [t.upgrading, '/guides/upgrading'],
+                [t.troubleshooting, '/guides/troubleshooting'],
                 [t.agents, '/guides/ai-agents'],
             ],
         },
@@ -38,7 +41,7 @@ export function Footer({
             items: [
                 ['GitHub', links.repository],
                 [t.releases, links.releases],
-                [t.issues, links.issues],
+                [t.support, '/support'],
                 [t.license, links.license],
                 [t.credits, '/credits'],
             ],
@@ -67,7 +70,6 @@ export function Footer({
                                 <li key={href}>
                                     <Link
                                         href={localizeContentHref(href, locale)}
-                                        prefetch={false}
                                         className="inline-block rounded-sm py-0.5 text-sm leading-6 text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:text-slate-400 dark:hover:text-white dark:focus-visible:outline-sky-400"
                                     >
                                         {label}

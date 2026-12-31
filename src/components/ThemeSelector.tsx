@@ -61,14 +61,14 @@ export function ThemeSelector(
   }, [])
 
   if (!mounted) {
-    return <div className="h-6 w-6" />
+    return <div className="h-6 w-6 max-sm:h-9 max-sm:w-9" />
   }
 
   return (
     <Listbox as="div" value={theme} onChange={setTheme} {...props}>
       <Listbox.Label className="sr-only">{messages.themeLabel}</Listbox.Label>
       <Listbox.Button
-        className="flex h-6 w-6 items-center justify-center rounded-lg shadow-md shadow-black/5 ring-1 ring-black/5 dark:bg-slate-700 dark:ring-inset dark:ring-white/5"
+        className="flex h-6 w-6 items-center justify-center rounded-lg max-sm:h-9 max-sm:w-9 shadow-md shadow-black/5 ring-1 ring-black/5 dark:bg-slate-700 dark:ring-inset dark:ring-white/5"
         aria-label={messages.themeLabel}
       >
         <LightIcon
@@ -84,7 +84,7 @@ export function ThemeSelector(
           )}
         />
       </Listbox.Button>
-      <Listbox.Options className="absolute left-1/2 top-full mt-3 w-36 -translate-x-1/2 space-y-1 rounded-xl bg-white p-3 text-sm font-medium shadow-md shadow-black/5 ring-1 ring-black/5 dark:bg-slate-800 dark:ring-white/5">
+      <Listbox.Options className="absolute top-full mt-3 w-36 space-y-1 max-sm:right-0 sm:left-1/2 sm:-translate-x-1/2 rounded-xl bg-white p-3 text-sm font-medium shadow-md shadow-black/5 ring-1 ring-black/5 dark:bg-slate-800 dark:ring-white/5">
         {themes.map((theme) => (
           <Listbox.Option
             key={theme.value}

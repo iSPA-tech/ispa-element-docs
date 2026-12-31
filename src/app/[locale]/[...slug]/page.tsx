@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 
 import { pageAlternates } from '@/lib/content/alternates'
 import { getPage, isRealPage, listSlugs } from '@/lib/content/pages.mjs'
+import { socialMetadata } from '@/lib/content/social'
 import { defaultSiteLocale, isSiteLocale, siteLocales } from '@/lib/site-locale'
 import nodes from '@/markdoc/nodes'
 import tags from '@/markdoc/tags'
@@ -42,6 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title: page.frontmatter.title,
         description: page.frontmatter.description,
         alternates: pageAlternates(locale, slug),
+        ...socialMetadata(locale, slug, page.frontmatter.title ?? '', page.frontmatter.description ?? ''),
     }
 }
 

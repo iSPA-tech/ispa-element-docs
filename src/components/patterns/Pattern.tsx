@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
+import { usePatternFilter } from '@/components/patterns/PatternFilter'
 import { resolveLocaleFromPathname } from '@/lib/site-locale'
 
 export type PatternFramework = 'vue' | 'react' | 'blade'
@@ -43,6 +44,7 @@ export function Pattern({
     const { locale } = resolveLocaleFromPathname(usePathname() ?? '/')
     const t = ui[locale]
     const names = Object.keys(frameworks) as PatternFramework[]
+    const filter = usePatternFilter()
 
     // A link to a pattern opens it.
     useEffect(() => {
@@ -53,7 +55,7 @@ export function Pattern({
     }, [id])
 
     return (
-        <div className="border-t border-slate-200 py-4 dark:border-slate-700">
+        <div hidden={filter !== 'all' && names.length > 0 && !names.includes(filter)} className="border-t border-slate-200 py-4 dark:border-slate-700">
             <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
                 <div className="min-w-0 flex-1 basis-80 [&_h3]:mb-0 [&_h3]:mt-0 [&_h3]:text-base [&_h3]:font-medium [&_p]:mb-0 [&_p]:mt-0.5 [&_p]:text-sm">{children}</div>
                 <div className="not-prose flex flex-wrap items-center gap-3" lang={locale}>
@@ -73,7 +75,7 @@ export function Pattern({
                 </div>
             </div>
             <div id={`${id}-panel`} hidden={!open} className="mt-4">
-                {open && names.length > 0 && <PatternPanel id={id} title={title} version={version} frameworks={frameworks} without={without} />}
+                {open && names.length > 0 && <PatternPanel key={filter} first={filter === 'all' ? undefined : filter} id={id} title={title} version={version} frameworks={frameworks} without={without} />}
                 <div className={clsx('text-sm [&_h4]:mb-1 [&_h4]:mt-5 [&_h4]:text-sm [&_ul]:my-1', names.length > 0 && 'mt-6')}>{notes}</div>
             </div>
         </div>

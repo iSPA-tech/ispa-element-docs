@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { WarmLink as Link } from '@/components/WarmLink'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 

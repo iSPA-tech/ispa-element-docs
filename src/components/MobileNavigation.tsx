@@ -1,11 +1,12 @@
 'use client'
 
 import { Suspense, useCallback, useEffect, useState } from 'react'
-import Link from 'next/link'
+import { WarmLink as Link } from '@/components/WarmLink'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { Dialog } from '@headlessui/react'
 
 import { getLocaleMessages, resolveLocaleFromPathname, withLocale } from '@/lib/site-locale'
+import { links } from '@/lib/links'
 import { Logo } from '@/components/Logo'
 import { Navigation } from '@/components/Navigation'
 
@@ -50,7 +51,7 @@ function CloseOnNavigation({ close }: { close: () => void }) {
   return null
 }
 
-export function MobileNavigation({ siteLinks }: { siteLinks?: Array<{ title: string; href: string }> }) {
+export function MobileNavigation({ siteLinks }: { siteLinks: Array<{ title: string; href: string }> }) {
   let [isOpen, setIsOpen] = useState(false)
   let pathname = usePathname()
   let { locale } = resolveLocaleFromPathname(pathname)
@@ -72,7 +73,7 @@ export function MobileNavigation({ siteLinks }: { siteLinks?: Array<{ title: str
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="relative"
+        className="-m-2 p-2"
         aria-label={messages.openNavigationLabel}
       >
         <MenuIcon className="h-6 w-6 stroke-slate-500" />
@@ -92,6 +93,7 @@ export function MobileNavigation({ siteLinks }: { siteLinks?: Array<{ title: str
               type="button"
               onClick={() => close()}
               aria-label={messages.closeNavigationLabel}
+              className="-m-2 p-2"
             >
               <CloseIcon className="h-6 w-6 stroke-slate-500" />
             </button>
@@ -99,21 +101,24 @@ export function MobileNavigation({ siteLinks }: { siteLinks?: Array<{ title: str
               <Logo />
             </Link>
           </div>
-          {siteLinks && (
-            <ul role="list" className="mt-6 border-b border-slate-200 px-1 pb-4 dark:border-slate-700">
-              {siteLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={onLinkClick}
-                    className="block py-1.5 font-display text-lg text-slate-900 dark:text-white"
-                  >
-                    {link.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul role="list" className="mt-6 border-b border-slate-200 px-1 pb-4 dark:border-slate-700">
+            {siteLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={onLinkClick}
+                  className="block py-1.5 font-display text-lg text-slate-900 dark:text-white"
+                >
+                  {link.title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href={links.repository} className="block py-1.5 font-display text-lg text-slate-900 dark:text-white">
+                GitHub
+              </a>
+            </li>
+          </ul>
           <Navigation className="mt-5 px-1" onLinkClick={onLinkClick} />
         </Dialog.Panel>
       </Dialog>

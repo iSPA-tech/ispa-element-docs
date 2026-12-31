@@ -2,11 +2,16 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
 import { getLocaleMessages, resolveLocaleFromPathname, withLocale } from '@/lib/site-locale'
 
 export function NotFoundMessage() {
-    const pathname = usePathname()
+    // One file answers every missing address, so its HTML is in the default language.
+    // The language of the address is read after React has taken over that HTML.
+    const address = usePathname()
+    const [pathname, setPathname] = useState('/')
+    useEffect(() => setPathname(address ?? '/'), [address])
     const { locale } = resolveLocaleFromPathname(pathname)
     const messages = getLocaleMessages(locale)
 

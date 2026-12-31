@@ -51,16 +51,18 @@ function componentsIndexMarkdown(locale) {
     '',
     L.componentsIntro(contracts.length),
     '',
+    '{% component-filter /%}',
+    '',
   ]
   for (const group of groupOrder) {
     const inGroup = contracts.filter((c) => groupOf(c.id) === group)
     if (!inGroup.length) continue
-    out.push(`## ${L.groups[group] ?? group}`, '')
+    out.push(`## ${L.groups[group] ?? group}`, '', `{% component-list ids="${inGroup.map((c) => c.id).join(' ')}" %}`, '')
     for (const c of inGroup) {
       const summary = readOverride(locale, c.id)?.summary ?? c.summary
       out.push(`- [${c.title}](/components/${c.id}): ${summary}`)
     }
-    out.push('')
+    out.push('', '{% /component-list %}', '')
   }
   return out.join('\n')
 }

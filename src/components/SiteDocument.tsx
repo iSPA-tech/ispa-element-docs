@@ -35,7 +35,8 @@ export function SiteDocument({
     return (
         <html
             lang={locale}
-            className={clsx('h-full antialiased', inter.variable, lexend.variable)}
+            // The header stays on the screen: a heading that a link leads to, and a control that gets the focus, stop below it.
+            className={clsx('h-full scroll-pt-20 antialiased sm:scroll-pt-24', inter.variable, lexend.variable)}
             suppressHydrationWarning
         >
             <body className="flex min-h-full bg-white dark:bg-slate-900">
