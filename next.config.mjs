@@ -10,7 +10,7 @@ const nextConfig = {
         return {
             // The showcase is a single page application in `public/showcase/library` (scripts/sync-showcase.mjs). Its files are served as
             // they are; every other address under it is a screen, which index.html draws.
-            afterFiles: [showcase, `${showcase}/:path*`].map((source) => ({ source, destination: `${showcase}/index.html` })),
+            afterFiles: [showcase, `${showcase}/:path((?!assets/).*)`].map((source) => ({ source, destination: `${showcase}/index.html` })),
         }
     },
     async headers() {
