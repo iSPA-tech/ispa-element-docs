@@ -30,6 +30,8 @@
         "@algolia/autocomplete-core": "^1.17.4",
         "@headlessui/react": "^2.1.10",
         "@heroicons/react": "^2.1.5",
+        "@ispa-tech/element-css": "2026.12.26",
+        "@ispa-tech/element-react": "2026.12.26",
         "@markdoc/markdoc": "^0.4.0",
         "@sindresorhus/slugify": "^2.2.1",
         "@tailwindcss/typography": "^0.5.15",
