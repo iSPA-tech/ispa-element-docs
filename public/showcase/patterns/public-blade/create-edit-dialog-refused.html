@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en" data-static>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blade pattern: create-edit-dialog-refused</title>
+    <script type="module" crossorigin src="/showcase/patterns/assets/keep-focus-CsXOK4ds.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/preload-helper-Bpf0qfBR.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/command-filter-BhfjlvHI.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/blade-main-DnttvPik.js"></script>
+    <link rel="stylesheet" crossorigin href="/showcase/patterns/assets/blade-main-DR38cFN-.css">
+  </head>
+  <body class="bg-bg text-ink">
+<main class="mx-auto max-w-3xl p-4">
+<h1>People</h1><div
+    x-data="{
+        stored: JSON.parse('{\u0022name\u0022:\u0022\u0022,\u0022email\u0022:\u0022\u0022}'),
+        init() {
+            // The page was loaded again by `drop`: the focus goes back to the button.
+            if (location.hash !== '#open-person-new') return
+            history.replaceState(history.state, '', location.pathname + location.search)
+            this.$nextTick(() => document.getElementById('open-person-new').focus())
+        },
+        field(name) { return document.getElementById('form-person-new').elements[name] },
+        changed() { return Object.entries(this.stored).some(([name, value]) => this.field(name).value !== value) },
+        drop() {
+            // After a refusal the page still shows its messages: a fresh one has neither them nor the typed values.
+            if (false) return (location.hash = 'open-person-new', location.reload())
+            for (const [name, value] of Object.entries(this.stored)) {
+                this.field(name).value = value
+                this.field(name).dispatchEvent(new Event('input', { bubbles: true }))
+            }
+            this.$dispatch('ispa-dialog-close', { id: 'dialog-person-new' })
+        },
+        leaving: false,
+    }"
+    x-on:submit="leaving = true"
+    x-on:pageshow.window="leaving = false"
+    x-on:beforeunload.window="!leaving && !false && changed() && $event.preventDefault()"
+    
+>
+    <button aria-label="New person" type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-primary text-on-primary hover:bg-primary-hover inset-ring-transparent h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px depth:shadow-soft depth:hover:shadow-lift forced-colors:border forced-colors:border-[ButtonText]" id="open-person-new" x-on:click="$dispatch('ispa-dialog-open', { id: 'dialog-person-new' })"> New person</button>
+
+    <dialog
+    id="dialog-person-new" x-data="ispaDialog({&quot;event&quot;:&quot;cancel&quot;,&quot;keyboard&quot;:true,&quot;maskClosable&quot;:true,&quot;opener&quot;:&quot;open-person-new&quot;})" x-on:cancel="onCancel($event)" x-on:mousedown="onMousedown($event)" x-on:click="onClick($event)" x-on:ispa-dialog-open.window="onRequest($event, true)" x-on:ispa-dialog-close.window="onRequest($event, false)" class="i-modal fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden bg-black/45 p-0 text-ink open:animate-fade-in expressive:open:[animation-duration:200ms]" x-on:ispa-cancel="if (changed()) { $event.preventDefault(); $dispatch('ispa-dialog-open', { id: 'ask-person-new' }) }"
+    data-part="root"
+     aria-labelledby="dialog-person-new-title"     >
+    <div class="h-full overflow-y-auto" data-mask data-part="wrap">
+        <div class="flex min-h-full justify-center items-start px-4 pt-[100px] pb-6" data-mask data-part="layout">
+            <div
+                class="i-modal__panel relative min-w-0 bg-surface px-6 py-5 text-sm leading-[1.5715] text-ink shadow-lg forced-colors:border forced-colors:border-[CanvasText] expressive:animate-pop-in expressive:[animation-duration:220ms] max-w-[calc(100vw-32px)] rounded-lg"
+                 style="width: 520px"                 data-part="panel"
+            >
+                                    <div class="mb-2 shrink-0" data-part="header">
+                        <h2 id="dialog-person-new-title" class="m-0 text-base leading-normal font-semibold wrap-break-word text-ink" data-part="title">New person</h2>
+                    </div>
+                                <div class="wrap-break-word " data-part="body"><form
+    class="i-form [:where(&amp;)]:text-sm/[1.5714285714285714] [:where(&amp;)]:text-ink" id="form-person-new"
+    method="post"
+     action="/people"          novalidate      data-send-once="" >
+            <input type="hidden" name="_token" value="9HaeoQWbuvEx5uNweWCMdvwpuoZrDfmg2V9I621H" autocomplete="off">                    <input type="hidden" name="_ispa_form" value="person-new" data-part="form-key" />
+                        
+    <fieldset class="contents" ><div data-field="name" class="i-form-item align-top [:where(:not([class*=space-y-])&gt;&amp;:not(:last-child))]:mb-6 [:where(:not(.i-box)&gt;&amp;:last-child)]:mb-6">
+        <div class="flex flex-col" data-part="row">
+                            <div
+                    data-part="label-col"
+                                        class="pb-2 text-start leading-[22px] whitespace-normal "
+                >
+                    <label
+                         for="ispa-input-4da80b-38"                         data-part="label"
+                        class="relative max-w-full items-center text-sm text-ink/88 flex h-[22px]"
+                    >
+                                                    <span aria-hidden="true" class="me-1 inline-block font-[SimSun,sans-serif] text-sm leading-none text-danger dark:text-danger-ink" data-part="required">*</span>
+                                                Name
+                                            </label>
+                </div>
+                        <div
+                data-part="control"
+                                                class="flex min-w-0 flex-[1_1_auto] flex-col "
+            >
+                <div class="relative flex min-h-8 items-center" data-part="control-input">
+                    <div class="max-w-full flex-auto"><span class="i-input inline-flex min-w-0 items-stretch align-middle h-8 text-sm w-full" data-size="base">
+        <span class="relative flex min-w-0 flex-1 items-center gap-1.5 bg-surface text-ink inset-ring forced-colors:border forced-colors:border-[CanvasText] transition-[box-shadow,background-color] duration-fast ease-standard motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus expressive:transition-[box-shadow,background-color,outline-width,outline-offset] expressive:duration-fast px-[11px] rounded-lg inset-ring-border-strong hover:inset-ring-primary has-[:focus-visible]:inset-ring-primary " data-part="field" data-focus-ring>
+                <input id="ispa-input-4da80b-38" type="text" name="name" value="" class="h-full min-w-0 flex-1 bg-transparent p-0 text-inherit outline-none placeholder:text-ink-faint disabled:cursor-not-allowed border-0 bg-none text-[length:inherit] focus:ring-0 focus:ring-offset-0" />
+        
+                                    </span>
+        </span></div>
+                </div>
+                                            </div>
+        </div>
+    </div>
+            <div data-field="email" class="i-form-item align-top [:where(:not([class*=space-y-])&gt;&amp;:not(:last-child))]:mb-6 [:where(:not(.i-box)&gt;&amp;:last-child)]:mb-6">
+        <div class="flex flex-col" data-part="row">
+                            <div
+                    data-part="label-col"
+                                        class="pb-2 text-start leading-[22px] whitespace-normal "
+                >
+                    <label
+                         for="ispa-input-4da80b-40"                         data-part="label"
+                        class="relative max-w-full items-center text-sm text-ink/88 flex h-[22px]"
+                    >
+                                                    <span aria-hidden="true" class="me-1 inline-block font-[SimSun,sans-serif] text-sm leading-none text-danger dark:text-danger-ink" data-part="required">*</span>
+                                                Email
+                                            </label>
+                </div>
+                        <div
+                data-part="control"
+                                                class="flex min-w-0 flex-[1_1_auto] flex-col "
+            >
+                <div class="relative flex min-h-8 items-center" data-part="control-input">
+                    <div class="max-w-full flex-auto"><span class="i-input inline-flex min-w-0 items-stretch align-middle h-8 text-sm w-full" data-size="base">
+        <span class="relative flex min-w-0 flex-1 items-center gap-1.5 bg-surface text-ink inset-ring forced-colors:border forced-colors:border-[CanvasText] transition-[box-shadow,background-color] duration-fast ease-standard motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus expressive:transition-[box-shadow,background-color,outline-width,outline-offset] expressive:duration-fast px-[11px] rounded-lg inset-ring-border-strong hover:inset-ring-primary has-[:focus-visible]:inset-ring-primary " data-part="field" data-focus-ring>
+                <input id="ispa-input-4da80b-40" type="email" name="email" value="" class="h-full min-w-0 flex-1 bg-transparent p-0 text-inherit outline-none placeholder:text-ink-faint disabled:cursor-not-allowed border-0 bg-none text-[length:inherit] focus:ring-0 focus:ring-offset-0" />
+        
+                                    </span>
+        </span></div>
+                </div>
+                                            </div>
+        </div>
+    </div></fieldset>
+</form></div>
+                                    <div class="mt-3 flex shrink-0 justify-end gap-2" data-part="footer">
+                                                    <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="cancel" x-bind:disabled="waiting" x-bind:class="waiting && 'pointer-events-none select-none opacity-40 cursor-not-allowed! forced-colors:opacity-100 forced-colors:border-[GrayText] forced-colors:text-[GrayText]'" x-on:click="cancel($event)"> Cancel</button>
+                            <button type="submit" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-primary text-on-primary hover:bg-primary-hover inset-ring-transparent h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px depth:shadow-soft depth:hover:shadow-lift forced-colors:border forced-colors:border-[ButtonText]" form="form-person-new" data-part="ok" x-bind:class="waiting && 'select-none opacity-40 cursor-not-allowed!'" x-on:click="ok($event)"> <span class="i-button__icon h-3 w-3 rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none forced-colors:border-r-[ButtonFace]" aria-hidden="true" data-part="spinner" hidden x-bind:hidden="!waiting"></span>Save</button>
+                                            </div>
+                                
+                                    <button
+                        type="button"
+                        class="absolute end-[17px] top-[17px] flex size-[22px] items-center justify-center rounded-sm text-ink-muted transition-colors duration-fast ease-standard hover:bg-surface-sunken hover:text-ink motion-reduce:transition-none"
+                        aria-label="Close"
+                        data-part="close"
+                                                x-bind:disabled="waiting"
+                        x-on:click="cancel($event)"
+                    >
+                        <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"></path></svg>
+                    </button>
+                            </div>
+        </div>
+    </div>
+</dialog>
+
+    <dialog
+    id="ask-person-new" x-data="ispaDialog({&quot;event&quot;:&quot;cancel&quot;,&quot;keyboard&quot;:true,&quot;maskClosable&quot;:true})" x-on:cancel="onCancel($event)" x-on:mousedown="onMousedown($event)" x-on:click="onClick($event)" x-on:ispa-dialog-open.window="onRequest($event, true)" x-on:ispa-dialog-close.window="onRequest($event, false)" class="i-modal fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden bg-black/45 p-0 text-ink open:animate-fade-in expressive:open:[animation-duration:200ms]" x-on:ispa-ok="drop()"
+    data-part="root"
+     aria-labelledby="ask-person-new-title"     >
+    <div class="h-full overflow-y-auto" data-mask data-part="wrap">
+        <div class="flex min-h-full justify-center items-start px-4 pt-[100px] pb-6" data-mask data-part="layout">
+            <div
+                class="i-modal__panel relative min-w-0 bg-surface px-6 py-5 text-sm leading-[1.5715] text-ink shadow-lg forced-colors:border forced-colors:border-[CanvasText] expressive:animate-pop-in expressive:[animation-duration:220ms] max-w-[calc(100vw-32px)] rounded-lg"
+                 style="width: 420px"                 data-part="panel"
+            >
+                                    <div class="mb-2 shrink-0" data-part="header">
+                        <h2 id="ask-person-new-title" class="m-0 text-base leading-normal font-semibold wrap-break-word text-ink" data-part="title">Discard changes?</h2>
+                    </div>
+                                <div class="wrap-break-word " data-part="body"><p>What you typed has not been saved.</p></div>
+                                    <div class="mt-3 flex shrink-0 justify-end gap-2" data-part="footer">
+                                                    <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="cancel" x-bind:disabled="waiting" x-bind:class="waiting && 'pointer-events-none select-none opacity-40 cursor-not-allowed! forced-colors:opacity-100 forced-colors:border-[GrayText] forced-colors:text-[GrayText]'" x-on:click="cancel($event)"> Keep editing</button>
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-danger-ink inset-ring-danger hover:bg-danger-soft h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="ok" x-bind:class="waiting && 'select-none opacity-40 cursor-not-allowed!'" x-on:click="ok($event)"> <span class="i-button__icon h-3 w-3 rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none forced-colors:border-r-[ButtonFace]" aria-hidden="true" data-part="spinner" hidden x-bind:hidden="!waiting"></span>Discard</button>
+                                            </div>
+                                
+                                    <button
+                        type="button"
+                        class="absolute end-[17px] top-[17px] flex size-[22px] items-center justify-center rounded-sm text-ink-muted transition-colors duration-fast ease-standard hover:bg-surface-sunken hover:text-ink motion-reduce:transition-none"
+                        aria-label="Close"
+                        data-part="close"
+                                                x-bind:disabled="waiting"
+                        x-on:click="cancel($event)"
+                    >
+                        <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"></path></svg>
+                    </button>
+                            </div>
+        </div>
+    </div>
+</dialog>
+</div>
+<div
+    x-data="{
+        stored: JSON.parse('{\u0022name\u0022:\u0022Ada Sample\u0022,\u0022email\u0022:\u0022ada@example.test\u0022}'),
+        init() {
+            // The page was loaded again by `drop`: the focus goes back to the button.
+            if (location.hash !== '#open-person-1') return
+            history.replaceState(history.state, '', location.pathname + location.search)
+            this.$nextTick(() => document.getElementById('open-person-1').focus())
+        },
+        field(name) { return document.getElementById('form-person-1').elements[name] },
+        changed() { return Object.entries(this.stored).some(([name, value]) => this.field(name).value !== value) },
+        drop() {
+            // After a refusal the page still shows its messages: a fresh one has neither them nor the typed values.
+            if (false) return (location.hash = 'open-person-1', location.reload())
+            for (const [name, value] of Object.entries(this.stored)) {
+                this.field(name).value = value
+                this.field(name).dispatchEvent(new Event('input', { bubbles: true }))
+            }
+            this.$dispatch('ispa-dialog-close', { id: 'dialog-person-1' })
+        },
+        leaving: false,
+    }"
+    x-on:submit="leaving = true"
+    x-on:pageshow.window="leaving = false"
+    x-on:beforeunload.window="!leaving && !false && changed() && $event.preventDefault()"
+    
+>
+    <button aria-label="Edit Ada Sample" type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" id="open-person-1" x-on:click="$dispatch('ispa-dialog-open', { id: 'dialog-person-1' })"> Edit</button>
+
+    <dialog
+    id="dialog-person-1" x-data="ispaDialog({&quot;event&quot;:&quot;cancel&quot;,&quot;keyboard&quot;:true,&quot;maskClosable&quot;:true,&quot;opener&quot;:&quot;open-person-1&quot;})" x-on:cancel="onCancel($event)" x-on:mousedown="onMousedown($event)" x-on:click="onClick($event)" x-on:ispa-dialog-open.window="onRequest($event, true)" x-on:ispa-dialog-close.window="onRequest($event, false)" class="i-modal fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden bg-black/45 p-0 text-ink open:animate-fade-in expressive:open:[animation-duration:200ms]" x-on:ispa-cancel="if (changed()) { $event.preventDefault(); $dispatch('ispa-dialog-open', { id: 'ask-person-1' }) }"
+    data-part="root"
+     aria-labelledby="dialog-person-1-title"     >
+    <div class="h-full overflow-y-auto" data-mask data-part="wrap">
+        <div class="flex min-h-full justify-center items-start px-4 pt-[100px] pb-6" data-mask data-part="layout">
+            <div
+                class="i-modal__panel relative min-w-0 bg-surface px-6 py-5 text-sm leading-[1.5715] text-ink shadow-lg forced-colors:border forced-colors:border-[CanvasText] expressive:animate-pop-in expressive:[animation-duration:220ms] max-w-[calc(100vw-32px)] rounded-lg"
+                 style="width: 520px"                 data-part="panel"
+            >
+                                    <div class="mb-2 shrink-0" data-part="header">
+                        <h2 id="dialog-person-1-title" class="m-0 text-base leading-normal font-semibold wrap-break-word text-ink" data-part="title">Edit Ada Sample</h2>
+                    </div>
+                                <div class="wrap-break-word " data-part="body"><form
+    class="i-form [:where(&amp;)]:text-sm/[1.5714285714285714] [:where(&amp;)]:text-ink" id="form-person-1"
+    method="post"
+     action="/people/1"          novalidate      data-send-once="" >
+            <input type="hidden" name="_token" value="9HaeoQWbuvEx5uNweWCMdvwpuoZrDfmg2V9I621H" autocomplete="off">                    <input type="hidden" name="_ispa_form" value="person-1" data-part="form-key" />
+                        <input type="hidden" name="_method" value="PUT">            
+    <fieldset class="contents" ><div data-field="name" class="i-form-item align-top [:where(:not([class*=space-y-])&gt;&amp;:not(:last-child))]:mb-6 [:where(:not(.i-box)&gt;&amp;:last-child)]:mb-6">
+        <div class="flex flex-col" data-part="row">
+                            <div
+                    data-part="label-col"
+                                        class="pb-2 text-start leading-[22px] whitespace-normal "
+                >
+                    <label
+                         for="ispa-input-4da80b-43"                         data-part="label"
+                        class="relative max-w-full items-center text-sm text-ink/88 flex h-[22px]"
+                    >
+                                                    <span aria-hidden="true" class="me-1 inline-block font-[SimSun,sans-serif] text-sm leading-none text-danger dark:text-danger-ink" data-part="required">*</span>
+                                                Name
+                                            </label>
+                </div>
+                        <div
+                data-part="control"
+                                                class="flex min-w-0 flex-[1_1_auto] flex-col "
+            >
+                <div class="relative flex min-h-8 items-center" data-part="control-input">
+                    <div class="max-w-full flex-auto"><span class="i-input inline-flex min-w-0 items-stretch align-middle h-8 text-sm w-full" data-size="base">
+        <span class="relative flex min-w-0 flex-1 items-center gap-1.5 bg-surface text-ink inset-ring forced-colors:border forced-colors:border-[CanvasText] transition-[box-shadow,background-color] duration-fast ease-standard motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus expressive:transition-[box-shadow,background-color,outline-width,outline-offset] expressive:duration-fast px-[11px] rounded-lg inset-ring-border-strong hover:inset-ring-primary has-[:focus-visible]:inset-ring-primary " data-part="field" data-focus-ring>
+                <input id="ispa-input-4da80b-43" type="text" name="name" value="Ada Sample" class="h-full min-w-0 flex-1 bg-transparent p-0 text-inherit outline-none placeholder:text-ink-faint disabled:cursor-not-allowed border-0 bg-none text-[length:inherit] focus:ring-0 focus:ring-offset-0" />
+        
+                                    </span>
+        </span></div>
+                </div>
+                                            </div>
+        </div>
+    </div>
+            <div data-field="email" class="i-form-item align-top [:where(:not([class*=space-y-])&gt;&amp;:not(:last-child))]:mb-6 [:where(:not(.i-box)&gt;&amp;:last-child)]:mb-6">
+        <div class="flex flex-col" data-part="row">
+                            <div
+                    data-part="label-col"
+                                        class="pb-2 text-start leading-[22px] whitespace-normal "
+                >
+                    <label
+                         for="ispa-input-4da80b-45"                         data-part="label"
+                        class="relative max-w-full items-center text-sm text-ink/88 flex h-[22px]"
+                    >
+                                                    <span aria-hidden="true" class="me-1 inline-block font-[SimSun,sans-serif] text-sm leading-none text-danger dark:text-danger-ink" data-part="required">*</span>
+                                                Email
+                                            </label>
+                </div>
+                        <div
+                data-part="control"
+                                                class="flex min-w-0 flex-[1_1_auto] flex-col "
+            >
+                <div class="relative flex min-h-8 items-center" data-part="control-input">
+                    <div class="max-w-full flex-auto"><span class="i-input inline-flex min-w-0 items-stretch align-middle h-8 text-sm w-full" data-size="base">
+        <span class="relative flex min-w-0 flex-1 items-center gap-1.5 bg-surface text-ink inset-ring forced-colors:border forced-colors:border-[CanvasText] transition-[box-shadow,background-color] duration-fast ease-standard motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus expressive:transition-[box-shadow,background-color,outline-width,outline-offset] expressive:duration-fast px-[11px] rounded-lg inset-ring-border-strong hover:inset-ring-primary has-[:focus-visible]:inset-ring-primary " data-part="field" data-focus-ring>
+                <input id="ispa-input-4da80b-45" type="email" name="email" value="ada@example.test" class="h-full min-w-0 flex-1 bg-transparent p-0 text-inherit outline-none placeholder:text-ink-faint disabled:cursor-not-allowed border-0 bg-none text-[length:inherit] focus:ring-0 focus:ring-offset-0" />
+        
+                                    </span>
+        </span></div>
+                </div>
+                                            </div>
+        </div>
+    </div></fieldset>
+</form></div>
+                                    <div class="mt-3 flex shrink-0 justify-end gap-2" data-part="footer">
+                                                    <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="cancel" x-bind:disabled="waiting" x-bind:class="waiting && 'pointer-events-none select-none opacity-40 cursor-not-allowed! forced-colors:opacity-100 forced-colors:border-[GrayText] forced-colors:text-[GrayText]'" x-on:click="cancel($event)"> Cancel</button>
+                            <button type="submit" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-primary text-on-primary hover:bg-primary-hover inset-ring-transparent h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px depth:shadow-soft depth:hover:shadow-lift forced-colors:border forced-colors:border-[ButtonText]" form="form-person-1" data-part="ok" x-bind:class="waiting && 'select-none opacity-40 cursor-not-allowed!'" x-on:click="ok($event)"> <span class="i-button__icon h-3 w-3 rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none forced-colors:border-r-[ButtonFace]" aria-hidden="true" data-part="spinner" hidden x-bind:hidden="!waiting"></span>Save</button>
+                                            </div>
+                                
+                                    <button
+                        type="button"
+                        class="absolute end-[17px] top-[17px] flex size-[22px] items-center justify-center rounded-sm text-ink-muted transition-colors duration-fast ease-standard hover:bg-surface-sunken hover:text-ink motion-reduce:transition-none"
+                        aria-label="Close"
+                        data-part="close"
+                                                x-bind:disabled="waiting"
+                        x-on:click="cancel($event)"
+                    >
+                        <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"></path></svg>
+                    </button>
+                            </div>
+        </div>
+    </div>
+</dialog>
+
+    <dialog
+    id="ask-person-1" x-data="ispaDialog({&quot;event&quot;:&quot;cancel&quot;,&quot;keyboard&quot;:true,&quot;maskClosable&quot;:true})" x-on:cancel="onCancel($event)" x-on:mousedown="onMousedown($event)" x-on:click="onClick($event)" x-on:ispa-dialog-open.window="onRequest($event, true)" x-on:ispa-dialog-close.window="onRequest($event, false)" class="i-modal fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden bg-black/45 p-0 text-ink open:animate-fade-in expressive:open:[animation-duration:200ms]" x-on:ispa-ok="drop()"
+    data-part="root"
+     aria-labelledby="ask-person-1-title"     >
+    <div class="h-full overflow-y-auto" data-mask data-part="wrap">
+        <div class="flex min-h-full justify-center items-start px-4 pt-[100px] pb-6" data-mask data-part="layout">
+            <div
+                class="i-modal__panel relative min-w-0 bg-surface px-6 py-5 text-sm leading-[1.5715] text-ink shadow-lg forced-colors:border forced-colors:border-[CanvasText] expressive:animate-pop-in expressive:[animation-duration:220ms] max-w-[calc(100vw-32px)] rounded-lg"
+                 style="width: 420px"                 data-part="panel"
+            >
+                                    <div class="mb-2 shrink-0" data-part="header">
+                        <h2 id="ask-person-1-title" class="m-0 text-base leading-normal font-semibold wrap-break-word text-ink" data-part="title">Discard changes?</h2>
+                    </div>
+                                <div class="wrap-break-word " data-part="body"><p>What you typed has not been saved.</p></div>
+                                    <div class="mt-3 flex shrink-0 justify-end gap-2" data-part="footer">
+                                                    <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="cancel" x-bind:disabled="waiting" x-bind:class="waiting && 'pointer-events-none select-none opacity-40 cursor-not-allowed! forced-colors:opacity-100 forced-colors:border-[GrayText] forced-colors:text-[GrayText]'" x-on:click="cancel($event)"> Keep editing</button>
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-danger-ink inset-ring-danger hover:bg-danger-soft h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="ok" x-bind:class="waiting && 'select-none opacity-40 cursor-not-allowed!'" x-on:click="ok($event)"> <span class="i-button__icon h-3 w-3 rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none forced-colors:border-r-[ButtonFace]" aria-hidden="true" data-part="spinner" hidden x-bind:hidden="!waiting"></span>Discard</button>
+                                            </div>
+                                
+                                    <button
+                        type="button"
+                        class="absolute end-[17px] top-[17px] flex size-[22px] items-center justify-center rounded-sm text-ink-muted transition-colors duration-fast ease-standard hover:bg-surface-sunken hover:text-ink motion-reduce:transition-none"
+                        aria-label="Close"
+                        data-part="close"
+                                                x-bind:disabled="waiting"
+                        x-on:click="cancel($event)"
+                    >
+                        <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"></path></svg>
+                    </button>
+                            </div>
+        </div>
+    </div>
+</dialog>
+</div>
+<div
+    x-data="{
+        stored: JSON.parse('{\u0022name\u0022:\u0022Briar Sample\u0022,\u0022email\u0022:\u0022briar@example.test\u0022}'),
+        init() {
+            // The page was loaded again by `drop`: the focus goes back to the button.
+            if (location.hash !== '#open-person-2') return
+            history.replaceState(history.state, '', location.pathname + location.search)
+            this.$nextTick(() => document.getElementById('open-person-2').focus())
+        },
+        field(name) { return document.getElementById('form-person-2').elements[name] },
+        changed() { return Object.entries(this.stored).some(([name, value]) => this.field(name).value !== value) },
+        drop() {
+            // After a refusal the page still shows its messages: a fresh one has neither them nor the typed values.
+            if (true) return (location.hash = 'open-person-2', location.reload())
+            for (const [name, value] of Object.entries(this.stored)) {
+                this.field(name).value = value
+                this.field(name).dispatchEvent(new Event('input', { bubbles: true }))
+            }
+            this.$dispatch('ispa-dialog-close', { id: 'dialog-person-2' })
+        },
+        leaving: false,
+    }"
+    x-on:submit="leaving = true"
+    x-on:pageshow.window="leaving = false"
+    x-on:beforeunload.window="!leaving && !true && changed() && $event.preventDefault()"
+    
+>
+    <button aria-label="Edit Briar Sample" type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" id="open-person-2" x-on:click="$dispatch('ispa-dialog-open', { id: 'dialog-person-2' })"> Edit</button>
+
+    <dialog
+    id="dialog-person-2" x-data="ispaDialog({&quot;event&quot;:&quot;cancel&quot;,&quot;keyboard&quot;:true,&quot;maskClosable&quot;:true,&quot;opener&quot;:&quot;open-person-2&quot;})" x-on:cancel="onCancel($event)" x-on:mousedown="onMousedown($event)" x-on:click="onClick($event)" x-on:ispa-dialog-open.window="onRequest($event, true)" x-on:ispa-dialog-close.window="onRequest($event, false)" class="i-modal fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden bg-black/45 p-0 text-ink open:animate-fade-in expressive:open:[animation-duration:200ms]" x-on:ispa-cancel="if (changed()) { $event.preventDefault(); $dispatch('ispa-dialog-open', { id: 'ask-person-2' }) }"
+    data-part="root"
+     aria-labelledby="dialog-person-2-title"      open >
+    <div class="h-full overflow-y-auto" data-mask data-part="wrap">
+        <div class="flex min-h-full justify-center items-start px-4 pt-[100px] pb-6" data-mask data-part="layout">
+            <div
+                class="i-modal__panel relative min-w-0 bg-surface px-6 py-5 text-sm leading-[1.5715] text-ink shadow-lg forced-colors:border forced-colors:border-[CanvasText] expressive:animate-pop-in expressive:[animation-duration:220ms] max-w-[calc(100vw-32px)] rounded-lg"
+                 style="width: 520px"                 data-part="panel"
+            >
+                                    <div class="mb-2 shrink-0" data-part="header">
+                        <h2 id="dialog-person-2-title" class="m-0 text-base leading-normal font-semibold wrap-break-word text-ink" data-part="title">Edit Briar Sample</h2>
+                    </div>
+                                <div class="wrap-break-word " data-part="body"><form
+    class="i-form [:where(&amp;)]:text-sm/[1.5714285714285714] [:where(&amp;)]:text-ink" id="form-person-2"
+    method="post"
+     action="/people/2"          novalidate      data-send-once="" >
+            <input type="hidden" name="_token" value="9HaeoQWbuvEx5uNweWCMdvwpuoZrDfmg2V9I621H" autocomplete="off">                    <input type="hidden" name="_ispa_form" value="person-2" data-part="form-key" />
+                        <input type="hidden" name="_method" value="PUT">                <section x-data="ispaFormSummary" class="mb-6 w-full rounded-lg bg-danger-soft p-4 text-sm text-danger-ink inset-ring inset-ring-danger/30" aria-labelledby="ispa-form-summary-4da80b-52" data-part="summary">
+            <h2 id="ispa-form-summary-4da80b-52" tabindex="-1" class="text-sm font-semibold outline-offset-4" data-part="summary-title">Please fix these fields</h2>
+            <ul class="mt-2 list-disc space-y-1 ps-5">
+                                    <li><a href="#email" class="font-medium underline underline-offset-2" data-field="email" data-part="summary-link">Email</a>: This email is already used.</li>
+                            </ul>
+        </section>
+        
+    <fieldset class="contents" ><div role="alert" class="i-alert rounded-md py-[9px] px-[13px] bg-danger-soft text-danger-ink mb-4">
+    <div class="flex items-center">
+                    <svg class="shrink-0 size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" /></svg>
+                <div class="min-w-0 ml-2">
+                        <div class="text-sm leading-[22px]" data-part="message">Your plan is full.</div>
+        </div>
+                    </div>
+</div>
+                        <div data-field="name" class="i-form-item align-top [:where(:not([class*=space-y-])&gt;&amp;:not(:last-child))]:mb-6 [:where(:not(.i-box)&gt;&amp;:last-child)]:mb-6">
+        <div class="flex flex-col" data-part="row">
+                            <div
+                    data-part="label-col"
+                                        class="pb-2 text-start leading-[22px] whitespace-normal "
+                >
+                    <label
+                         for="ispa-input-4da80b-48"                         data-part="label"
+                        class="relative max-w-full items-center text-sm text-ink/88 flex h-[22px]"
+                    >
+                                                    <span aria-hidden="true" class="me-1 inline-block font-[SimSun,sans-serif] text-sm leading-none text-danger dark:text-danger-ink" data-part="required">*</span>
+                                                Name
+                                            </label>
+                </div>
+                        <div
+                data-part="control"
+                                                class="flex min-w-0 flex-[1_1_auto] flex-col "
+            >
+                <div class="relative flex min-h-8 items-center" data-part="control-input">
+                    <div class="max-w-full flex-auto"><span class="i-input inline-flex min-w-0 items-stretch align-middle h-8 text-sm w-full" data-size="base">
+        <span class="relative flex min-w-0 flex-1 items-center gap-1.5 bg-surface text-ink inset-ring forced-colors:border forced-colors:border-[CanvasText] transition-[box-shadow,background-color] duration-fast ease-standard motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus expressive:transition-[box-shadow,background-color,outline-width,outline-offset] expressive:duration-fast px-[11px] rounded-lg inset-ring-border-strong hover:inset-ring-primary has-[:focus-visible]:inset-ring-primary " data-part="field" data-focus-ring>
+                <input id="ispa-input-4da80b-48" type="text" name="name" value="Briar Changed" class="h-full min-w-0 flex-1 bg-transparent p-0 text-inherit outline-none placeholder:text-ink-faint disabled:cursor-not-allowed border-0 bg-none text-[length:inherit] focus:ring-0 focus:ring-offset-0" />
+        
+                                    </span>
+        </span></div>
+                </div>
+                                            </div>
+        </div>
+    </div>
+            <div data-status="error" data-field="email" class="i-form-item align-top [:where(&amp;)]:mb-0">
+        <div class="flex flex-col" data-part="row">
+                            <div
+                    data-part="label-col"
+                                        class="pb-2 text-start leading-[22px] whitespace-normal "
+                >
+                    <label
+                         for="ispa-input-4da80b-50"                         data-part="label"
+                        class="relative max-w-full items-center text-sm text-ink/88 flex h-[22px]"
+                    >
+                                                    <span aria-hidden="true" class="me-1 inline-block font-[SimSun,sans-serif] text-sm leading-none text-danger dark:text-danger-ink" data-part="required">*</span>
+                                                Email
+                                            </label>
+                </div>
+                        <div
+                data-part="control"
+                                                class="flex min-w-0 flex-[1_1_auto] flex-col "
+            >
+                <div class="relative flex min-h-8 items-center" data-part="control-input">
+                    <div class="max-w-full flex-auto"><span class="i-input inline-flex min-w-0 items-stretch align-middle h-8 text-sm w-full" data-size="base">
+        <span class="relative flex min-w-0 flex-1 items-center gap-1.5 bg-surface text-ink inset-ring forced-colors:border forced-colors:border-[CanvasText] transition-[box-shadow,background-color] duration-fast ease-standard motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus expressive:transition-[box-shadow,background-color,outline-width,outline-offset] expressive:duration-fast px-[11px] rounded-lg inset-ring-danger forced-colors:border-2 " data-part="field" data-focus-ring>
+                <input id="ispa-input-4da80b-50" type="email" name="email" value="taken@example.test" aria-invalid="true" aria-describedby="ispa-error-person-2-email" class="h-full min-w-0 flex-1 bg-transparent p-0 text-inherit outline-none placeholder:text-ink-faint disabled:cursor-not-allowed border-0 bg-none text-[length:inherit] focus:ring-0 focus:ring-offset-0" />
+        
+                                    </span>
+        </span></div>
+                </div>
+                                    <div class="min-h-6 text-xs/4 text-danger dark:text-danger-ink" data-part="help">
+                        <div  id="ispa-error-person-2-email"   role="alert" >This email is already used.</div>
+                    </div>
+                                            </div>
+        </div>
+    </div></fieldset>
+</form></div>
+                                    <div class="mt-3 flex shrink-0 justify-end gap-2" data-part="footer">
+                                                    <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="cancel" x-bind:disabled="waiting" x-bind:class="waiting && 'pointer-events-none select-none opacity-40 cursor-not-allowed! forced-colors:opacity-100 forced-colors:border-[GrayText] forced-colors:text-[GrayText]'" x-on:click="cancel($event)"> Cancel</button>
+                            <button type="submit" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-primary text-on-primary hover:bg-primary-hover inset-ring-transparent h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px depth:shadow-soft depth:hover:shadow-lift forced-colors:border forced-colors:border-[ButtonText]" form="form-person-2" data-part="ok" x-bind:class="waiting && 'select-none opacity-40 cursor-not-allowed!'" x-on:click="ok($event)"> <span class="i-button__icon h-3 w-3 rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none forced-colors:border-r-[ButtonFace]" aria-hidden="true" data-part="spinner" hidden x-bind:hidden="!waiting"></span>Save</button>
+                                            </div>
+                                
+                                    <button
+                        type="button"
+                        class="absolute end-[17px] top-[17px] flex size-[22px] items-center justify-center rounded-sm text-ink-muted transition-colors duration-fast ease-standard hover:bg-surface-sunken hover:text-ink motion-reduce:transition-none"
+                        aria-label="Close"
+                        data-part="close"
+                                                x-bind:disabled="waiting"
+                        x-on:click="cancel($event)"
+                    >
+                        <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"></path></svg>
+                    </button>
+                            </div>
+        </div>
+    </div>
+</dialog>
+
+    <dialog
+    id="ask-person-2" x-data="ispaDialog({&quot;event&quot;:&quot;cancel&quot;,&quot;keyboard&quot;:true,&quot;maskClosable&quot;:true})" x-on:cancel="onCancel($event)" x-on:mousedown="onMousedown($event)" x-on:click="onClick($event)" x-on:ispa-dialog-open.window="onRequest($event, true)" x-on:ispa-dialog-close.window="onRequest($event, false)" class="i-modal fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden bg-black/45 p-0 text-ink open:animate-fade-in expressive:open:[animation-duration:200ms]" x-on:ispa-ok="drop()"
+    data-part="root"
+     aria-labelledby="ask-person-2-title"     >
+    <div class="h-full overflow-y-auto" data-mask data-part="wrap">
+        <div class="flex min-h-full justify-center items-start px-4 pt-[100px] pb-6" data-mask data-part="layout">
+            <div
+                class="i-modal__panel relative min-w-0 bg-surface px-6 py-5 text-sm leading-[1.5715] text-ink shadow-lg forced-colors:border forced-colors:border-[CanvasText] expressive:animate-pop-in expressive:[animation-duration:220ms] max-w-[calc(100vw-32px)] rounded-lg"
+                 style="width: 420px"                 data-part="panel"
+            >
+                                    <div class="mb-2 shrink-0" data-part="header">
+                        <h2 id="ask-person-2-title" class="m-0 text-base leading-normal font-semibold wrap-break-word text-ink" data-part="title">Discard changes?</h2>
+                    </div>
+                                <div class="wrap-break-word " data-part="body"><p>What you typed has not been saved.</p></div>
+                                    <div class="mt-3 flex shrink-0 justify-end gap-2" data-part="footer">
+                                                    <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="cancel" x-bind:disabled="waiting" x-bind:class="waiting && 'pointer-events-none select-none opacity-40 cursor-not-allowed! forced-colors:opacity-100 forced-colors:border-[GrayText] forced-colors:text-[GrayText]'" x-on:click="cancel($event)"> Keep editing</button>
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-danger-ink inset-ring-danger hover:bg-danger-soft h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="ok" x-bind:class="waiting && 'select-none opacity-40 cursor-not-allowed!'" x-on:click="ok($event)"> <span class="i-button__icon h-3 w-3 rounded-full border-2 border-current border-r-transparent animate-spin motion-reduce:animate-none forced-colors:border-r-[ButtonFace]" aria-hidden="true" data-part="spinner" hidden x-bind:hidden="!waiting"></span>Discard</button>
+                                            </div>
+                                
+                                    <button
+                        type="button"
+                        class="absolute end-[17px] top-[17px] flex size-[22px] items-center justify-center rounded-sm text-ink-muted transition-colors duration-fast ease-standard hover:bg-surface-sunken hover:text-ink motion-reduce:transition-none"
+                        aria-label="Close"
+                        data-part="close"
+                                                x-bind:disabled="waiting"
+                        x-on:click="cancel($event)"
+                    >
+                        <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"></path></svg>
+                    </button>
+                            </div>
+        </div>
+    </div>
+</dialog>
+</div>
+
+</main>
+<script type="application/json" data-ispa-strings>{"confirm.ok":"OK","confirm.cancel":"Cancel","confirm.type-to-confirm":"Type {text} to confirm","notification.dismiss":"Dismiss","tree.error":"The items could not be loaded. Try again.","cascader.empty":"No data","cascader.clear":"Clear","cascader.remove":"Remove","upload.remove":"Remove :name","upload.uploading":":name: uploading","upload.progress":":name: :percent%","upload.done":":name: uploaded","upload.error":":name: upload failed","upload.error_detail":":name: upload failed, :message","upload.failed":"Upload failed","upload.wait":"Still uploading: :name. Wait until the upload is finished, or remove the file."}</script>
+
+  </body>
+</html>

@@ -1,0 +1,1 @@
+import"./cx-CXH3-T2K.js";import{t}from"./input-BoNM-Y1i.js";import{r,t as n}from"./react-Cu76rDtK.js";var e=r(),i=n();function a({p:r}){let[n,a]=e.useState(``);return i.jsxs(i.Fragment,{children:[i.jsx(`label`,{htmlFor:`name`,children:`Name`}),i.jsx(t,{id:`name`,value:n,onChange:t=>a(t.target.value),placeholder:`Ada Lovelace`,...r})]})}export{a as default};

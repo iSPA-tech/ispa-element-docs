@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blade pattern: search-filters-url</title>
+    <script type="module" crossorigin src="/showcase/patterns/assets/keep-focus-CsXOK4ds.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/preload-helper-Bpf0qfBR.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/command-filter-BhfjlvHI.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/blade-main-DnttvPik.js"></script>
+    <link rel="stylesheet" crossorigin href="/showcase/patterns/assets/blade-main-DR38cFN-.css">
+  </head>
+  <body class="bg-bg text-ink">
+<main class="mx-auto max-w-3xl p-4">
+<section class="flex flex-col gap-3">
+    <form role="search" action="/public-blade/search-filters-url.html" method="get" class="flex flex-col gap-2 sm:flex-row sm:items-end">
+        <label class="flex flex-1 flex-col gap-1 text-sm">Name<span class="i-input inline-flex min-w-0 items-stretch align-middle h-8 text-sm w-full" data-size="base">
+        <span class="relative flex min-w-0 flex-1 items-center gap-1.5 bg-surface text-ink inset-ring forced-colors:border forced-colors:border-[CanvasText] transition-[box-shadow,background-color] duration-fast ease-standard motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus expressive:transition-[box-shadow,background-color,outline-width,outline-offset] expressive:duration-fast px-[11px] rounded-lg inset-ring-border-strong hover:inset-ring-primary has-[:focus-visible]:inset-ring-primary " data-part="field" data-focus-ring>
+                <input id="ispa-input-4da80b-53" type="text" name="q" value="a" class="h-full min-w-0 flex-1 bg-transparent p-0 text-inherit outline-none placeholder:text-ink-faint disabled:cursor-not-allowed border-0 bg-none text-[length:inherit] focus:ring-0 focus:ring-offset-0" />
+        
+                                    </span>
+        </span>
+</label>
+        <label class="flex flex-col gap-1 text-sm sm:w-44">
+            Status
+            <select name="status" class="h-8 rounded-md border border-border-control bg-surface px-2 text-sm text-ink">
+                                    <option value="" >Any status</option>
+                                    <option value="active" >Active</option>
+                                    <option value="invited" selected>Invited</option>
+                                    <option value="blocked" >Blocked</option>
+                            </select>
+        </label>
+        <div class="flex gap-2">
+            <button type="submit" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-primary text-on-primary hover:bg-primary-hover inset-ring-transparent h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px depth:shadow-soft depth:hover:shadow-lift forced-colors:border forced-colors:border-[ButtonText]"> Search</button>
+            <a href="/public-blade/search-filters-url.html" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]"> Clear</a>
+        </div>
+    </form>
+    <p class="text-sm text-ink-muted">2 found</p>
+            <ul class="divide-y divide-border">
+                            <li class="flex justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Briar Sample</span>
+                    <span class="text-ink-muted">invited</span>
+                </li>
+                            <li class="flex justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Elm Sample</span>
+                    <span class="text-ink-muted">invited</span>
+                </li>
+                    </ul>
+    </section>
+
+</main>
+<script type="application/json" data-ispa-strings>{"confirm.ok":"OK","confirm.cancel":"Cancel","confirm.type-to-confirm":"Type {text} to confirm","notification.dismiss":"Dismiss","tree.error":"The items could not be loaded. Try again.","cascader.empty":"No data","cascader.clear":"Clear","cascader.remove":"Remove","upload.remove":"Remove :name","upload.uploading":":name: uploading","upload.progress":":name: :percent%","upload.done":":name: uploaded","upload.error":":name: upload failed","upload.error_detail":":name: upload failed, :message","upload.failed":"Upload failed","upload.wait":"Still uploading: :name. Wait until the upload is finished, or remove the file."}</script>
+
+  </body>
+</html>

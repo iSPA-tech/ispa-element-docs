@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blade pattern: server-pagination</title>
+    <script type="module" crossorigin src="/showcase/patterns/assets/keep-focus-CsXOK4ds.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/preload-helper-Bpf0qfBR.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/command-filter-BhfjlvHI.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/blade-main-DnttvPik.js"></script>
+    <link rel="stylesheet" crossorigin href="/showcase/patterns/assets/blade-main-DR38cFN-.css">
+  </head>
+  <body class="bg-bg text-ink">
+<main class="mx-auto max-w-3xl p-4">
+<section class="flex flex-col gap-3">
+            <ul class="divide-y divide-border">
+                            <li class="flex flex-wrap justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Person 11</span>
+                    <span class="min-w-0 wrap-break-word text-ink-muted">person11@example.test</span>
+                </li>
+                            <li class="flex flex-wrap justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Person 12</span>
+                    <span class="min-w-0 wrap-break-word text-ink-muted">person12@example.test</span>
+                </li>
+                            <li class="flex flex-wrap justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Person 13</span>
+                    <span class="min-w-0 wrap-break-word text-ink-muted">person13@example.test</span>
+                </li>
+                            <li class="flex flex-wrap justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Person 14</span>
+                    <span class="min-w-0 wrap-break-word text-ink-muted">person14@example.test</span>
+                </li>
+                            <li class="flex flex-wrap justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Person 15</span>
+                    <span class="min-w-0 wrap-break-word text-ink-muted">person15@example.test</span>
+                </li>
+                            <li class="flex flex-wrap justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Person 16</span>
+                    <span class="min-w-0 wrap-break-word text-ink-muted">person16@example.test</span>
+                </li>
+                            <li class="flex flex-wrap justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Person 17</span>
+                    <span class="min-w-0 wrap-break-word text-ink-muted">person17@example.test</span>
+                </li>
+                            <li class="flex flex-wrap justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Person 18</span>
+                    <span class="min-w-0 wrap-break-word text-ink-muted">person18@example.test</span>
+                </li>
+                            <li class="flex flex-wrap justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Person 19</span>
+                    <span class="min-w-0 wrap-break-word text-ink-muted">person19@example.test</span>
+                </li>
+                            <li class="flex flex-wrap justify-between gap-2 py-2">
+                    <span class="min-w-0 wrap-break-word">Person 20</span>
+                    <span class="min-w-0 wrap-break-word text-ink-muted">person20@example.test</span>
+                </li>
+                    </ul>
+                <nav aria-label="Pagination" class="i-pagination text-sm text-ink">
+    <ul class="m-0 flex list-none flex-wrap items-center gap-2 p-0">
+                <li>
+                            <a href="http://localhost/public-blade/server-pagination.html?page=1&amp;q=a" data-part="prev" class="inline-flex shrink-0 items-center justify-center rounded-md px-1 text-sm leading-none no-underline transition-colors duration-fast ease-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus h-8 min-w-8 cursor-pointer text-ink hover:bg-surface-hover" title="Previous page" aria-label="Previous page"><svg class="size-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg></a>
+                    </li>
+                                    <li>
+                                            <a href="http://localhost/public-blade/server-pagination.html?page=1&amp;q=a" data-part="item" data-page="1" class="inline-flex shrink-0 items-center justify-center rounded-md px-1 text-sm leading-none no-underline transition-colors duration-fast ease-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus h-8 min-w-8 text-ink hover:bg-surface-hover cursor-pointer" title="1" aria-label="Page 1" >1</a>
+                                    </li>
+                            <li>
+                                            <a href="http://localhost/public-blade/server-pagination.html?page=2&amp;q=a" data-part="item" data-page="2" class="inline-flex shrink-0 items-center justify-center rounded-md px-1 text-sm leading-none no-underline transition-colors duration-fast ease-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus h-8 min-w-8 bg-surface text-primary-ink inset-ring inset-ring-primary cursor-pointer" title="2" aria-label="Page 2"  aria-current="page" >2</a>
+                                    </li>
+                            <li>
+                                            <a href="http://localhost/public-blade/server-pagination.html?page=3&amp;q=a" data-part="item" data-page="3" class="inline-flex shrink-0 items-center justify-center rounded-md px-1 text-sm leading-none no-underline transition-colors duration-fast ease-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus h-8 min-w-8 text-ink hover:bg-surface-hover cursor-pointer" title="3" aria-label="Page 3" >3</a>
+                                    </li>
+                            <li>
+                                            <a href="http://localhost/public-blade/server-pagination.html?page=4&amp;q=a" data-part="item" data-page="4" class="inline-flex shrink-0 items-center justify-center rounded-md px-1 text-sm leading-none no-underline transition-colors duration-fast ease-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus h-8 min-w-8 text-ink hover:bg-surface-hover cursor-pointer" title="4" aria-label="Page 4" >4</a>
+                                    </li>
+                            <li>
+                                            <a href="http://localhost/public-blade/server-pagination.html?page=5&amp;q=a" data-part="item" data-page="5" class="inline-flex shrink-0 items-center justify-center rounded-md px-1 text-sm leading-none no-underline transition-colors duration-fast ease-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus h-8 min-w-8 text-ink hover:bg-surface-hover cursor-pointer" title="5" aria-label="Page 5" >5</a>
+                                    </li>
+                            <li>
+                            <a href="http://localhost/public-blade/server-pagination.html?page=3&amp;q=a" data-part="next" class="inline-flex shrink-0 items-center justify-center rounded-md px-1 text-sm leading-none no-underline transition-colors duration-fast ease-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus h-8 min-w-8 cursor-pointer text-ink hover:bg-surface-hover" title="Next page" aria-label="Next page"><svg class="size-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6" /></svg></a>
+                    </li>
+            </ul>
+</nav>
+        <p class="text-sm text-ink-muted">47 people, page 2</p>
+</section>
+
+</main>
+<script type="application/json" data-ispa-strings>{"confirm.ok":"OK","confirm.cancel":"Cancel","confirm.type-to-confirm":"Type {text} to confirm","notification.dismiss":"Dismiss","tree.error":"The items could not be loaded. Try again.","cascader.empty":"No data","cascader.clear":"Clear","cascader.remove":"Remove","upload.remove":"Remove :name","upload.uploading":":name: uploading","upload.progress":":name: :percent%","upload.done":":name: uploaded","upload.error":":name: upload failed","upload.error_detail":":name: upload failed, :message","upload.failed":"Upload failed","upload.wait":"Still uploading: :name. Wait until the upload is finished, or remove the file."}</script>
+
+  </body>
+</html>

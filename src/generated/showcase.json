@@ -2,5 +2,13 @@
   "library": {
     "commit": "75889b42b0264fc070aba7863ec6593f89ab4a9d",
     "element": "2026.12.26"
+  },
+  "playground": {
+    "commit": "c757a0269542bb51cf709f82f487a1e47775f982",
+    "element": "2026.12.26"
+  },
+  "patterns": {
+    "commit": "79058ac8c6efa582674eee8919ca4847afde79dc",
+    "element": "2026.12.26"
   }
 }

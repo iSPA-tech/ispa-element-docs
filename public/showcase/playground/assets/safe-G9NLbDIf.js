@@ -1,0 +1,1 @@
+function e(e){if(typeof e!=`string`)return;let t=e.replace(/[\u0000-\u0020]+/g,``);return t===``||/^(?:javascript|vbscript|data):/i.test(t)?void 0:e.trim()}function t(e){let t=typeof e==`string`?e.trim():``;return/^(?:#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\([\d\s.,%/]+\))$/i.test(t)?t:void 0}export{e as n,t};

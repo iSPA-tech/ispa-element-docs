@@ -25,6 +25,8 @@
         "status": { "translate": [], "control": ["value", "group"], "selfClosing": true },
         "example": { "translate": [], "control": ["id", "name"], "selfClosing": true },
         "platform-switch": { "translate": [], "control": ["id"], "selfClosing": true },
+        "playground": { "translate": [], "control": [], "selfClosing": true },
+        "pattern-gallery": { "translate": [], "control": [], "selfClosing": true },
         "component-count": { "translate": [], "control": ["platform"], "selfClosing": true },
         "registry-reference": { "translate": [], "control": [], "selfClosing": true },
         "quick-links": { "translate": [], "control": [] },
