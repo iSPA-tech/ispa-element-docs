@@ -312,7 +312,7 @@
    "sections": [
     {
      "title": "Dependencies",
-     "text": "- The recipe [add-crud-screen](../../recipes/add-crud-screen.md) has the steps; this names the source for each."
+     "text": "- The recipe [add-crud-screen](https://github.com/iSPA-tech/ispa-element/blob/main/agent-skills/shared/recipes/add-crud-screen.md) has the steps; this names the source for each."
     },
     {
      "title": "Behaviour",
@@ -1481,7 +1481,7 @@
    "sections": [
     {
      "title": "Dependencies",
-     "text": "- `@ispa-tech/element-codemod` from 2026.12.26. The recipe [upgrade-version](../../recipes/upgrade-version.md) has the whole path."
+     "text": "- `@ispa-tech/element-codemod` from 2026.12.26. The recipe [upgrade-version](https://github.com/iSPA-tech/ispa-element/blob/main/agent-skills/shared/recipes/upgrade-version.md) has the whole path."
     },
     {
      "title": "Behaviour",

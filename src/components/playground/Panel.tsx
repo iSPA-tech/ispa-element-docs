@@ -4,6 +4,7 @@ import { Fragment, useCallback, useEffect, useId, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useTheme } from 'next-themes'
+import clsx from 'clsx'
 
 import { CodeBlock } from '@/components/CodeBlock'
 import { PreviewLabel } from '@/components/PreviewLabel'
@@ -71,7 +72,7 @@ export function Panel() {
     return (
         // Spanish and Vietnamese controls can stand on a page that is still in English.
         <div lang={locale} className="not-prose my-6">
-            <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+            <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
                 <label className="block w-44">
                     <span className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300">{t.component}</span>
                     <select
@@ -118,7 +119,7 @@ export function Panel() {
                         title={t.preview(component.title, names[framework])}
                         src={`/showcase/playground/${framework}.html?${first.current.address}`}
                         onLoad={tell}
-                        className="block h-[26rem] w-full rounded-xl border border-slate-200 dark:border-slate-700"
+                        className={clsx('block w-full rounded-xl border border-slate-200 dark:border-slate-700', component.place === 'center' ? 'h-64' : 'h-[26rem]')}
                     />
                     <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
                         <PreviewLabel live={live} text={live ? t.live : t.example} />

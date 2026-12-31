@@ -1,0 +1,1 @@
+import"./cx-CXH3-T2K.js";import{t}from"./i-checkbox-BqhxKjJ0.js";import{r,t as n}from"./react-BAebyKAQ.js";var e=r(),i=n();function a({p:r}){let[n,a]=e.useState(!1);return i.jsx(t,{checked:n,onChange:t=>a(t.target.checked),...r,children:`I agree to the terms`})}export{a as default};

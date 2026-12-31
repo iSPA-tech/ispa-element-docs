@@ -4,7 +4,7 @@ const buttonClass = (active: boolean) =>
     clsx(
         'rounded-md px-2.5 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500',
         active
-            ? 'bg-sky-500 text-white'
+            ? 'bg-sky-700 text-white'
             : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700/60'
     )
 

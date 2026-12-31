@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
+const repository = 'https://github.com/iSPA-tech/ispa-element/blob/main'
 const languages = ['vue', 'react', 'blade']
 // What the gallery shows of a pattern, in this order. The other sections are for a person who changes it.
 const shown = ['Which one', 'Dependencies', 'Behaviour', 'Known limits', 'Accessibility', 'Common mistakes', 'Routers']
@@ -21,7 +22,9 @@ export function patternData(built, library) {
         // One `key: value` a line. It is not YAML: a value may have a colon.
         const facts = Object.fromEntries(front.split('\n').map((line) => [line.slice(0, line.indexOf(':')), line.slice(line.indexOf(':') + 1).trim()]))
         const listOf = (value) => value?.match(/^\[(.*)\]$/)?.[1].split(',').map((item) => item.trim()) ?? []
-        const sections = sectionsOf(body)
+        // A link to another file of the library goes to its repository.
+        const absolute = (all, target) => `](${repository}/${path.posix.join(built.source, id, target)})`
+        const sections = sectionsOf(body.replace(/\]\((\.[^)\s]+)\)/g, absolute))
         const unknown = Object.keys(sections).filter((name) => !shown.includes(name))
         if (unknown.length) throw new Error(`${id}: the gallery does not know the section ${unknown.join(', ')} (scripts/patterns.mjs)`)
         if (!built.groups.includes(group)) throw new Error(`${id}: there is no group ${group}`)
