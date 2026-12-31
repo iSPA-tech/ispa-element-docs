@@ -11,6 +11,8 @@ export function proxy(request: NextRequest) {
     if (
         pathname.startsWith('/_next') ||
         pathname.startsWith('/images') ||
+        // The showcase applications have no language in their address (next.config.mjs).
+        pathname.startsWith('/showcase/') ||
         publicFileRegex.test(pathname)
     ) {
         return NextResponse.next()

@@ -15,6 +15,7 @@
         "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
         "sync:examples": "node scripts/sync-examples.mjs",
         "sync:contracts": "node scripts/sync-contracts.mjs",
+        "sync:showcase": "node scripts/sync-showcase.mjs",
         "sync": "npm run sync:contracts && npm run sync:examples",
         "build:ai": "node scripts/build-ai.mjs",
         "check:snapshot": "node scripts/sync-contracts.mjs --check && node scripts/sync-examples.mjs --check && node scripts/check-groups.mjs",
