@@ -78,7 +78,7 @@ Do not use `date.toISOString().slice(0, 10)` for a day. It answers in UTC, so ea
 </x-ispa::form-item>
 ```
 
-The form sends `2027-03-01`. Before Alpine has started, the field sends the text that it shows; leave `format` out if the server has to understand both.
+The form sends `2027-03-01`. Before Alpine has started, the field sends the text that it shows; leave `format` out, and the server gets one format in both cases.
 
 Give the column the type `date`, and the model the cast `'delivery' => 'date'`. In the rules, use `['required', 'date_format:Y-m-d']`.
 
