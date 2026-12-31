@@ -52,7 +52,7 @@ php artisan serve
 ## Qué obtienes
 
 - Un diseño con navegación, un tema claro y otro oscuro, a partir de 360 px de ancho.
-- Una lista con búsqueda y páginas.
+- Una lista con búsqueda y páginas. En un teléfono, la tabla muestra cada registro como etiquetas y valores.
 - Alta y edición en un diálogo, y borrado con confirmación previa.
 - Validaciones en los campos, también cuando el rechazo viene del servidor.
 - Los estados vacío y de error, con un botón para volver a intentarlo, y en Vue y React el estado de carga.

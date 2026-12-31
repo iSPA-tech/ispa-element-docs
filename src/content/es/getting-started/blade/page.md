@@ -12,24 +12,23 @@ Esta página explica la configuración y las opciones. Para construir una págin
 ## Instalación
 
 ```bash
-composer require ispa-tech/element-blade:2026.12.27
-npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
+composer require ispa-tech/element-blade:2026.12.28
+npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.28 @ispa-tech/element-tokens@2026.12.28
 ```
 
-Los tres paquetes necesitan el mismo número. El más reciente está al principio de las [versiones publicadas](https://github.com/iSPA-tech/ispa-element/releases), allí con una `v` que debes omitir. Fíjalo y guarda `composer.lock` y el lockfile de npm en el repositorio. Los números no son versiones semánticas. `2026.12.27` es el año, el mes y un contador, así que un rango con `^` acepta todas las versiones posteriores del año, y las vistas de una versión están escritas para el script de esa misma versión. Actualízalos juntos, después de leer [Actualización](/guides/upgrading).
+Los tres paquetes necesitan el mismo número. El más reciente está al principio de las [versiones publicadas](https://github.com/iSPA-tech/ispa-element/releases), allí con una `v` que debes omitir. Fíjalo y guarda `composer.lock` y el lockfile de npm en el repositorio. Los números no son versiones semánticas. `2026.12.28` es el año, el mes y un contador, así que un rango con `^` acepta todas las versiones posteriores del año, y las vistas de una versión están escritas para el script de esa misma versión. Actualízalos juntos, después de leer [Actualización](/guides/upgrading).
 
 El proveedor de servicios se descubre automáticamente.
 
 ## Configura Tailwind
 
-En el archivo CSS principal, añade los tokens y haz que Tailwind lea las vistas y las clases PHP del paquete, y la lista de clases del plugin de Alpine (las rutas son relativas a ese archivo CSS):
+En el archivo CSS principal, añade los tokens y haz que Tailwind lea las vistas del paquete y la lista de clases del plugin de Alpine (las rutas son relativas a ese archivo CSS):
 
 ```css
 @import "tailwindcss";
 @import "@ispa-tech/element-tokens";
 @import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -37,7 +36,7 @@ Si tu proyecto ya tiene páginas y CSS, lee primero [Un proyecto con su propio C
 
 La línea de `dark-variant.css` hace que la variante `dark:` de Tailwind siga el tema de la página. Sin ella, una página oscura en un equipo configurado en modo claro conserva líneas de tabla blancas y tags claros. Omítela si tu proyecto declara su propia variante `dark`.
 
-La línea con `src` abarca las pocas clases que el paquete escribe en PHP, como las siete columnas de un calendario. Sin ella, un selector de fecha muestra sus días en una sola columna. Esta página no tenía esa línea antes del 31 de diciembre de 2026: añádela si configuraste tu proyecto antes.
+Estas dos líneas `@source` son suficientes a partir de la versión 2026.12.28. En una versión anterior, un selector de fecha mostraba sus días en una sola columna, a menos que una tercera línea nombrara `element-blade/src`. Ahora puedes borrar esa línea.
 
 La última línea `@source` abarca la interfaz que el plugin de Alpine construye desde JavaScript. Consérvala aunque las vistas de Blade contengan la mayoría de esas mismas clases: sin ella, el diálogo de `$ispaConfirm` y `x-ispa-confirm` se abre en la esquina superior izquierda de la página, con el ancho justo de su texto y sobre un fondo mucho más tenue.
 
@@ -176,6 +175,18 @@ El diálogo se cierra cuando la promesa se cumple y sigue abierto cuando se rech
 
 **Errores, diálogos y subidas.** `error-bag` indica qué error bag lee un formulario, para `validateWithBag`. Un diálogo que está abierto después de una recarga admite `opener`, el id del control que recibe el foco cuando se cierra. Un control de subida con `action` rechaza el envío mientras un archivo todavía se está subiendo. El repositorio tiene [una guía con un controlador y una vista](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/forms.md).
 
+**Un formulario que envía tu script.** `$ispaErrors` muestra los errores de una respuesta 422 en los elementos de formulario; consulta [Muestra los errores del servidor en un formulario](/guides/server-errors#un-formulario-blade-que-envia-un-script).
+
+## Búsqueda en un servidor
+
+`x-ispa::select` filtra las opciones que están en la página. Con `remote`, pregunta a tu aplicación mientras una persona escribe:
+
+```blade
+<x-ispa::select name="student_id" :remote="route('students.options')" :remote-map="['value' => 'id', 'label' => 'name']" />
+```
+
+Esto empieza con la versión 2026.12.28 y está desactivado sin `remote`. La ruta tiene que decir quién puede ver los registros. [Elige entre muchos registros en Blade](/guides/blade-remote-select) tiene la ruta, el formulario de edición y la comprobación en el servidor.
+
 ## Pregunta antes de una acción
 
 Blade no tiene una etiqueta `confirm`; el plugin de Alpine proporciona el diálogo. Pon `x-ispa-confirm` en un botón de envío o en un enlace. El clic pregunta primero: Cancel lo detiene y OK lo deja pasar. Añade `.danger` para que el botón OK sea rojo. El elemento debe estar dentro de un componente de Alpine, así que añade `x-data` si no lo está: sin él, el clic pasa y no se pregunta nada.
@@ -203,6 +214,8 @@ El `data-source` de una tabla recibe un paginador tal como es:
 Con `$posts = Post::paginate(10)`, el total, el tamaño de página y el parámetro de página salen del paginador, y los enlaces conservan los demás parámetros de la consulta. Una clave `pagination` que indiques tú tiene prioridad. `simplePaginate()` y `cursorPaginate()` no tienen total: la tabla muestra las filas sin números de página, así que pon `{{ $posts->links() }}` debajo.
 
 Esto funciona a partir de la versión 2026.12.26. En una versión anterior, un paginador muestra diez filas vacías: pasa `$posts->items()` con `:pagination="['total' => $posts->total(), 'pageSize' => $posts->perPage()]"`.
+
+En un teléfono, una tabla puede mostrar cada registro como etiquetas y valores: añade `stack`; consulta [Una tabla en un teléfono y en un drawer](/guides/responsive-table).
 
 ## Componentes en una celda de tabla
 

@@ -33,6 +33,8 @@ formulario.
 - Las áreas táctiles miden 36px. A 320px, el campo y sus dos botones comparten una línea; con el texto al 200%, el campo ocupa
   toda la línea y los botones quedan a su lado.
 
+React Native y Flutter: otro `value` que llega mientras el texto se está editando o guardando es otro registro. La edición termina, el texto no se guarda y la respuesta al guardado en curso se descarta. El valor con el que empezó la edición, el texto que se mostró y el texto que se ha escrito son el mismo registro. Da a cada registro su propia `key`.
+
 ## Capa expresiva
 
 El indicador de carga gira solo mientras se guarda y permanece quieto con movimiento reducido. Nada más se mueve.

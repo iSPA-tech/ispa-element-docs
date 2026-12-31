@@ -15,7 +15,7 @@ Conviene que conozcas HTML, CSS y algo de JavaScript: `fetch`, `async` y los eve
 mkdir my-products
 cd my-products
 npm init -y
-npm install --save-exact @ispa-tech/element-html@2026.12.27
+npm install --save-exact @ispa-tech/element-html@2026.12.28
 cp node_modules/@ispa-tech/element-html/dist/element.css .
 cp node_modules/@ispa-tech/element-html/dist/element.iife.js .
 ```

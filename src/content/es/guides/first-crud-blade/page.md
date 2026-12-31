@@ -14,9 +14,9 @@ Necesitas PHP 8.3 o posterior con las extensiones `intl` y `pdo_sqlite`, Compose
 ```bash
 composer create-project laravel/laravel my-products
 cd my-products
-composer require ispa-tech/element-blade:2026.12.27
+composer require ispa-tech/element-blade:2026.12.28
 npm install
-npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
+npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.28 @ispa-tech/element-tokens@2026.12.28
 ```
 
 `element-blade` tiene los componentes como etiquetas de Blade, `element-alpine` su comportamiento en el navegador y `element-tokens` sus colores. Los tres deben tener la misma versión. Un proyecto nuevo de Laravel ya trae Tailwind CSS, Vite y una base de datos SQLite.
@@ -31,7 +31,6 @@ Sustituye todo el contenido de `resources/css/app.css`:
 @import "@ispa-tech/element-tokens/dark-variant.css";
 /* Tailwind has to read the classes of the components. The paths start at this file. */
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -448,5 +447,5 @@ Hay más en [Solución de problemas](/guides/troubleshooting).
 
 - **Añade un inicio de sesión** antes de publicarlo. La [documentación de autenticación de Laravel](https://laravel.com/docs/authentication) muestra cómo. Después protege la ruta con el middleware `auth` y comprueba en `authorize()` quién puede hacer qué.
 - **Más sobre formularios:** [Formularios y diálogos que guardan](/getting-started/blade#formularios-y-dialogos-que-guardan).
-- El [proyecto inicial de Laravel Blade](/starters#laravel-blade) tiene un menú, una segunda página, un filtro, tarjetas en el teléfono y pruebas.
+- El [proyecto inicial de Laravel Blade](/starters#laravel-blade) tiene un menú, una segunda página, un filtro, una tabla que se ajusta a un teléfono y pruebas.
 - Define tus propios colores con los [temas](/guides/theming).

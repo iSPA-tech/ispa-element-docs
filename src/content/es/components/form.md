@@ -265,6 +265,66 @@ al id de su control, enfoca el encabezado al cargar y, al hacer clic, muestra y 
 campo visible con ese nombre; si no, la parte enfocable del elemento con `data-field="<field name>"`: un elemento de formulario lo escribe en su raíz
 (un switch, un upload), y un select con cuadro de búsqueda, en su input.
 
+## React
+
+React tiene un hook en lugar del componente. Guarda los valores, ejecuta las reglas, mantiene los mensajes en sus campos y envía una sola vez; no
+genera ninguna interfaz. La página escribe un `<form>` nativo con sus propios elementos y controles, y entrega las peticiones a la biblioteca que use. Lo que
+las secciones anteriores dicen sobre Vue no vale para él; esta sección es todo lo que hay.
+
+```tsx
+import { IButton, IFormItem, IInput, ISelect, useIspaForm } from '@ispa-tech/element-react'
+
+function BookForm({ onSaved }: { onSaved: () => void }) {
+  const [notice, setNotice] = useState('')
+  const form = useIspaForm({
+    initial: { title: '', shelf: null as number | null },
+    fields: { title: { label: 'Title', rules: [{ required: true }] }, shelf: { label: 'Shelf' } },
+    async onSubmit(values, { signal, setErrors }) {
+      setNotice('')
+      const answer = await fetch('/books', { method: 'POST', body: JSON.stringify(values), signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' } })
+      if (answer.ok) return onSaved()
+      if (answer.status !== 422) return setNotice('The book was not saved. Please try again.')
+      const { unknown } = setErrors((await answer.json()).errors)
+      setNotice(Object.values(unknown).flat().join(' '))
+    },
+  })
+  return (
+    <form {...form.props}>
+      {notice && <p role="alert">{notice}</p>}
+      <IFormItem {...form.item('title')}><IInput {...form.control('title')} /></IFormItem>
+      <IFormItem {...form.item('shelf')}><ISelect {...form.control('shelf')} allowClear options={shelves} /></IFormItem>
+      <IButton type="submit" variant="primary" loading={form.pending}>Save</IButton>
+    </form>
+  )
+}
+```
+
+- `initial`: los primeros valores. Los posteriores no se leen; `reset(values)` pone nuevos valores iniciales, como cuando un diálogo se abre para otro registro.
+- `fields`: `label` y `rules` por nombre. Un nombre está tipado: `'address.city'`, `'rows.0.price'`. Una función recibe los valores que se están comprobando, para filas
+  y para una regla que compara dos campos. `trigger` de una regla no tiene aquí ningún efecto, y una regla `warningOnly` no muestra nada.
+- `check(values)`: da los mensajes por nombre, para una página que tiene una función o un esquema propios. Se ejecuta junto a las reglas y puede ser async.
+- `item(name)` va en el `IFormItem` y `control(name)` en el control que está dentro; `checked(name)` es para un `ICheckbox` suelto. Un select que se vacía da
+  `null`. Un control `disabled` se comprueba como cualquier otro.
+- `set(name, value)` escribe un valor, o recibe una función del anterior. Las filas se añaden, eliminan y mueven escribiendo el array: un mensaje
+  se queda con su fila mientras el objeto de la fila sea el mismo. Usa como `key` una clave de la fila, no el índice.
+- `values`, `pending`, `validate(names?)` (muestra los mensajes, no mueve el foco y se resuelve con `true` cuando los valores de ese momento han pasado), `reset(values?)`.
+
+Lo que hace:
+
+- El primer envío muestra los mensajes y mueve el foco al primer campo con un error. A partir de entonces, un campo que muestra un mensaje se comprueba con cada
+  cambio. Para comprobarlo cuando se sale del campo, llama a `validate([name])` en `onBlur`.
+- `onSubmit` recibe valores que se han comprobado tal como están. Lo que cambia durante una comprobación async se vuelve a comprobar, diez veces como máximo; después, `onFailed` recibe
+  `outOfDate: true` sin errores, y la página lo dice.
+- Mientras se ejecuta `onSubmit`, `pending` es true y otro envío no hace nada. Una petición fallida le toca capturarla a la página; en cualquier caso, el formulario vuelve a estar listo.
+  Entretanto se pueden editar los campos. Un diálogo que se cierra después de la respuesta pierde esa edición, así que deshabilítalos en ese caso si importa.
+- `setErrors` de un envío muestra lo que rechazó el servidor. Un mensaje sobre un valor que ha cambiado desde entonces es `stale`. Uno sin un `item` en la
+  página es `unknown`: muéstralo encima del formulario. El mensaje desaparece cuando cambia su valor.
+- `reset()`, y quitar el formulario, dan por terminado un envío en curso: `signal` se aborta, `onSubmit` no se vuelve a llamar y no se muestra ninguna respuesta tardía. Un botón de
+  reset del formulario no hace nada mientras hay un envío pendiente.
+- Un campo de un panel cerrado de `ICollapse` se abre para recibir el foco cuando el panel tiene `forceRender`; sin él, un panel que nunca se abrió no tiene ningún campo.
+
+El hook no guarda borradores, no avisa de cambios sin guardar y no conserva ningún estado fuera del componente. Para los tipos se necesita TypeScript 5.4 o posterior.
+
 ## Blade
 
 Tres props que solo tiene el formulario de Blade. La guía `packages/blade/docs/forms.md` tiene un controlador y una vista.
@@ -279,6 +339,10 @@ Tres props que solo tiene el formulario de Blade. La guía `packages/blade/docs/
   muestra los errores, el resumen y los datos de entrada anteriores (old input). Un formulario sin clave no muestra entonces ninguno de ellos. Sin ninguna clave en la página, todo sigue como antes.
   Un formulario GET ignora la clave. Los campos tienen que renderizarse dentro de la etiqueta HTML del formulario: los que están en el slot de otro componente que pasa ese slot al formulario no conocen la clave.
 - `errorBag`: el nombre del error bag que leen los elementos y el resumen (predeterminado `default`). Por sí solo mantiene separados los errores, no los datos de entrada anteriores.
+
+Una página que envía el formulario con un script coloca los errores de una respuesta 422 en los elementos de formulario con `$ispaErrors(errors, { sent })` del plugin de Alpine: nombres con puntos, una línea de mensaje con
+`role="alert"` para cada campo y el foco en el primero. Un mensaje desaparece cuando cambia su campo, con la siguiente llamada y con un reset. Devuelve `{ unknown, stale }`: errores sin elemento de
+formulario, y errores sobre un valor distinto del que hay en `sent`, el `FormData` de la petición. Fuera de Alpine es `showFormErrors(form, errors, sent)`.
 
 ## Reglas
 

@@ -15,17 +15,18 @@ Antes de seguir buscando, comprueba dos cosas que explican muchos fallos: todos 
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
 
-**Blade.** Las vistas, las clases PHP del paquete y el plugin de Alpine son tres fuentes. Sin la que contiene `src`, un selector de fecha muestra sus días en una sola columna. Sin la última, el diálogo de `$ispaConfirm` se abre en la esquina de la página, estrecho y con un fondo atenuado muy tenue, porque sus clases se asignan desde JavaScript:
+**Blade.** Las vistas del paquete y el plugin de Alpine son dos fuentes. Sin la segunda, el diálogo de `$ispaConfirm` se abre en la esquina de la página, estrecho y con un fondo atenuado muy tenue, porque sus clases se asignan desde JavaScript:
 
 ```css
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
+Antes de la versión 2026.12.28, un selector de fecha mostraba sus días en una sola columna con estas dos líneas. Actualiza el paquete.
+
 Las rutas se cuentan desde `resources/css/app.css`. Laravel conserva las vistas compiladas, así que una página puede verse bien a partir de una compilación anterior aunque la línea source esté mal. Ejecuta `php artisan view:clear` antes de compilar y vuelve a comprobarlo.
 
-**React.** Los estilos vienen de un archivo que la aplicación importa una vez, en su entrada: `import '@ispa-tech/element-css/all.css'`.
+**React.** Los estilos vienen de un archivo que la aplicación importa una vez, en su entrada: `import '@ispa-tech/element-css/all.css'`. Si importas los componentes desde `@ispa-tech/element-react/styled`, carga allí `tokens.css` en su lugar.
 
 **HTML puro.** Con `@ispa-tech/element-html`, todos los estilos están en un solo archivo, `element.css`, así que comprueba que la página lo carga. Si usas solo `@ispa-tech/element-css`, cada componente que se usa mediante una clase, como `class="ispa-pagination"`, tiene su propio archivo, `@ispa-tech/element-css/<name>.css`. El script de `@ispa-tech/element-html` es necesario para los elementos personalizados, como `<ispa-dialog>`, y para algunos componentes que se usan mediante una clase: el botón de cerrar de un alert, un tag o un badge, los botones de un campo, el botón de alternancia y el estado ocupado que impide una segunda pulsación.
 
@@ -33,9 +34,9 @@ Las rutas se cuentan desde `resources/css/app.css`. Laravel conserva las vistas 
 
 La compilación se detiene con "`@layer base` is used but no matching `@tailwind base` directive is present".
 
-**Causa.** El CSS compilado usa `@layer base`, una capa en cascada de CSS. Tailwind CSS 3 toma ese nombre como propio.
+**Causa.** El CSS compilado hasta la versión 2026.12.27 usa `@layer base`, una capa en cascada de CSS. Tailwind CSS 3 toma ese nombre como propio.
 
-**Solución.** Actualiza a Tailwind CSS 4. Hasta entonces, deja el archivo fuera de esa compilación: copia `node_modules/@ispa-tech/element-css/dist/all.css` en la carpeta pública de tu sitio y cárgalo con un `<link>`. Los paquetes de Vue y de Blade necesitan Tailwind CSS 4.2 en cualquier caso.
+**Solución.** Actualiza a la versión 2026.12.28 o posterior, cuyos archivos compilados pasan por una compilación así. Si no puedes, deja el archivo fuera de esa compilación: copia `node_modules/@ispa-tech/element-css/dist/all.css` en la carpeta pública de tu sitio y cárgalo con un `<link>`. Los paquetes de Vue y de Blade necesitan Tailwind CSS 4.2 en cualquier caso.
 
 ## `<i-button>` se muestra como texto plano y la consola dice "Failed to resolve component"
 
@@ -92,6 +93,12 @@ Las dos últimas filas vienen de Ant Design Vue. El paquete `@ispa-tech/element-
 O desactiva las páginas de la tabla con `:pagination="false"` y pon un `IPagination` debajo, como hacen los [tutoriales](/guides/first-crud-vue). En Blade, pasa el propio paginador a `data-source`.
 
 Cuando cambie un filtro, pide la página 1. Si no, la persona se queda en la página 4 de una lista que tiene una sola página.
+
+## Una prueba encuentra dos elementos para la etiqueta de un select
+
+**Causa.** A partir de la versión 2026.12.28, la lista abierta de un select tiene el nombre de su campo. `getByLabel('Country')` de Playwright encuentra entonces el campo y la lista.
+
+**Solución.** Pide el campo: `getByRole('combobox', { name: 'Country' })`.
 
 ## Una fecha está desfasada un día
 

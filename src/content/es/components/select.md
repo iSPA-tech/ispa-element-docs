@@ -100,6 +100,43 @@ mismo vale para una página que construye el array en su plantilla, como con `:o
 una respuesta.
 Con `filterOption` en true o como función, el select filtra por sí mismo y nada de esto se aplica.
 
+### Opciones de un servidor en Blade
+
+`remote` es la dirección que da las opciones. El combobox le pide las primeras opciones cuando se abre la lista y, después, las del texto escrito. La página no escribe
+ningún script, y el formulario envía el id.
+
+```blade
+<x-ispa::select name="student_id" placeholder="Name or email" allow-clear
+    :remote="route('students.options')" :remote-map="['value' => 'id', 'label' => 'name', 'description' => 'email']"
+    :value="$enrolment->student_id"
+    :options="fn (array $ids) => Student::whereKey($ids)->get(['id as value', 'name as label'])" />
+```
+
+```php
+Route::get('students/options', function (Request $request) {
+    Gate::authorize('viewAny', Student::class);
+    $text = $request->validate(['q' => 'nullable|string|max:80'])['q'] ?? '';
+
+    return Student::where('name', 'like', '%'.addcslashes($text, '%_\\').'%')->orderBy('name')->orderBy('id')->simplePaginate(20, ['id', 'name', 'email']);
+})->middleware(['auth', 'throttle:120,1'])->name('students.options');
+```
+
+- **El primer valor.** `options` como función recibe los valores elegidos y da sus opciones: las del registro, o las de la última petición cuando el formulario vuelve con
+  errores. No se llama cuando no hay nada elegido. Los valores de la última petición vienen del navegador, así que aplica a la función los mismos límites que a la ruta. Un valor sin opción se muestra tal cual.
+- **La petición** es un `GET` con el texto escrito en `q`, o en el parámetro de `remote-param`, junto a los parámetros que la dirección ya tiene. Indica `Accept: application/json`,
+  así que Laravel responde con un estado y no con una redirección a la página de inicio de sesión. El navegador envía sus cookies al mismo origen.
+- **La respuesta** es una lista, o un objeto con la lista en `data`, como la escribe un paginador o un API resource. Un elemento tiene `value` y `label`, y puede tener `description` y `disabled`.
+  `remote-map` indica otras claves, con puntos para las anidadas; `items` y `next` indican la lista y la dirección de la página siguiente. Se muestra una segunda línea cuando el mapa tiene `description`.
+- **Más páginas.** Con `next_page_url` o `links.next`, la página siguiente se añade cuando la persona llega al final de la lista. Solo se usan los parámetros de esa dirección, así que puede faltarle el texto
+  y puede haberla escrito una aplicación detrás de un proxy. Ordena la consulta por algo único, como el id al final.
+- `debounce` son 300 ms sin pulsar una tecla; `min-length` pide antes ese número de caracteres y lo indica. Mientras se pide un texto nuevo, las opciones anteriores se ven atenuadas y no se pueden elegir. Una respuesta anterior
+  que llega la última se descarta, también cuando el servidor siguió trabajando después de cancelarse la petición.
+- Una petición fallida lo indica en la lista; Enter o una pulsación sobre la línea vuelve a intentarlo. Textos: `element.select.loading`, `error` y `short` de los archivos de idioma.
+- Todos los nombres se escriben como texto, nunca como HTML.
+- Para una dirección que depende de otro campo, vincula `x-bind:data-remote` en el select. El valor elegido se conserva: vacíalo con `x-model` cuando ya no encaje.
+- Quién puede ver las opciones, y cuántas peticiones puede enviar una persona, lo tiene que decidir la ruta. La ruta también tiene que comprobar el id enviado: una persona puede enviar cualquiera.
+- No vale para `mode="tags"` ni para grupos. Sin JavaScript, el campo muestra su primer valor y lo envía.
+
 ### Texto de un método de entrada
 
 Un teclado Telex vietnamita o un teclado pinyin puede componer una palabra antes de que sea definitiva. Durante ese tiempo, el campo muestra el texto y el select filtra sus propias
@@ -156,6 +193,8 @@ Por encima de 200 opciones, en el documento solo están las filas cercanas a la 
 de elementos sigue siendo rápido. En ese caso las opciones llevan `aria-setsize` y `aria-posinset`.
 
 ## Teclado y tecnologías de asistencia
+
+La lista toma su nombre del campo (Vue, React, Blade): su `aria-label`; si no, el texto de su `<label>`; si no, el placeholder.
 
 El input es el combobox: `aria-expanded`, `aria-controls` y `aria-activedescendant` apuntan a la lista y
 a su opción activa, y el foco nunca sale del campo. El propio input permanece vacío, así que un texto oculto (`value-text`) con las etiquetas de

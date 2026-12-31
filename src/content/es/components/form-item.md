@@ -23,8 +23,7 @@ Los campos de iSPA Element que están dentro informan al elemento de formulario 
 estado del elemento (borde rojo para `error`, `aria-invalid`). Un switch, un slider, un rate, un chip group y un upload también informan: de un cambio
 cuando cambia el valor, y de un blur cuando el foco sale del control completo. Un switch no informa del valor que normaliza al montarse.
 
-En React no hay formulario: la página comprueba el valor, por ejemplo con `validateValue` de `@ispa-tech/element-core`, que
-ejecuta las mismas reglas, y pasa el mensaje como `error`.
+En React no hay un componente de formulario: el hook [`useIspaForm`](form.md#react) comprueba los valores con las mismas reglas y da al elemento su etiqueta, su asterisco y su mensaje. Una página que comprueba sus valores por sí misma pasa el mensaje como `error`.
 
 ## Nombre y mensaje del control
 

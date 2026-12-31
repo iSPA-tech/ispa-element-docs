@@ -44,6 +44,68 @@ git diff                                                        # review, test, 
 
 El [readme del paquete](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) tiene las demás opciones, como `--offline`, `--json` y `--report`.
 
+## Cambios en 2026.12.28
+
+Nada del código de una aplicación web tiene que cambiar. Los ajustes nuevos están desactivados hasta que los uses. Mira los dos primeros puntos si tienes pruebas, y la última parte si tienes una aplicación para teléfono.
+
+- **La lista de un select** tiene el nombre de la etiqueta de su campo, en Vue, React y Blade. Antes tenía el placeholder. Una prueba que busque `getByLabel('Country')` puede encontrar dos elementos: usa `getByRole('combobox', { name: 'Country' })`.
+- **El mensaje de debajo de un campo** empieza 2 px más abajo, y 6 px más abajo en Blade. Las capturas de las pruebas pueden diferir.
+- **Blade y el paquete de npm `@ispa-tech/element-alpine`** tienen que actualizarse a la vez, porque las vistas nuevas necesitan el script nuevo.
+
+**Novedades, si las quieres:**
+
+| Qué | Dónde | Lee |
+| --- | --- | --- |
+| Una tabla que muestra etiquetas y valores en un cuadro estrecho: `stack`, `fold`, `label`, `caption` | Vue, React, Blade | [Una tabla en un teléfono y en un drawer](/guides/responsive-table) |
+| Un hook para formularios: `useIspaForm` | React | [Formularios en React](/guides/react-form) |
+| Solo los estilos que usas: `@ispa-tech/element-react/styled` | React | [Solo los estilos que usas](/getting-started/react#solo-los-estilos-que-usas) |
+| Un select que consulta tu aplicación: `remote` | Blade | [Elige entre muchos registros en Blade](/guides/blade-remote-select) |
+| Los errores de una respuesta 422 en los campos: `$ispaErrors` | Blade | [Muestra los errores del servidor en un formulario](/guides/server-errors#un-formulario-blade-que-envia-un-script) |
+| Otros formatos para escribir: `inputFormats` | Vue, React, Blade | [Fechas y horas](/guides/dates#otros-formatos-para-escribir) |
+| Sin `'unsafe-eval'`, con `@alpinejs/csp` | Blade | [Blade sin unsafe-eval](/guides/existing-project#blade-sin-unsafe-eval) |
+| `destroyOnClose` en un modal | React | [Formularios y diálogos que guardan](/getting-started/react#formularios-y-dialogos-que-guardan) |
+| `routeLinks` para el router de tu aplicación | React, Vue | [Next.js](/getting-started/react#next-js) |
+| El nivel del título de un alert: `headingLevel` | Vue, React, Svelte, Astro, Blade | [Alert](/components/alert) |
+
+**Trabajo propio que puedes quitar:**
+
+- Blade: la línea `@source` de `element-blade/src`, y la regla de CSS que daba a un checkbox y a un radio su contorno de foco junto a `@tailwindcss/forms`.
+- Blade: un campo de búsqueda con botones de opción en lugar de un select para muchos registros.
+- React: tu propio estado para los valores, los mensajes y el botón ocupado de un formulario.
+- Vue, React, Blade: una segunda lista de tarjetas para teléfonos junto a la tabla.
+- Tailwind CSS 3 con `element-css`: una copia de la hoja de estilos en la carpeta pública.
+
+### React Native y Flutter
+
+No cambió ningún nombre. Estas partes se comportan de otra manera, así que búscalas en tu aplicación:
+
+| Parte | Antes | Ahora | En tu código |
+| --- | --- | --- | --- |
+| Popconfirm cuya acción falla, en los dos | Se cerraba, lo que parecía un éxito | Sigue abierto, para que la persona pueda volver a intentarlo | Muestra tú el error. Quita el código que lo volvía a abrir |
+| Popconfirm con `danger`, Flutter | El foco empezaba en OK | Empieza en Cancel | Una prueba que presiona Enter para eliminar tiene que cambiar |
+| Modal mientras se ejecuta el trabajo de OK, en los dos | Cancel y Atrás lo cerraban, aunque el trabajo todavía podía terminar bien | No hacen nada hasta que termina | Pon un límite de tiempo a tu petición. En React Native, define `open` para cerrarlo de todos modos; en Flutter, usa `Navigator.pop` |
+| Campo numérico, React Native | Un botón podía guardar el número anterior | Una pulsación en un botón del paquete toma primero el número escrito | Para un `Pressable` propio, llama a `Keyboard.dismiss()` en `onPressIn` |
+| Campo numérico, Flutter | Se perdía la coma decimal | `12,5` es 12.5 | Quita un `parser` que hayas escrito solo para la coma |
+| Selector de fecha con un valor en UTC, Flutter | La respuesta era una hora local con la misma hora de reloj | La respuesta está en UTC, con el día y la hora que se mostraban | Mira abajo |
+| Editable text que recibe otro valor mientras se edita, en los dos | El texto se podía guardar en el registro nuevo | La edición termina | Da a cada registro su propia `key` |
+
+**Si tu aplicación Flutter corregía ella misma la zona horaria,** revisa ese código. Cuando das a `IDatePicker` o a `IRangePicker` un valor en UTC, la respuesta ahora es correcta tal como llega:
+
+```dart
+// Give and take UTC. No correction is needed any more.
+IDatePicker(value: meeting, showTime: true, onChanged: (picked) => setState(() => meeting = picked));
+```
+
+| Tu corrección | Con la versión 2026.12.28 |
+| --- | --- |
+| `DateTime.utc(picked.year, picked.month, picked.day, picked.hour, picked.minute)` | Sigue siendo correcta. Puedes quitarla |
+| `picked.toUtc().add(picked.timeZoneOffset)` | Sigue siendo correcta, porque el desfase de un valor en UTC es cero. Puedes quitarla |
+| `picked.toUtc().add(DateTime.now().timeZoneOffset)` | **Ahora es incorrecta.** Mueve la hora una segunda vez. Quítala |
+
+Un valor en hora local da una respuesta en hora local, como antes. Para mostrar un instante en UTC en el reloj de la persona, pasa `value.toLocal()`, y envía `picked.toUtc()`.
+
+Estos cambios se probaron en simuladores de iOS y Android. No se probaron en un teléfono real, con un teclado vietnamita real ni con un lector de pantalla.
+
 ## Cambios en 2026.12.27
 
 Nada de tu código tiene que cambiar. Una prueba quizá sí: mira los dos primeros puntos.

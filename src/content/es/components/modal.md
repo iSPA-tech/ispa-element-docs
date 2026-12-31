@@ -25,7 +25,7 @@ el modal.
 
 ## Comportamiento
 
-- El cuerpo se renderiza la primera vez que se abre el modal y se conserva después. Con `destroyOnClose` se elimina al cerrar.
+- El cuerpo se renderiza la primera vez que se abre el modal y se conserva después. Con `destroyOnClose` (Vue, React) se elimina una vez que el diálogo se ha cerrado, así que un formulario que esté dentro empieza de nuevo.
 - Mientras `confirmLoading` es true, el resultado aún no se conoce: las solicitudes de cierre se ignoran, y el botón Cancel y el de cerrar
   están deshabilitados. La página sí puede cerrar el diálogo por sí misma.
 - React y Svelte: `onOk` / `onok` pueden devolver una promesa, y ocurre lo mismo hasta que se resuelve o se rechaza (en Svelte, también mientras
@@ -78,6 +78,8 @@ el modal.
 - `fullscreen` hace que el panel ocupe todo el viewport: sin ancho, separación superior, margen ni radio; es una columna flex cuyo cuerpo ocupa
   la altura restante y se desplaza, con la cabecera y el pie fijos en su sitio.
 - `bodyStyle` es un objeto de propiedades CSS que se aplican al elemento del cuerpo.
+- React Native y Flutter: la promesa o el future de `onOk` cuenta como se indica arriba. Cancel, el botón de cerrar, la zona oscura y el gesto
+  de retroceso no hacen nada hasta que se resuelve o se rechaza.
 
 ## Blade: un diálogo abierto después de una recarga
 

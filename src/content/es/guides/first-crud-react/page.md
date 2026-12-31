@@ -15,7 +15,7 @@ Necesitas Node.js 22.12 o posterior con npm. Conviene que ya hayas escrito algú
 npm create vite@latest my-products -- --template react-ts --no-interactive
 cd my-products
 npm install
-npm install --save-exact @ispa-tech/element-react@2026.12.27 @ispa-tech/element-css@2026.12.27 @ispa-tech/element-tokens@2026.12.27
+npm install --save-exact @ispa-tech/element-react@2026.12.28 @ispa-tech/element-css@2026.12.28 @ispa-tech/element-tokens@2026.12.28
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 
@@ -188,82 +188,58 @@ export function deleteProduct(id: number) {
 Un mismo diálogo sirve para añadir y para editar. Crea `src/ProductDialog.tsx`:
 
 ```tsx
-import { IAlert, IButton, IFormItem, IInput, IInputNumber, IModal } from '@ispa-tech/element-react'
-import { useRef, useState, type FormEvent } from 'react'
+import { IAlert, IButton, IFormItem, IInput, IInputNumber, IModal, useIspaForm } from '@ispa-tech/element-react'
+import { useState } from 'react'
 import { ApiError, saveProduct, type Product, type ProductInput } from './api'
 
 type Props = { open: boolean; product: Product | null; onClose: () => void; onSaved: (product: Product) => void }
-type Errors = Partial<Record<keyof ProductInput, string>>
 
 const empty: ProductInput = { name: '', sku: '', price: null }
 
-function check(input: ProductInput): Errors {
-  const errors: Errors = {}
-  if (!input.name.trim()) errors.name = 'Enter a name.'
-  if (!input.sku.trim()) errors.sku = 'Enter a SKU.'
-  if (input.price === null) errors.price = 'Enter a price.'
-  return errors
-}
-
 export default function ProductDialog({ open, product, onClose, onSaved }: Props) {
-  // App gives the dialog a new `key` each time it opens, so it starts with the product to edit, or empty.
-  const [input, setInput] = useState<ProductInput>(product ? { name: product.name, sku: product.sku, price: product.price } : empty)
-  const [errors, setErrors] = useState<Errors>({})
   const [failure, setFailure] = useState('')
-  const [saving, setSaving] = useState(false)
-  const form = useRef<HTMLFormElement>(null)
-
-  function change(part: Partial<ProductInput>) {
-    setInput((old) => ({ ...old, ...part }))
-    // The message of a field goes when the field changes.
-    setErrors((old) => ({ ...old, ...Object.fromEntries(Object.keys(part).map((name) => [name, undefined])) }))
-  }
-
-  /** Shows the messages, and moves the focus to the first field that has one. */
-  function show(found: Errors) {
-    setErrors(found)
-    requestAnimationFrame(() => form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
-  }
+  const form = useIspaForm({
+    // App gives the dialog a new `key` each time it opens, so it starts with the product to edit, or empty.
+    initial: product ? { name: product.name, sku: product.sku, price: product.price } : empty,
+    fields: {
+      name: { label: 'Name', rules: [{ required: true, whitespace: true, message: 'Enter a name.' }] },
+      sku: { label: 'SKU', rules: [{ required: true, whitespace: true, message: 'Enter a SKU.' }] },
+      price: { label: 'Price', rules: [{ required: true, type: 'number', message: 'Enter a price.' }] },
+    },
+    // Runs only when every rule passed. The form is `pending` until it ends, and is not sent a second time.
+    async onSubmit(values, { setErrors }) {
+      setFailure('')
+      try {
+        onSaved(await saveProduct(values, product?.id))
+      } catch (error) {
+        if (!(error instanceof ApiError) || error.status !== 422) return setFailure('The product was not saved. Try again.')
+        // Status 422: each message goes to its field. What has no field is shown above the form.
+        const { unknown } = setErrors(error.errors)
+        setFailure(Object.values(unknown).flat().join(' '))
+      }
+    },
+  })
 
   function close() {
-    if (!saving) onClose()
-  }
-
-  async function save(event: FormEvent) {
-    event.preventDefault()
-    if (saving) return
-    setFailure('')
-    const found = check(input)
-    if (Object.keys(found).length) return show(found)
-    setSaving(true)
-    try {
-      onSaved(await saveProduct(input, product?.id))
-    } catch (error) {
-      // Status 422: the first message of each field goes to its field. Everything else is shown above the form.
-      if (error instanceof ApiError && error.status === 422) {
-        show(Object.fromEntries(Object.entries(error.errors).map(([name, messages]) => [name, messages[0]])))
-      } else setFailure('The product was not saved. Try again.')
-    } finally {
-      setSaving(false)
-    }
+    if (!form.pending) onClose()
   }
 
   return (
     <IModal open={open} title={product ? 'Edit product' : 'Add product'} footer={null} maskClosable={false} onClose={close}>
-      <form ref={form} noValidate onSubmit={save}>
+      <form {...form.props}>
         {failure && <IAlert variant="danger" className="mb-4">{failure}</IAlert>}
-        <IFormItem label="Name" htmlFor="product-name" required error={errors.name}>
-          <IInput id="product-name" value={input.name} onChange={(event) => change({ name: event.target.value })} />
+        <IFormItem {...form.item('name')}>
+          <IInput {...form.control('name')} disabled={form.pending} />
         </IFormItem>
-        <IFormItem label="SKU" htmlFor="product-sku" required error={errors.sku}>
-          <IInput id="product-sku" value={input.sku} onChange={(event) => change({ sku: event.target.value })} />
+        <IFormItem {...form.item('sku')}>
+          <IInput {...form.control('sku')} disabled={form.pending} />
         </IFormItem>
-        <IFormItem label="Price" htmlFor="product-price" required error={errors.price}>
-          <IInputNumber id="product-price" min={0} precision={2} value={input.price} onChange={(price) => change({ price: price ?? null })} />
+        <IFormItem {...form.item('price')}>
+          <IInputNumber {...form.control('price')} min={0} precision={2} disabled={form.pending} />
         </IFormItem>
         <div className="flex justify-end gap-2">
           <IButton onClick={close}>Cancel</IButton>
-          <IButton type="submit" variant="primary" loading={saving}>Save</IButton>
+          <IButton type="submit" variant="primary" loading={form.pending}>Save</IButton>
         </div>
       </form>
     </IModal>
@@ -271,7 +247,7 @@ export default function ProductDialog({ open, product, onClose, onSaved }: Props
 }
 ```
 
-- React no tiene un componente de formulario que valide campos. Aquí lo hace `check`; también sirve una biblioteca de formularios, porque `IFormItem` solo muestra el `error` que recibe.
+- El hook `useIspaForm` guarda los valores, comprueba las reglas y mueve el foco al primer campo con un mensaje. Está en el paquete a partir de la versión 2026.12.28. [Formularios en React](/guides/react-form) explica lo demás: comprobaciones que consultan un servidor, filas y el restablecimiento.
 - Las comprobaciones en el navegador le ahorran una petición a la persona; el servidor sigue comprobándolo todo.
 - Cuando el guardado falla, el diálogo sigue abierto y conserva lo escrito.
 
@@ -475,7 +451,7 @@ Abre la dirección que se muestra y prueba cada estado:
 | --- | --- |
 | Ve a la página 2 | Las filas anteriores se quedan hasta que llegan las nuevas |
 | Busca `clock` y después `zzz` | Un producto y después "No match", con una forma de volver |
-| Añade un producto y deja el nombre vacío | El mensaje de `check` en el campo; no se envía nada |
+| Añade un producto y deja el nombre vacío | El mensaje de la regla en el campo; no se envía nada |
 | Añade un producto con el SKU `P-101` | El mensaje del servidor en el campo SKU; lo que escribiste sigue ahí |
 | Elimina un producto | Primero una pregunta y después un mensaje |
 | Detén `node server.mjs` con Ctrl+C y busca | "The products did not load." Vuelve a arrancar el servidor y pulsa **Try again** |
@@ -502,5 +478,6 @@ Hay más en [Solución de problemas](/guides/troubleshooting).
 ## Siguientes pasos
 
 - **Usa tu propia API.** Cambia solo `src/api.ts`. Un controlador de Laravel que filtre por `search`, devuelva `Product::paginate(5)` y llame a `$request->validate()` responde en este formato; dale a `price` el cast `float` en el modelo, para que llegue como número. Tu API necesita un inicio de sesión y tiene que comprobar ella misma cada permiso.
-- **Guarda la búsqueda en la dirección,** para que el botón Atrás y un enlace compartido funcionen, y muestra tarjetas en el teléfono: el [proyecto inicial de React](/starters#react) hace ambas cosas.
+- **Guarda la búsqueda en la dirección,** para que el botón Atrás y un enlace compartido funcionen: el [proyecto inicial de React](/starters#react) lo hace.
+- **¿Más columnas?** [Una tabla en un teléfono y en un drawer](/guides/responsive-table) muestra cada registro como etiquetas y valores cuando la tabla se vuelve estrecha.
 - Consulta otros componentes en sus [páginas](/components) y define tus propios colores con los [temas](/guides/theming).

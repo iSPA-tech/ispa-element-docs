@@ -96,7 +96,28 @@ Sin un formulario, nada detiene tu código. Escucha el motivo y guarda solo mien
 | --- | --- | --- |
 | `@text-error` | `onTextError` | `x-on:text-error` |
 
-Un selector lee solo el formato que muestra. Indica el formato junto al campo, como hace `extra` más arriba.
+Indica el formato junto al campo, como hace `extra` más arriba.
+
+## Otros formatos para escribir
+
+De forma predeterminada, un selector solo lee el `format` que muestra. Un campo que muestra `31 Dec 2026` es agradable de leer y lento de escribir. A partir de la versión 2026.12.28, `inputFormats` enumera otras formas de escritura que el campo acepta, en Vue, React y Blade:
+
+| Vue | React | Blade |
+| --- | --- | --- |
+| `:input-formats="['D/M/YYYY', 'YYYYMMDD']"` | `inputFormats={['D/M/YYYY', 'YYYYMMDD']}` | `:input-formats="['D/M/YYYY', 'YYYYMMDD']"` |
+
+Con `format="D MMM YYYY"`, una persona escribe o pega `31/12/2026`, y el campo muestra `31 Dec 2026`. El valor que guardas tiene la misma forma que antes.
+
+- **`format` va primero.** Los demás solo se prueban cuando el texto no encaja en él.
+- **No se adivina nada.** El orden del día y el mes viene de tu lista, nunca del idioma de la página o del navegador. Si incluyes tanto `D/M/YYYY` como `M/D/YYYY`, el texto `01/02/2027` encaja en dos fechas y se rechaza. Incluye solo uno de los dos.
+- `D` y `M` admiten uno o dos dígitos; `DD` y `MM`, siempre dos. `YY` es un año de 2000 a 2099.
+- Si el selector incluye una hora, un formato sin hora conserva la hora del valor, o toma las 00:00.
+- Un selector de semana no usa la lista.
+- En Blade sin JavaScript, el texto se envía tal como se escribió. Entonces solo el servidor puede leerlo.
+
+## Cuándo el texto escrito pasa a ser el valor
+
+Mientras una persona escribe, no se comprueba nada y tu valor no cambia. El texto se lee cuando la persona presiona Enter, sale del campo o envía el formulario. Escape lo descarta, y el valor anterior vuelve a aparecer.
 
 ## Días que no se pueden elegir
 

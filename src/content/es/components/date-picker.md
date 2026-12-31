@@ -27,6 +27,7 @@ misma capa flotante que la de un select, así que se voltea y se desplaza dentro
 - `format` es lo que muestra el campo (`YYYY-MM-DD`, con hora `YYYY-MM-DD HH:mm:ss`, `YYYY-MM` para `month`,
   `YYYY-[Q]Q` para `quarter`, `YYYY` para `year`, `GGGG-[W]WW` para `week`). Tokens: `YYYY YY MM M DD D HH H hh h mm m ss s A a Q WW W GGGG` y `[text]`.
   Los nombres de mes (`MMMM`, `MMM`) se vuelven a leer tal como los escribe el campo, en la configuración regional del plugin y en mayúsculas o minúsculas. Las semanas se muestran, pero no se pueden escribir: en ese caso, el campo indica que se use el calendario. `GGGG` es el año al que pertenece una semana ISO: la semana del 2025-12-29 es `2026-W01`.
+- `inputFormats` enumera otros formatos que una persona puede escribir: `['D/M/YYYY', 'YYYYMMDD']` junto a un `format` de `D MMM YYYY`. Consulta "Otros formatos para escribir".
 - Un valor `week`, `month`, `quarter` o `year` es el primer día de ese periodo.
 - Al elegir un día se conserva la hora del valor actual, o medianoche cuando no hay ninguno.
 
@@ -48,7 +49,7 @@ El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo 
 - Los nombres de los meses y de los días de la semana, y el primer día de la semana, proceden de `Intl` y del `locale` del plugin.
 - `disabledDate(current)` recibe un valor dayjs (un `Date` cuando dayjs no está cargado). Un día deshabilitado lleva
   `aria-disabled` y no se puede elegir; el teclado sí puede llegar a él.
-- En HTML, Astro y Svelte, las fechas fuera de los `min` y `max` del input nativo se bloquean de la misma forma, también si se escriben, y también con `novalidate`.
+- En HTML, Astro y Svelte, una fecha fuera de los `min` y `max` del input nativo se rechaza de la misma forma, también si se escribe, y también con `novalidate`.
 - `showTime` (o `{ format, use12Hours, hourStep, minuteStep, secondStep }`) añade columnas de horas, minutos y segundos.
   El valor se confirma con **OK**; sin `showTime`, elegir un día lo confirma y cierra el panel.
 - `presets`: `[{ label, value }]`; un clic establece el valor. Después de la cuadrícula hay un botón **Today**.
@@ -56,11 +57,25 @@ El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo 
   o un día deshabilitado se quedan en el campo, marcado como no válido, con el motivo debajo. El texto escrito con el panel abierto se lee de la misma forma cuando Tab o una pulsación fuera cierran el panel.
   Un texto que puede corresponder a dos fechas distintas se rechaza, no se adivina.
 
+## Otros formatos para escribir
+
+Un campo que muestra `31 Dec 2026` es agradable de leer y lento de escribir. `inputFormats` indica qué otras formas de escribir una fecha acepta el campo, en Vue, React y Blade. Está vacío de forma predeterminada, y entonces solo se lee `format`.
+
+- El campo muestra `format` y el valor tiene `valueFormat`, sea lo que sea lo que se escribió: `31/12/2026` pasa a ser `31 Dec 2026` cuando se lee el texto. Un texto pegado se lee igual que uno escrito.
+- `format` va primero. Solo un texto que no encaja en él se lee con los demás.
+- **No se adivina nada.** El orden del día y el mes viene del formato que escribió la página, nunca del idioma de la página o del navegador. Cuando dos de los formatos leen dos fechas distintas, como hacen `D/M/YYYY` y `M/D/YYYY` con `01/02/2027`, el texto se rechaza. `31/12/2026` solo encaja en uno de ellos y se acepta.
+- Un día que no existe (`29/2/2027`), una fecha a medias y un día bloqueado se rechazan como se explica abajo, y el mensaje nombra `format`.
+- Un formato sin hora, en un selector con `showTime`, conserva la hora del valor, como un día elegido en el panel; sin un valor, la hora es 00:00.
+- Las fechas son días del calendario del navegador. No se lee ni se convierte ninguna zona horaria.
+- `D` y `M` admiten uno o dos dígitos; `DD` y `MM`, siempre dos. `YY` es un año de 2000 a 2099.
+- Un selector `week` no los usa: la semana se elige en el calendario.
+- Blade: sin JavaScript, el formulario envía el texto tal como se escribió, así que un servidor que quiera aceptarlo también tiene que leer estos formatos.
+
 ## Texto no aceptado
 
 Esto se cumple en todos los paquetes web. Mientras una persona escribe, no se comprueba nada. El texto se lee al pulsar Enter, al salir del campo, con una pulsación fuera, con **OK**, y con un envío, o un `validate()` de un `IForm` (Vue), que se produzca sin que antes se haya salido de ningún campo.
 Una tecla que pertenece a un método de entrada (Telex vietnamita, pinyin) no lee nada ni cierra nada.
-Se rechaza lo que no encaja con `format`, un día que no existe (`31/02/2027`) y un día que `disabledDate` bloquea:
+Se rechaza lo que no encaja ni con `format` ni con ninguno de los `inputFormats`, un día que no existe (`31/02/2027`) y un día que `disabledDate` bloquea:
 
 - El texto se queda en el campo, que se marca como no válido, con el motivo debajo. No se adivina nada. El rechazo termina cuando el texto se corrige o se vacía, cuando Escape lo descarta, cuando se elige un valor en el panel, cuando la página escribe otro valor y con un reset. El texto que una persona todavía está escribiendo también desaparece cuando la página deshabilita el selector: el campo muestra entonces el valor que se envía.
 - Lo que `format` no muestra se toma del valor: `6 May` escrito en `D MMM` conserva el año, y el texto de una hora conserva su día. Sin un valor, se toma el de hoy. Un día no necesita una hora en su texto, así que un día nuevo tiene la hora 00:00.
@@ -94,6 +109,8 @@ El panel tiene el ancho de un calendario (unos 17rem) y se mantiene dentro del v
 
 `showIspaDatePicker` abre el calendario desde cualquier cosa que se pueda pulsar, como una fila de una lista, y devuelve el
 día elegido, o null cuando se cerró.
+
+Un valor en UTC da una respuesta en UTC, con el día y la hora que se mostraban; pasa `value.toLocal()` para mostrar la hora de la persona. Hoy es el día de la persona.
 
 ## Capa expresiva
 

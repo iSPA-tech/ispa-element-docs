@@ -26,6 +26,8 @@ con `false` y `close` con el evento del clic. La alerta también se oculta por s
 ## Contenido
 
 - `title` (o el slot `title`) es un encabezado corto. Se renderiza como texto; la versión 0.x lo renderizaba como HTML.
+- El título es un encabezado de nivel 3. `headingLevel` (de 1 a 6; cualquier otro valor es 3) lo sitúa en el esquema de la página: 2 para una alerta que está justo debajo
+  del título de la página. El tamaño no cambia.
 - El slot predeterminado es el mensaje.
 - El icono depende de la variante y es decorativo. Si `showIcon` se establece en false, se omite.
 - El slot `action` se sitúa al final de la alerta, antes del botón para descartarla: un enlace o un botón pequeño.

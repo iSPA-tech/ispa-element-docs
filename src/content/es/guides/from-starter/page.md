@@ -34,7 +34,7 @@ Las pruebas en el navegador también buscan algunos de estos textos. Cámbialos 
 **Vue y React.** Solo `src/api.ts` sabe de dónde vienen los datos. Por encima de la línea `Mock` están los tipos, y por debajo los registros inventados y las funciones que llaman las páginas.
 
 1. Cambia los tipos por los de tus registros y deja que `npm run build` te muestre cada sitio que ya no encaja.
-2. Cambia las columnas de la lista, las tarjetas que un teléfono muestra en su lugar y los campos del diálogo. Si las filas pasan a tener otra altura, cambia también en la página las dos alturas del marcador de posición gris, para que nada salte después de la primera carga.
+2. Cambia las columnas de la lista y los campos del diálogo. En un teléfono, la tabla muestra las mismas columnas como etiquetas y valores. Si las filas pasan a tener otra altura, cambia también en la página las dos alturas del marcador de posición gris, para que nada salte después de la primera carga.
 3. Sustituye todo lo que hay por debajo de la línea `Mock` por peticiones a tu servidor. El README del proyecto inicial tiene este código e indica qué tiene que responder el servidor.
 
 Para los dos primeros pasos no necesitas ningún servidor.
