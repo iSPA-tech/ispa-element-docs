@@ -9,7 +9,7 @@ Un servidor puede rechazar valores que todas las reglas del navegador habían ac
 { "message": "The email is taken.", "errors": { "email": ["The email is taken."] } }
 ```
 
-La mayor parte de esta página trata sobre Vue. [React](#react), [Blade](#blade) y [HTML puro](#html-puro) están al final.
+La primera parte de esta página trata sobre Vue. Después vienen [React](#react), [Blade](#blade) y [HTML puro](#html-puro).
 
 En Vue, `IForm` tiene desde la versión 2026.12.24 el método `setFieldErrors(errors, values)`, que muestra esos errores en sus campos. Recibe el objeto `errors` tal como es.
 
@@ -105,62 +105,49 @@ El formulario también reconoce que se trata de otro registro por su `id`, cuand
 
 ## React
 
-React no tiene un componente de formulario. Guarda los mensajes en el estado y pasa cada uno a la prop `error` de su `IFormItem`:
+`setErrors` del hook [useIspaForm](/guides/react-form) recibe el objeto `errors` tal como es. Está en el paquete a partir de la versión 2026.12.28:
 
 ```tsx
-import { IAlert, IButton, IFormItem, IInput } from '@ispa-tech/element-react'
-import { useState, type FormEvent } from 'react'
+import { IAlert, IButton, IFormItem, IInput, useIspaForm } from '@ispa-tech/element-react'
+import { useState } from 'react'
 
-export function MemberForm() {
-  const [email, setEmail] = useState('')
-  const [errors, setErrors] = useState<Record<string, string[]>>({})
+export function MemberForm({ onSaved }: { onSaved: () => void }) {
   const [notice, setNotice] = useState('')
-  const [saving, setSaving] = useState(false)
-
-  async function save(event: FormEvent) {
-    event.preventDefault()
-    if (saving) return
-    setSaving(true)
-    setErrors({})
-    setNotice('')
-    try {
-      const response = await fetch('/api/members', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email }),
-      })
-      if (response.status === 422) setErrors((await response.json()).errors)
-      else setNotice(response.ok ? 'Saved.' : 'Saving failed. Try again.')
-    } catch {
-      setNotice('The server could not be reached. Try again.')
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  // Without this, an error of a field that the form does not have would be shown nowhere.
-  const other = Object.entries(errors).flatMap(([name, messages]) => (name === 'email' ? [] : messages))
+  const form = useIspaForm({
+    initial: { email: '' },
+    fields: { email: { label: 'Email' } },
+    async onSubmit(values, { setErrors }) {
+      setNotice('')
+      try {
+        const response = await fetch('/api/members', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(values),
+        })
+        if (response.ok) return onSaved()
+        if (response.status !== 422) return setNotice('Saving failed. Try again.')
+        const { unknown, stale } = setErrors((await response.json()).errors)
+        const late = Object.keys(stale).length ? ['The form changed while it was saved. Save again.'] : []
+        setNotice([...Object.values(unknown).flat(), ...late].join(' '))
+      } catch {
+        setNotice('The server could not be reached. Try again.')
+      }
+    },
+  })
 
   return (
-    <form noValidate onSubmit={save}>
-      {[...other, notice].filter(Boolean).map((text) => <IAlert key={text}>{text}</IAlert>)}
-      <IFormItem label="Email" htmlFor="email" error={errors.email?.[0]}>
-        <IInput
-          id="email"
-          value={email}
-          onChange={(event) => {
-            setEmail(event.target.value)
-            setErrors((old) => ({ ...old, email: [] })) // the message goes when its field changes
-          }}
-        />
-      </IFormItem>
-      <IButton type="submit" variant="primary" loading={saving}>Save</IButton>
+    <form {...form.props}>
+      {notice && <IAlert variant="danger">{notice}</IAlert>}
+      <IFormItem {...form.item('email')}><IInput {...form.control('email')} /></IFormItem>
+      <IButton type="submit" variant="primary" loading={form.pending}>Save</IButton>
     </form>
   )
 }
 ```
 
-[Tu primer CRUD con React](/guides/first-crud-react) tiene un diálogo completo, que además mueve el foco al primer campo con un error. Aquí también encaja una biblioteca de formularios: pasa su mensaje a `error`.
+`unknown` y `stale` significan lo mismo que en Vue. El foco pasa al primer campo con un error, y el mensaje desaparece cuando cambia su campo.
+
+**Con una biblioteca de formularios, o con un estado propio,** pasa el mensaje a `error` del `IFormItem`. En ese caso, tu código retira el mensaje y muestra los errores que no tienen campo.
 
 ## Blade
 
@@ -171,7 +158,54 @@ Dos casos necesitan un atributo más, y [Formularios y diálogos que guardan](/g
 - Varios formularios con los mismos nombres de campo en una página necesitan `form-key`, para que solo el formulario que se envió muestre los errores.
 - Un formulario en un diálogo necesita `:open`, para que el diálogo vuelva a estar abierto después del rechazo.
 
-Un formulario que tu propio script envía con `fetch` recibe la respuesta 422 como JSON. Los campos de Blade no tienen ningún método que la muestre: escribe tú los mensajes en la página, o deja que el formulario se envíe de la forma normal.
+### Un formulario Blade que envía un script
+
+A veces la página tiene que quedarse como está, por ejemplo con un diálogo sobre una lista larga. Entonces tu script envía el formulario con `fetch`, y Laravel responde a un rechazo con JSON. A partir de la versión 2026.12.28, `$ispaErrors` del plugin de Alpine coloca estos errores en los elementos de formulario. Lo llamas tú; un formulario normal no lo necesita.
+
+```blade
+<x-ispa::form method="post" :action="route('members.store')" novalidate send-once x-data="memberForm" x-on:submit.prevent="$dispatch('ispa-send-wait', send($el))">
+    <p role="alert" class="mb-4 text-danger-ink" x-show="notice" x-text="notice" x-cloak></p>
+    <x-ispa::form-item name="name" label="Name" html-for="name"><x-ispa::input id="name" name="name" /></x-ispa::form-item>
+    <x-ispa::form-item name="email" label="Email" html-for="email"><x-ispa::input id="email" name="email" /></x-ispa::form-item>
+    <x-ispa::button native-type="submit" variant="primary">Save</x-ispa::button>
+</x-ispa::form>
+```
+
+En tu archivo JavaScript principal, antes de `Alpine.start()`:
+
+```js
+Alpine.data('memberForm', () => ({
+  notice: '',
+  async send(form) {
+    this.notice = ''
+    const sent = new FormData(form)
+    try {
+      const answer = await fetch(form.action, { method: 'POST', body: sent, headers: { Accept: 'application/json' } })
+      if (answer.status === 422) {
+        const { unknown, stale } = this.$ispaErrors((await answer.json()).errors, { sent, form })
+        const late = Object.keys(stale).length ? ['The form changed while it was saved. Save again.'] : []
+        this.notice = [...Object.values(unknown).flat(), ...late].join(' ')
+      } else if (answer.ok) location.assign((await answer.json()).url)
+      else this.notice = answer.status === 419 ? 'This page is too old. Load it again.' : 'Nothing was saved. Try again.'
+    } catch {
+      this.notice = 'The server could not be reached. Try again.'
+    }
+  },
+}))
+```
+
+El controlador valida como siempre y responde a un éxito con JSON, aquí con la dirección de la página siguiente: `return ['url' => route('members.index')];`.
+
+- **El nombre de un error es el nombre de un elemento de formulario,** también con puntos, como en `rows.0.price`. Un error de una entrada de una lista, como `tags.0`, aparece en el campo `tags`.
+- **Foco.** Pasa al primer campo con un error, en el orden de la página. Un panel o una pestaña que estén cerrados se abren primero.
+- **Cuándo desaparece un mensaje:** cuando cambia su campo, en la siguiente llamada y cuando se restablece el formulario. `$ispaErrors({})` los quita todos.
+- **`sent` son los datos que enviaste.** Con ellos, un mensaje sobre un campo que se cambió entretanto no se muestra y vuelve en `stale`. `unknown` contiene los errores sin elemento de formulario.
+- **Varios formularios en una página** no se mezclan, tampoco con los mismos nombres de campo. Los errores van al `form` que indiques, o al formulario que rodea al elemento. Da a cada campo su propio `id`.
+- **`ispa-send-wait` con la promesa** mantiene `send-once` en funcionamiento: el formulario no acepta un segundo envío hasta que llega la respuesta.
+
+Envía cada formulario de una sola manera. Un mensaje que escribió una carga anterior de la página permanece en un campo que la nueva respuesta no nombra.
+
+Fuera de Alpine es una función: `import { showFormErrors } from '@ispa-tech/element-alpine'` y después `showFormErrors(form, errors, sent)`.
 
 ## HTML puro
 
@@ -190,7 +224,7 @@ function showErrors(form, errors) {
 ```
 
 - `<ispa-form>` va alrededor del `<form>`, como en [Formularios](/getting-started/html#formularios).
-- Un campo con el atributo `data-message` muestra ese texto en lugar del texto del servidor. Para un campo que un servidor pueda rechazar, usa el atributo de la comprobación concreta, como `data-value-missing`.
+- A partir de la versión 2026.12.28, el mensaje del servidor también se muestra en un campo con el atributo `data-message`. En una versión anterior, ese texto ocupaba su lugar; allí usa el atributo de la comprobación concreta, como `data-value-missing`.
 - Un error cuyo nombre no corresponde a ningún campo no se muestra. Escríbelo tú encima del formulario.
 
 [Tu primer CRUD con HTML puro](/guides/first-crud-html#5-escribe-el-script) tiene la página completa.

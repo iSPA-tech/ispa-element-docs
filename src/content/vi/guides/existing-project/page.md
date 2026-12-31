@@ -22,24 +22,21 @@ Nếu dự án có nhiều CSS cũ, nhóm thứ hai dễ dùng hơn. Với Larav
 | Tailwind CSS 3 | React, HTML thuần và `element-css`, nạp theo cách bên dưới. Svelte và Astro chưa được thử. Vue và Blade chỉ dùng được sau khi [nâng cấp](https://tailwindcss.com/docs/upgrade-guide) |
 | Không có Tailwind | Các package đã biên dịch sẵn. Với Vue và Blade, bạn phải cài thêm Tailwind, và phần reset của Tailwind làm thay đổi các trang hiện có |
 
-**Hiện tượng với Tailwind 3:** `npm install` dừng lại với lỗi `ERESOLVE` cho `@ispa-tech/element-tokens`, hoặc build dừng lại với thông báo "`@layer base` is used but no matching `@tailwind base` directive is present".
-
-**Cách xử lý:** chỉ import script và không đưa file CSS vào bước build. Ví dụ với package HTML thuần trong dự án Laravel:
+**Với Tailwind 3,** bạn import file CSS của thư viện sau file CSS của mình. Từ bản 2026.12.28, các file đã biên dịch sẵn build được với Tailwind 3:
 
 ```bash
-npm install --save-exact @ispa-tech/element-html@2026.12.27
-cp node_modules/@ispa-tech/element-html/dist/element.css public/element.css
+npm install --save-exact @ispa-tech/element-html@2026.12.28
 ```
 
 ```js
+import '../css/app.css'
+import '@ispa-tech/element-html/element.css'
 import '@ispa-tech/element-html'
 ```
 
-```html
-<link rel="stylesheet" href="/element.css">
-```
+Nếu đặt ngược lại, các đường kẻ giữa những dòng trong bảng sẽ biến mất. Đừng cài `@ispa-tech/element-tokens`, vì package này cần Tailwind 4 và `npm install` sẽ dừng với lỗi `ERESOLVE`.
 
-Bạn đặt thẻ `<link>` này sau file CSS của mình. Nếu đặt ngược lại, các đường kẻ giữa những dòng trong bảng sẽ biến mất. Sau mỗi lần cập nhật package, hãy chép lại file này.
+**Với các bản trước đó, build bị dừng** với thông báo "`@layer base` is used but no matching `@tailwind base` directive is present". Bạn hãy cập nhật package, hoặc chép file CSS vào thư mục public rồi nạp bằng thẻ `<link>`.
 
 ### Plugin @tailwindcss/forms
 
@@ -48,8 +45,7 @@ Plugin này đặt kiểu dáng cho mọi ô nhập trên trang.
 | Package | Hiện tượng | Cách xử lý |
 | --- | --- | --- |
 | React, HTML thuần và các package đã biên dịch sẵn khác | Checkbox đã chọn có màu tối chứ không theo màu của bạn | Nạp plugin với `strategy: 'class'`. Khi đó, các ô nhập của riêng bạn phải dùng class của plugin, chẳng hạn `form-input` |
-| Blade | Select có hai mũi tên, ô nhập đang focus có thêm một viền thứ hai | Thêm dòng `@source` cho `src`, xem phần [Thêm CSS](/guides/existing-laravel#3-them-css) |
-| Blade | Checkbox và radio không có viền focus | Thêm rule trong phần [Plugin cho form](/guides/existing-laravel#plugin-cho-form) |
+| Blade trước bản 2026.12.28 | Select có hai mũi tên, ô nhập đang focus có thêm một viền thứ hai, hoặc checkbox và radio không có viền focus | Cập nhật package |
 
 Với Tailwind 3, tùy chọn này nằm trong `tailwind.config.js`: `plugins: [forms({ strategy: 'class' })]`. Sau khi thêm, các ô nhập của package HTML thuần trông giống hệt như khi không có plugin.
 
@@ -117,7 +113,6 @@ Cách dùng được là mỗi trang chỉ nạp một file CSS. Trong Laravel, 
 @import "@ispa-tech/element-tokens";
 @import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -151,15 +146,40 @@ Bảng dưới đây cho biết các package cần những gì. Policy được 
 | Vue, React, render trong trình duyệt | `'self'` | `'self'` |
 | HTML thuần | `'self'` | `'self'`, thêm `style-src-attr 'unsafe-inline'` nếu markup có thuộc tính `style` |
 | Vue, React, Next.js, render trên server | `'self'`, cùng những gì framework cần cho script của nó | `'self'` và `style-src-attr 'unsafe-inline'` |
-| Blade | `'self' 'unsafe-eval'`, cùng một nonce cho `theme-head` | `'self'` và `style-src-attr 'unsafe-inline'` |
+| Blade dùng `@alpinejs/csp` | `'self'`, cùng một nonce cho `theme-head` | `'self'` và `style-src-attr 'unsafe-inline'` |
+| Blade dùng Alpine thông thường | `'self' 'unsafe-eval'`, cùng một nonce cho `theme-head` | `'self'` và `style-src-attr 'unsafe-inline'` |
 
-### Blade cần unsafe-eval
+### Blade không cần unsafe-eval
 
 **Hiện tượng:** trang vẫn hiển thị nhưng button, switch và select đều không phản ứng khi thao tác. Console có nhắc đến `unsafe-eval`.
 
-**Nguyên nhân:** Alpine.js chạy nội dung trong các thuộc tính như `x-on:click` dưới dạng JavaScript.
+**Nguyên nhân:** bản build thông thường của Alpine.js chạy nội dung trong các thuộc tính như `x-on:click` dưới dạng JavaScript, mà policy lại cấm việc này.
 
-**`@alpinejs/csp`, bản build của Alpine dành cho policy nghiêm ngặt, không giải quyết được vấn đề này.** Hộp thoại, câu hỏi trước khi xóa, thông báo, ô chọn ngày và `theme-head` hoạt động được với bản build này. Còn select có tìm kiếm, switch, ô số, auto-complete và ô nhập chữ thì không, vì thuộc tính của chúng chứa `JSON.parse(…)` hoặc hàm, là những thứ bản build này không chấp nhận. Nếu policy của bạn không được phép có `'unsafe-eval'`, hãy dùng package HTML thuần trong các view Blade.
+**Cách xử lý:** dùng bản build của Alpine dành cho policy nghiêm ngặt. Từ bản 2026.12.28, các component của package Blade chạy được với bản này. Dùng hay không là do bạn chọn, còn nếu vẫn dùng bản build thông thường thì không có gì thay đổi.
+
+```bash
+npm install --save-exact @alpinejs/csp
+```
+
+```js
+import Alpine from '@alpinejs/csp'
+import IspaAlpine from '@ispa-tech/element-alpine'
+
+Alpine.plugin(IspaAlpine)
+Alpine.start()
+```
+
+Bản build này cũng giới hạn cả những biểu thức do bạn tự viết:
+
+| Dùng được | Không dùng được |
+| --- | --- |
+| `open = true`, `save($event)`, `a ? b : c` | Hai câu lệnh ngăn nhau bằng `;`, arrow function, `?.`, `??`, template literal |
+| `x-data="{ open: false }"` | Method viết bên trong `x-data="{ … }"` |
+| `$dispatch('x')`, `$ispaToast.success('Saved')` | `window`, `JSON`, `Math`, `fetch` |
+
+Những phần còn lại, bạn chuyển vào `Alpine.data('name', () => ({ … }))` trong script. Với một giá trị lấy từ PHP, hãy viết `{{ \IspaTech\Element\Blade\Js::from($value) }}`. Lý do là `@js` của Laravel ghi danh sách thành `JSON.parse(…)`, mà bản build này không hiểu. [Hướng dẫn của package](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/csp.md) (tiếng Anh) có bảng đầy đủ.
+
+Nếu tiếp tục dùng bản build thông thường, policy phải có `'unsafe-eval'` trong `script-src`. Dự án để Livewire khởi động Alpine chưa được thử với bản build CSP.
 
 Trong Laravel, một middleware sẽ ghi policy. Tạo file `app/Http/Middleware/ContentSecurityPolicy.php`:
 
@@ -182,7 +202,7 @@ class ContentSecurityPolicy
 
         $response->headers->set('Content-Security-Policy', implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'nonce-{$nonce}' 'unsafe-eval'",
+            "script-src 'self' 'nonce-{$nonce}'",
             "style-src 'self' 'nonce-{$nonce}'",
             "style-src-attr 'unsafe-inline'",
             "img-src 'self' data:",
@@ -252,7 +272,7 @@ Bạn thêm file CSS và script của mình như trước. Nếu đang dùng phi
 
 **Hiện tượng:** đến tháng 1, `npm update` hoặc `composer update` không tìm thấy bản nào mới.
 
-**Nguyên nhân:** số đầu tiên của phiên bản là năm, nên phạm vi `^2026.12.27` không nhận phiên bản nào của năm 2027.
+**Nguyên nhân:** số đầu tiên của phiên bản là năm, nên phạm vi `^2026.12.28` không nhận phiên bản nào của năm 2027.
 
 **Cách xử lý:** khai báo đúng số phiên bản cụ thể và đổi mọi package của iSPA Element cùng lúc, sau khi đọc trang [Nâng cấp](/guides/upgrading#pham-vi-dung-dau-mu-dung-o-cuoi-nam).
 
@@ -261,7 +281,7 @@ Bạn thêm file CSS và script của mình như trước. Nếu đang dùng phi
 **Những trường hợp chưa có cách giải quyết:**
 
 - Vue và Blade không dùng được với Tailwind CSS 3, và không dùng chung một trang với Bootstrap được.
-- Blade cần `'unsafe-eval'` trong Content Security Policy.
+- Blade cần `style-src-attr 'unsafe-inline'` trong Content Security Policy, kể cả khi dùng `@alpinejs/csp`.
 
 **Những trường hợp chưa được kiểm tra:**
 

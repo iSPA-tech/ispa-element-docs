@@ -12,24 +12,23 @@ Trang này giải thích cách thiết lập và các tùy chọn. Nếu muốn 
 ## Cài đặt
 
 ```bash
-composer require ispa-tech/element-blade:2026.12.27
-npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
+composer require ispa-tech/element-blade:2026.12.28
+npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.28 @ispa-tech/element-tokens@2026.12.28
 ```
 
-Cả ba package phải có cùng số phiên bản. Số mới nhất nằm ở đầu trang [các bản phát hành](https://github.com/iSPA-tech/ispa-element/releases), và bạn cần bỏ chữ `v` đứng trước. Hãy cài cố định đúng số này, rồi commit `composer.lock` và lockfile của npm. Số phiên bản không theo semantic version mà gồm năm, tháng và số thứ tự, như `2026.12.27`. Vì vậy, khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, trong khi view của bản nào chỉ được viết cho script của bản đó. Khi nâng cấp, hãy đọc trang [Nâng cấp](/guides/upgrading) trước rồi nâng cả ba cùng lúc.
+Cả ba package phải có cùng số phiên bản. Số mới nhất nằm ở đầu trang [các bản phát hành](https://github.com/iSPA-tech/ispa-element/releases), và bạn cần bỏ chữ `v` đứng trước. Hãy cài cố định đúng số này, rồi commit `composer.lock` và lockfile của npm. Số phiên bản không theo semantic version mà gồm năm, tháng và số thứ tự, như `2026.12.28`. Vì vậy, khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, trong khi view của bản nào chỉ được viết cho script của bản đó. Khi nâng cấp, hãy đọc trang [Nâng cấp](/guides/upgrading) trước rồi nâng cả ba cùng lúc.
 
 Laravel tự nhận service provider, bạn không cần khai báo.
 
 ## Thiết lập Tailwind
 
-Trong file CSS chính, bạn thêm các token, rồi khai báo để Tailwind đọc các view và mã PHP của package, cùng danh sách class của plugin Alpine. Đường dẫn được tính từ vị trí của file CSS đó:
+Trong file CSS chính, bạn thêm các token, rồi khai báo để Tailwind đọc các view của package, cùng danh sách class của plugin Alpine. Đường dẫn được tính từ vị trí của file CSS đó:
 
 ```css
 @import "tailwindcss";
 @import "@ispa-tech/element-tokens";
 @import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -37,7 +36,7 @@ Nếu dự án đã có trang và CSS riêng, hãy đọc [Dự án có CSS riê
 
 Dòng `dark-variant.css` làm cho `dark:` của Tailwind đổi theo theme của trang. Nếu thiếu dòng này, trang ở giao diện tối trên một máy đang đặt giao diện sáng vẫn có đường kẻ bảng màu trắng và tag màu sáng. Nếu dự án đã tự khai báo variant `dark`, hãy bỏ dòng này.
 
-Dòng có `src` dành cho một số class mà package viết trong mã PHP, chẳng hạn class chia bảy cột cho lịch. Nếu thiếu dòng này, ô chọn ngày sẽ xếp các ngày thành một cột. Trước ngày 31/12/2026, trang này chưa có dòng đó, nên nếu đã thiết lập dự án từ trước, bạn hãy bổ sung.
+Từ bản 2026.12.28, hai dòng `@source` này là đủ. Ở các bản trước, ô chọn ngày xếp các ngày thành một cột nếu thiếu dòng thứ ba trỏ tới `element-blade/src`. Giờ bạn có thể xóa dòng đó.
 
 Dòng `@source` cuối cùng dành cho những phần giao diện mà plugin Alpine tạo ra bằng JavaScript. Bạn cần giữ dòng này, dù các view Blade đã chứa phần lớn những class đó. Nếu thiếu, hộp thoại của `$ispaConfirm` và `x-ispa-confirm` sẽ hiện ở góc trên bên trái trang, chỉ rộng bằng phần chữ, và lớp phủ phía sau nhạt hơn hẳn.
 
@@ -176,6 +175,18 @@ Hộp thoại đóng lại khi promise thành công và vẫn mở khi promise b
 
 **Lỗi, hộp thoại và upload.** `error-bag` cho biết form đọc lỗi từ bag nào, dùng cùng với `validateWithBag`. Nếu hộp thoại mở sẵn sau khi tải lại trang, bạn truyền vào `opener` id của phần tử sẽ nhận focus khi hộp thoại đóng. Upload có `action` sẽ không cho gửi form khi file còn đang tải lên. Trong repository có [hướng dẫn kèm controller và view](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/forms.md) (tiếng Anh).
 
+**Form do script của bạn gửi.** `$ispaErrors` hiển thị các lỗi của phản hồi 422 ngay tại các form item, xem [Hiển thị lỗi từ server trong form](/guides/server-errors#form-blade-do-script-gui).
+
+## Tìm kiếm trên server
+
+`x-ispa::select` lọc các lựa chọn đã có sẵn trong trang. Khi có `remote`, nó hỏi ứng dụng của bạn trong lúc người dùng gõ:
+
+```blade
+<x-ispa::select name="student_id" :remote="route('students.options')" :remote-map="['value' => 'id', 'label' => 'name']" />
+```
+
+Tính năng này có từ bản 2026.12.28 và chỉ bật khi có `remote`. Route phải tự quy định ai được xem các bản ghi. Bài [Chọn từ nhiều bản ghi trong Blade](/guides/blade-remote-select) hướng dẫn viết route, form sửa và phần kiểm tra trên server.
+
 ## Hỏi trước khi thực hiện
 
 Blade không có thẻ `confirm`, vì hộp thoại này do plugin Alpine cung cấp. Bạn gắn `x-ispa-confirm` vào nút submit hoặc liên kết. Khi người dùng bấm, hộp thoại sẽ hỏi trước, bấm Cancel thì dừng lại, bấm OK thì thao tác được thực hiện. Nếu muốn nút OK có màu đỏ, hãy thêm `.danger`. Phần tử phải nằm trong một component Alpine, nên khi chưa có, bạn cần thêm `x-data`. Nếu thiếu, thao tác sẽ chạy ngay mà không hỏi gì.
@@ -203,6 +214,8 @@ Bạn có thể truyền thẳng một paginator vào `data-source` của bảng
 Với `$posts = Post::paginate(10)`, bảng lấy tổng số bản ghi, số dòng mỗi trang và tham số trang từ paginator, còn các liên kết giữ nguyên những tham số khác trên địa chỉ. Nếu bạn khai báo key nào trong `pagination` thì key đó được ưu tiên. `simplePaginate()` và `cursorPaginate()` không có tổng số bản ghi, nên bảng chỉ hiển thị các dòng mà không có số trang. Khi đó, bạn đặt `{{ $posts->links() }}` bên dưới bảng.
 
 Cách này dùng được từ bản 2026.12.26. Với bản cũ hơn, truyền paginator vào sẽ ra mười dòng trống, vì vậy bạn phải truyền `$posts->items()` kèm `:pagination="['total' => $posts->total(), 'pageSize' => $posts->perPage()]"`.
+
+Trên điện thoại, bảng có thể hiển thị mỗi bản ghi thành các cặp nhãn và giá trị. Bạn chỉ cần thêm `stack`, xem [Bảng trên điện thoại và trong drawer](/guides/responsive-table).
 
 ## Component trong ô của bảng
 

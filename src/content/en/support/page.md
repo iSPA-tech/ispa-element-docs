@@ -3,7 +3,7 @@ title: Status and support
 description: What the beta label on the components means, how often a release comes out, who maintains iSPA Element, and where to ask, report a fault or report a vulnerability.
 ---
 
-This page says how far the library is and what you can expect from the people behind it. It is about version 2026.12.27.
+This page says how far the library is and what you can expect from the people behind it. It is about version 2026.12.28.
 
 ## What beta means
 
@@ -19,7 +19,13 @@ You can use it in production if you install an exact version, read the upgrade n
 
 The current packages began on 14 December 2026 and have had a new version almost every day since then. Expect frequent releases, and move to a new one when you need something in it, not each time.
 
-A version such as `2026.12.27` has the year, the month and a counter. The last number counts the releases of the month and is not a day. The [releases on GitHub](https://github.com/iSPA-tech/ispa-element/releases) have the dates.
+A version such as `2026.12.28` has the year, the month and a counter. The last number counts the releases of the month and is not a day. The [releases on GitHub](https://github.com/iSPA-tech/ispa-element/releases) have the dates.
+
+## Read without a connection
+
+The documentation of a release is also a ZIP file: [the offline copy of 2026.12.28](https://github.com/iSPA-tech/ispa-element/releases/download/v2026.12.28/ispa-element-docs-2026.12.28.zip). Unpack it and open `index.html` in a browser. It has the pages and the search in three languages. The live examples, the playground, the pictures and the applications are only on the web.
+
+You may copy, change and pass on the text of the documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) when you name iSPA as the source. The code examples are under the MIT license.
 
 ## Who maintains it
 

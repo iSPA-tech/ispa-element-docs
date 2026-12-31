@@ -52,7 +52,7 @@ php artisan serve
 ## What you get
 
 - A layout with navigation, a light and a dark theme, from 360 px wide.
-- A list with search and pages.
+- A list with search and pages. On a phone, the table shows each record as labels and values.
 - Adding and editing in a dialog, and deleting after a question.
 - Checks at the fields, also for a refusal that comes from the server.
 - The empty and error states, with a button to try again, and in Vue and React the loading state.

@@ -185,7 +185,7 @@ const en = {
         items: [
             'Every component is in beta. It is released and checked, but its names and behaviour can still change with a release.',
             'The packages differ. React, HTML, Svelte and Astro have the components that most pages use, but no menu, upload or chart, for example.',
-            'Blade has no chart. React has no form component that checks fields: it shows the errors that your form library gives it.',
+            'Blade has no chart. React has a hook for forms and no form component. A table that stacks on a phone is in Vue, React and Blade only.',
             'A version is the year, the month and a counter, not a semantic version. Pin the exact number, and read the upgrade notes before you change it.',
             'The browser checks run in Chromium. Try the pages that matter to you in Safari and Firefox.',
             'The Vue components can be drawn on a server from 2026.12.27, but no Nuxt application was tested.',
@@ -412,7 +412,7 @@ const vi: HomeMessages = {
         items: [
             'Mọi component đều đang ở giai đoạn beta. Component đã được phát hành và kiểm tra, nhưng tên gọi và cách hoạt động vẫn có thể thay đổi giữa các phiên bản.',
             'Số component ở mỗi package một khác. React, HTML, Svelte và Astro có đủ những component mà phần lớn các trang cần, nhưng chưa có menu, upload hay biểu đồ.',
-            'Bản Blade chưa có biểu đồ. Bản React không có component form tự kiểm tra dữ liệu mà chỉ hiển thị lỗi do thư viện form của bạn đưa vào.',
+            'Blade không có biểu đồ. React có hook cho form nhưng không có component form. Chỉ Vue, React và Blade có bảng tự xếp lại theo chiều dọc trên điện thoại.',
             'Số phiên bản gồm năm, tháng và số thứ tự, không theo semantic version. Bạn nên cài cố định một phiên bản và đọc ghi chú nâng cấp trước khi đổi sang bản khác.',
             'Việc kiểm thử tự động chỉ chạy trên Chromium. Bạn nên mở thử các trang quan trọng của mình trên Safari và Firefox.',
             'Từ bản 2026.12.27, component Vue đã render được trên server, nhưng chưa có ứng dụng Nuxt nào được thử.',
@@ -637,7 +637,7 @@ const es: HomeMessages = {
         items: [
             'Todos los componentes están en fase beta. Están publicados y comprobados, pero sus nombres y su comportamiento todavía pueden cambiar de una versión a otra.',
             'Los paquetes son distintos. React, HTML, Svelte y Astro tienen los componentes que usa la mayoría de las páginas; no tienen, por ejemplo, menú, carga de archivos ni gráficos.',
-            'Blade no tiene gráficos. React no tiene un componente de formulario que valide los campos: muestra los errores que le da tu biblioteca de formularios.',
+            'Blade no tiene gráficos. React tiene un hook para formularios, pero no un componente. Solo Vue, React y Blade tienen una tabla que se apila en el teléfono.',
             'Una versión se compone del año, el mes y un contador; no es una versión semántica. Fija el número exacto y lee las notas de actualización antes de cambiarlo.',
             'Las comprobaciones en el navegador se ejecutan en Chromium. Prueba en Safari y Firefox las páginas que te importan.',
             'Los componentes de Vue se pueden renderizar en un servidor desde la versión 2026.12.27, pero no se ha probado ninguna aplicación de Nuxt.',

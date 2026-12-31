@@ -1,0 +1,1 @@
+import{r,t}from"./react-BGeTyO1f.js";var n=r();t();var e=n.createContext({t:(r,t)=>t}),i=()=>n.useContext(e);export{i as t};

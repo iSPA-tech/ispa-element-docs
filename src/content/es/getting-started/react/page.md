@@ -13,7 +13,7 @@ Esta página explica la configuración y las opciones. Para construir una págin
 npm install --save-exact @ispa-tech/element-react @ispa-tech/element-css
 ```
 
-En una aplicación, `--save-exact` escribe la versión exacta en `package.json`; guarda también el lockfile en el repositorio. Los números no son versiones semánticas. `2026.12.27` es el año, el mes y un contador, así que un rango con `^` acepta todas las versiones posteriores del año, incluidas las que cambian el comportamiento. Además, el adaptador exige exactamente su misma versión de `@ispa-tech/element-css`. Actualiza ambos a la vez, a propósito, después de leer [Actualización](/guides/upgrading).
+En una aplicación, `--save-exact` escribe la versión exacta en `package.json`; guarda también el lockfile en el repositorio. Los números no son versiones semánticas. `2026.12.28` es el año, el mes y un contador, así que un rango con `^` acepta todas las versiones posteriores del año, incluidas las que cambian el comportamiento. Además, el adaptador exige exactamente su misma versión de `@ispa-tech/element-css`. Actualiza ambos a la vez, a propósito, después de leer [Actualización](/guides/upgrading).
 
 ## Carga los estilos
 
@@ -25,9 +25,33 @@ import '@ispa-tech/element-css/all.css'
 
 Sin una hoja de estilos, los componentes funcionan, pero no tienen apariencia.
 
-{% callout title="Solo los estilos que usas" %}
-Para una página más ligera, importa `tokens.css` una vez y los archivos de los componentes que uses, como `button.css`. Algunos componentes necesitan más de un archivo: un modal, por ejemplo, también necesita `button.css`. El [readme del paquete](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) enumera los archivos de cada componente.
-{% /callout %}
+Esta es la opción predeterminada y funciona con cualquier herramienta.
+
+### Solo los estilos que usas
+
+A partir de la versión 2026.12.28 hay una segunda entrada, `/styled`. Tiene los mismos componentes, y cada uno trae sus propios estilos. La eliges con el import: carga `tokens.css` una vez en lugar de `all.css` e importa los componentes desde `/styled`:
+
+```tsx
+import '@ispa-tech/element-css/tokens.css' // once, where the application starts
+import { IButton, ITable } from '@ispa-tech/element-react/styled'
+```
+
+Que esto ahorre algo depende de tu herramienta:
+
+| Herramienta | Con `/styled` |
+| --- | --- |
+| Vite | Solo los estilos de los componentes que importas |
+| Next.js con Turbopack | Los estilos que no se usan quedan fuera |
+| Next.js con webpack | La página se ve igual y no se ahorra nada |
+| esbuild por sí solo | La página se ve igual y no se ahorra nada |
+| Node.js o un ejecutor de pruebas que carga el propio paquete | Se detiene en los archivos CSS. Usa allí la entrada principal, o deja que la herramienta incluya el paquete en su bundle, como con `ssr.noExternal` en Vite |
+
+En el [proyecto inicial de React](/starters#react), compilado con Vite, los estilos pasaron de unos 40 kB a 19 kB con gzip. Tu cifra depende de los componentes que uses, así que mide tu propia compilación. Los scripts conservan su tamaño.
+
+- **No cargues además `all.css`.** Contiene otra vez todos los estilos.
+- **Orden.** Los estilos de las dos entradas no están en ninguna capa de cascada, así que las utilidades de Tailwind no tienen prioridad sobre ellos. Para que la tengan, conserva la entrada principal e importa los archivos en una capa de tu propio CSS: `@import "@ispa-tech/element-css/button.css" layer(components);`. El [readme del paquete](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) enumera los archivos de cada componente.
+
+Esto es solo para React. El paquete de Vue obtiene sus estilos de tu compilación de Tailwind.
 
 Si tu propia página usa Tailwind CSS 4 y quieres utilidades como `bg-surface` y `text-ink`, instala `@ispa-tech/element-tokens` con la misma versión y añádelo después de Tailwind:
 
@@ -69,7 +93,8 @@ export function Profile() {
 - Los atributos tienen sus nombres de React: `ariaLabel` en las tablas de las páginas de componentes es aquí `aria-label`.
 - Un modal y un drawer no se cierran solos. Cambia `open` en `onClose`.
 - Pasa al árbol y a la tabla un array nuevo cuando cambien sus datos. El árbol no ve un cambio dentro del array anterior.
-- No hay ningún componente de formulario que compruebe los campos. `IFormItem` muestra la etiqueta, la indicación y el `error` que le pases, así que cualquier biblioteca de formularios funciona con él.
+- No hay ningún componente de formulario, sino un hook, `useIspaForm`: comprueba los campos y envía una sola vez; consulta [Formularios en React](/guides/react-form). `IFormItem` también muestra cualquier `error` que le pases, así que una biblioteca de formularios funciona igualmente con él.
+- En un teléfono, una tabla puede mostrar cada registro como etiquetas y valores; consulta [Una tabla en un teléfono y en un drawer](/guides/responsive-table).
 
 ## Mensajes, preguntas y tema
 
@@ -130,11 +155,13 @@ El `onOk` de un modal puede devolver una promesa. Hasta que se resuelva o se rec
 </IModal>
 ```
 
+`destroyOnClose` elimina el contenido de un diálogo cerrado, para que un formulario que esté dentro empiece vacío la próxima vez. Está desactivado de forma predeterminada.
+
 Cuando la promesa se rechaza, el diálogo sigue abierto y vuelve a funcionar. Muestra tú mismo el error y pon un límite de tiempo a la petición, porque una promesa que nunca se resuelve ni se rechaza deja el diálogo abierto.
 
 **Fechas que no se pueden leer.** Desde la versión 2026.12.25, un selector de fecha u hora conserva en el campo el texto rechazado, con el motivo, y detiene el envío del formulario. Una página sin formulario obtiene el motivo de `onTextError` y guarda solo mientras el motivo está vacío. El valor es un `Date`; [Fechas y horas](/guides/dates) muestra cómo enviar un día sin perder ninguno.
 
-**Errores del servidor.** Pasa el mensaje a `error` de `IFormItem`; consulta [Muestra los errores del servidor en un formulario](/guides/server-errors#react).
+**Errores del servidor.** `setErrors` del hook de formulario los coloca en sus campos; consulta [Muestra los errores del servidor en un formulario](/guides/server-errors#react).
 
 ## Búsqueda en un servidor
 
@@ -218,6 +245,8 @@ export default function Page() {
 - **Formularios y server actions.** Los campos envían su valor con su `name`, así que un server action los lee desde `FormData`. Un switch envía `on`, o nada cuando está desactivado. El campo numérico y los selectores de fecha envían el texto que muestran.
 - **Diálogos.** Un modal y un drawer se renderizan en el navegador, así que su contenido no está en el HTML del servidor.
 - **Fechas.** El servidor no conoce la zona horaria de quien lee. Pasa a un selector de fecha un `Date` construido a partir de un día, `new Date(2027, 0, 15)`, y no uno construido a partir de un instante, como `new Date('2027-01-15T00:00:00Z')`.
+
+**Enlaces y tu router.** Un breadcrumb, un stat tile y un botón con `href` son enlaces normales, que vuelven a cargar la página. A partir de la versión 2026.12.28, `<main onClick={routeLinks(navigate)}>` entrega estos clics al router de tu aplicación. `navigate` es la función de tu router que recibe una dirección.
 
 El repositorio tiene [una aplicación pequeña](https://github.com/iSPA-tech/ispa-element/tree/main/examples/next) con un formulario, una tabla y un drawer.
 

@@ -18,7 +18,7 @@ reduced:
 - Giá trị được chốt khi người dùng rời khỏi ô hoặc nhấn Enter. Lúc này, số nằm ngoài `min` và `max` được đưa về giới hạn, rồi làm tròn theo `precision`. Nếu nội dung không phải là số, ô quay về giá trị trước đó.
 - Trong Vue và React, nếu form được gửi khi focus còn ở trong ô, giá trị cũng được chốt như vậy trước khi gửi, nên dữ liệu gửi đi đúng với những gì ô đang hiển thị. Nếu phải đến lần render sau trang mới có số mới, component chờ lần render đó rồi gửi lại, và trang chỉ nhận một event `submit`. Trang React không nhận số mới thì sẽ nhận `submit` sau một giây.
 - Nếu trang đặt giá trị mới trong lúc ô đang có focus (ví dụ khi reset), giá trị đó thay thế nội dung đã gõ, trừ khi nội dung ấy vốn đã là đúng số đó.
-- Dấu thập phân là dấu chấm.
+- Dấu thập phân là dấu chấm. React Native và Flutter còn đọc được dấu phẩy, vì bàn phím số của điện thoại dùng tiếng Việt chỉ có dấu này. Nội dung có nhiều hơn một dấu thì không đọc được.
 
 ## Giới hạn tác động thế nào đến giá trị đã gõ
 
@@ -27,7 +27,7 @@ reduced:
 | Adapter | Trong lúc gõ | Khi rời ô hoặc nhấn Enter | Form được gửi mà không qua hai thao tác trên (`requestSubmit()` trong script) |
 |---|---|---|---|
 | Vue, React | số ngoài giới hạn không được báo cho trang, giá trị vẫn là số hợp lệ gần nhất trước đó | giá trị thành giới hạn gần nhất và được báo cho trang | giống như khi rời ô |
-| React Native, Flutter | như trên | như trên | không có form, nên giá trị là số hợp lệ gần nhất trước đó chứ không phải nội dung trong ô |
+| React Native, Flutter | như trên | như trên, và cả khi người dùng nhấn một control của package (React Native) hoặc chạm ra ngoài ô (Flutter), trước khi handler của nó chạy | giá trị là số hợp lệ gần nhất trước đó chứ không phải nội dung trong ô. Bạn hãy rời khỏi ô trước (`Keyboard.dismiss()`, `unfocus()`) rồi gửi sau lần render kế tiếp. Số đang gõ dở khi màn hình của nó đóng lại sẽ không được báo ra |
 | Blade với Alpine | như trên, đối với `change` và `x-model` | nội dung thành giới hạn gần nhất | gửi đúng nội dung đã gõ |
 | Blade không có JavaScript | không xử lý | không xử lý | gửi đúng nội dung đã gõ, vì `min` và `max` chỉ để trình đọc màn hình đọc lên |
 | Svelte, Astro, HTML | không xử lý | không xử lý | đây là ô `type="number"` gốc nên trình duyệt chặn lần gửi và nêu lý do, trừ khi form có `novalidate` hoặc nút có `formnovalidate` |

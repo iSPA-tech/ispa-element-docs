@@ -44,6 +44,68 @@ git diff                                                        # review, test, 
 
 The [readme of the package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) has the other options, such as `--offline`, `--json` and `--report`.
 
+## Changes in 2026.12.28
+
+Nothing in the code of a web application has to change. New settings are off until you use them. Look at the first two points if you have tests, and at the last part if you have a phone app.
+
+- **The list of a select** has the name of the label of its field, in Vue, React and Blade. It had the placeholder before. A test that looks for `getByLabel('Country')` may find two elements: use `getByRole('combobox', { name: 'Country' })`.
+- **The message under a field** starts 2 px lower, and 6 px lower in Blade. Pictures in tests can differ.
+- **Blade and the npm package `@ispa-tech/element-alpine`** have to move together, because the new views need the new script.
+
+**New, if you want it:**
+
+| What | Where | Read |
+| --- | --- | --- |
+| A table that shows labels and values in a narrow box: `stack`, `fold`, `label`, `caption` | Vue, React, Blade | [A table on a phone and in a drawer](/guides/responsive-table) |
+| A hook for forms: `useIspaForm` | React | [Forms in React](/guides/react-form) |
+| Only the styles you use: `@ispa-tech/element-react/styled` | React | [Only the styles you use](/getting-started/react#only-the-styles-you-use) |
+| A select that asks your application: `remote` | Blade | [Choose from many records in Blade](/guides/blade-remote-select) |
+| Errors of a 422 answer at the fields: `$ispaErrors` | Blade | [Show server errors in a form](/guides/server-errors#a-blade-form-that-a-script-sends) |
+| Other formats to type: `inputFormats` | Vue, React, Blade | [Dates and times](/guides/dates#other-formats-to-type) |
+| No `'unsafe-eval'`, with `@alpinejs/csp` | Blade | [Blade without unsafe-eval](/guides/existing-project#blade-without-unsafe-eval) |
+| `destroyOnClose` on a modal | React | [Forms and dialogs that save](/getting-started/react#forms-and-dialogs-that-save) |
+| `routeLinks` for the router of your application | React, Vue | [Next.js](/getting-started/react#next-js) |
+| The level of the title of an alert: `headingLevel` | Vue, React, Svelte, Astro, Blade | [Alert](/components/alert) |
+
+**Work of your own that can go:**
+
+- Blade: the `@source` line for `element-blade/src`, and the CSS rule that gave a checkbox and a radio their focus ring beside `@tailwindcss/forms`.
+- Blade: a search field with radio buttons in place of a select for many records.
+- React: your own state for values, messages and the busy button of a form.
+- Vue, React, Blade: a second list of cards for phones beside the table.
+- Tailwind CSS 3 with `element-css`: a copy of the stylesheet in the public folder.
+
+### React Native and Flutter
+
+No name changed. These parts behave differently, so look for them in your app:
+
+| Part | Before | Now | In your code |
+| --- | --- | --- | --- |
+| Popconfirm whose action fails, both | It closed, which looked like success | It stays open, so that the person can try again | Show the error yourself. Remove code that opened it again |
+| Popconfirm with `danger`, Flutter | The focus started on OK | It starts on Cancel | A test that presses Enter to delete has to change |
+| Modal while the work of OK runs, both | Cancel and Back closed it, although the work could still succeed | They do nothing until it ends | Give your request a time limit. In React Native set `open` to close it all the same, in Flutter use `Navigator.pop` |
+| Number field, React Native | A button could save the number from before | A press on a button of the package takes the typed number first | For a `Pressable` of your own, call `Keyboard.dismiss()` in `onPressIn` |
+| Number field, Flutter | A decimal comma was dropped | `12,5` is 12.5 | Remove a `parser` that you wrote for the comma only |
+| Date picker with a value in UTC, Flutter | The answer was a local time with the same clock | The answer is in UTC, with the day and the time that were shown | See below |
+| Editable text that gets another value while it is edited, both | The text could be saved to the new record | The edit ends | Give each record its own `key` |
+
+**If your Flutter app corrected the time zone itself,** check that code. When you give `IDatePicker` or `IRangePicker` a value in UTC, the answer is now right as it is:
+
+```dart
+// Give and take UTC. No correction is needed any more.
+IDatePicker(value: meeting, showTime: true, onChanged: (picked) => setState(() => meeting = picked));
+```
+
+| Your correction | With 2026.12.28 |
+| --- | --- |
+| `DateTime.utc(picked.year, picked.month, picked.day, picked.hour, picked.minute)` | Still right. You can remove it |
+| `picked.toUtc().add(picked.timeZoneOffset)` | Still right, because the offset of a UTC value is zero. You can remove it |
+| `picked.toUtc().add(DateTime.now().timeZoneOffset)` | **Wrong now.** It moves the time a second time. Remove it |
+
+A value in local time gives an answer in local time, as before. To show a UTC moment on the clock of the person, pass `value.toLocal()`, and send `picked.toUtc()`.
+
+These changes were tried in simulators of iOS and Android. They were not tried on a real phone, with a real Vietnamese keyboard or with a screen reader.
+
 ## Changes in 2026.12.27
 
 Nothing in your code has to change. A test may: look at the first two points.

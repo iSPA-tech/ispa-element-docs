@@ -96,7 +96,28 @@ Nếu ô ngày không nằm trong form, không có gì ngăn mã của bạn lư
 | --- | --- | --- |
 | `@text-error` | `onTextError` | `x-on:text-error` |
 
-Picker chỉ đọc được đúng định dạng mà nó hiển thị, nên bạn hãy ghi định dạng này cạnh ô nhập, như `extra` trong ví dụ ở trên.
+Bạn nên ghi định dạng cần gõ cạnh ô nhập, như `extra` trong ví dụ ở trên.
+
+## Các định dạng khác khi gõ
+
+Mặc định, picker chỉ đọc được đúng `format` mà nó hiển thị. Một ô hiện `31 Dec 2026` thì dễ đọc nhưng gõ lại lâu. Từ bản 2026.12.28, `inputFormats` khai báo thêm những cách viết khác mà ô nhập chấp nhận, trong Vue, React và Blade:
+
+| Vue | React | Blade |
+| --- | --- | --- |
+| `:input-formats="['D/M/YYYY', 'YYYYMMDD']"` | `inputFormats={['D/M/YYYY', 'YYYYMMDD']}` | `:input-formats="['D/M/YYYY', 'YYYYMMDD']"` |
+
+Với `format="D MMM YYYY"`, người dùng gõ hoặc dán `31/12/2026` thì ô nhập hiển thị `31 Dec 2026`. Giá trị bạn lưu vẫn ở dạng như trước.
+
+- **`format` được thử trước.** Các định dạng khác chỉ được dùng khi nội dung không khớp với nó.
+- **Picker không đoán.** Thứ tự ngày và tháng lấy từ danh sách của bạn, không lấy theo ngôn ngữ của trang hay của trình duyệt. Nếu bạn khai báo cả `D/M/YYYY` lẫn `M/D/YYYY`, nội dung `01/02/2027` khớp với hai ngày khác nhau nên bị báo lỗi. Vì vậy chỉ khai báo một trong hai.
+- `D` và `M` nhận một hoặc hai chữ số, còn `DD` và `MM` luôn cần đủ hai. `YY` là một năm từ 2000 đến 2099.
+- Khi picker có chọn giờ, định dạng không có giờ sẽ giữ nguyên giờ của giá trị hiện tại, hoặc lấy 00:00.
+- Week picker không dùng danh sách này.
+- Trong Blade khi không có JavaScript, nội dung được gửi đi đúng như đã gõ, nên chỉ server đọc được.
+
+## Khi nào nội dung gõ trở thành giá trị
+
+Trong lúc người dùng đang gõ, chưa có gì được kiểm tra và giá trị của bạn chưa thay đổi. Nội dung chỉ được đọc khi người dùng nhấn Enter, rời khỏi ô hoặc gửi form. Nhấn Escape thì nội dung đang gõ bị bỏ và giá trị cũ hiện lại.
 
 ## Những ngày không được chọn
 

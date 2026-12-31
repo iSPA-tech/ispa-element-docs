@@ -15,7 +15,7 @@ Necesitas Node.js 22.12 o posterior con npm. Conviene que ya hayas escrito algú
 npm create vite@latest my-products -- --template vue-ts --no-interactive
 cd my-products
 npm install
-npm install --save-exact @ispa-tech/element-vue@2026.12.27 @ispa-tech/element-tokens@2026.12.27 dayjs
+npm install --save-exact @ispa-tech/element-vue@2026.12.28 @ispa-tech/element-tokens@2026.12.28 dayjs
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 
@@ -458,5 +458,6 @@ Hay más en [Solución de problemas](/guides/troubleshooting).
 ## Siguientes pasos
 
 - **Usa tu propia API.** Cambia solo `src/api.ts`. Un controlador de Laravel que filtre por `search`, devuelva `Product::paginate(5)` y llame a `$request->validate()` responde en este formato; dale a `price` el cast `float` en el modelo, para que llegue como número. Tu API necesita un inicio de sesión y tiene que comprobar ella misma cada permiso.
-- **Guarda la búsqueda en la dirección,** para que el botón Atrás y un enlace compartido funcionen, y muestra tarjetas en el teléfono: el [proyecto inicial de Vue](/starters#vue) hace ambas cosas.
+- **Guarda la búsqueda en la dirección,** para que el botón Atrás y un enlace compartido funcionen: el [proyecto inicial de Vue](/starters#vue) lo hace.
+- **¿Más columnas?** [Una tabla en un teléfono y en un drawer](/guides/responsive-table) muestra cada registro como etiquetas y valores cuando la tabla se vuelve estrecha.
 - Consulta otros componentes en sus [páginas](/components) y define tus propios colores con los [temas](/guides/theming).

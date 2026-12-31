@@ -22,9 +22,9 @@ A parent calls and asks for a seat in the ceramics course on Tuesday. The person
 
 {% screenshot name="courses-list" alt="The list of courses with the search field, two filters, a bar of seats in each row and the page numbers" caption="Page 2 of the course list. The page numbers are links that Laravel made." /%}
 
-{% screenshot name="courses-enrol" alt="The dialog to enrol a student, with two students found and the choice between a seat and the waiting list" caption="Enrolling. The server answers the search for the student with a piece of Blade." /%}
+{% screenshot name="courses-enrol" alt="The dialog to enrol a student, with two students found and the choice between a seat and the waiting list" caption="Enrolling. The select asks the server for students while a name is typed." /%}
 
-{% screenshot name="courses-phone" alt="Three screens of the course application on a phone: today, a course and the dialog to enrol a student" caption="On a phone, tables become cards." /%}
+{% screenshot name="courses-phone" alt="Three screens of the course application on a phone: today, a course and the dialog to enrol a student" caption="On a phone, each row of a table becomes a block of labels and values." /%}
 
 ## How Laravel and the components share the work
 

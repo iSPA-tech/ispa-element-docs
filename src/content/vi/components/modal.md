@@ -21,7 +21,7 @@ Hộp thoại không bao giờ tự đóng mà chỉ báo cho trang biết. Comp
 
 ## Hành vi
 
-- Phần nội dung được render khi modal mở lần đầu và được giữ lại cho các lần sau. Nếu muốn gỡ nội dung mỗi khi đóng, bạn đặt `destroyOnClose`.
+- Phần nội dung được render khi modal mở lần đầu và được giữ lại cho các lần sau. Với `destroyOnClose` (Vue, React), nội dung được gỡ sau khi hộp thoại đã đóng xong, nên form bên trong bắt đầu lại từ đầu.
 - Khi `confirmLoading` là true, tức là chưa biết kết quả, mọi yêu cầu đóng đều bị bỏ qua, nút Cancel và nút đóng bị vô hiệu hóa. Trang vẫn có thể tự đóng hộp thoại.
 - Trong React và Svelte, `onOk` / `onok` có thể trả về một promise, và hộp thoại cũng bị khóa như trên cho đến khi promise kết thúc (trong Svelte còn bị khóa khi `confirmLoading` là true). Sau đó, dù promise thành công hay bị reject, người dùng lại đóng được hộp thoại. Trong Svelte, hộp thoại tự đóng khi promise thành công, trừ khi promise trả về `false`. Trong React thì trang phải tự đóng.
 - Trong Blade, listener của `ispa-ok` có thể gọi `event.detail.wait(promise)`. Hộp thoại cũng bị khóa như trên cho đến khi promise kết thúc, và nút OK không phát `ispa-ok` lần thứ hai. Khi promise thành công, hộp thoại đóng, hoặc form của `okForm` được gửi. Khi promise bị reject, hộp thoại vẫn mở, không có gì được gửi và người dùng có thể bấm OK lại. Nếu trong lúc chờ trang đã đóng hộp thoại thì kết quả của promise không còn tác động đến hộp thoại, kể cả khi hộp thoại đã được mở lại. Còn nếu không gọi `wait`, hộp thoại đóng ngay, và nút OK dạng submit gửi form ngay.
@@ -47,6 +47,7 @@ Hộp thoại không bao giờ tự đóng mà chỉ báo cho trang biết. Comp
 - `wrapClassName` được thêm vào thẻ `<dialog>` gốc, còn `class` và `style` đặt trên component được chuyển đến panel.
 - `fullscreen` làm panel lấp đầy viewport, không còn chiều rộng riêng, khoảng cách phía trên, margin hay bo góc. Phần đầu và phần chân nằm yên tại chỗ, còn phần nội dung chiếm chiều cao còn lại và cuộn được.
 - `bodyStyle` là một object chứa các thuộc tính CSS, được đặt lên phần tử nội dung.
+- Trong React Native và Flutter, promise hoặc future của `onOk` cũng có tác dụng như trên. Nút Cancel, nút đóng, vùng tối phía sau và thao tác quay lại không làm gì cho đến khi nó kết thúc.
 
 ## Blade: hộp thoại đã mở sẵn sau khi tải lại trang
 

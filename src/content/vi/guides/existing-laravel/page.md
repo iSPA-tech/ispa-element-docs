@@ -26,8 +26,8 @@ Nếu bắt buộc phải ở lại phiên bản 3, bạn chưa dùng được p
 ## 2. Cài đặt
 
 ```bash
-composer require ispa-tech/element-blade:2026.12.27
-npm install --save-exact @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
+composer require ispa-tech/element-blade:2026.12.28
+npm install --save-exact @ispa-tech/element-alpine@2026.12.28 @ispa-tech/element-tokens@2026.12.28
 ```
 
 Cả ba package phải có cùng số phiên bản. Riêng Alpine.js thì lấy từ dự án của bạn, vì Breeze và Livewire đều có sẵn. Nếu dự án chưa có, bạn chạy thêm `npm install alpinejs`.
@@ -40,12 +40,11 @@ Trong `resources/css/app.css`, đặt các dòng sau ngay bên dưới `@import 
 @import "@ispa-tech/element-tokens";
 @import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
 - **Thứ tự các dòng rất quan trọng.** `@theme` của bạn nằm sau những dòng này, nên khi hai bên có biến trùng tên, chẳng hạn `--color-primary`, màu của bạn được ưu tiên.
-- **Giữ lại dòng có `src`.** Tailwind không đọc các thư mục mà git bỏ qua, trong đó có `vendor`. Nếu thiếu dòng này, ô chọn ngày sẽ xếp các ngày thành một cột.
+- **Giữ cả hai dòng `@source`.** Tailwind không đọc các thư mục mà git bỏ qua, và `vendor`, `node_modules` nằm trong số đó.
 - **Các trang của bạn có dùng `dark:` và theo cài đặt của máy không?** Khi có `dark-variant.css`, chúng chuyển sang theo theme của thư viện. Dòng lệnh đặt theme này nằm ở bước 5.
 - Bỏ `dark-variant.css` nếu CSS của bạn đã tự khai báo `@custom-variant dark`.
 
@@ -80,13 +79,7 @@ Nếu có layout khác dành cho khách chưa đăng nhập, bạn cũng đặt 
 
 ### Plugin cho form
 
-Breeze còn cài sẵn `@tailwindcss/forms`. Khi có plugin này, checkbox và radio của thư viện không hiện viền focus lúc người dùng di chuyển bằng bàn phím. Bạn thêm đoạn sau vào cuối `app.css`:
-
-```css
-@layer components {
-  :is(.i-checkbox, .i-radio) input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-}
-```
+Breeze còn cài sẵn `@tailwindcss/forms`, và bạn không phải làm gì thêm cho plugin này. Nếu trước đây bạn đã chép rule viền focus cho `.i-checkbox` và `.i-radio` từ phiên bản cũ của trang này thì có thể xóa đi, vì từ bản 2026.12.28 package đã tự có viền này.
 
 ## 4. Thêm script
 
@@ -412,61 +405,33 @@ Trong lúc đang được gửi, form có thuộc tính `data-sending`. Bạn đ
 
 `<x-ispa::select show-search :options="$companies" />` tìm kiếm ngay trong trình duyệt. Mọi lựa chọn đều nằm sẵn trong trang, nên cách này phù hợp với khoảng vài trăm lựa chọn.
 
-**Nếu có nhiều bản ghi hơn thì chưa có component nào đáp ứng.** Trong package Blade, cả select lẫn auto-complete đều không tải được lựa chọn từ server của bạn. Cách gần nhất là tự viết một trường gồm ô tìm kiếm và các kết quả ở dạng radio. Tạo file `resources/views/components/company-picker.blade.php`:
+Khi có nhiều bản ghi hơn, `remote` cho phép select hỏi ứng dụng của bạn trong lúc người dùng gõ. Route cho việc này đã được tạo ở bước 8. Bạn đặt đoạn sau vào `customer-form.blade.php`, sau trường thành phố:
 
 ```blade
-@php
-    $chosen = \App\Models\Company::find(old('company_id'), ['id', 'name']);
-@endphp
-<fieldset
-    class="mb-6"
-    x-data="{
-        found: @js($chosen ? [$chosen] : []),
-        picked: @js((string) $chosen?->id),
-        note: '',
-        latest: 0,
-        async search(text) {
-            const request = ++this.latest
-            const answer = await fetch('{{ route('companies.search') }}?search=' + encodeURIComponent(text), { headers: { Accept: 'application/json' } }).catch(() => null)
-            const companies = answer?.ok ? await answer.json() : null
-            if (request !== this.latest) return
-            const kept = this.found.filter((company) => String(company.id) === this.picked)
-            this.found = [...kept, ...(companies ?? []).filter((company) => String(company.id) !== this.picked)]
-            this.note = ! companies ? 'The search failed. Try again.' : companies.length ? '' : 'No company has this name.'
-        },
-    }"
->
-    <legend class="mb-1 text-sm">Company</legend>
-    <x-ispa::input aria-label="Search companies" placeholder="Type a part of the name" x-on:input.debounce.300ms="search($event.target.value)" x-on:keydown.enter.prevent="" />
-    <div class="mt-2 max-h-40 overflow-y-auto">
-        <template x-for="company in found" :key="company.id">
-            <label class="flex items-center gap-2 py-1 text-sm">
-                <input type="radio" name="company_id" :value="company.id" x-model="picked" class="accent-primary text-primary">
-                <span x-text="company.name"></span>
-            </label>
-        </template>
-    </div>
-    <p role="status" class="text-sm text-ink-muted" x-text="note"></p>
-    @error('company_id')<p class="text-sm text-danger-ink">{{ $message }}</p>@enderror
-</fieldset>
+<x-ispa::form-item name="company_id" label="Company" :html-for="$id.'-company'">
+    <x-ispa::select
+        :id="$id.'-company'"
+        name="company_id"
+        placeholder="Type a part of the name"
+        allow-clear
+        :remote="route('companies.search')"
+        remote-param="search"
+        :remote-map="['value' => 'id', 'label' => 'name']"
+        :options="fn (array $ids) => \App\Models\Company::whereKey($ids)->get(['id as value', 'name as label'])"
+    />
+</x-ispa::form-item>
 ```
 
-Đặt trường này vào `customer-form.blade.php`, sau trường thành phố:
-
-```blade
-<x-company-picker />
-```
-
-Form gửi đi id của công ty. Kết quả cũ về muộn không bao giờ thay thế kết quả mới hơn, và công ty đã chọn vẫn nằm trong danh sách khi người dùng tìm từ khóa khác. Trong Vue và React, select đã làm sẵn những việc này, xem phần [Tìm kiếm trên server](/getting-started/vue#tim-kiem-tren-server).
+Form gửi đi id của công ty, và kết quả cũ về muộn không bao giờ thay thế kết quả mới hơn. Hàm trong `options` cung cấp tên của công ty đã được chọn sẵn, chẳng hạn sau khi form bị trả lại. Ai được xem danh sách công ty là do route của bạn quyết định, ở đây route nằm sau đăng nhập. Cách phân trang một danh sách dài, form sửa và các phần còn lại có trong [Chọn từ nhiều bản ghi trong Blade](/guides/blade-remote-select).
 
 ## Giới hạn đã biết
 
 - File `app.css` lớn hơn trước, vì Tailwind ghi vào đó class của mọi component. Trong dự án thử nghiệm, sau khi nén gzip, file này tăng từ 12 kB lên 34 kB, còn script tăng từ 19 kB lên 97 kB.
 - Token thêm viền focus cho mọi phần tử chưa có viền riêng, kể cả trên các trang cũ của bạn.
-- Package Blade không có component nào tìm trên server trong lúc người dùng gõ, nên bạn phải tự viết trường này như ở bước 13. Bản Blade cũng không có chart.
-- Package Blade cần `'unsafe-eval'` trong Content Security Policy, xem [kết quả kiểm tra](/guides/existing-project#content-security-policy).
-- Với Livewire, một button có `wire:click` và một ô nhập có `wire:model.live` đã được thử với Livewire 4.4, còn cách khởi động script thì đã thử thêm với Livewire 3. Select hoặc switch nằm trong một component Livewire sẽ mất lựa chọn ở yêu cầu kế tiếp. Vì vậy, bạn hãy đặt nó trong `<div wire:ignore>` và gắn giá trị bằng `x-model="$wire.city"`. Các component khác chưa được thử với Livewire.
-- Toàn bộ hướng dẫn này đã được làm theo đúng từng chữ trên Chromium, với Laravel 13, Breeze 2 và SQLite.
+- Trong package Blade, select hỏi được server trong lúc người dùng gõ, còn auto-complete và cascader thì không. Bản Blade cũng không có chart.
+- Với bản build thông thường của Alpine, Content Security Policy phải có `'unsafe-eval'`. Dùng `@alpinejs/csp` thì không cần, xem [Blade không cần unsafe-eval](/guides/existing-project#blade-khong-can-unsafe-eval).
+- Livewire chưa được hỗ trợ chính thức. Một button có `wire:click` và một ô nhập có `wire:model.live` đã được thử với Livewire 4.4, còn cách khởi động script thì đã thử thêm với Livewire 3. Select hoặc switch nằm trong một component Livewire sẽ mất lựa chọn ở yêu cầu kế tiếp. Vì vậy, bạn hãy đặt nó trong `<div wire:ignore>` và gắn giá trị bằng `x-model="$wire.city"`. Các component khác chưa được thử với Livewire.
+- Toàn bộ hướng dẫn này đã được làm theo đúng từng chữ với phiên bản 2026.12.27, trên Chromium, với Laravel 13, Breeze 2 và SQLite. Với bản 2026.12.28, phần thay đổi của bước 3 và bước 13 được thử riêng.
 
 Bạn xem thêm ở trang [Trình duyệt được hỗ trợ và giới hạn đã biết](/guides/browser-support).
 

@@ -13,7 +13,7 @@ Trang này giải thích cách thiết lập và các tùy chọn. Nếu muốn 
 npm install --save-exact @ispa-tech/element-react @ispa-tech/element-css
 ```
 
-Với ứng dụng, bạn nên dùng `--save-exact` để ghi đúng một phiên bản vào `package.json`, và commit cả lockfile. Số phiên bản không theo semantic version mà gồm năm, tháng và số thứ tự, như `2026.12.27`. Vì vậy, khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi cách hoạt động. Ngoài ra, adapter cần `@ispa-tech/element-css` có đúng số phiên bản của nó. Chỉ nên nâng cấp khi bạn chủ động muốn vậy: đọc trang [Nâng cấp](/guides/upgrading) trước, rồi nâng cả hai package cùng lúc.
+Với ứng dụng, bạn nên dùng `--save-exact` để ghi đúng một phiên bản vào `package.json`, và commit cả lockfile. Số phiên bản không theo semantic version mà gồm năm, tháng và số thứ tự, như `2026.12.28`. Vì vậy, khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi cách hoạt động. Ngoài ra, adapter cần `@ispa-tech/element-css` có đúng số phiên bản của nó. Chỉ nên nâng cấp khi bạn chủ động muốn vậy: đọc trang [Nâng cấp](/guides/upgrading) trước, rồi nâng cả hai package cùng lúc.
 
 ## Nạp CSS
 
@@ -25,9 +25,33 @@ import '@ispa-tech/element-css/all.css'
 
 Nếu chưa nạp CSS, component vẫn hoạt động nhưng không có kiểu dáng.
 
-{% callout title="Chỉ lấy phần CSS cần dùng" %}
-Để trang nhẹ hơn, bạn có thể import `tokens.css` một lần, rồi chỉ import file của những component mình dùng, như `button.css`. Một số component cần nhiều hơn một file, ví dụ modal cần thêm `button.css`. [README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) liệt kê các file mà từng component cần.
-{% /callout %}
+Đây là cách mặc định và chạy được với mọi công cụ build.
+
+### Chỉ nạp phần style bạn dùng
+
+Từ bản 2026.12.28, package có thêm entry thứ hai là `/styled`. Entry này có cùng các component, nhưng mỗi component tự mang theo style của nó. Bạn chọn cách nào là ở dòng import: nạp `tokens.css` một lần thay cho `all.css`, rồi import component từ `/styled`:
+
+```tsx
+import '@ispa-tech/element-css/tokens.css' // once, where the application starts
+import { IButton, ITable } from '@ispa-tech/element-react/styled'
+```
+
+Có giảm được dung lượng hay không còn tùy công cụ bạn dùng:
+
+| Công cụ | Khi dùng `/styled` |
+| --- | --- |
+| Vite | Chỉ có style của những component bạn import |
+| Next.js với Turbopack | Style không dùng đến bị bỏ ra |
+| Next.js với webpack | Trang hiển thị y như cũ, không giảm được gì |
+| Chỉ dùng esbuild | Trang hiển thị y như cũ, không giảm được gì |
+| Node.js hoặc trình chạy test nạp thẳng package | Dừng ở các file CSS. Ở đó bạn dùng entry chính, hoặc để công cụ bundle luôn package, như `ssr.noExternal` trong Vite |
+
+Với [starter kit cho React](/starters#react) build bằng Vite, phần style giảm từ khoảng 40 kB xuống còn 19 kB sau khi nén gzip. Con số của bạn phụ thuộc vào những component bạn dùng, nên hãy đo trên bản build của mình. Dung lượng script thì giữ nguyên.
+
+- **Đừng nạp thêm `all.css`**, vì file này chứa lại toàn bộ style.
+- **Thứ tự.** Style của cả hai entry không nằm trong cascade layer nào, nên utility của Tailwind không đè được lên chúng. Nếu muốn utility được ưu tiên, bạn giữ entry chính và import các file vào một layer trong CSS của mình: `@import "@ispa-tech/element-css/button.css" layer(components);`. [README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) liệt kê các file mà từng component cần.
+
+Phần này chỉ dành cho React. Package Vue lấy style từ bản build Tailwind của bạn.
 
 Nếu trang của bạn dùng Tailwind CSS 4 và bạn muốn có các utility như `bg-surface` và `text-ink`, hãy cài `@ispa-tech/element-tokens` cùng phiên bản rồi import sau Tailwind:
 
@@ -69,7 +93,8 @@ export function Profile() {
 - Thuộc tính được viết theo tên của React. Ví dụ, `ariaLabel` trong bảng trên trang component thì ở đây là `aria-label`.
 - Modal và drawer không tự đóng, bạn phải đổi `open` trong `onClose`.
 - Khi dữ liệu của tree và table thay đổi, hãy truyền vào một mảng mới, vì tree không nhận ra thay đổi nằm bên trong mảng cũ.
-- Package không có component form để kiểm tra dữ liệu. `IFormItem` chỉ hiển thị nhãn, gợi ý và `error` bạn truyền vào, nhờ vậy dùng được với mọi thư viện form.
+- Package không có component form mà có hook `useIspaForm`, lo việc kiểm tra các trường và chỉ gửi một lần, xem [Form trong React](/guides/react-form). `IFormItem` cũng hiển thị mọi `error` bạn truyền vào, nên bạn vẫn dùng được thư viện form.
+- Trên điện thoại, bảng có thể hiển thị mỗi bản ghi thành các cặp nhãn và giá trị, xem [Bảng trên điện thoại và trong drawer](/guides/responsive-table).
 
 ## Thông báo, hộp thoại xác nhận và theme
 
@@ -130,11 +155,13 @@ Khi một nút gửi của form đang ở trạng thái `loading`, form không t
 </IModal>
 ```
 
+`destroyOnClose` gỡ nội dung của hộp thoại đã đóng, nhờ đó form bên trong trống lại ở lần mở sau. Mặc định tùy chọn này tắt.
+
 Khi promise bị reject, hộp thoại vẫn mở và thao tác lại được, còn việc hiển thị lỗi là phần của bạn. Hãy đặt giới hạn thời gian cho yêu cầu, vì nếu promise không bao giờ kết thúc thì hộp thoại cũng không bao giờ đóng được.
 
 **Ngày không đọc được.** Từ bản 2026.12.25, khi người dùng gõ ngày hoặc giờ không hợp lệ, ô chọn ngày và ô chọn giờ giữ nguyên nội dung đó, hiển thị lý do và không cho gửi form. Nếu trang không dùng form, bạn nhận lý do qua `onTextError` và chỉ lưu khi lý do là chuỗi rỗng. Giá trị của hai ô này là một `Date`. Trang [Ngày và giờ](/guides/dates) hướng dẫn cách gửi một ngày mà không bị lệch.
 
-**Lỗi từ server.** Bạn truyền nội dung lỗi vào `error` của `IFormItem`. Xem [Hiển thị lỗi từ server trong form](/guides/server-errors#react).
+**Lỗi từ server.** `setErrors` của form hook đưa lỗi về đúng trường. Xem [Hiển thị lỗi từ server trong form](/guides/server-errors#react).
 
 ## Tìm kiếm trên server
 
@@ -218,6 +245,8 @@ export default function Page() {
 - **Form và server action.** Các ô nhập gửi giá trị theo `name`, nên server action đọc được từ `FormData`. Switch gửi `on` khi bật và không gửi gì khi tắt, còn ô số và các ô chọn ngày gửi đúng phần chữ đang hiện trong ô.
 - **Hộp thoại.** Modal và drawer chỉ được render trên trình duyệt, nên nội dung bên trong không có trong HTML do server trả về.
 - **Ngày.** Server không biết múi giờ của người đọc. Vì vậy, bạn nên truyền cho ô chọn ngày một `Date` tạo từ ngày, như `new Date(2027, 0, 15)`, thay vì tạo từ một thời điểm như `new Date('2027-01-15T00:00:00Z')`.
+
+**Liên kết và router của bạn.** Breadcrumb, stat tile và button có `href` là liên kết thông thường, nên bấm vào sẽ tải lại trang. Từ bản 2026.12.28, `<main onClick={routeLinks(navigate)}>` chuyển các lượt bấm này cho router của ứng dụng. `navigate` là hàm của router nhận vào một địa chỉ.
 
 Trong repository có [một ứng dụng nhỏ](https://github.com/iSPA-tech/ispa-element/tree/main/examples/next) với form, table và drawer để bạn tham khảo.
 

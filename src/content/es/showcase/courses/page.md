@@ -22,9 +22,9 @@ Una madre llama y pide una plaza en el curso de cerámica del martes. Quien atie
 
 {% screenshot name="courses-list" alt="La lista de cursos con el campo de búsqueda, dos filtros, una barra de plazas en cada fila y los números de página" caption="Página 2 de la lista de cursos. Los números de página son enlaces que ha generado Laravel." /%}
 
-{% screenshot name="courses-enrol" alt="El diálogo para inscribir a un alumno, con dos alumnos encontrados y la elección entre una plaza y la lista de espera" caption="Una inscripción. El servidor responde a la búsqueda del alumno con un fragmento de Blade." /%}
+{% screenshot name="courses-enrol" alt="El diálogo para inscribir a un alumno, con dos alumnos encontrados y la elección entre una plaza y la lista de espera" caption="Una inscripción. El select pide alumnos al servidor mientras se escribe un nombre." /%}
 
-{% screenshot name="courses-phone" alt="Tres pantallas de la aplicación de cursos en un teléfono: Today, un curso y el diálogo para inscribir a un alumno" caption="En un teléfono, las tablas se convierten en tarjetas." /%}
+{% screenshot name="courses-phone" alt="Tres pantallas de la aplicación de cursos en un teléfono: Today, un curso y el diálogo para inscribir a un alumno" caption="En un teléfono, cada fila de una tabla se convierte en un bloque de etiquetas y valores." /%}
 
 ## Cómo se reparten el trabajo Laravel y los componentes
 

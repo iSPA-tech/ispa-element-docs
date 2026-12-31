@@ -1,7 +1,7 @@
 ---
 summary: "Campo para elegir una hora del día con columnas de horas, minutos y segundos, reloj de 12 o 24 horas y pasos configurables."
 keyboard:
-  - "En el campo: abre el panel y entra en él, en el día elegido o en el primer día habilitado"
+  - "En el campo: abre el panel y entra en él, en la hora elegida o en la primera hora habilitada"
   - "En el campo: confirma el texto escrito o abre el panel"
   - "Cierra el panel, descarta el borrador y el texto escrito y vuelve al campo. En el campo con el panel cerrado: descarta el texto escrito que no sea el valor"
   - "En el campo: cierra el panel y sale del campo. En el panel: va a la parada siguiente o anterior (cada columna, Now, OK); más allá de la última o de la primera, el panel se cierra y el foco continúa a partir del campo"

@@ -15,17 +15,18 @@ Trước khi đi vào từng lỗi, hãy kiểm tra hai điểm hay gây lỗi n
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
 
-**Blade.** Các view, mã PHP của package và plugin Alpine là ba nguồn riêng, cần khai báo đủ cả ba. Nếu thiếu dòng có `src`, ô chọn ngày sẽ xếp các ngày thành một cột. Các class trong hộp thoại của `$ispaConfirm` được gán từ JavaScript, nên nếu thiếu dòng cuối cùng, hộp thoại sẽ nằm ở góc trang, bị hẹp và có lớp nền rất mờ:
+**Blade.** Các view của package và plugin Alpine là hai nguồn riêng. Các class trong hộp thoại của `$ispaConfirm` được gán từ JavaScript, nên nếu thiếu nguồn thứ hai, hộp thoại sẽ nằm ở góc trang, bị hẹp và có lớp nền rất mờ:
 
 ```css
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
+Trước bản 2026.12.28, ô chọn ngày vẫn xếp các ngày thành một cột dù đã có hai dòng này, khi đó bạn hãy cập nhật package.
+
 Đường dẫn được tính từ `resources/css/app.css`. Vì Laravel lưu lại các view đã biên dịch, trang có thể vẫn hiển thị đúng nhờ bản build cũ dù dòng `@source` đang sai. Để chắc chắn, hãy chạy `php artisan view:clear` trước khi build rồi kiểm tra lại.
 
-**React.** Toàn bộ style nằm trong một file CSS mà ứng dụng chỉ cần import một lần ở file đầu vào: `import '@ispa-tech/element-css/all.css'`.
+**React.** Toàn bộ style nằm trong một file CSS mà ứng dụng chỉ cần import một lần ở file đầu vào: `import '@ispa-tech/element-css/all.css'`. Nếu bạn import component từ `@ispa-tech/element-react/styled`, hãy nạp `tokens.css` ở đó thay cho file này.
 
 **HTML thuần.** Với `@ispa-tech/element-html`, toàn bộ style nằm trong một file `element.css`, nên trước tiên hãy kiểm tra xem trang đã nạp file này chưa. Nếu chỉ dùng `@ispa-tech/element-css`, mỗi component dùng qua class, ví dụ `class="ispa-pagination"`, có một file riêng là `@ispa-tech/element-css/<name>.css`. Bạn cần thêm script của `@ispa-tech/element-html` khi dùng các custom element như `<ispa-dialog>`. Một số component dùng qua class cũng cần script này, cụ thể là nút đóng của alert, tag hoặc badge, các nút trong ô nhập, toggle button và trạng thái đang xử lý để chặn lần bấm thứ hai.
 
@@ -33,9 +34,9 @@ Trước khi đi vào từng lỗi, hãy kiểm tra hai điểm hay gây lỗi n
 
 Quá trình build dừng lại với thông báo "`@layer base` is used but no matching `@tailwind base` directive is present".
 
-**Nguyên nhân.** CSS đã biên dịch sẵn của thư viện dùng `@layer base`, một cascade layer của CSS, nhưng Tailwind CSS 3 lại hiểu đó là tên riêng của mình.
+**Nguyên nhân.** CSS đã biên dịch sẵn của thư viện, đến bản 2026.12.27, dùng `@layer base`, một cascade layer của CSS, nhưng Tailwind CSS 3 lại hiểu đó là tên riêng của mình.
 
-**Cách sửa.** Nâng cấp lên Tailwind CSS 4. Nếu chưa nâng cấp được, bạn hãy để file này nằm ngoài quá trình build bằng cách chép `node_modules/@ispa-tech/element-css/dist/all.css` vào thư mục public của site rồi nạp bằng thẻ `<link>`. Riêng package Vue và Blade thì bắt buộc phải có Tailwind CSS 4.2.
+**Cách sửa.** Cập nhật lên bản 2026.12.28 trở lên, vì các file biên dịch sẵn từ bản này build được với Tailwind CSS 3. Nếu chưa cập nhật được, bạn hãy để file này nằm ngoài quá trình build bằng cách chép `node_modules/@ispa-tech/element-css/dist/all.css` vào thư mục public của site rồi nạp bằng thẻ `<link>`. Riêng package Vue và Blade thì bắt buộc phải có Tailwind CSS 4.2.
 
 ## `<i-button>` hiện ra như văn bản thường, console báo "Failed to resolve component"
 
@@ -92,6 +93,12 @@ Hai dòng cuối là cách viết quen thuộc của Ant Design Vue. Package `@i
 Cách khác là tắt phần phân trang của bảng bằng `:pagination="false"` rồi đặt một `IPagination` bên dưới, như trong [các bài hướng dẫn](/guides/first-crud-vue). Với Blade, bạn truyền thẳng paginator vào `data-source`.
 
 Khi bộ lọc thay đổi, hãy tải lại từ trang 1. Nếu không, người dùng có thể đang ở trang 4 của một danh sách chỉ còn một trang.
+
+## Test tìm thấy hai phần tử theo nhãn của select
+
+**Nguyên nhân.** Từ bản 2026.12.28, danh sách đang mở của select mang cùng tên với trường của nó. Vì vậy, `getByLabel('Country')` của Playwright tìm thấy cả trường lẫn danh sách.
+
+**Cách sửa.** Tìm đúng trường bằng `getByRole('combobox', { name: 'Country' })`.
 
 ## Ngày bị lệch một ngày
 
@@ -211,7 +218,7 @@ try {
   const values = await form.value.validate()
   await save(values)
 } catch {
-  // Chưa có gì để lưu.
+  // Nothing to save yet.
 }
 ```
 

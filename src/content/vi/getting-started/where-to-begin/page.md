@@ -9,13 +9,13 @@ Bạn chọn phần đúng với trường hợp của mình rồi làm lần l�
 
 Bạn cần PHP 8.3 có `ext-intl`, Laravel 12 hoặc 13, Tailwind CSS 4.2 và Alpine.js 3.13.
 
-1. Trong dự án của bạn, chạy `composer require ispa-tech/element-blade:2026.12.27`.
+1. Trong dự án của bạn, chạy `composer require ispa-tech/element-blade:2026.12.28`.
 2. Làm theo trang [Thêm vào dự án Laravel có sẵn](/guides/existing-laravel) cho đến khi có một trang chạy được.
 3. Làm bài [CRUD đầu tiên với Laravel Blade](/guides/first-crud-blade) một lần trong thư mục trống, rồi chép những gì cần từ đó sang. Một số bước của bài thay toàn bộ nội dung file, nên bạn đừng làm thẳng trong dự án của mình.
-4. Tra cứu những phần cần đến tiếp theo: [CSS](/getting-started/blade#thiet-lap-tailwind), [bảng và phân trang](/getting-started/blade#hien-thi-mot-trang-ban-ghi-tu-eloquent), [form và hộp thoại](/getting-started/blade#form-va-hop-thoai-khi-dang-luu), [thông báo](/getting-started/blade#dung-layout), [kiểm tra dữ liệu](/guides/server-errors#blade).
+4. Tra cứu những phần cần đến tiếp theo: [CSS](/getting-started/blade#thiet-lap-tailwind), [bảng và phân trang](/getting-started/blade#hien-thi-mot-trang-ban-ghi-tu-eloquent), [form và hộp thoại](/getting-started/blade#form-va-hop-thoai-khi-dang-luu), [thông báo](/getting-started/blade#dung-layout), [kiểm tra dữ liệu](/guides/server-errors#blade), [chọn từ nhiều bản ghi](/guides/blade-remote-select).
 5. Sau đó đổi sang [màu của bạn](/guides/theming) và chuyển đổi từng trang một.
 
-**Giới hạn.** Bản Blade không có chart, và select của bản này không tải được lựa chọn từ server trong lúc người dùng gõ. Nếu Laravel chỉ trả về JSON hoặc dự án dùng Inertia, bạn hãy chọn package Vue hoặc React.
+**Giới hạn.** Bản Blade không có chart. Nếu Laravel chỉ trả về JSON hoặc dự án dùng Inertia, bạn hãy chọn package Vue hoặc React.
 
 ## Tôi bắt đầu một ứng dụng quản trị mới bằng Vue
 
@@ -35,10 +35,10 @@ Dự án mới cần Node.js 22.12 trở lên, còn dự án có sẵn cần Rea
 
 1. Với dự án mới, chạy `npm create vite@latest my-products -- --template react-ts --no-interactive` rồi làm theo bài [CRUD đầu tiên với React](/guides/first-crud-react). Bài này mở đầu bằng chính lệnh đó.
 2. Với dự án có sẵn, làm theo trang [Bắt đầu với React và Next.js](/getting-started/react) cho đến khi có một button hiển thị đúng màu. Sau đó làm bài hướng dẫn một lần trong thư mục trống, rồi chép `src/api.ts`, `src/ProductDialog.tsx` và những phần cần dùng trong `src/App.tsx` sang. Các class bố cục trong những file này cần Tailwind CSS 4.
-3. Tra cứu những phần cần đến tiếp theo: [CSS](/getting-started/react#nap-css), [bảng](/components/table), [form và hộp thoại](/getting-started/react#form-va-hop-thoai-khi-dang-luu), [thông báo](/getting-started/react#thong-bao-hop-thoai-xac-nhan-va-theme), [kiểm tra dữ liệu](/guides/server-errors#react).
+3. Tra cứu những phần cần đến tiếp theo: [CSS](/getting-started/react#nap-css), [bảng](/components/table), [form và hộp thoại](/getting-started/react#form-va-hop-thoai-khi-dang-luu), [thông báo](/getting-started/react#thong-bao-hop-thoai-xac-nhan-va-theme), [form và kiểm tra dữ liệu](/guides/react-form).
 4. Sau đó kết nối với API của bạn, hoặc làm tiếp từ [starter kit cho React](/starters#react).
 
-**Giới hạn.** Không có component nào tự kiểm tra các trường của form, nên bạn phải tự viết phần này hoặc dùng một thư viện form. Package cũng chưa có menu, dropdown, upload và chart.
+**Giới hạn.** Package chưa có menu, dropdown, upload và chart.
 
 ## Tôi chỉ dùng HTML và JavaScript
 

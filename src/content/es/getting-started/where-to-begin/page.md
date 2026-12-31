@@ -9,13 +9,13 @@ Busca la sección que describe tu caso y sigue sus pasos de principio a fin. Si 
 
 Necesitas PHP 8.3 con `ext-intl`, Laravel 12 o 13, Tailwind CSS 4.2 y Alpine.js 3.13.
 
-1. En tu proyecto, ejecuta `composer require ispa-tech/element-blade:2026.12.27`.
+1. En tu proyecto, ejecuta `composer require ispa-tech/element-blade:2026.12.28`.
 2. Sigue [Añádela a un proyecto Laravel existente](/guides/existing-laravel) hasta que funcione una página.
 3. Haz una vez [Tu primer CRUD con Laravel Blade](/guides/first-crud-blade) en una carpeta vacía y copia de ahí. Algunos de sus pasos sustituyen archivos completos, así que no los sigas en tu proyecto.
-4. Consulta lo que necesites después: [estilos](/getting-started/blade#configura-tailwind), [tabla y páginas](/getting-started/blade#una-pagina-de-registros-de-eloquent), [formulario y diálogo](/getting-started/blade#formularios-y-dialogos-que-guardan), [mensajes](/getting-started/blade#configura-el-layout), [validación](/guides/server-errors#blade).
+4. Consulta lo que necesites después: [estilos](/getting-started/blade#configura-tailwind), [tabla y páginas](/getting-started/blade#una-pagina-de-registros-de-eloquent), [formulario y diálogo](/getting-started/blade#formularios-y-dialogos-que-guardan), [mensajes](/getting-started/blade#configura-el-layout), [validación](/guides/server-errors#blade), [una elección entre muchos registros](/guides/blade-remote-select).
 5. Después define [tus colores](/guides/theming) y cambia las páginas de una en una.
 
-**Límites.** Blade no tiene gráficos, y su select no puede cargar opciones de un servidor mientras la persona escribe. Si Laravel solo envía JSON o usa Inertia, elige el paquete de Vue o el de React.
+**Límites.** Blade no tiene gráficos. Si Laravel solo envía JSON o usa Inertia, elige el paquete de Vue o el de React.
 
 ## Empiezo una aplicación de administración nueva con Vue
 
@@ -35,10 +35,10 @@ Necesitas Node.js 22.12 o posterior para un proyecto nuevo, y React 18 o posteri
 
 1. Para un proyecto nuevo, ejecuta `npm create vite@latest my-products -- --template react-ts --no-interactive` y sigue [Tu primer CRUD con React](/guides/first-crud-react). Empieza con este mismo comando.
 2. En un proyecto existente, sigue [Primeros pasos con React](/getting-started/react) hasta que un botón tenga sus colores. Haz una vez el tutorial en una carpeta vacía y copia `src/api.ts`, `src/ProductDialog.tsx` y lo que necesites de `src/App.tsx`. Sus clases de diseño de página necesitan Tailwind CSS 4.
-3. Consulta lo que necesites después: [estilos](/getting-started/react#carga-los-estilos), [tabla](/components/table), [formulario y diálogo](/getting-started/react#formularios-y-dialogos-que-guardan), [mensajes](/getting-started/react#mensajes-preguntas-y-tema), [validación](/guides/server-errors#react).
+3. Consulta lo que necesites después: [estilos](/getting-started/react#carga-los-estilos), [tabla](/components/table), [formulario y diálogo](/getting-started/react#formularios-y-dialogos-que-guardan), [mensajes](/getting-started/react#mensajes-preguntas-y-tema), [formularios y validación](/guides/react-form).
 4. Después conecta tu API o continúa a partir del [proyecto inicial de React](/starters#react).
 
-**Límites.** Ningún componente valida los campos de un formulario: lo haces tú o una biblioteca de formularios. No hay menú, dropdown, carga de archivos ni gráficos.
+**Límites.** No hay menú, dropdown, carga de archivos ni gráficos.
 
 ## Solo tengo HTML y JavaScript
 

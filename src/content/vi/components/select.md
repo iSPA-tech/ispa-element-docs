@@ -74,6 +74,37 @@ Khi không có `optionsFor`, select chỉ dựa vào những gì nó nhận đư
 
 Khi `filterOption` là true hoặc là một hàm, select tự lọc nên không cần đến những điều trên.
 
+### Tùy chọn lấy từ server trong Blade
+
+`remote` là địa chỉ cung cấp các tùy chọn. Khi danh sách mở ra, combobox hỏi địa chỉ này để lấy những tùy chọn đầu tiên, sau đó hỏi theo nội dung người dùng gõ. Trang không cần viết script, và form gửi đi id.
+
+```blade
+<x-ispa::select name="student_id" placeholder="Name or email" allow-clear
+    :remote="route('students.options')" :remote-map="['value' => 'id', 'label' => 'name', 'description' => 'email']"
+    :value="$enrolment->student_id"
+    :options="fn (array $ids) => Student::whereKey($ids)->get(['id as value', 'name as label'])" />
+```
+
+```php
+Route::get('students/options', function (Request $request) {
+    Gate::authorize('viewAny', Student::class);
+    $text = $request->validate(['q' => 'nullable|string|max:80'])['q'] ?? '';
+
+    return Student::where('name', 'like', '%'.addcslashes($text, '%_\\').'%')->orderBy('name')->orderBy('id')->simplePaginate(20, ['id', 'name', 'email']);
+})->middleware(['auth', 'throttle:120,1'])->name('students.options');
+```
+
+- **Giá trị đầu tiên.** `options` ở dạng hàm nhận các giá trị đang được chọn và trả về tùy chọn của chúng: của bản ghi, hoặc của request trước khi form quay lại kèm lỗi. Hàm không được gọi khi chưa chọn gì. Giá trị của request trước do trình duyệt gửi lên, nên bạn hãy đặt cho hàm những giới hạn giống như của route. Giá trị nào không có tùy chọn thì hiển thị chính nó.
+- **Request** là một `GET` mang nội dung đã gõ trong `q`, hoặc trong tham số do `remote-param` chỉ định, bên cạnh các tham số có sẵn trên địa chỉ. Request có `Accept: application/json`, nên Laravel trả về mã trạng thái chứ không chuyển hướng tới trang đăng nhập. Trình duyệt gửi cookie khi địa chỉ cùng origin.
+- **Phản hồi** là một danh sách, hoặc một object có danh sách trong `data`, đúng như paginator và API resource trả về. Mỗi phần tử có `value` và `label`, có thể thêm `description` và `disabled`. `remote-map` khai báo tên key khác, với dấu chấm cho key lồng nhau. `items` và `next` chỉ ra danh sách và địa chỉ của trang tiếp theo. Dòng thứ hai hiện ra khi map có `description`.
+- **Các trang tiếp theo.** Nếu có `next_page_url` hoặc `links.next`, trang kế tiếp được thêm vào khi người dùng đi đến cuối danh sách. Select chỉ dùng các tham số của địa chỉ đó, nên địa chỉ có thể thiếu nội dung tìm, và có thể do một ứng dụng nằm sau proxy tạo ra. Hãy sắp xếp truy vấn theo một giá trị không trùng, chẳng hạn thêm id ở cuối.
+- `debounce` là 300 ms tính từ phím cuối cùng. `min-length` yêu cầu gõ đủ số ký tự rồi mới hỏi, và danh sách ghi rõ điều đó. Trong lúc chờ kết quả cho nội dung mới, các tùy chọn cũ mờ đi và không chọn được. Phản hồi cũ về sau cùng sẽ bị bỏ qua, kể cả khi server vẫn xử lý tiếp sau khi request đã bị hủy.
+- Khi request thất bại, danh sách báo lỗi. Người dùng nhấn Enter hoặc bấm vào dòng đó để thử lại. Các dòng chữ nằm ở `element.select.loading`, `error` và `short` trong file ngôn ngữ.
+- Mọi tên đều được ghi ra dưới dạng văn bản, không bao giờ là HTML.
+- Khi địa chỉ phụ thuộc vào một trường khác, bạn gắn `x-bind:data-remote` trên select. Giá trị đã chọn vẫn còn, nên bạn hãy xóa nó qua `x-model` khi nó không còn phù hợp.
+- Ai được xem các tùy chọn và mỗi người được gửi bao nhiêu request là do route quyết định. Khi nhận form, server cũng phải kiểm tra id, vì người dùng có thể gửi id bất kỳ.
+- `remote` không dùng được với `mode="tags"` và với nhóm. Khi không có JavaScript, ô hiển thị giá trị đầu tiên và gửi giá trị đó.
+
 ### Văn bản của bộ gõ
 
 Khi gõ tiếng Việt kiểu Telex hoặc gõ pinyin, bộ gõ có thể ghép một từ trước khi từ đó được chốt. Trong lúc đó, ở mọi package web, ô vẫn hiển thị đoạn chữ đang ghép và select lọc các tùy chọn của chính nó theo đoạn chữ này.
@@ -112,6 +143,8 @@ Với `labelInValue`, giá trị có dạng `{ value, label }`, nên một giá 
 Khi có trên 200 tùy chọn, select chỉ đưa vào tài liệu những hàng gần vị trí cuộn, nên người dùng gõ tìm trong danh sách hàng nghìn mục vẫn nhanh. Lúc này mỗi tùy chọn có thêm `aria-setsize` và `aria-posinset`.
 
 ## Bàn phím và trình đọc màn hình
+
+Danh sách mang tên của trường (Vue, React, Blade): lấy từ `aria-label`, nếu không có thì lấy chữ trong `<label>`, sau cùng mới đến placeholder.
 
 Ô nhập có vai trò combobox, với `aria-expanded`, `aria-controls` và `aria-activedescendant` trỏ đến danh sách và tùy chọn đang được đánh dấu. Focus không bao giờ rời khỏi ô. Vì bản thân ô nhập luôn trống, một đoạn chữ ẩn (`value-text`) chứa nhãn của mọi tùy chọn đã chọn được dùng để mô tả ô (`aria-describedby`, đặt sau id mà trang truyền vào). Nút xóa và các nút trên tag không nằm trong thứ tự Tab, nên khi dùng bàn phím, người dùng xóa bằng Backspace hoặc Delete. Nút xóa thay chỗ mũi tên khi con trỏ nằm trên ô, và luôn hiện trên những màn hình không có hover.
 

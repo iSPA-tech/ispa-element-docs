@@ -14,9 +14,9 @@ Máy của bạn cần có PHP 8.3 trở lên với extension `intl` và `pdo_sq
 ```bash
 composer create-project laravel/laravel my-products
 cd my-products
-composer require ispa-tech/element-blade:2026.12.27
+composer require ispa-tech/element-blade:2026.12.28
 npm install
-npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
+npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.28 @ispa-tech/element-tokens@2026.12.28
 ```
 
 `element-blade` cung cấp component dưới dạng thẻ Blade, `element-alpine` xử lý thao tác của người dùng trong trình duyệt, còn `element-tokens` chứa bảng màu. Cả ba package phải có cùng số phiên bản. Dự án Laravel mới đã có sẵn Tailwind CSS, Vite và một cơ sở dữ liệu SQLite.
@@ -31,7 +31,6 @@ Thay toàn bộ nội dung `resources/css/app.css`:
 @import "@ispa-tech/element-tokens/dark-variant.css";
 /* Tailwind has to read the classes of the components. The paths start at this file. */
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -448,5 +447,5 @@ Bạn xem thêm các trường hợp khác ở trang [Xử lý sự cố](/guide
 
 - **Thêm đăng nhập** trước khi đưa ứng dụng lên mạng, theo [tài liệu về xác thực của Laravel](https://laravel.com/docs/authentication). Sau đó, đặt route sau middleware `auth` và dùng `authorize()` để kiểm tra ai được làm gì.
 - **Tìm hiểu thêm về form** ở phần [Form và hộp thoại khi đang lưu](/getting-started/blade#form-va-hop-thoai-khi-dang-luu).
-- [Starter kit cho Laravel Blade](/starters#laravel-blade) có thêm menu, trang thứ hai, bộ lọc, danh sách dạng thẻ trên điện thoại và các bài test.
+- [Starter kit cho Laravel Blade](/starters#laravel-blade) có thêm menu, trang thứ hai, bộ lọc, bảng vừa với màn hình điện thoại và các bài test.
 - Đổi sang màu của bạn theo hướng dẫn ở trang [Theming](/guides/theming).

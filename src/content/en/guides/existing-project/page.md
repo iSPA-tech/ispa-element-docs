@@ -19,27 +19,24 @@ For a project with much old CSS, the second kind is the easier one. For Laravel 
 | Your project | What works |
 | --- | --- |
 | Tailwind CSS 4.2 or later | Every package |
-| Tailwind CSS 3 | React, plain HTML and `element-css`, loaded as below. Svelte and Astro were not tried. Vue and Blade only after the [upgrade](https://tailwindcss.com/docs/upgrade-guide) |
+| Tailwind CSS 3 | React, plain HTML and `element-css`, as below. Svelte and Astro were not tried. Vue and Blade only after the [upgrade](https://tailwindcss.com/docs/upgrade-guide) |
 | No Tailwind | The compiled packages. Vue and Blade need Tailwind added, and its reset changes your present pages |
 
-**You see, with Tailwind 3:** `npm install` stops with `ERESOLVE` for `@ispa-tech/element-tokens`, or the build stops with "`@layer base` is used but no matching `@tailwind base` directive is present".
-
-**Do this:** import only the script, and keep the stylesheet out of the build. With plain HTML in a Laravel project:
+**With Tailwind 3,** import the stylesheet of the library after your own. From 2026.12.28 the compiled files go through a build with Tailwind 3:
 
 ```bash
-npm install --save-exact @ispa-tech/element-html@2026.12.27
-cp node_modules/@ispa-tech/element-html/dist/element.css public/element.css
+npm install --save-exact @ispa-tech/element-html@2026.12.28
 ```
 
 ```js
+import '../css/app.css'
+import '@ispa-tech/element-html/element.css'
 import '@ispa-tech/element-html'
 ```
 
-```html
-<link rel="stylesheet" href="/element.css">
-```
+The other way round, lines between rows disappear. Do not install `@ispa-tech/element-tokens`: it needs Tailwind 4, and `npm install` stops with `ERESOLVE`.
 
-Put the `<link>` after your own stylesheet. The other way round, lines between rows disappear. Copy the file again after each update.
+**An earlier release stops the build** with "`@layer base` is used but no matching `@tailwind base` directive is present". Update it, or copy the stylesheet to your public folder and load it with a `<link>`.
 
 ### The plugin @tailwindcss/forms
 
@@ -48,8 +45,7 @@ This plugin styles all fields of a page.
 | Package | You see | Do this |
 | --- | --- | --- |
 | React, plain HTML and the other compiled ones | A checked box is dark and not in your colour | Load the plugin with `strategy: 'class'`. Your own fields then need its classes, such as `form-input` |
-| Blade | A select with two arrows, a second ring in a focused field | Add the `@source` line for `src`, see [Add the CSS](/guides/existing-laravel#3-add-the-css) |
-| Blade | No focus ring on a checkbox and a radio | Add the rule under [The plugin for forms](/guides/existing-laravel#the-plugin-for-forms) |
+| Blade before 2026.12.28 | A select with two arrows, a second ring in a focused field, or no focus ring on a checkbox and a radio | Update the package |
 
 In Tailwind 3, the option stands in `tailwind.config.js`: `plugins: [forms({ strategy: 'class' })]`. After it, the fields of the plain HTML package were as they are without the plugin.
 
@@ -117,7 +113,6 @@ What works is one stylesheet per page. In Laravel, make `resources/css/element.c
 @import "@ispa-tech/element-tokens";
 @import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -151,15 +146,40 @@ This is what the packages need. Violations were counted with the policy as a res
 | Vue, React, drawn in the browser | `'self'` | `'self'` |
 | Plain HTML | `'self'` | `'self'`, and `style-src-attr 'unsafe-inline'` for markup with a `style` attribute |
 | Vue, React, Next.js, drawn on a server | `'self'`, and what your framework needs for its own scripts | `'self'`, and `style-src-attr 'unsafe-inline'` |
-| Blade | `'self' 'unsafe-eval'`, and a nonce for `theme-head` | `'self'`, and `style-src-attr 'unsafe-inline'` |
+| Blade with `@alpinejs/csp` | `'self'`, and a nonce for `theme-head` | `'self'`, and `style-src-attr 'unsafe-inline'` |
+| Blade with the usual Alpine | `'self' 'unsafe-eval'`, and a nonce for `theme-head` | `'self'`, and `style-src-attr 'unsafe-inline'` |
 
-### Blade needs unsafe-eval
+### Blade without unsafe-eval
 
 **You see:** the page is there, but no button, switch or select does anything. The console names `unsafe-eval`.
 
-**The cause:** Alpine.js runs the text in attributes such as `x-on:click` as JavaScript.
+**The cause:** the usual build of Alpine.js runs the text in attributes such as `x-on:click` as JavaScript, and the policy forbids that.
 
-**The build of Alpine for strict policies, `@alpinejs/csp`, does not solve it.** The dialog, the question before a delete, messages, the date picker and the theme head worked with it. The select with search, the switch, the number field, the auto-complete and the text field did not: their attributes contain `JSON.parse(…)` or functions, which this build refuses. If your policy must not have `'unsafe-eval'`, use the plain HTML package in your Blade views.
+**Do this:** use the build of Alpine for strict policies. From 2026.12.28 the components of the Blade package work with it. This is a choice that you make; with the usual build nothing changes.
+
+```bash
+npm install --save-exact @alpinejs/csp
+```
+
+```js
+import Alpine from '@alpinejs/csp'
+import IspaAlpine from '@ispa-tech/element-alpine'
+
+Alpine.plugin(IspaAlpine)
+Alpine.start()
+```
+
+This build also limits the expressions that you write yourself:
+
+| Works | Does not work |
+| --- | --- |
+| `open = true`, `save($event)`, `a ? b : c` | Two statements with `;`, arrow functions, `?.`, `??`, template literals |
+| `x-data="{ open: false }"` | A method inside `x-data="{ … }"` |
+| `$dispatch('x')`, `$ispaToast.success('Saved')` | `window`, `JSON`, `Math`, `fetch` |
+
+Put the rest into `Alpine.data('name', () => ({ … }))` in your script. For a value from PHP write `{{ \IspaTech\Element\Blade\Js::from($value) }}`: `@js` of Laravel writes `JSON.parse(…)` for a list, which this build does not know. The [guide of the package](https://github.com/iSPA-tech/ispa-element/blob/main/packages/blade/docs/csp.md) has the whole table.
+
+If you stay with the usual build, the policy needs `'unsafe-eval'` in `script-src`. A project in which Livewire starts Alpine was not tried with this build.
 
 In Laravel, a middleware writes the policy. Create `app/Http/Middleware/ContentSecurityPolicy.php`:
 
@@ -182,7 +202,7 @@ class ContentSecurityPolicy
 
         $response->headers->set('Content-Security-Policy', implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'nonce-{$nonce}' 'unsafe-eval'",
+            "script-src 'self' 'nonce-{$nonce}'",
             "style-src 'self' 'nonce-{$nonce}'",
             "style-src-attr 'unsafe-inline'",
             "img-src 'self' data:",
@@ -252,7 +272,7 @@ Add your stylesheet and your script as before. With an older version, or with a 
 
 **You see:** `npm update` or `composer update` finds nothing new in January.
 
-**The cause:** the first number of a version is the year. The range `^2026.12.27` takes no version of 2027.
+**The cause:** the first number of a version is the year. The range `^2026.12.28` takes no version of 2027.
 
 **Do this:** write exact numbers, and change all iSPA Element packages together, after reading [Upgrading](/guides/upgrading#a-caret-range-stops-at-the-end-of-the-year).
 
@@ -261,7 +281,7 @@ Add your stylesheet and your script as before. With an older version, or with a 
 **There is no solution for these:**
 
 - Vue and Blade do not work with Tailwind CSS 3, and not on one page with Bootstrap.
-- Blade needs `'unsafe-eval'` in a Content Security Policy.
+- Blade needs `style-src-attr 'unsafe-inline'` in a Content Security Policy, also with `@alpinejs/csp`.
 
 **These were not tested:**
 

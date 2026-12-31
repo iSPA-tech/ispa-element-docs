@@ -15,7 +15,7 @@ npm install --save-exact @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 
 Los selectores de fecha usan `dayjs`.
 
-En una aplicación, `--save-exact` escribe la versión exacta en `package.json`; guarda también el lockfile en el repositorio. Los números no son versiones semánticas. `2026.12.27` es el año, el mes y un contador, así que un rango con `^` acepta todas las versiones posteriores del año, incluidas las que cambian el comportamiento. Actualiza a propósito, todos los paquetes de iSPA Element a la vez, después de leer [Actualización](/guides/upgrading).
+En una aplicación, `--save-exact` escribe la versión exacta en `package.json`; guarda también el lockfile en el repositorio. Los números no son versiones semánticas. `2026.12.28` es el año, el mes y un contador, así que un rango con `^` acepta todas las versiones posteriores del año, incluidas las que cambian el comportamiento. Actualiza a propósito, todos los paquetes de iSPA Element a la vez, después de leer [Actualización](/guides/upgrading).
 
 ## Configura Tailwind
 
@@ -220,6 +220,8 @@ Un modal funciona igual. Mientras `confirm-loading` es true, el botón OK está 
 ```
 
 **Valores escritos.** Una fecha u hora que no se puede leer y, desde la versión 2026.12.25, un texto de color erróneo impiden el envío de `IForm`, con el motivo en el campo. Al presionar el botón de guardar se confirma la elección hecha en un selector abierto. [Fechas y horas](/guides/dates) explica más.
+
+**Una tabla en un teléfono** puede mostrar cada registro como etiquetas y valores; consulta [Una tabla en un teléfono y en un drawer](/guides/responsive-table).
 
 **Errores del servidor.** `IForm` muestra en los campos los errores de una respuesta 422; consulta [Muestra los errores del servidor en un formulario](/guides/server-errors).
 

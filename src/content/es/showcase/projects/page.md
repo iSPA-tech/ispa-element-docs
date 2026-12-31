@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-El README de esa carpeta señala cada lugar en el que la aplicación suple algo que el paquete de React todavía no tiene, como un componente de formulario.
+Los formularios usan el hook del paquete de React; consulta [Formularios en React](/guides/react-form). El README de esa carpeta señala lo que la aplicación hace por su cuenta, porque el paquete no tiene nada para ello.
 
 ## Límites
 

@@ -18,8 +18,8 @@ Save this as a file and open it in a browser:
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>iSPA Element</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.27/dist/element.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.27/dist/element.iife.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.28/dist/element.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@ispa-tech/element-html@2026.12.28/dist/element.iife.js" defer></script>
   </head>
   <body>
     <span class="ispa-badge ispa-badge--success ispa-badge--md">Paid</span>
@@ -47,7 +47,7 @@ Keep the version in the address, so that a new release does not change your page
 **On your own server.** Fetch the npm package once, and copy its two files to your site, here into the folder `assets`:
 
 ```bash
-npm install --save-exact @ispa-tech/element-html@2026.12.27
+npm install --save-exact @ispa-tech/element-html@2026.12.28
 cp node_modules/@ispa-tech/element-html/dist/element.css node_modules/@ispa-tech/element-html/dist/element.iife.js assets/
 ```
 

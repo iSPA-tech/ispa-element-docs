@@ -14,9 +14,9 @@ You need PHP 8.3 or later with the extensions `intl` and `pdo_sqlite`, Composer,
 ```bash
 composer create-project laravel/laravel my-products
 cd my-products
-composer require ispa-tech/element-blade:2026.12.27
+composer require ispa-tech/element-blade:2026.12.28
 npm install
-npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
+npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.28 @ispa-tech/element-tokens@2026.12.28
 ```
 
 `element-blade` has the components as Blade tags, `element-alpine` their behaviour in the browser, and `element-tokens` their colours. The three must have the same version. A new Laravel project already has Tailwind CSS, Vite and an SQLite database.
@@ -31,7 +31,6 @@ Replace everything in `resources/css/app.css`:
 @import "@ispa-tech/element-tokens/dark-variant.css";
 /* Tailwind has to read the classes of the components. The paths start at this file. */
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -448,5 +447,5 @@ More is in [Troubleshooting](/guides/troubleshooting).
 
 - **Add a login** before you put this online. The [authentication documentation of Laravel](https://laravel.com/docs/authentication) shows how. Then put the route behind the `auth` middleware, and check in `authorize()` who may do what.
 - **More on forms:** [Forms and dialogs that save](/getting-started/blade#forms-and-dialogs-that-save).
-- The [Laravel Blade starter](/starters#laravel-blade) has a menu, a second page, a filter, cards on a phone and tests.
+- The [Laravel Blade starter](/starters#laravel-blade) has a menu, a second page, a filter, a table that fits a phone and tests.
 - Set your own colours with [theming](/guides/theming).

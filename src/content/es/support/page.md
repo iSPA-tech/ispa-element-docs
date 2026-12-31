@@ -3,7 +3,7 @@ title: Estado y soporte
 description: Qué significa la etiqueta beta de los componentes, cada cuánto sale una versión, quién mantiene iSPA Element y dónde preguntar, informar de un error o comunicar una vulnerabilidad.
 ---
 
-Esta página explica en qué punto está la biblioteca y qué puedes esperar de quienes la desarrollan. Se refiere a la versión 2026.12.27.
+Esta página explica en qué punto está la biblioteca y qué puedes esperar de quienes la desarrollan. Se refiere a la versión 2026.12.28.
 
 ## Qué significa beta
 
@@ -19,7 +19,13 @@ Puedes usarla en producción si instalas una versión exacta, lees las notas de 
 
 Los paquetes actuales comenzaron el 14 de diciembre de 2026 y desde entonces han tenido una versión nueva casi todos los días. Cuenta con versiones frecuentes y pasa a una nueva cuando necesites algo de ella, no cada vez que salga una.
 
-Una versión como `2026.12.27` se compone del año, el mes y un contador. El último número cuenta las versiones del mes y no es un día. Las [versiones publicadas en GitHub](https://github.com/iSPA-tech/ispa-element/releases) indican las fechas.
+Una versión como `2026.12.28` se compone del año, el mes y un contador. El último número cuenta las versiones del mes y no es un día. Las [versiones publicadas en GitHub](https://github.com/iSPA-tech/ispa-element/releases) indican las fechas.
+
+## Léela sin conexión
+
+La documentación de una versión también es un archivo ZIP: [la copia sin conexión de la versión 2026.12.28](https://github.com/iSPA-tech/ispa-element/releases/download/v2026.12.28/ispa-element-docs-2026.12.28.zip). Descomprímelo y abre `index.html` en un navegador. Contiene las páginas y el buscador en tres idiomas. Los ejemplos en vivo, el playground, las imágenes y las aplicaciones están solo en la web.
+
+Puedes copiar, modificar y redistribuir el texto de la documentación bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) si indicas a iSPA como fuente. Los ejemplos de código están bajo la licencia MIT.
 
 ## Quién la mantiene
 

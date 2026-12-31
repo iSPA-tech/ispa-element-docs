@@ -73,7 +73,7 @@ La biblioteca se creó primero para pantallas de administración, así que las t
 - **Respuestas que llegan tarde.** Un select que busca en un servidor no ofrece los resultados del texto anterior como respuesta al nuevo. Consulta [Búsqueda en el servidor](/guides/upgrading#busqueda-en-el-servidor).
 - **Guardar dos veces.** Mientras el botón de envío está cargando, una segunda pulsación o Enter no envía nada. En un diálogo, OK sigue ocupado hasta que tu promesa se resuelva. Aun así, el servidor tiene que rechazar un duplicado que cause daño. Consulta [Formularios y diálogos que guardan](/getting-started/vue#formularios-y-dialogos-que-guardan).
 - **Métodos de entrada.** El Enter que termina una palabra en vietnamita o en chino no elige además una opción, ni guarda, ni busca. Consulta [Métodos de entrada](/guides/upgrading#metodos-de-entrada).
-- **Errores del servidor.** Vue coloca los errores de una respuesta 422 de Laravel en sus campos, Blade los lee del error bag de Laravel y React recibe el mensaje a través del elemento de formulario. Consulta [Muestra los errores del servidor en un formulario](/guides/server-errors).
+- **Errores del servidor.** Vue coloca los errores de una respuesta 422 de Laravel en sus campos, Blade los lee del error bag de Laravel y el hook de formulario de React los recibe tal cual. Consulta [Muestra los errores del servidor en un formulario](/guides/server-errors).
 
 ## Teclado y accesibilidad
 
@@ -95,7 +95,7 @@ El paquete `@ispa-tech/element-contracts` tiene los nombres de todos los compone
 
 - Todos los componentes están en fase beta. Están publicados y comprobados, pero sus nombres y su comportamiento todavía pueden cambiar de una versión a otra. Consulta [Estado y soporte](/support).
 - Los paquetes son distintos. React, HTML, Svelte y Astro tienen los componentes que usa la mayoría de las páginas, pero no tienen, por ejemplo, menú, carga de archivos ni gráficos.
-- Blade no tiene gráficos. React no tiene un componente de formulario que valide campos: muestra los errores que le entrega tu biblioteca de formularios.
+- Blade no tiene gráficos. React tiene un hook para formularios y no tiene un componente de formulario. Solo Vue, React y Blade tienen una tabla que se apila en un teléfono.
 - Una versión se compone del año, el mes y un contador; no es una versión semántica. Fija el número exacto y lee las [notas de actualización](/guides/upgrading) antes de cambiarlo.
 - Las comprobaciones en el navegador se ejecutan en Chromium. Prueba en Safari y Firefox las páginas que te importen. Consulta [Compatibilidad con navegadores y límites conocidos](/guides/browser-support).
 - Los componentes de Vue se pueden renderizar en un servidor desde la versión 2026.12.27, pero no se ha probado ninguna aplicación de Nuxt.

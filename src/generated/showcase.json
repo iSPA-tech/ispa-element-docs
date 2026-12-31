@@ -1,7 +1,7 @@
 {
   "library": {
-    "commit": "29950aadc0b7bc53f2497f94e9f707a7a325cb3c",
-    "element": "2026.12.27",
+    "commit": "a3c05e44184a9cadfde48ae7d1c3574a787afd13",
+    "element": "2026.12.28",
     "components": [
       "alert",
       "breadcrumb",
@@ -35,16 +35,16 @@
     ]
   },
   "playground": {
-    "commit": "29950aadc0b7bc53f2497f94e9f707a7a325cb3c",
-    "element": "2026.12.27"
+    "commit": "a3c05e44184a9cadfde48ae7d1c3574a787afd13",
+    "element": "2026.12.28"
   },
   "patterns": {
-    "commit": "29950aadc0b7bc53f2497f94e9f707a7a325cb3c",
-    "element": "2026.12.27"
+    "commit": "a3c05e44184a9cadfde48ae7d1c3574a787afd13",
+    "element": "2026.12.28"
   },
   "projects": {
-    "commit": "bf8d772c50f04b545722b11476ff0e831e073e4f",
-    "element": "2026.12.27",
+    "commit": "a3c05e44184a9cadfde48ae7d1c3574a787afd13",
+    "element": "2026.12.28",
     "components": [
       "alert",
       "avatar",
@@ -78,8 +78,8 @@
     ]
   },
   "courses": {
-    "commit": "bf8d772c50f04b545722b11476ff0e831e073e4f",
-    "element": "2026.12.27",
+    "commit": "a3c05e44184a9cadfde48ae7d1c3574a787afd13",
+    "element": "2026.12.28",
     "components": [
       "alert",
       "badge",
@@ -98,7 +98,6 @@
       "modal",
       "pagination",
       "progress",
-      "radio",
       "radio-group",
       "result",
       "select",

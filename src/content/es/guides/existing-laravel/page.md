@@ -26,8 +26,8 @@ Si tienes que quedarte en la versión 3, el paquete de Blade todavía no es para
 ## 2. Instala los paquetes
 
 ```bash
-composer require ispa-tech/element-blade:2026.12.27
-npm install --save-exact @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
+composer require ispa-tech/element-blade:2026.12.28
+npm install --save-exact @ispa-tech/element-alpine@2026.12.28 @ispa-tech/element-tokens@2026.12.28
 ```
 
 Los tres paquetes deben tener la misma versión. Alpine.js viene de tu proyecto: Breeze y Livewire lo traen. Si el tuyo no lo tiene, ejecuta también `npm install alpinejs`.
@@ -40,12 +40,11 @@ En `resources/css/app.css`, pon estas líneas justo después de `@import 'tailwi
 @import "@ispa-tech/element-tokens";
 @import "@ispa-tech/element-tokens/dark-variant.css";
 @source "../../vendor/ispa-tech/element-blade/resources/views";
-@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
 - **El orden importa.** Tu propio `@theme` va después de estas líneas, así que tus colores prevalecen cuando ambos tienen el mismo nombre, como `--color-primary`.
-- **Conserva la línea con `src`.** Tailwind no lee las carpetas que git ignora, y `vendor` es una de ellas. Sin esa línea, un selector de fecha muestra sus días en una sola columna.
+- **Conserva las dos líneas `@source`.** Tailwind no lee las carpetas que git ignora, y `vendor` y `node_modules` son dos de ellas.
 - **¿Tus páginas usan `dark:` y siguen la configuración del equipo?** Con `dark-variant.css` siguen en su lugar el tema de la biblioteca. El paso 5 tiene la línea que lo define.
 - Omite `dark-variant.css` si tu CSS tiene su propio `@custom-variant dark`.
 
@@ -80,13 +79,7 @@ Si tienes otro layout para los visitantes sin sesión, pon `old-pages` también 
 
 ### El plugin de formularios
 
-Breeze también trae `@tailwindcss/forms`. Con él, un checkbox y un radio de la biblioteca no muestran el contorno de foco al usar el teclado. Añade esto al final de `app.css`:
-
-```css
-@layer components {
-  :is(.i-checkbox, .i-radio) input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-}
-```
+Breeze también trae `@tailwindcss/forms`. No necesita nada de ti. Si copiaste una regla para el contorno de foco de `.i-checkbox` e `.i-radio` de una versión anterior de esta página, puedes borrarla: el propio paquete trae el contorno a partir de la versión 2026.12.28.
 
 ## 4. Añade el script
 
@@ -412,61 +405,33 @@ Mientras el formulario se está enviando, tiene el atributo `data-sending`. Pon 
 
 `<x-ispa::select show-search :options="$companies" />` busca en el navegador. Todas sus opciones están en la página, así que es adecuado para unos cientos.
 
-**Para más registros no hay ningún componente.** Ni el select ni el auto-complete del paquete de Blade pueden cargar opciones desde tu servidor. Lo más parecido es un campo propio: un campo de búsqueda, con las respuestas como botones de opción. Crea `resources/views/components/company-picker.blade.php`:
+Para más registros, `remote` permite que el select consulte tu aplicación mientras una persona escribe. El paso 8 ya creó la ruta para ello. Pon esto en `customer-form.blade.php`, después del campo de la ciudad:
 
 ```blade
-@php
-    $chosen = \App\Models\Company::find(old('company_id'), ['id', 'name']);
-@endphp
-<fieldset
-    class="mb-6"
-    x-data="{
-        found: @js($chosen ? [$chosen] : []),
-        picked: @js((string) $chosen?->id),
-        note: '',
-        latest: 0,
-        async search(text) {
-            const request = ++this.latest
-            const answer = await fetch('{{ route('companies.search') }}?search=' + encodeURIComponent(text), { headers: { Accept: 'application/json' } }).catch(() => null)
-            const companies = answer?.ok ? await answer.json() : null
-            if (request !== this.latest) return
-            const kept = this.found.filter((company) => String(company.id) === this.picked)
-            this.found = [...kept, ...(companies ?? []).filter((company) => String(company.id) !== this.picked)]
-            this.note = ! companies ? 'The search failed. Try again.' : companies.length ? '' : 'No company has this name.'
-        },
-    }"
->
-    <legend class="mb-1 text-sm">Company</legend>
-    <x-ispa::input aria-label="Search companies" placeholder="Type a part of the name" x-on:input.debounce.300ms="search($event.target.value)" x-on:keydown.enter.prevent="" />
-    <div class="mt-2 max-h-40 overflow-y-auto">
-        <template x-for="company in found" :key="company.id">
-            <label class="flex items-center gap-2 py-1 text-sm">
-                <input type="radio" name="company_id" :value="company.id" x-model="picked" class="accent-primary text-primary">
-                <span x-text="company.name"></span>
-            </label>
-        </template>
-    </div>
-    <p role="status" class="text-sm text-ink-muted" x-text="note"></p>
-    @error('company_id')<p class="text-sm text-danger-ink">{{ $message }}</p>@enderror
-</fieldset>
+<x-ispa::form-item name="company_id" label="Company" :html-for="$id.'-company'">
+    <x-ispa::select
+        :id="$id.'-company'"
+        name="company_id"
+        placeholder="Type a part of the name"
+        allow-clear
+        :remote="route('companies.search')"
+        remote-param="search"
+        :remote-map="['value' => 'id', 'label' => 'name']"
+        :options="fn (array $ids) => \App\Models\Company::whereKey($ids)->get(['id as value', 'name as label'])"
+    />
+</x-ispa::form-item>
 ```
 
-Ponlo en `customer-form.blade.php`, después del campo de la ciudad:
-
-```blade
-<x-company-picker />
-```
-
-El formulario envía el id de la empresa, una respuesta antigua nunca sustituye a una más reciente y la empresa elegida permanece en la lista durante otra búsqueda. En Vue y React el select hace esto por sí solo; consulta [Búsqueda en un servidor](/getting-started/vue#busqueda-en-un-servidor).
+El formulario envía el id de la empresa, y una respuesta antigua nunca sustituye a una más reciente. La función de `options` da el nombre de la empresa que ya está elegida, por ejemplo después de un rechazo. Tu ruta decide quién puede ver las empresas: aquí está detrás del inicio de sesión. [Elige entre muchos registros en Blade](/guides/blade-remote-select) explica las páginas de una lista larga, el formulario de edición y lo demás.
 
 ## Límites conocidos
 
 - El archivo `app.css` crece, porque Tailwind escribe las clases de todos los componentes. En el proyecto de prueba pasó de 12 kB a 34 kB con gzip, y el script, de 19 kB a 97 kB.
 - Los tokens añaden un contorno de foco a cada elemento que no tiene uno propio, también en tus páginas antiguas.
-- Ningún componente del paquete de Blade consulta tu servidor mientras una persona escribe; el paso 13 tiene un campo que escribes tú. En Blade no hay gráficos.
-- El paquete de Blade necesita `'unsafe-eval'` en una Content Security Policy; consulta [la prueba](/guides/existing-project#content-security-policy).
-- Livewire: un botón con `wire:click` y un input con `wire:model.live` se probaron con Livewire 4.4, y el inicio del script también con Livewire 3. Un select o un switch dentro de un componente de Livewire pierde su elección en la siguiente petición. Ponlo dentro de `<div wire:ignore>` y vincúlalo con `x-model="$wire.city"`. Los demás componentes no se probaron con Livewire.
-- Esta guía se siguió al pie de la letra en Chromium, con Laravel 13, Breeze 2 y SQLite.
+- El select puede consultar tu servidor mientras una persona escribe; el auto-complete y el cascader del paquete de Blade no pueden. En Blade no hay gráficos.
+- Con la versión habitual de Alpine, una Content Security Policy necesita `'unsafe-eval'`. Con `@alpinejs/csp` no lo necesita; consulta [Blade sin unsafe-eval](/guides/existing-project#blade-sin-unsafe-eval).
+- Livewire no tiene soporte oficial. Un botón con `wire:click` y un input con `wire:model.live` se probaron con Livewire 4.4, y el inicio del script también con Livewire 3. Un select o un switch dentro de un componente de Livewire pierde su elección en la siguiente petición. Ponlo dentro de `<div wire:ignore>` y vincúlalo con `x-model="$wire.city"`. Los demás componentes no se probaron con Livewire.
+- Esta guía se siguió al pie de la letra con la versión 2026.12.27, en Chromium, con Laravel 13, Breeze 2 y SQLite. Para la versión 2026.12.28, las partes modificadas de los pasos 3 y 13 se probaron por separado.
 
 Hay más información en [Compatibilidad con navegadores y límites conocidos](/guides/browser-support).
 

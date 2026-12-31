@@ -114,7 +114,7 @@ export function DeleteOrder({ remove }: { remove: () => Promise<void> }) {
 }
 ```
 
-The OK button is busy until the promise of `onOk` is done. `toast` can be called from anywhere, also outside a component, and needs one `IToaster` in the app.
+The OK button is busy until the promise of `onOk` is done, and the dialog cannot be closed by a person meanwhile. When the promise rejects, the dialog stays open: show the error, and give the request a time limit. `toast` can be called from anywhere, also outside a component, and needs one `IToaster` in the app.
 
 ## Dark mode and your colours
 

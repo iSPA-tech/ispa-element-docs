@@ -23,6 +23,7 @@ Bạn bật hoặc tắt thông báo bằng `modelValue` (dùng với `v-model`)
 ## Nội dung
 
 - `title` (hoặc slot `title`) là một tiêu đề ngắn. Prop này được hiển thị như văn bản thường, trong khi bản 0.x hiển thị như HTML.
+- Tiêu đề này là heading cấp 3. `headingLevel` (từ 1 đến 6, giá trị khác được tính là 3) đặt nó vào đúng cấp trong dàn ý của trang, chẳng hạn cấp 2 cho một alert nằm ngay dưới tiêu đề trang. Cỡ chữ không đổi.
 - Slot mặc định là nội dung thông báo.
 - Biểu tượng đi theo variant và chỉ để trang trí. Nếu không cần, bạn đặt `showIcon` thành false.
 - Slot `action` nằm ở cuối thông báo, trước nút đóng, và dùng cho một liên kết hoặc một nút nhỏ.

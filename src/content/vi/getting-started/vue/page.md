@@ -15,7 +15,7 @@ npm install --save-exact @ispa-tech/element-vue @ispa-tech/element-tokens dayjs
 
 Các ô chọn ngày cần `dayjs`.
 
-Với ứng dụng, bạn nên dùng `--save-exact` để ghi đúng một phiên bản vào `package.json`, và commit cả lockfile. Số phiên bản không theo semantic version mà gồm năm, tháng và số thứ tự, như `2026.12.27`. Vì vậy, khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi cách hoạt động. Chỉ nên nâng cấp khi bạn chủ động muốn vậy: đọc trang [Nâng cấp](/guides/upgrading) trước, rồi nâng tất cả package iSPA Element cùng lúc.
+Với ứng dụng, bạn nên dùng `--save-exact` để ghi đúng một phiên bản vào `package.json`, và commit cả lockfile. Số phiên bản không theo semantic version mà gồm năm, tháng và số thứ tự, như `2026.12.28`. Vì vậy, khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi cách hoạt động. Chỉ nên nâng cấp khi bạn chủ động muốn vậy: đọc trang [Nâng cấp](/guides/upgrading) trước, rồi nâng tất cả package iSPA Element cùng lúc.
 
 ## Thiết lập Tailwind
 
@@ -220,6 +220,8 @@ Modal cũng hoạt động như vậy. Khi `confirm-loading` là true, nút OK �
 ```
 
 **Giá trị gõ tay.** Khi người dùng gõ ngày hoặc giờ không đọc được, `IForm` không gửi form và hiển thị lý do ngay tại trường đó. Từ bản 2026.12.25, mã màu sai cũng được xử lý như vậy. Nếu picker đang mở, giá trị đang chọn được xác nhận khi người dùng bấm nút lưu. Xem thêm ở trang [Ngày và giờ](/guides/dates).
+
+**Bảng trên điện thoại** có thể hiển thị mỗi bản ghi thành các cặp nhãn và giá trị, xem [Bảng trên điện thoại và trong drawer](/guides/responsive-table).
 
 **Lỗi từ server.** `IForm` hiển thị các lỗi trong phản hồi 422 tại đúng trường. Xem [Hiển thị lỗi từ server trong form](/guides/server-errors).
 

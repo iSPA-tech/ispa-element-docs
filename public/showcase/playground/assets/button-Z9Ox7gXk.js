@@ -1,0 +1,1 @@
+import"./cx-CXH3-T2K.js";import{t}from"./button-Bg48-qMI.js";import{t as e}from"./react-BGeTyO1f.js";var n=e();function r({p:e}){return n.jsx(t,{...e,children:`Save`})}export{r as default};

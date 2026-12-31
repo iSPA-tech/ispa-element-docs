@@ -38,6 +38,47 @@ flechas de ordenación de una cabecera alineada al final se sitúan antes de la 
 cuerpo dibuja las hojas (una hoja dentro de un grupo también puede ordenar). Una celda muestra el slot `bodyCell` cuando el slot renderiza algo para esa columna; si no,
 `customRender`; y si no, el valor de `dataIndex`.
 
+## En un cuadro estrecho
+
+Una tabla con muchas columnas no cabe en un teléfono, en un drawer o en la mitad de una vista dividida. Dos ajustes opcionales la cambian según el ancho de **su propio cuadro**, no el de la
+ventana. Están en Vue, React y Blade, y llegan con la versión posterior a la 2026.12.27.
+
+```vue
+<i-table
+  stack
+  caption="Members"
+  :columns="[
+    { title: 'Name', dataIndex: 'name', sorter: true },
+    { title: 'Email', dataIndex: 'email', fold: 'lg' },
+    { title: 'Group', dataIndex: 'group' },
+    { title: 'Actions', key: 'actions', label: false },
+  ]"
+  :data-source="rows"
+  row-key="id"
+/>
+```
+
+- **`stack` en la tabla.** Por debajo del tamaño, cada registro es un bloque: la primera columna le da nombre, y cada una de las demás celdas va en una línea con su etiqueta. `true` es `sm`.
+  Los tamaños son `sm` 576px, `md` 768px y `lg` 992px. La cabecera se convierte en una línea con la casilla de seleccionar todo y los botones de ordenación, o desaparece de la pantalla
+  cuando no tiene ni unos ni otra.
+- **`fold` en una columna** (`md` o `lg`). Por debajo del tamaño, su celda sale de la columna y queda debajo de la fila, con su etiqueta. Las demás columnas siguen siendo una tabla.
+  Necesita CSS subgrid (Chrome 117, Safari 16, Firefox 71); un navegador más antiguo conserva todas las columnas y desplaza la tabla. Una tabla con grupos de cabeceras no pliega columnas.
+- **`label` en una columna** da nombre al valor en ese caso. Si se omite, es el `title` cuando este es un texto; un título que es una función, un elemento o un slot `headerCell` necesita un
+  `label`. `false` da a la celda la línea completa, para los botones. La primera columna solo tiene etiqueta cuando se le pone una.
+- **`caption`** da nombre a la tabla para un lector de pantalla.
+
+Cada celda está una sola vez en la página, sea cual sea el ancho: solo cambia el CSS. Por eso un control, un campo de formulario, la selección, el orden, la página y el foco se quedan como
+están mientras cambia el tamaño del cuadro, y un renderizado en el servidor es correcto antes de que se ejecute ningún script. La tabla escribe los roles ARIA de una tabla, porque un navegador puede perderlos cuando
+cambia el display. Una celda vacía no ocupa ninguna línea en un registro apilado.
+
+- El cuadro de la tabla es un contenedor de CSS (`container-type: inline-size`), así que su contenido no le da un ancho. En un elemento padre que es tan ancho como su contenido, como
+  una fila flex, dale uno (`flex-1`, `w-full`).
+- Las etiquetas miden 7.5rem de ancho; `--ispa-table-label` en la tabla o en un elemento padre lo cambia.
+- Las columnas `fixed` y `scroll.x` solo cuentan mientras la tabla se muestra como tabla.
+- En Vue, `responsive` en una columna sigue ocultándola según el ancho de la ventana, y sus valores no quedan entonces en ninguna parte de la página. Prefiere `fold`.
+- En Blade, las pistas (tracks) de las columnas plegadas son un atributo `style`, así que una Content-Security-Policy que rechace los atributos de estilo permite `stack` y no `fold`.
+- Los estilos vienen de los tokens (`tokens.css`) en Vue y Blade y de `table.css` en React: actualízalos junto con el componente.
+
 ## Celdas en Blade
 
 `@ispaCell('key') ... @endIspaCell` dentro de la etiqueta es el slot `bodyCell` de una columna: cualquier código Blade, dibujado para cada fila con `$record`, `$value` y `$index`, y con las variables de la

@@ -73,7 +73,7 @@ The library was made for admin screens first, so tables, forms, filters, dialogs
 - **Answers that arrive late.** A select that searches on a server does not offer the results of the previous text as the answer to the new one. See [Server search](/guides/upgrading#server-search).
 - **Saving twice.** While the submit button is loading, a second press or Enter sends nothing. In a dialog, OK stays busy until your promise settles. The server still has to refuse a duplicate that does harm. See [Forms and dialogs that save](/getting-started/vue#forms-and-dialogs-that-save).
 - **Input methods.** The Enter that ends a Vietnamese or Chinese word does not also choose an option, save or search. See [Input methods](/guides/upgrading#input-methods).
-- **Errors from the server.** Vue puts the errors of a Laravel 422 answer at their fields, Blade reads them from the error bag, and React takes the message through the form item. See [Show server errors in a form](/guides/server-errors).
+- **Errors from the server.** Vue puts the errors of a Laravel 422 answer at their fields, Blade reads them from the error bag, and the form hook of React takes them as they are. See [Show server errors in a form](/guides/server-errors).
 
 ## Keyboard and accessibility
 
@@ -95,7 +95,7 @@ The package `@ispa-tech/element-contracts` has the names of every component for 
 
 - Every component is in beta. It is released and checked, but its names and behaviour can still change with a release. See [Status and support](/support).
 - The packages differ. React, HTML, Svelte and Astro have the components that most pages use, but no menu, upload or chart, for example.
-- Blade has no chart. React has no form component that checks fields: it shows the errors that your form library gives it.
+- Blade has no chart. React has a hook for forms and no form component. A table that stacks on a phone is in Vue, React and Blade only.
 - A version is the year, the month and a counter, not a semantic version. Pin the exact number, and read the [upgrade notes](/guides/upgrading) before you change it.
 - The browser checks run in Chromium. Try the pages that matter to you in Safari and Firefox. See [Browser support and known limits](/guides/browser-support).
 - The Vue components can be drawn on a server from 2026.12.27, but no Nuxt application was tested.

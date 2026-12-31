@@ -1,1 +1,0 @@
-import"./cx-CXH3-T2K.js";import{t}from"./i-pagination-d3kpKCdS.js";import{r,t as n}from"./react-CwvS16-g.js";var e=r(),i=n();function a({p:r}){let[n,a]=e.useState(2);return i.jsx(t,{current:n,total:90,onChange:t=>a(t),...r})}export{a as default};

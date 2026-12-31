@@ -27,7 +27,7 @@ Comparte el calendario del selector de fecha, con estas diferencias.
 - Se puede escribir en cada campo; enfocar el otro campo cambia el extremo que se establecerá con el próximo día que se elija. El texto se lee con Enter y cuando se sale del campo, también mientras el panel está abierto. Un extremo escrito mientras el
   otro sigue faltando se queda en su campo y todavía no es un valor: no se emite ni se envía nada hasta que se conoce el otro extremo. Cuando el foco sale del control, el extremo que falta se marca con `ispa.rangepicker.incomplete`.
   Un extremo escrito que queda desordenado respecto a un extremo que no se ha cambiado espera en su campo hasta que se escribe el otro extremo o el foco sale del control.
-- El texto que no encaja con el formato o que es un día deshabilitado se queda en su campo, marcado como no válido, con el motivo debajo.
+- El texto que no encaja ni con `format` ni con ninguno de los `inputFormats`, o que es un día deshabilitado, se queda en su campo, marcado como no válido, con el motivo debajo. `inputFormats` funciona para los dos extremos como en el [selector de fecha](date-picker.md).
 - Con `showTime`, el rango se confirma con **OK** una vez que ambos extremos tienen un día y una hora.
 
 ## Borrador, confirmación y cancelación

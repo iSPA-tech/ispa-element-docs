@@ -34,7 +34,7 @@ Các bài test trên trình duyệt cũng tìm một số dòng chữ trong đó
 **Vue và React.** Chỉ `src/api.ts` biết dữ liệu đến từ đâu. Trong file này, phía trên dòng `Mock` là các kiểu dữ liệu, còn phía dưới là các bản ghi giả định và những hàm mà các trang gọi đến.
 
 1. Sửa các kiểu dữ liệu cho khớp với bản ghi của bạn, rồi chạy `npm run build` để tìm ra những chỗ không còn khớp.
-2. Sửa các cột của danh sách, các thẻ hiển thị thay cho bảng trên điện thoại và các trường trong hộp thoại. Nếu chiều cao của dòng thay đổi, hãy chỉnh theo cả hai chiều cao của khung chờ màu xám trong trang, để nội dung không bị nhảy sau lần tải đầu tiên.
+2. Sửa các cột của danh sách và các trường trong hộp thoại. Trên điện thoại, bảng hiển thị chính những cột đó thành các cặp nhãn và giá trị. Nếu chiều cao của dòng thay đổi, hãy chỉnh theo cả hai chiều cao của khung chờ màu xám trong trang, để nội dung không bị nhảy sau lần tải đầu tiên.
 3. Thay toàn bộ phần dưới dòng `Mock` bằng các yêu cầu gửi đến server của bạn. README của starter kit có sẵn đoạn mã này và cho biết server cần trả về những gì.
 
 Bạn chưa cần đến server ở hai bước đầu.

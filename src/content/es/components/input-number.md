@@ -23,7 +23,7 @@ Un campo para un solo número. `v-model` contiene un número, o `null` cuando el
   recibe un solo `submit`. Una página de React que no acepta el número recibe el envío después de un segundo.
 - Un valor que la página establezca mientras el campo tiene el foco (un restablecimiento) sustituye al texto escrito, salvo que el texto ya exprese
   ese número.
-- El separador decimal es un punto.
+- El separador decimal es un punto. React Native y Flutter también leen una coma decimal, el único separador del teclado decimal de un teléfono en vietnamita; un texto con más de un separador no se puede leer.
 
 ## Qué hacen los límites con un valor escrito
 
@@ -32,7 +32,7 @@ Un campo para un solo número. `v-model` contiene un número, o `null` cuando el
 | Adaptador | Mientras se escribe | Al salir del campo, o con Enter | Enviado sin ninguna de las dos cosas (`requestSubmit()` en un script) |
 |---|---|---|---|
 | Vue, React | un número fuera del rango no se notifica; el valor sigue siendo el último que estaba dentro del rango | el valor pasa a ser el límite más cercano, y se notifica | lo mismo que al salir del campo |
-| React Native, Flutter | lo mismo | lo mismo | no hay formulario: el último valor dentro del rango, no el texto del campo |
+| React Native, Flutter | lo mismo | lo mismo, y también una pulsación en un control del paquete (React Native) o un toque fuera del campo (Flutter) antes de que se ejecute su manejador | el último valor dentro del rango, no el texto del campo: sal primero del campo (`Keyboard.dismiss()`, `unfocus()`) y envía después del siguiente renderizado. Un número que todavía se está escribiendo cuando desaparece su pantalla no se notifica |
 | Blade con Alpine | lo mismo para `change` y `x-model` | el texto pasa a ser el límite más cercano | el texto tal como se ha escrito |
 | Blade sin JavaScript | nada | nada | el texto tal como se ha escrito: `min` y `max` solo se anuncian |
 | Svelte, Astro, HTML | nada | nada | un `type="number"` nativo: el navegador rechaza el envío y dice por qué, salvo que el formulario tenga `novalidate` o el botón `formnovalidate` |

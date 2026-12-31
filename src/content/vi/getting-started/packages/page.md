@@ -190,13 +190,13 @@ Với hai package cho ứng dụng điện thoại, cách viết như sau:
 
 ## Phiên bản
 
-Các package npm, package Blade và package Flutter có cùng số phiên bản, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.25`. Khi cập nhật, hãy cập nhật tất cả cùng lúc. `@ispa-tech/element-react` cần `@ispa-tech/element-css` có đúng số phiên bản của nó, nên nếu hai phiên bản trong dự án lệch nhau, npm sẽ dừng và báo lỗi `ERESOLVE`. Để tránh lỗi này, hãy cài cả hai trong một lệnh:
+Các package npm, package Blade và package Flutter có cùng số phiên bản, gồm năm, tháng và thứ tự bản phát hành trong tháng, ví dụ `2026.12.28`. Khi cập nhật, hãy cập nhật tất cả cùng lúc. `@ispa-tech/element-react` cần `@ispa-tech/element-css` có đúng số phiên bản của nó, nên nếu hai phiên bản trong dự án lệch nhau, npm sẽ dừng và báo lỗi `ERESOLVE`. Để tránh lỗi này, hãy cài cả hai trong một lệnh:
 
 ```bash
 npm install --save-exact @ispa-tech/element-react@latest @ispa-tech/element-css@latest
 ```
 
-Với ứng dụng, bạn nên cài cố định một phiên bản và commit lockfile. Số phiên bản không theo semantic version mà gồm năm, tháng và số thứ tự, như `2026.12.27`. Vì vậy, khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi cách hoạt động, nhưng không nhận bản nào của năm sau. Tùy chọn `--save-exact` ghi số phiên bản không kèm khoảng. Với Composer, bạn ghi rõ số trong lệnh, ví dụ `composer require ispa-tech/element-blade:<version>`.
+Với ứng dụng, bạn nên cài cố định một phiên bản và commit lockfile. Số phiên bản không theo semantic version mà gồm năm, tháng và số thứ tự, như `2026.12.28`. Vì vậy, khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi cách hoạt động, nhưng không nhận bản nào của năm sau. Tùy chọn `--save-exact` ghi số phiên bản không kèm khoảng. Với Composer, bạn ghi rõ số trong lệnh, ví dụ `composer require ispa-tech/element-blade:<version>`.
 
 Package Flutter được cập nhật bằng `flutter pub upgrade ispa_element`. Extension cho Shopify mang số của bản phát hành đi kèm, còn widget Mendix có số phiên bản riêng.
 
