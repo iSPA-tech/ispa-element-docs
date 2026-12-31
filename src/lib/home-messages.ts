@@ -59,9 +59,9 @@ const en = {
         title: 'Choose your framework',
         intro: 'All packages follow the same contracts and carry the same version number. They do not all have the same components: the library has {total}, and the number at each framework says how many of them it has in {version}.',
         legend: 'Framework',
-        first: 'First priority',
-        second: 'Second priority',
-        third: 'As projects need it',
+        first: 'Most complete',
+        second: 'The components most pages use',
+        third: 'As projects need them',
         count: '{count} of {total}',
         behaviour: 'Behaviour',
         blocks: 'Theme blocks',
@@ -143,7 +143,7 @@ const en = {
     },
     access: {
         title: 'Keyboard and accessibility',
-        intro: 'The examples of each web component are opened in Chromium and checked. For Vue, Blade and React this happens on every change to the code, for HTML and Svelte before a release.',
+        intro: 'The examples of each web component are opened in Chromium and checked. This happens on every change to the code of Vue, Blade, React, HTML and Svelte.',
         checks: [
             'The component works with the keyboard only, and the focus is visible.',
             'axe-core finds no serious violation.',
@@ -278,8 +278,8 @@ const vi: HomeMessages = {
         title: 'Chọn framework của bạn',
         intro: 'Mọi package đều theo cùng bộ contract và có cùng số phiên bản, nhưng số component không giống nhau. Thư viện có {total} component. Con số cạnh mỗi framework cho biết framework đó có bao nhiêu component ở bản {version}.',
         legend: 'Framework',
-        first: 'Ưu tiên thứ nhất',
-        second: 'Ưu tiên thứ hai',
+        first: 'Đầy đủ nhất',
+        second: 'Các component thông dụng',
         third: 'Theo nhu cầu của dự án',
         count: '{count}/{total}',
         behaviour: 'Phần hành vi',
@@ -363,7 +363,7 @@ const vi: HomeMessages = {
     },
     access: {
         title: 'Bàn phím và khả năng truy cập',
-        intro: 'Ví dụ của từng component web được mở trong Chromium để kiểm tra. Với Vue, Blade và React, việc này diễn ra ở mỗi thay đổi mã nguồn. Với HTML và Svelte, việc này được thực hiện trước khi phát hành.',
+        intro: 'Ví dụ của từng component web được mở trong Chromium để kiểm tra. Việc này diễn ra ở mỗi thay đổi mã nguồn của Vue, Blade, React, HTML và Svelte.',
         checks: [
             'Component dùng được chỉ bằng bàn phím và luôn thấy rõ vị trí focus.',
             'axe-core không phát hiện vi phạm nghiêm trọng.',
@@ -500,8 +500,8 @@ const es: HomeMessages = {
         title: 'Elige tu framework',
         intro: 'Todos los paquetes siguen los mismos contratos y llevan el mismo número de versión, pero no todos tienen los mismos componentes. La biblioteca tiene {total}, y el número junto a cada framework indica cuántos de ellos ofrece en la versión {version}.',
         legend: 'Framework',
-        first: 'Primera prioridad',
-        second: 'Segunda prioridad',
+        first: 'Las más completas',
+        second: 'Los componentes más usados',
         third: 'Según lo que pidan los proyectos',
         count: '{count} de {total}',
         behaviour: 'Comportamiento',
@@ -585,7 +585,7 @@ const es: HomeMessages = {
     },
     access: {
         title: 'Teclado y accesibilidad',
-        intro: 'Los ejemplos de cada componente web se abren en Chromium y se comprueban. En Vue, Blade y React ocurre con cada cambio del código; en HTML y Svelte, antes de publicar una versión.',
+        intro: 'Los ejemplos de cada componente web se abren en Chromium y se comprueban. Ocurre con cada cambio del código de Vue, Blade, React, HTML y Svelte.',
         checks: [
             'El componente funciona solo con el teclado y el foco es visible.',
             'axe-core no encuentra infracciones graves.',

@@ -1,3 +1,4 @@
+/* global process */
 /**
  * Copies the built Library Management example into `public/showcase/library`, where the site serves it.
  *
