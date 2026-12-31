@@ -25,4 +25,4 @@ Dùng cho tiêu đề, tên hoặc nhãn ngắn mà khách đã đăng nhập c�
 
 Vòng quay chỉ quay khi đang lưu. Với chế độ giảm chuyển động, vòng quay đứng yên. Không có phần nào khác của component chuyển động.
 
-Component chỉ nhận phím Escape khi trường đang được sửa. Các lúc khác, phím này đi tới drawer hoặc dialog bao quanh component. Phím Enter dùng để xác nhận ký tự của bộ gõ không lưu văn bản. Rời khỏi cửa sổ không lưu, và khi lưu thất bại, focus không bị kéo về từ một trường khác.
+Component chỉ nhận phím Escape khi trường đang được sửa. Các lúc khác, phím này đi tới drawer hoặc dialog bao quanh component. Phím Enter dùng để xác nhận ký tự của bộ gõ không lưu văn bản, và phím Escape dùng để bỏ ký tự đó không đóng trường. Rời khỏi cửa sổ không lưu, và khi lưu thất bại, focus không bị kéo về từ một trường khác.

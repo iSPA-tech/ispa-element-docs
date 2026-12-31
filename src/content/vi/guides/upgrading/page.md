@@ -5,7 +5,7 @@ description: Cách đánh số phiên bản của iSPA Element, phạm vi phiên
 
 ## Nâng cấp bằng công cụ
 
-Từ bản NEXT_RELEASE, `@ispa-tech/element-codemod` giữ cho phiên bản iSPA Element trong một dự án và các workspace của dự án khớp nhau. Hãy chạy công cụ trong thư mục dự án:
+Từ bản 2026.12.26, `@ispa-tech/element-codemod` giữ cho phiên bản iSPA Element trong một dự án và các workspace của dự án khớp nhau. Hãy chạy công cụ trong thư mục dự án:
 
 ```bash
 npx @ispa-tech/element-codemod check                            # dự án đang dùng gì, số phiên bản lệch ở đâu
@@ -26,7 +26,7 @@ git diff                                                        # xem lại, ki�
 
 [README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) mô tả các tùy chọn khác, như `--offline`, `--json` và `--report`.
 
-## Thay đổi trong bản NEXT_RELEASE
+## Thay đổi trong bản 2026.12.26
 
 ### Bộ gõ
 

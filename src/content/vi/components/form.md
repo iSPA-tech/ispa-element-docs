@@ -22,7 +22,7 @@ Gọi qua template ref của form:
 - `validate(names?)` và `validateFields(names?)` chạy quy tắc của các trường được chỉ định, hoặc của mọi trường nếu không truyền tên. Khi kiểm tra đạt, promise được resolve với giá trị của các trường đó, ví dụ `{ title, address: { city } }`. Khi không đạt, promise bị reject với `{ values, errorFields: [{ name, errors, warnings }], outOfDate }`. `outOfDate` có giá trị true khi một lần kiểm tra mới hơn đã bắt đầu trước khi lần này kết thúc. Trong Vue, giá trị này cũng là true khi một trong các trường bị reset, hoặc form bị gỡ, trước khi các quy tắc trả lời xong, và khi form đã dừng một vòng lặp (xem mục Gửi form); khi đó lời gọi được trả lời ngay. Đoạn mã đứng sau `await validate()` sẽ không chạy, vì vậy hãy bắt lỗi reject, và không hiện thông báo kiểu "vui lòng kiểm tra lại form" khi `outOfDate: true`.
   Hạn chế đã biết trong Vue: lời gọi resolve với các giá trị mà model đang giữ tại thời điểm resolve. Giá trị được gõ hoặc được ghi trong lúc kiểm tra cũng nằm trong đó dù chưa được kiểm tra. `finish` không chứa giá trị như vậy, vì thế hãy lưu các giá trị của `finish`.
   Trong Vue, date picker hoặc time picker đang giữ [văn bản không được chấp nhận](date-picker.md#van-ban-khong-duoc-chap-nhan) làm lời gọi reject, vì model vẫn giữ giá trị cũ. Picker nằm trong item không có tên, hoặc không nằm trong item nào, chỉ được hỏi khi lời gọi không truyền `names`, và mục của nó trong `errorFields` có tên `[]`. Picker đã bị `v-if` gỡ đi thì không được hỏi: hãy gọi `validate()` trước khi wizard chuyển bước.
-  Trong Vue, lời gọi đọc trước văn bản của trường ngày hoặc trường giờ, kể cả trường đang có focus. Lời gọi để nguyên văn bản của trường số hoặc trường màu đang có focus, cũng như tag đang được gõ trong select, và kiểm tra giá trị mà model đang giữ; lần gửi thì đọc cả những văn bản đó trước.
+  Trong Vue, lời gọi đọc trước văn bản của trường ngày hoặc trường giờ, kể cả trường đang có focus. Lời gọi để nguyên văn bản của trường số hoặc trường màu đang có focus, cũng như tag đang được gõ trong select, vì phím tiếp theo còn đến. Khi văn bản đó đại diện cho một giá trị khác với giá trị trong model (số nằm ngoài giới hạn, văn bản không phải là số, tag chưa được nhập), lời gọi bị reject với một mục cho trường đó trong `errorFields` và `outOfDate: false`, nên trang lưu sau `await validate()` không thể lưu giá trị trước đó. Bản thân trường không hiện lỗi, vì trang có thể gọi hàm này ở mỗi phím: hãy hiện thông báo của mục đó, hoặc để nút lưu gửi form, vì lần gửi đọc văn bản trước.
 - `resetFields(names?)` đưa giá trị của mỗi trường về giá trị lúc trường đó được mount, đồng thời xóa thông báo của trường.
 - `clearValidate(names?)` xóa các thông báo, trong Vue gồm cả thông báo của `setFieldErrors`.
 - `scrollToField(name)` cuộn trường đó vào vùng nhìn thấy.
@@ -154,6 +154,41 @@ Khi chính `id` là một trường của form, sửa trường này được t�
 
 `getFieldErrors(names?)` trả về những gì các trường đang hiển thị, theo thứ tự trên trang: `[{ name, errors, source }]`. `source` là `rule`, hoặc `server` với lỗi của `setFieldErrors`. Trong `computed`, kết quả cập nhật theo các trường, nên trang có thể tự dựng phần tóm tắt của riêng mình. Trường đang chạy quy tắc ở thời điểm đó không có lỗi nào của quy tắc.
 
+## Các cách gửi form
+
+Bảng sau cho biết mỗi cách gửi kiểm tra những gì trước khi form được gửi đi. "Trình duyệt" là `required`, `type`, `min` và các thuộc tính tương tự; "picker" là date picker hoặc time picker đã từ chối văn bản của nó; "quy tắc" là quy tắc của `IForm` trong Vue;
+"đang bận" là nút submit đang `loading`; "gửi một lần" là `sendOnce` của Blade.
+
+| Cách gửi | Event `submit` | Trình duyệt | Picker | Quy tắc | Đang bận | Gửi một lần | Nút trong dữ liệu |
+|---|---|---|---|---|---|---|---|
+| Bấm nút submit, kể cả nút nằm ngoài form có `form="<id>"` | có | kiểm tra | kiểm tra | kiểm tra | bị chặn | bị giữ | `name` và `value` của nút |
+| Nhấn Enter trong một trường | có | kiểm tra | kiểm tra | kiểm tra | bị chặn, không có event | bị giữ | nút submit đầu tiên của form |
+| `requestSubmit()` | có | kiểm tra | kiểm tra | kiểm tra | bị chặn | bị giữ | không có, hoặc nút được truyền vào |
+| `novalidate` trên form | có | **bỏ qua** | kiểm tra | kiểm tra | bị chặn | bị giữ | như trên |
+| Nút có `formnovalidate` | có | **bỏ qua** | **bỏ qua** | kiểm tra | bị chặn | bị giữ | `name` và `value` của nút |
+| `form.submit()` trong script | **không** | **bỏ qua** | **bỏ qua** | **bỏ qua** | **không bị chặn** | **không bị giữ, không được đếm** | không có |
+
+- `formnovalidate` và `form.submit()` không giống nhau. Cách đầu là một lần submit thật nhưng bỏ qua các bước kiểm tra của trình duyệt, dành cho "Save as draft": các handler vẫn chạy, và form không thể bị gửi hai lần bằng cách này.
+  Cách thứ hai đi vòng qua mọi listener, nên thư viện này hay trang đều không thấy được. Trong script, hãy dùng `requestSubmit()`.
+- Một upload chưa xong được xử lý như picker đã từ chối: ở chỗ bước đó bị bỏ qua, form được gửi mà không kèm tệp.
+- Khi một bước kiểm tra của trình duyệt từ chối, trình duyệt không phát event `submit`, và với picker trong form không có `novalidate` cũng vậy. Với `novalidate`, và với picker trong một item có tên của `IForm` (Vue), event vẫn đến và lần submit bị chặn sau đó. Quy tắc của `IForm` chạy sau event và cho ra `finishFailed`.
+- **Server kiểm tra lại mọi thứ**, dù trang làm gì: từng trường, kể cả những trường mà bản nháp được phép để trống, và quyền thực hiện việc đó. Ở chỗ trùng lặp gây hại, server tự từ chối request thứ hai
+  (bằng unique index, hoặc một khóa được lưu cùng request đầu tiên). Script, tab thứ hai và trang không có JavaScript đều đi qua được tất cả những điều trên.
+
+## Giá trị do trình duyệt điền vào
+
+Trình duyệt điền các trường mà không cần gõ phím: trình quản lý mật khẩu, nút Back, và ở Firefox là tải lại trang. Khi tự điền, trình duyệt gửi `input` và `change`, và mọi trường đều nhận giá trị. Khi mở lại một trang, nó **không** gửi event nào, nên
+các component tự xem lại, và thứ được hiển thị, được gửi và được giữ là cùng một giá trị:
+
+- **Điều khiển gốc giữ giá trị** (HTML, Astro, Svelte, Blade không có `x-model`, React và Vue chỉ dùng `defaultValue`): giá trị được khôi phục giữ nguyên, và bộ đếm, rãnh trượt hoặc hàng được chọn được vẽ theo giá trị đó.
+- **Trang giữ giá trị** (`v-model`, `x-model`, `value` trong React): giá trị của trang được ghi lại vào trường. Muốn giữ những gì đã gõ, trang tự lưu bản nháp.
+- Điều khiển gửi dữ liệu qua input ẩn (switch, select, các picker và tree trong Blade) lại bắt đầu với giá trị của server. Mật khẩu cũng vậy: không trình duyệt nào điền lại.
+- Chỉ điều khiển bị trình duyệt thay đổi mới được xử lý, và chỉ trên trang được mở lại. Trang được mở theo cách thông thường giữ nguyên: giá trị có tùy chọn, nút hoặc giới hạn đến sau, hoặc đã mất, vẫn nằm trong model,
+  và trường mà người dùng đang gõ trong lúc script khởi động không bị ghi đè cũng không bị chốt. Trường đang có focus ở thời điểm đó sau khi nhấn Back giữ văn bản của trình duyệt cho đến phím tiếp theo.
+- Không có `input`, `change` hay `submit` nào được phát cho việc này, nên bộ lọc tự submit khi thay đổi sẽ không submit sau khi nhấn Back. Lỗi mà server ghi cạnh một trường vẫn còn đến lần submit tiếp theo.
+- Trang lấy lại từ back/forward cache trở về đúng như lúc rời đi, cùng giá trị và thông báo.
+- Vue và `value` của React không đọc những gì đang có trong trường trước khi script của chúng khởi động: giá trị được tự điền sớm vào HTML do server trả về sẽ mất. Với form đăng nhập, trong React hãy truyền `defaultValue`, còn trong Vue hãy để script vẽ form.
+
 ## Tóm tắt lỗi
 
 Với `errorSummary`, khi gửi form thất bại, một khung tóm tắt lỗi sẽ hiện ở đầu form. Tiêu đề của khung (`ispa.form.error-summary`, `tabindex="-1"`) nhận focus, nên trình đọc màn hình đọc tiêu đề trước. Bên dưới, mỗi trường lỗi là một liên kết gồm nhãn của item, rồi đến thông báo lỗi đầu tiên. Bấm vào liên kết sẽ đưa focus tới control của trường đó.
@@ -170,7 +205,7 @@ Trong Blade, `errorSummary` tạo khung ngay trên máy chủ, từ bag `$errors
 
 Ba prop chỉ form Blade có. Hướng dẫn `packages/blade/docs/forms.md` có sẵn controller và view.
 
-- `sendOnce` (mặc định `false`): lần gửi đầu được thực hiện, các lần sau bị chặn cho đến khi trang được thay, dù đến theo cách nào (cú bấm, Enter, `requestSubmit()`); `form.submit()` không phát event nên không bị chặn. Không có gì bị vô hiệu hóa, nên nút đã bấm giữ nguyên name và value. Việc trình duyệt từ chối dữ liệu và lần gửi bị listener chặn không giữ form lại, nút có `formmethod="dialog"` cũng vậy. Trang lấy lại từ back/forward cache gửi lại được, trang mà người dùng chọn ở lại khi được hỏi (`beforeunload`) cũng vậy. `1` và `0` là bật và tắt. Số lớn hơn sẽ mở lại form sau số mili giây đó, dành cho câu trả lời giữ nguyên trang; câu trả lời vào một frame của trang mở lại form khi frame đã tải xong, câu trả lời ở tab khác thì sau một giây. Trang tự gửi form thì dispatch `ispa-send-wait` với promise của nó trong `detail`: form được giữ cho đến khi promise kết thúc. `ispa-send-again` mở lại form ngay. Trong lúc bị giữ, form có `data-sending`. Tính năng này cần plugin Alpine và không thay thế việc kiểm tra trên máy chủ.
+- `sendOnce` (mặc định `false`): lần gửi đầu được thực hiện, các lần sau bị chặn cho đến khi trang được thay, dù đến theo cách nào (cú bấm, Enter, `requestSubmit()`, nút có `formnovalidate`); `form.submit()` không phát event nên không bị chặn và cũng không được đếm. Không có gì bị vô hiệu hóa, nên nút đã bấm giữ nguyên name và value. Việc trình duyệt từ chối dữ liệu và lần gửi bị listener chặn không giữ form lại, nút có `formmethod="dialog"` cũng vậy. Trang lấy lại từ back/forward cache gửi lại được, trang mà người dùng chọn ở lại khi được hỏi (`beforeunload`) cũng vậy. `1` và `0` là bật và tắt. Số lớn hơn sẽ mở lại form sau số mili giây đó, dành cho câu trả lời giữ nguyên trang; câu trả lời vào một frame của trang mở lại form khi frame đã tải xong, câu trả lời ở tab khác thì sau một giây. Trang tự gửi form thì dispatch `ispa-send-wait` với promise của nó trong `detail`: form được giữ cho đến khi promise kết thúc. `ispa-send-again` mở lại form ngay. Trong lúc bị giữ, form có `data-sending`. Tính năng này cần plugin Alpine và không thay thế việc kiểm tra trên máy chủ.
 - `formKey`: phân biệt các form có trùng tên trường. Form không dùng GET gửi khóa này dưới tên `_ispa_form`; sau một request bị từ chối và được trả về kèm input, chỉ form có đúng khóa đó hiện lỗi, tóm tắt lỗi và dữ liệu cũ (old input). Form không có khóa khi đó không hiện gì trong số này. Trang không dùng khóa nào thì mọi thứ như trước. Form GET bỏ qua khóa. Các trường phải được render bên trong thẻ của form: trường nằm trong slot của một component khác rồi mới được chuyển vào form sẽ không biết khóa.
 - `errorBag`: tên error bag mà các item và phần tóm tắt đọc (mặc định `default`). Dùng riêng thì prop này chỉ tách lỗi, không tách dữ liệu cũ.
 

@@ -182,7 +182,7 @@ import { applyTheme, readTheme } from '@ispa-tech/element-vue'
 applyTheme(readTheme())
 ```
 
-The adapter exports these two functions from NEXT_RELEASE. In an earlier release, import them from `@ispa-tech/element-core` and add that package to your own dependencies at the same version.
+The adapter exports these two functions from 2026.12.26. In an earlier release, import them from `@ispa-tech/element-core` and add that package to your own dependencies at the same version.
 
 The components do not colour the page. Give it the colours of the tokens in your CSS:
 

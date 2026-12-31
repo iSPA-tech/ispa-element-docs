@@ -30,8 +30,8 @@ Dùng ở phần đầu hoặc chân trang của một trang công khai.
 Component chỉ đổi giao diện khi người dùng nhấn; nhấn vào lựa chọn đã được đánh dấu sẽ áp dụng lựa chọn đó nếu trang chưa có. Để áp dụng giao diện đã lưu trước lần vẽ đầu tiên, và tránh việc khách đã chọn chế độ tối lại thấy màn hình nháy sáng, hãy làm như sau:
 
 - Blade: đặt `<x-ispa::theme-head />` trong `<head>`, trước stylesheet. Thẻ này in ra một script nội tuyến (dưới 400 byte), chỉ đặt `data-theme`. Nếu dùng Content-Security-Policy, hãy truyền nonce: `<x-ispa::theme-head nonce="{{ $nonce }}" />`.
-- Vue: gọi `applyTheme(readTheme())` (cả hai từ `@ispa-tech/element-core`) trong file entry của ứng dụng, trước `mount`.
-- React: gọi cùng hai hàm này trong file entry của ứng dụng, trước `render`. Trang do server vẽ thì cần một script trong `<head>` thay cho cách này.
+- Vue: gọi `applyTheme(readTheme())` trong file entry của ứng dụng, trước `mount`. Cả hai hàm đến từ `@ispa-tech/element-vue`, kể từ 2026.12.26. Với bản phát hành cũ hơn, hãy import chúng từ `@ispa-tech/element-core` và thêm package đó vào dependencies của chính bạn ở cùng phiên bản.
+- React: gọi cùng hai hàm này từ `@ispa-tech/element-react` trong file entry của ứng dụng, trước `render`. Trang do server vẽ thì cần một script trong `<head>` thay cho cách này.
 
 ## Lớp expressive
 

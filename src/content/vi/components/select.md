@@ -74,6 +74,17 @@ Khi không có `optionsFor`, select chỉ dựa vào những gì nó nhìn thấ
 
 Khi `filterOption` là true hoặc là một hàm, select tự lọc và các quy tắc trên không áp dụng.
 
+### Văn bản của bộ gõ
+
+Bàn phím Telex tiếng Việt hoặc bàn phím pinyin có thể soạn một từ trước khi từ đó được chốt. Trong lúc đó, ở mọi package web, trường hiển thị văn bản và select lọc các tùy chọn của chính nó theo văn bản đó.
+
+- `search` (`onSearch` trong React) không chạy theo từng bước. Nó mang văn bản ngay khi việc soạn kết thúc, hoặc khi văn bản giữ nguyên 400 ms giữa lúc đang soạn. Mỗi văn bản chỉ đến một lần. Trên Android, phần lớn bàn phím soạn mọi từ, kể cả tiếng Anh: người gõ `heron` rồi chờ sẽ nhận được kết quả.
+- Sau khoảng dừng như vậy, câu trả lời được liệt kê, và có thể chọn bằng Enter khi việc soạn đã xong, hoặc bằng cú bấm.
+- Những gì server tìm được cho văn bản trước đó không được lấy bằng Enter, kể cả khi câu trả lời đó đến trong lúc đang soạn.
+- Phím thuộc về bộ gõ (Enter, Escape, các phím mũi tên) không chọn gì, không thêm tag và không đóng gì, còn ký tự phân tách chỉ kết thúc một tag khi việc soạn đã xong.
+- Chữ cái được so sánh theo bản chất của chúng chứ không theo cách dấu được lưu: "Đặng" tìm được một tên có dấu lưu tách rời, như trong tên tệp của macOS. Bản thân văn bản được truyền đi đúng như đã gõ. `optionsFor` cũng được so sánh theo cách này.
+- Trong Vue và Blade, dấu có được tính: `dang` không tìm ra "Đặng". React, HTML, Svelte và Astro thì tìm ra. Hàm `filterOption` có thể quyết định khác.
+
 React: `onSearch` báo nội dung được gõ và xóa. Không có event cho việc mở và đóng, còn nút xóa và việc chọn làm trống văn bản mà không gọi `onSearch`; trong Vue, nút xóa phát `search` với văn bản rỗng. Trang muốn danh sách đầy đủ trở lại sau khi chọn thì tải trong `onChange`.
 
 Khi không có `showSearch`, người dùng không gõ được vào trường. Nhấn một chữ cái sẽ nhảy đến tùy chọn bắt đầu bằng chữ đó.

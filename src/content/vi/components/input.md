@@ -16,7 +16,10 @@ reduced:
 
 - `update:modelValue` mang theo nội dung văn bản.
 - `change` và `input` mang theo event gốc của trình duyệt, phát ra ở mỗi lần gõ phím. Trang nào đọc `$event.target.value` vẫn chạy bình thường.
-- Khi bộ gõ đang soạn chữ (như Telex tiếng Việt hoặc pinyin), chưa có event nào được phát. Event chỉ phát sau khi soạn xong. Khi ô được render lại, chữ đang soạn vẫn được giữ, và phím Enter dùng để xác nhận chữ đang soạn không được tính là lệnh tìm kiếm.
+- Khi bộ gõ đang soạn chữ (như Telex tiếng Việt hoặc pinyin), chưa có event nào được phát. Event chỉ phát sau khi soạn xong. Khi ô được render lại, chữ đang soạn vẫn được giữ, và phím Enter dùng để xác nhận chữ đang soạn không được tính là lệnh tìm kiếm. Ô mất focus khi đang gõ dở một từ sẽ phát văn bản đúng như đang có. Trong React, `onChange` chạy ở mỗi lần gõ phím, theo cách của React, còn `onPressEnter` và `onSearch` bỏ qua phím Enter của bộ gõ.
+  Giới hạn trong Vue: một lần submit giữa lúc đang soạn chữ mà focus vẫn ở trong ô, chẳng hạn do script gọi `requestSubmit()`, sẽ gửi văn bản có trước đó.
+- Bàn phím không dùng bước soạn chữ (UniKey, bàn phím tiếng Việt của macOS ở một số trường) sửa một từ bằng cách xóa rồi gõ lại: mỗi bước là một event riêng. Trang tìm kiếm theo `input` nên chờ một chút, hoặc bỏ câu trả lời của những văn bản cũ.
+- Văn bản không bao giờ bị viết lại sang một dạng Unicode khác: dán vào thế nào thì gửi đi thế ấy.
 - `pressEnter` mang theo keyboard event. Với `type="search"`, Enter, nút tìm kiếm và nút xóa cũng phát `search` kèm nội dung văn bản.
 - `defaultValue` là nội dung ban đầu, dùng khi không có giá trị nào được ràng buộc.
 

@@ -124,7 +124,7 @@ test: { server: { deps: { inline: [/@ispa-tech/] } } }
 
 **Cause.** With Telex, pinyin and other input methods, Enter can be the key that ends a word. Releases up to 2026.12.25 can take it as an Enter of the page: it chooses an option, adds a tag, saves or searches.
 
-**Fix.** Update to NEXT_RELEASE or later. In a key handler of your own, leave such a key alone. Safari sends it after the word has ended, so check the key code too:
+**Fix.** Update to 2026.12.26 or later. In a key handler of your own, leave such a key alone. Safari sends it after the word has ended, so check the key code too:
 
 ```ts
 if (event.isComposing || event.keyCode === 229) return
@@ -132,7 +132,7 @@ if (event.isComposing || event.keyCode === 229) return
 
 ## A search starts late, or never, on a phone
 
-**Cause.** Many phone keyboards compose every word, also in English, so the text counts as unfinished while it is typed. From NEXT_RELEASE a select, an auto-complete and a cascader of Vue, React and Blade call `search` when the word is finished, or when the text has stayed the same for 400 ms. A short wait is therefore expected.
+**Cause.** Many phone keyboards compose every word, also in English, so the text counts as unfinished while it is typed. From 2026.12.26 a select, an auto-complete and a cascader of Vue, React and Blade call `search` when the word is finished, or when the text has stayed the same for 400 ms. A short wait is therefore expected.
 
 `IInput` of Vue does not emit its value, `input` or `change` until the word is finished. A search that is bound to it starts only then.
 
@@ -140,7 +140,7 @@ if (event.isComposing || event.keyCode === 229) return
 
 ## `await form.validate()` rejects with "Finish typing in this field first"
 
-**Cause.** From NEXT_RELEASE, the focused field of a Vue form holds text that is not its value yet: a number out of its limits, a text that is no number, a colour that was not taken yet, or a tag that was not entered. Resolving would hand you the value before. The text stays and the field shows no error.
+**Cause.** From 2026.12.26, the focused field of a Vue form holds text that is not its value yet: a number out of its limits, a text that is no number, a colour that was not taken yet, or a tag that was not entered. Resolving would hand you the value before. The text stays and the field shows no error.
 
 **Fix.** Treat the rejection as "not yet" and save nothing. The entry is in `errorFields`:
 
@@ -159,7 +159,7 @@ To save what a person typed, use a submit of the form: a submit reads such text 
 
 **Cause.** One package was updated alone. All packages of a release carry the same number and are written for one another: `@ispa-tech/element-react` asks for exactly its own version of `@ispa-tech/element-css`, so npm stops with `ERESOLVE`, and Blade views of one release with the script of another can keep old faults.
 
-**Fix.** Put every package on one number. From NEXT_RELEASE the tool shows where they differ and pins them, see [Upgrading](/guides/upgrading#upgrade-with-the-tool):
+**Fix.** Put every package on one number. From 2026.12.26 the tool shows where they differ and pins them, see [Upgrading](/guides/upgrading#upgrade-with-the-tool):
 
 ```bash
 npx @ispa-tech/element-codemod check

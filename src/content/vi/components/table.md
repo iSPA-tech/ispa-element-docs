@@ -39,6 +39,17 @@ Cột có `children` là một nhóm tiêu đề. Nó trải rộng qua các c�
 
 `@ispaCell('key') ... @endIspaCell` đặt bên trong thẻ là slot `bodyCell` của một cột: viết được Blade bất kỳ, được vẽ cho từng dòng với `$record`, `$value` và `$index`, cùng các biến của trang. `{{ }}` escape như mọi nơi khác. Đặt ngoài thẻ table là lỗi. Cách này được ưu tiên hơn prop `cells`, gồm các hàm theo khóa cột có kết quả được escape trừ khi là `Htmlable`, chẳng hạn một view.
 
+## Phân trang từ server trong Blade
+
+`data-source` nhận thẳng một paginator của Laravel, và các mục của nó là các hàng.
+
+```blade
+<x-ispa::table row-key="id" :columns="$columns" :data-source="$posts" />
+```
+
+`LengthAwarePaginator` (`paginate()`) còn cho biết tổng số, kích thước trang, trang hiện tại và tên của tham số trang, nên có thể bỏ `pagination`. Khóa nào mà `pagination` có đưa vào thì được ưu tiên, còn `false` thì không vẽ phân trang. `Paginator` hoặc `CursorPaginator` (`simplePaginate()`, `cursorPaginate()`) không có tổng số: bảng vẽ các hàng và không có số trang, còn `{{ $posts->links() }}` đặt bên dưới cho liên kết trang trước và trang sau.
+Tính năng này có từ 2026.12.26; với bản trước đó, hãy truyền `$posts->items()` cùng `total` và `pageSize`.
+
 ## Hành vi
 
 - **Phân trang.** Mỗi trang có mười bản ghi, trừ khi `pagination` là `false`. Khi `total` lớn hơn số bản ghi (phân trang từ server), các bản ghi hiện nguyên trạng. Nếu không, trang được cắt từ danh sách bản ghi. Phân trang bị ẩn khi không có gì để chia trang. Kích thước của nó theo bảng (`xs` cho small và middle). `pagination.keepOnResize` quyết định điều gì được giữ sau khi đổi kích thước trang, như ở [pagination](pagination.md).
@@ -50,7 +61,7 @@ Cột có `children` là một nhóm tiêu đề. Nó trải rộng qua các c�
 - **Tên hàng.** `rowLabel` (một trường hoặc một hàm) đặt tên cho một hàng trên checkbox và nút mở rộng của hàng đó; nếu không có, chữ của cột đầu tiên được dùng.
 - **Ô bị cắt.** Ô bị cắt chữ trong cột `ellipsis` có thể nhận focus; khi đó ô xuống dòng để hiện toàn bộ nội dung.
 - **Mở rộng.** Slot `expandedRowRender` thêm một cột mở rộng rộng 48px. Bản ghi có `children` là hàng dạng cây, thụt vào 15px mỗi cấp. Nút mở rộng nằm ở cột đầu tiên.
-- **Cột cố định** dính vào mép khi cuộn. Một bóng đổ hiện ở mép khi bảng đang được cuộn.
+- **Cột cố định** dính vào mép khi cuộn. Một bóng đổ hiện ở mép khi bảng đang được cuộn. Điều khiển nhận focus được cuộn ra khỏi phía sau các cột này, nhờ `scroll-padding` rộng bằng các cột cố định ở mỗi bên, còn với điều khiển nằm trong cột cố định thì bảng đứng yên. Khi không có script, Blade dùng chiều rộng theo pixel của các cột. Các bên được tính theo màn hình, kể cả khi viết từ phải sang trái. Trang tự làm cho ô dính, chẳng hạn trong một adapter không có `fixed`, thì tự đặt scroll padding.
 - **Trạng thái trống.** Hiện `i-empty` ở dạng đơn giản, với lề 32px. Nội dung lấy từ `locale.emptyText`, hoặc từ slot `emptyText`.
 - **Đang tải.** Trong lúc `loading` hiện spinner, bảng vẫn ở nguyên chỗ, bị làm mờ và `inert`: không gì trong bảng nhận được cú nhấp hay focus, và focus rời khỏi hàng đang giữ nó. Trang nào trả focus về một hàng sau khi tải lại thì làm việc đó khi `loading` đã tắt.
 

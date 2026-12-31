@@ -74,7 +74,7 @@ Package không bao giờ import vue-router. Nó dùng component `RouterLink` mà
 
 ## Disabled và loading
 
-Nút disabled và nút đang loading đều đặt `aria-disabled="true"`, không phát `click`, không đi theo liên kết và không submit form, kể cả khi người dùng nhấn Enter trong một field của form. Một nút submit đang loading còn chặn event `submit` của chính form chứa nó, nên form không bị gửi lại qua một nút submit khác hoặc qua `requestSubmit()`. Cú click bật `loading` vẫn submit form. `form.submit()` không phát event nào và không bị chặn. Hai trạng thái khác nhau ở focus:
+Nút disabled và nút đang loading đều đặt `aria-disabled="true"`, không phát `click`, không đi theo liên kết và không submit form, kể cả khi người dùng nhấn Enter trong một field của form. Một nút submit đang loading còn chặn event `submit` của chính form chứa nó, nên form không bị gửi lại qua một nút submit khác hoặc qua `requestSubmit()`. Cú click bật `loading` vẫn submit form. Nút có `formnovalidate` cũng bị chặn; `form.submit()` trong script không phát event nào và không bị chặn (bảng "Các cách gửi form" trong `form.md`). Hai trạng thái khác nhau ở focus:
 
 - `disabled`: nút bỏ qua con trỏ. Nút HTML gốc còn nhận thuộc tính `disabled`, còn liên kết nhận `tabindex="-1"`, nên cả hai đều không nhận focus.
 - `loading`: không có `disabled` và không có `tabindex`. Người vừa bấm nút vẫn giữ focus trong khi thao tác đang chạy, trình đọc màn hình có thể báo là nút đang bận, và tooltip trên nút vẫn mở được. Nút đặt `aria-busy="true"`, và một vòng xoay thay thế slot `icon`. Nút đang loading giữ nguyên màu và chỉ ngừng phản hồi con trỏ.

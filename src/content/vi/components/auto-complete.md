@@ -15,6 +15,7 @@ reduced:
 - `options`: một danh sách chuỗi, hoặc các đối tượng `{ value, label }`. Khi người dùng chọn một gợi ý, `value` của gợi ý đó được đưa vào ô nhập và component phát ra `select`. Các giá trị phải là duy nhất.
 - `filterOption`: `true` (mặc định) giữ lại các gợi ý có chứa chữ đã gõ. Bạn cũng có thể truyền một hàm `(input, option)` để tự quyết định gợi ý nào được giữ. Nếu đặt `false`, component hiển thị gợi ý đúng như bạn đưa vào. Cách này phù hợp khi gợi ý lấy từ máy chủ qua sự kiện `search`.
 - `optionsFor`: khi `filterOption` là false, đây là văn bản mà `options` đang trả lời, như ở [select](select.md#tim-kiem-tren-server). Trong lúc người dùng đã gõ văn bản khác, các gợi ý bị vô hiệu hóa. Dù có hay không có prop này, việc gõ không để gợi ý nào đang được chọn, nên phím Enter gửi văn bản cho form.
+- Trong khi bộ gõ đang soạn chữ (Telex tiếng Việt, pinyin), văn bản vẫn lọc các gợi ý, còn các phím của bộ gõ không chọn gợi ý nào. `search` mang văn bản khi việc soạn kết thúc hoặc đã tạm dừng 400 ms, mỗi văn bản một lần, như ở [select](select.md#van-ban-cua-bo-go). `update:modelValue` và `change` mang từng bước, nên giá trị luôn là văn bản đang hiển thị, và một lần submit giữa chừng một từ sẽ gửi đúng văn bản đó.
 - Danh sách chỉ hiện khi có gợi ý để hiển thị.
 - `allowClear` thêm một nút xóa nhanh nội dung ô nhập. Nút này không nằm trong thứ tự Tab.
 

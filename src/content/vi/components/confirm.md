@@ -47,6 +47,22 @@ Các option được mô tả như sau. Package cũng xuất ra `Modal` cùng v�
 
 `confirm()` trả về `{ destroy, update }`. `destroy()` đóng hộp thoại mà không gọi callback nào. `update(options)` thay đổi nội dung hộp thoại khi nó đang mở. Nếu hộp thoại được gọi trước khi host được mount, nó sẽ mở khi host xuất hiện. Nếu gọi thêm một hộp thoại khi đang có hộp thoại khác mở, hộp thoại mới sẽ hiện lên trên. Hộp thoại đầu tiên quay lại khi hộp thoại mới đóng.
 
+## Blade và Alpine
+
+Blade không có thẻ `confirm`. `@ispa-tech/element-alpine` cung cấp cùng hộp thoại đó ở hai dạng. Đặt `x-ispa-confirm` lên một nút submit hoặc một liên kết: cú bấm sẽ hỏi trước, Cancel chặn lại và OK cho đi tiếp. `.danger` làm nút OK có màu đỏ. Phần tử phải nằm trong một component Alpine, nên hãy thêm `x-data` khi nó chưa nằm trong component nào: nếu thiếu, cú bấm đi thẳng qua và không có gì được hỏi.
+
+```blade
+<x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="'Delete this post?'">Delete</x-ispa::button>
+```
+
+Trong script, `$ispaConfirm` trả về một promise được resolve với `true` khi bấm OK và `false` khi bấm Cancel hoặc nhấn Escape:
+
+```html
+<button type="button" x-data x-on:click="await $ispaConfirm({ title: 'Publish now?', content: 'Readers see it at once.', okText: 'Publish' }) && publish()">Publish</button>
+```
+
+Các option gồm `title`, `content`, `okText`, `cancelText`, `danger` và `confirmText`. Không có `okType`, `onOk` hay `onCancel`.
+
 ## Gõ để xác nhận
 
 ```ts
@@ -60,7 +76,7 @@ confirm({
 })
 ```
 
-Khi có `confirmText`, hộp thoại hiện thêm một ô nhập ngay dưới nội dung. Ô có nhãn theo chuỗi `ispa.confirm.type-to-confirm`, ví dụ "Type my-site to confirm", và tên cần gõ được in đậm. Focus bắt đầu ở ô nhập thay vì nút OK. Nút OK vẫn bị vô hiệu cho đến khi nội dung ô khớp với `confirmText`. Cả hai đều được bỏ khoảng trắng ở hai đầu trước khi so sánh. Việc so khớp chính xác, kể cả chữ hoa và chữ thường. Enter trong ô nhập chỉ xác nhận khi nội dung khớp, còn chưa khớp thì không làm gì. Nếu `confirmText` rỗng sau khi bỏ khoảng trắng, hộp thoại không yêu cầu gõ gì. Mỗi lần mở, ô nhập bắt đầu rỗng. Trong Alpine, cách dùng giống hệt: `$ispaConfirm({ ..., confirmText })`. Nên dùng kiểu `danger` cùng với tùy chọn này.
+Khi có `confirmText`, hộp thoại hiện thêm một ô nhập ngay dưới nội dung. Ô có nhãn theo chuỗi `ispa.confirm.type-to-confirm`, ví dụ "Type my-site to confirm", và tên cần gõ được in đậm. Focus bắt đầu ở ô nhập thay vì nút OK. Nút OK vẫn bị vô hiệu cho đến khi nội dung ô khớp với `confirmText`. Cả hai đều được bỏ khoảng trắng ở hai đầu trước khi so sánh. Việc so khớp chính xác, kể cả chữ hoa và chữ thường. Cách dấu của một chữ cái được lưu không tạo ra khác biệt. Enter trong ô nhập chỉ xác nhận khi nội dung khớp, còn chưa khớp thì không làm gì; phím Enter dùng để kết thúc một từ đang soạn của bộ gõ không làm gì. Nếu `confirmText` rỗng sau khi bỏ khoảng trắng, hộp thoại không yêu cầu gõ gì. Mỗi lần mở, ô nhập bắt đầu rỗng. Trong Alpine, cách dùng giống hệt: `$ispaConfirm({ ..., confirmText })`. Nên dùng kiểu `danger` cùng với tùy chọn này.
 
 ## Chuyển focus
 

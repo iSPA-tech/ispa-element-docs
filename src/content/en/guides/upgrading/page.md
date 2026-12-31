@@ -5,7 +5,7 @@ description: How iSPA Element versions are numbered, what a version range accept
 
 ## Upgrade with the tool
 
-From NEXT_RELEASE, `@ispa-tech/element-codemod` keeps the iSPA Element version of a project and its workspaces in step. Run it in the project folder:
+From 2026.12.26, `@ispa-tech/element-codemod` keeps the iSPA Element version of a project and its workspaces in step. Run it in the project folder:
 
 ```bash
 npx @ispa-tech/element-codemod check                            # what the project has, and where the numbers disagree
@@ -26,7 +26,7 @@ git diff                                                        # review, test, 
 
 The [readme of the package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/codemod#readme) has the other options, such as `--offline`, `--json` and `--report`.
 
-## Changes in NEXT_RELEASE
+## Changes in 2026.12.26
 
 ### Input methods
 
