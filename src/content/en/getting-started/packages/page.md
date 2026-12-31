@@ -25,9 +25,30 @@ The packages come from one set of tokens, behavior contracts and style recipes. 
 
 The versions are the lowest ones. The npm packages install `@ispa-tech/element-core`, the logic they share, by themselves.
 
+## What each package holds
+
+| Package | Purpose |
+| --- | --- |
+| `@ispa-tech/element-vue` | Vue 3 plugin, auto-import resolver and components. |
+| `ispa-tech/element-blade` | Composer package with the Blade components for Laravel. |
+| `@ispa-tech/element-alpine` | Alpine.js 3 plugin: the behavior of the Blade components, plus the reveal and count directives. |
+| `@ispa-tech/element-react` | Components for React, and for the App Router of Next.js. |
+| `@ispa-tech/element-html` | One stylesheet and one script for pages without a framework. |
+| `@ispa-tech/element-astro` | Components for Astro. |
+| `@ispa-tech/element-svelte` | Components for Svelte 5 and SvelteKit. |
+| `@ispa-tech/element-react-native` | Components for React Native apps on Android and iOS. |
+| `ispa_element` | The Flutter widgets, on pub.dev. |
+| `@ispa-tech/element-css` | The styles as compiled CSS, for pages without Tailwind. |
+| `@ispa-tech/element-tokens` | Tailwind CSS 4 `@theme` design tokens: colours with light and dark values, status colours, chart colours, motion. CSS only. |
+| `@ispa-tech/element-contracts` | Behavior contracts (states, keyboard, ARIA, motion) checked against a JSON Schema. The component pages are generated from them. |
+| `@ispa-tech/element-core` | Framework-free TypeScript logic shared by the packages. |
+| `@ispa-tech/element-codemod` | Finds the Ant Design Vue components in a project and rewrites them to iSPA Element. |
+| [Theme app extension](/getting-started/shopify) | 26 blocks for Shopify themes. |
+| [Mendix widgets](/getting-started/mendix) | Pluggable widgets for Mendix web apps. |
+
 ## Look for your components first
 
-Only Vue has every component. The packages without Tailwind have the ones that most pages use: buttons, forms, date pickers, tables, dialogs, tabs, status and progress. They have no menu, dropdown, upload or chart, for example. Toasts are there in Vue, Blade, React Native and Flutter.
+Only Vue has every component. The packages without Tailwind have the ones that most pages use: buttons, forms, date pickers, tables, dialogs, tabs, status and progress. They have no menu, dropdown, upload or chart, for example. Toasts are there in Vue, Blade, React, plain HTML, React Native and Flutter.
 
 Each page under [Components](/components) names the platforms of the component below its title, and shows the examples of the platform you choose.
 

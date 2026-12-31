@@ -25,9 +25,30 @@ Các package dùng chung một bộ token, contract mô tả hành vi và công 
 
 Các phiên bản trong bảng là mức thấp nhất. `@ispa-tech/element-core` chứa phần logic dùng chung và được cài tự động theo các package npm.
 
+## Nội dung của từng package
+
+| Package | Mục đích |
+| --- | --- |
+| `@ispa-tech/element-vue` | Plugin Vue 3, resolver tự động import và các component. |
+| `ispa-tech/element-blade` | Package Composer chứa các component Blade cho Laravel. |
+| `@ispa-tech/element-alpine` | Plugin Alpine.js 3: hành vi của các component Blade, cùng các directive reveal và count. |
+| `@ispa-tech/element-react` | Component cho React và cho App Router của Next.js. |
+| `@ispa-tech/element-html` | Một file CSS và một file script cho trang không dùng framework. |
+| `@ispa-tech/element-astro` | Component cho Astro. |
+| `@ispa-tech/element-svelte` | Component cho Svelte 5 và SvelteKit. |
+| `@ispa-tech/element-react-native` | Component cho ứng dụng React Native trên Android và iOS. |
+| `ispa_element` | Bộ widget Flutter, đăng trên pub.dev. |
+| `@ispa-tech/element-css` | Kiểu dáng dưới dạng CSS dựng sẵn, cho trang không có Tailwind. |
+| `@ispa-tech/element-tokens` | Design token `@theme` cho Tailwind CSS 4: màu có giá trị sáng và tối, màu trạng thái, màu biểu đồ, chuyển động. Chỉ có CSS. |
+| `@ispa-tech/element-contracts` | Các contract (trạng thái, bàn phím, ARIA, chuyển động), được kiểm tra theo JSON Schema. Trang của từng component được sinh ra từ các contract này. |
+| `@ispa-tech/element-core` | Logic TypeScript không phụ thuộc framework, dùng chung cho các package. |
+| `@ispa-tech/element-codemod` | Tìm các component Ant Design Vue trong dự án và viết lại thành iSPA Element. |
+| [Theme app extension](/getting-started/shopify) | 26 block cho theme Shopify. |
+| [Widget Mendix](/getting-started/mendix) | Pluggable widget cho web app Mendix. |
+
 ## Kiểm tra component trước khi chọn
 
-Chỉ bản Vue có đủ mọi component. Các package không cần Tailwind có những component mà phần lớn trang đều dùng: button, form, ô chọn ngày, table, hộp thoại, tab, trạng thái và tiến độ. Các package này chưa có menu, dropdown, upload hay chart. Toast có trong Vue, Blade, React Native và Flutter.
+Chỉ bản Vue có đủ mọi component. Các package không cần Tailwind có những component mà phần lớn trang đều dùng: button, form, ô chọn ngày, table, hộp thoại, tab, trạng thái và tiến độ. Các package này chưa có menu, dropdown, upload hay chart. Toast có trong Vue, Blade, React, HTML thuần, React Native và Flutter.
 
 Mỗi trang trong mục [Component](/components) ghi các nền tảng có component đó ngay dưới tiêu đề, và hiện ví dụ theo nền tảng bạn chọn.
 
