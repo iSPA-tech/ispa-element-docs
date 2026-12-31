@@ -143,7 +143,7 @@ class _ContactFormState extends State<ContactForm> {
 
 Asigna una `key` a cada elemento de formulario cuando el formulario muestre otros campos después de una elección, como el inicio de sesión y el registro en un mismo formulario. Sin ella, un mensaje puede aparecer debajo de otro campo.
 
-## Diálogos, hojas y mensajes
+## Diálogos, paneles inferiores y mensajes
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -198,7 +198,7 @@ Deja la función fuera de `build`, porque todos los componentes se vuelven a con
 
 - **Toque.** Los tamaños `xs`, `sm`, `base`, `md` y `lg` miden 28, 36, 48, 52 y 56 de alto. Un control más pequeño sigue respondiendo al toque en un área de 48 por 48, excepto un botón pequeño dentro de otro control.
 - **Texto grande.** Las alturas son valores mínimos, así que un control crece con el tamaño de texto del teléfono y no recorta su texto.
-- **Hojas.** Los select, las fechas y las horas abren una hoja desde la parte inferior. Un tooltip se abre con una pulsación larga.
+- **Paneles inferiores.** Los select, las fechas y las horas abren un panel desde la parte inferior. Un tooltip se abre con una pulsación larga.
 - **Tablas.** `ITable` muestra sus filas como tarjetas cuando tiene menos de 600 de ancho. Pasa `layout: ITableLayout.table` para conservar las columnas y desplazarte en horizontal.
 
 ## Tablas y árboles largos

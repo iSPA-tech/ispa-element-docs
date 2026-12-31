@@ -1,60 +1,60 @@
 ---
-summary: "Ô nhập số có giới hạn, bước nhảy, số thập phân cố định và formatter cho đơn vị hoặc phân nhóm chữ số."
+summary: "Ô nhập số, có thể đặt giới hạn, bước nhảy, số chữ số thập phân và formatter để thêm đơn vị hoặc phân nhóm chữ số."
 keyboard:
-  - "Mũi tên lên hoặc xuống: tăng hoặc giảm một bước, nhưng vẫn nằm trong min và max."
-  - "Shift cùng mũi tên lên hoặc xuống: tăng hoặc giảm mười bước."
-  - "làm tròn và giới hạn số đã gõ, rồi phát pressEnter"
+  - "Nhấn mũi tên lên hoặc xuống để tăng hoặc giảm một bước, trong phạm vi min và max."
+  - "Giữ Shift và nhấn mũi tên lên hoặc xuống để tăng hoặc giảm mười bước."
+  - "Đưa số đã gõ vào trong giới hạn, làm tròn, rồi phát pressEnter."
 reduced:
-  - "đổi trạng thái ngay lập tức"
-  - "hiện ngay lập tức"
+  - "Đổi trạng thái ngay lập tức."
+  - "Hiện ngay lập tức."
 ---
 # Input number
 
-Ô nhập cho một số. `v-model` giữ một số, hoặc `null` khi ô trống.
+Ô này dùng để nhập một số. `v-model` giữ số đó, hoặc giữ `null` khi ô trống.
 
 ## Gõ
 
-- Văn bản được giữ nguyên như bạn đã gõ. Khi văn bản là một số nằm trong `min` và `max`, component báo ngay cho trang (`update:modelValue`, rồi `change`). Cả hai event đều mang theo số đó.
-- Khi rời khỏi ô, hoặc nhấn Enter, giá trị được chốt. Số sẽ được kéo vào khoảng từ `min` đến `max`, rồi làm tròn theo `precision`. Nếu văn bản không phải là số, ô quay về giá trị trước đó.
-- Vue và React: khi submit form trong lúc người dùng vẫn đang ở trong ô, giá trị được chốt trước theo cùng cách, nên dữ liệu gửi đi đúng bằng những gì ô đang hiển thị. Khi trang chỉ có số mới ở lần render sau, lần submit được thực hiện lại sau lần render đó: trang chỉ nhận một `submit`. Trang React không nhận số mới sẽ nhận lần submit sau một giây.
-- Nếu trang đặt giá trị mới trong lúc ô đang có focus (ví dụ khi reset), giá trị đó thay thế văn bản đã gõ, trừ khi văn bản đang biểu diễn đúng số đó.
+- Trong lúc người dùng gõ, nội dung của ô được giữ nguyên. Hễ nội dung là một số nằm trong `min` và `max`, component báo ngay cho trang bằng `update:modelValue` rồi `change`, cả hai đều mang theo số đó.
+- Giá trị được chốt khi người dùng rời khỏi ô hoặc nhấn Enter. Lúc này, số nằm ngoài `min` và `max` được đưa về giới hạn, rồi làm tròn theo `precision`. Nếu nội dung không phải là số, ô quay về giá trị trước đó.
+- Trong Vue và React, nếu form được gửi khi focus còn ở trong ô, giá trị cũng được chốt như vậy trước khi gửi, nên dữ liệu gửi đi đúng với những gì ô đang hiển thị. Nếu phải đến lần render sau trang mới có số mới, component chờ lần render đó rồi gửi lại, và trang chỉ nhận một event `submit`. Trang React không nhận số mới thì sẽ nhận `submit` sau một giây.
+- Nếu trang đặt giá trị mới trong lúc ô đang có focus (ví dụ khi reset), giá trị đó thay thế nội dung đã gõ, trừ khi nội dung ấy vốn đã là đúng số đó.
 - Dấu thập phân là dấu chấm.
 
 ## Giới hạn tác động thế nào đến giá trị đã gõ
 
-`min` và `max` sửa giá trị chứ không báo lỗi. Số đã gõ bị thay mà không có thông báo, nên rule của form và server đều không nhìn thấy số đó:
+`min` và `max` tự sửa giá trị chứ không báo lỗi. Số mà người dùng gõ bị thay bằng số khác mà không có thông báo nào, nên cả rule của form lẫn server đều không biết đến số ban đầu:
 
-| Adapter | Trong lúc gõ | Khi rời ô hoặc nhấn Enter | Gửi mà không qua hai thao tác trên (`requestSubmit()` trong script) |
+| Adapter | Trong lúc gõ | Khi rời ô hoặc nhấn Enter | Form được gửi mà không qua hai thao tác trên (`requestSubmit()` trong script) |
 |---|---|---|---|
-| Vue, React | số ngoài khoảng không được báo lên; giá trị giữ ở số hợp lệ gần nhất trước đó | giá trị thành giới hạn gần nhất và được báo lên | giống như khi rời ô |
-| React Native, Flutter | như trên | như trên | không có form: giá trị hợp lệ gần nhất trước đó, không phải văn bản trong ô |
-| Blade với Alpine | tương tự đối với `change` và `x-model` | văn bản thành giới hạn gần nhất | văn bản đúng như đã gõ |
-| Blade không có JavaScript | không làm gì | không làm gì | văn bản đúng như đã gõ: `min` và `max` chỉ được công bố cho trình đọc màn hình |
-| Svelte, Astro, HTML | không làm gì | không làm gì | ô `type="number"` gốc: trình duyệt chặn lần submit và nêu lý do, trừ khi form có `novalidate` hoặc nút có `formnovalidate` |
+| Vue, React | số ngoài giới hạn không được báo cho trang, giá trị vẫn là số hợp lệ gần nhất trước đó | giá trị thành giới hạn gần nhất và được báo cho trang | giống như khi rời ô |
+| React Native, Flutter | như trên | như trên | không có form, nên giá trị là số hợp lệ gần nhất trước đó chứ không phải nội dung trong ô |
+| Blade với Alpine | như trên, đối với `change` và `x-model` | nội dung thành giới hạn gần nhất | gửi đúng nội dung đã gõ |
+| Blade không có JavaScript | không xử lý | không xử lý | gửi đúng nội dung đã gõ, vì `min` và `max` chỉ để trình đọc màn hình đọc lên |
+| Svelte, Astro, HTML | không xử lý | không xử lý | đây là ô `type="number"` gốc nên trình duyệt chặn lần gửi và nêu lý do, trừ khi form có `novalidate` hoặc nút có `formnovalidate` |
 
-- Ở ba dòng đầu, giá trị ngoài giới hạn do trang đưa vào được hiện đúng như vậy, và bị sửa ngay khi người dùng đi qua ô, kể cả khi không gõ gì.
-- Muốn để rule hoặc server quyết định giá trị nào được phép, hãy bỏ `min` và `max` rồi đưa giới hạn vào rule. Khi đó các nút tăng giảm và phím mũi tên cũng không còn giới hạn.
+- Với các package ở ba dòng đầu, nếu chính trang đưa vào một giá trị ngoài giới hạn, ô vẫn hiện giá trị đó. Giá trị chỉ bị sửa khi người dùng đi qua ô, kể cả khi họ không gõ gì.
+- Nếu muốn rule hoặc server quyết định giá trị nào được phép, bạn hãy bỏ `min` và `max` rồi đưa giới hạn vào rule. Khi đó các nút tăng giảm và phím mũi tên cũng không còn giới hạn.
 
 ## Bước nhảy
 
-Mũi tên lên và xuống tăng hoặc giảm theo `step`. Giữ Shift thì nhảy mười bước. Hai nút tăng giảm hiện khi rê chuột vào ô hoặc khi ô có focus. Bấm vào nút cũng làm được như vậy. Hai nút này không nằm trong thứ tự Tab. Mỗi bước giữ đúng số chữ số thập phân của `step`, và không bao giờ hiện sai số kiểu nhị phân (0.1 + 0.2 là 0.3). Nếu ô đang trống, bước đầu tiên đưa giá trị về `min`. Nếu không có `min`, bước đầu tiên đưa giá trị lên một `step` tính từ số không.
+Phím mũi tên lên và xuống tăng hoặc giảm giá trị theo `step`, nếu giữ Shift thì mỗi lần nhảy mười bước. Người dùng chuột có hai nút tăng giảm với cùng tác dụng. Hai nút này chỉ hiện khi rê chuột vào ô hoặc khi ô có focus, và phím Tab không dừng ở đó. Kết quả luôn giữ đúng số chữ số thập phân của `step` và không bao giờ hiện sai số nhị phân (0.1 + 0.2 là 0.3). Khi ô đang trống, bước đầu tiên đưa giá trị về `min`, còn nếu không có `min` thì đi một bước tính từ số không.
 
 ## Định dạng
 
-`precision` cố định số chữ số thập phân được hiển thị. `formatter` đổi giá trị thành văn bản hiển thị khi ô không có focus, ví dụ thêm đơn vị hoặc nhóm chữ số. `parser` làm ngược lại: đổi văn bản bạn gõ thành số. Nếu có `formatter` mà không có `parser`, ô sẽ sửa số thuần. Khi rời ô, số được hiển thị lại theo `formatter`.
+`precision` cố định số chữ số thập phân được hiển thị. Khi ô không có focus, nội dung hiển thị do `formatter` tạo ra từ giá trị, ví dụ thêm đơn vị hoặc phân nhóm chữ số. Ngược lại, `parser` đổi nội dung người dùng gõ thành số. Nếu có `formatter` mà không có `parser`, người dùng sửa trên số thuần, và khi họ rời ô thì số lại được hiển thị theo `formatter`.
 
 ## Kiểu stepper
 
-`look="stepper"` hiện một nút trừ, ô nhập và một nút cộng, nằm trong một hàng có viền. Hai nút luôn hiện, có hình vuông và cao bằng ô nhập. Chữ được căn giữa. Trên thiết bị có bàn phím, ô hiện bàn phím số: `inputmode="numeric"` khi `precision` là 0, còn lại là `decimal`. Nút trừ bị khóa ở `min`, nút cộng bị khóa ở `max`. Nếu bạn gõ một giá trị nằm ngoài khoảng, giá trị đó vẫn được kéo về trong khoảng khi bạn rời ô. Chiều rộng mặc định là 144px. Dùng `class="w-full"` để ô lấp đầy cột 320px ở mọi kích thước. `controls="false"` ẩn cả hai nút. Hai nút không nằm trong thứ tự Tab, nên bàn phím hoạt động như cũ (mũi tên lên và xuống trên ô).
+Với `look="stepper"`, nút trừ, ô nhập và nút cộng nằm trên một hàng có viền chung. Hai nút hình vuông, cao bằng ô nhập và luôn hiện, còn số được căn giữa. Trên điện thoại, bàn phím ảo mở ra ở dạng bàn phím số (`inputmode="numeric"` khi `precision` là 0, còn lại là `decimal`). Nút trừ bị vô hiệu hóa khi giá trị bằng `min`, nút cộng bị vô hiệu hóa khi giá trị bằng `max`. Nếu người dùng gõ một số ngoài giới hạn, số đó vẫn được đưa về giới hạn khi họ rời ô. Chiều rộng mặc định là 144px, và `class="w-full"` làm component lấp đầy một cột 320px ở mọi kích thước. Bạn có thể ẩn cả hai nút bằng `controls="false"`. Phím Tab không dừng ở hai nút này, nên cách dùng bàn phím vẫn như cũ (mũi tên lên và xuống trong ô).
 
 ## Trong biểu mẫu
 
-Component báo thay đổi và mất focus cho form item, qua tùy chọn plugin `formField`, giống như `i-input`. Thông báo mà form item hiển thị được gắn làm mô tả cho input gốc (`aria-describedby`).
+Giống `i-input`, component báo cho form item mỗi khi giá trị thay đổi và khi ô mất focus, qua tùy chọn plugin `formField`. Thông báo lỗi của form item được gắn làm mô tả cho input gốc (`aria-describedby`).
 
 ## Kích thước
 
-Các kích thước của control: `xs` 24px, `sm` 28px, `base` 32px (mặc định), `md` 36px, `lg` 40px. Chiều rộng là 90px, trừ khi một class trên phần tử gốc đặt giá trị khác, ví dụ `class="w-full"`.
+Component dùng thang kích thước chung của các ô nhập: `xs` 24px, `sm` 28px, `base` 32px (mặc định), `md` 36px, `lg` 40px. Chiều rộng là 90px, trừ khi một class trên phần tử gốc đặt giá trị khác, ví dụ `class="w-full"`.
 
 ## Lớp expressive
 
-Khi `data-motion="expressive"`, viền focus mở rộng dần từ 0 trong `duration-fast` (150ms), thay vì hiện ra ngay. Nếu không bật chế độ này thì không có gì thay đổi.
+Khi có `data-motion="expressive"`, viền focus mở rộng dần từ 0 trong `duration-fast` (150ms) thay vì hiện ra ngay. Nếu không bật công tắc này, viền hiện ra như bình thường.

@@ -1,9 +1,9 @@
 ---
 title: Bắt đầu với React Native
-description: Cài component vào ứng dụng Expo hoặc React Native thuần, rồi đặt theme, chữ hiển thị và thông báo.
+description: Cài component vào ứng dụng Expo hoặc React Native thuần, rồi thiết lập theme, ngôn ngữ và thông báo.
 ---
 
-Package React Native có {% component-count platform="react-native" /%} component cho Android và iOS. Đây là các view native, kiểu dáng viết bằng `StyleSheet`, và không dùng WebView. Component không cần Tailwind, Reanimated hay thư viện cử chỉ, và chạy được trong Expo Go. Package có sẵn kiểu TypeScript.
+Package React Native có {% component-count platform="react-native" /%} component cho Android và iOS. Các component là view native, viết kiểu dáng bằng `StyleSheet` và không dùng WebView. Chúng chạy được trong Expo Go, không cần Tailwind, Reanimated hay thư viện cử chỉ. Package đã có sẵn khai báo kiểu TypeScript.
 
 | Yêu cầu | Phiên bản |
 | --- | --- |
@@ -21,11 +21,11 @@ npx expo install react-native-svg react-native-safe-area-context
 npm install --save-exact @ispa-tech/element-react-native
 ```
 
-Trong ứng dụng không dùng Expo, cài cả ba package bằng `npm install`, rồi chạy `pod install` trong thư mục `ios`.
+Nếu ứng dụng không dùng Expo, bạn cài cả ba package bằng `npm install`, rồi chạy `pod install` trong thư mục `ios`.
 
 ## Dùng component
 
-Bạn không phải đăng ký gì và không phải nạp file CSS nào:
+Bạn không phải đăng ký component hay nạp file CSS nào, chỉ cần import rồi dùng:
 
 ```tsx
 import { useState } from 'react'
@@ -54,14 +54,14 @@ export function Profile() {
 }
 ```
 
-- **Giá trị.** `onChange` nhận thẳng giá trị mới, kể cả ở các ô nhập chữ. Khi không có `value`, component tự giữ giá trị và bắt đầu từ `defaultValue`.
-- **Sự kiện bấm** là `onPress`. Chỗ package React dùng `className` thì ở đây dùng `style`.
+- **Giá trị.** `onChange` nhận thẳng giá trị mới, kể cả ở các ô nhập chữ. Nếu bạn không truyền `value`, component tự giữ giá trị và bắt đầu từ `defaultValue`.
+- **Sự kiện bấm** là `onPress`. Ở những chỗ package React dùng `className` thì package này dùng `style`.
 - **Form.** `IFormItem` hiện nhãn, dòng hướng dẫn và nội dung `error` mà bạn truyền vào. Component này không tự kiểm tra dữ liệu, nên dùng được với mọi thư viện form.
-- **Tên cho trình đọc màn hình.** Ô nhập lấy nhãn của form item bao ngoài. Khi không có form item, hãy truyền `label`. Button chỉ có icon cần `accessibilityLabel`.
+- **Tên cho trình đọc màn hình.** Ô nhập lấy nhãn của form item bao ngoài. Nếu không có form item, bạn phải truyền `label`. Với button chỉ có icon, bạn cần truyền `accessibilityLabel`.
 
 ## Đặt provider quanh ứng dụng
 
-Component chạy được khi không có provider. Bạn cần provider khi muốn đặt màu riêng, chọn ngôn ngữ hoặc dùng toast:
+Component vẫn chạy được khi không có provider. Bạn chỉ cần thêm provider khi muốn đặt màu riêng, chọn ngôn ngữ hoặc dùng toast:
 
 ```tsx
 import { IspaProvider, IToaster } from '@ispa-tech/element-react-native'
@@ -82,11 +82,11 @@ export function App() {
 }
 ```
 
-`IToaster` hiện các thông báo của `toast`. `insets` chừa chỗ cho thanh tab, trong ví dụ là 60. Hãy đặt object `theme` bên ngoài component hoặc trong `useMemo`, vì mỗi lần nhận một object mới, mọi component đều được vẽ lại.
+`IToaster` hiển thị các thông báo của `toast`, còn `insets` chừa chỗ cho thanh tab, trong ví dụ là 60. Mỗi khi nhận một object `theme` mới, mọi component đều phải render lại, vì vậy bạn hãy đặt object này bên ngoài component hoặc trong `useMemo`.
 
 ## Hộp thoại, sheet và thông báo
 
-Modal và drawer mở khi `open` là `true`. Chúng không tự đóng: bạn đổi `open` trong `onClose`. `onClose` cũng được gọi khi người dùng bấm nút Back của Android hoặc chạm vào vùng tối bên ngoài.
+Modal và drawer mở khi `open` là `true`. Chúng không tự đóng, nên bạn phải đổi `open` trong `onClose`. Hàm `onClose` cũng được gọi khi người dùng bấm nút Back của Android hoặc chạm vào vùng tối bên ngoài.
 
 ```tsx
 import { useState } from 'react'
@@ -114,13 +114,13 @@ export function DeleteOrder({ remove }: { remove: () => Promise<void> }) {
 }
 ```
 
-Button OK ở trạng thái đang xử lý cho tới khi promise của `onOk` hoàn tất. Bạn gọi được `toast` ở bất cứ đâu, kể cả bên ngoài component, miễn là ứng dụng có một `IToaster`.
+Button OK giữ trạng thái đang xử lý cho tới khi promise của `onOk` hoàn tất. Bạn có thể gọi `toast` ở bất cứ đâu, kể cả bên ngoài component, miễn là ứng dụng có một `IToaster`.
 
 ## Chế độ tối và màu của bạn
 
-Component theo chế độ sáng hoặc tối của điện thoại. Với ứng dụng Expo, điều này cần `"userInterfaceStyle": "automatic"` trong `app.json`. Khi ứng dụng có nút chuyển chế độ riêng, hãy truyền `colorScheme="light"` hoặc `colorScheme="dark"` cho `IspaProvider`.
+Component theo chế độ sáng hoặc tối của điện thoại. Riêng ứng dụng Expo phải có `"userInterfaceStyle": "automatic"` trong `app.json` thì mới đổi theo được. Nếu ứng dụng có nút chuyển chế độ riêng, hãy truyền `colorScheme="light"` hoặc `colorScheme="dark"` cho `IspaProvider`.
 
-Từ `primary`, package tính ra màu chữ trên nền màu đó, màu chữ cùng tông và nền nhạt, đủ tương phản ở cả hai chế độ. Các tùy chọn của `theme`:
+Bạn chỉ cần đặt `primary`, package sẽ tính ra màu chữ trên nền màu đó, màu chữ cùng tông và màu nền nhạt, đều đủ tương phản ở cả hai chế độ. Các tùy chọn của `theme`:
 
 | Tùy chọn | Tác dụng |
 | --- | --- |
@@ -128,15 +128,15 @@ Từ `primary`, package tính ra màu chữ trên nền màu đó, màu chữ c�
 | `light`, `dark` | Từng màu riêng của bạn cho mỗi chế độ, ví dụ `{ surface: '#fffdf7' }` |
 | `fontFamily` | Font chữ của component. Mặc định là font của hệ thống. |
 | `radius`, `cardRadius` | Độ bo góc của button và ô nhập, và của card và hộp thoại. Mặc định là 8 và 12. |
-| `expressive` | `true` cho chuyển động dài hơn và hiệu ứng nảy khi chọn |
+| `expressive` | Đặt `true` để có chuyển động dài hơn và hiệu ứng nảy khi chọn |
 
-Màn hình của bạn đọc được cùng bộ màu này qua `useIspaConfig().theme.colors`.
+Các màn hình do bạn tự viết cũng lấy được bộ màu này qua `useIspaConfig().theme.colors`.
 
 ## Chữ hiển thị và ngôn ngữ
 
-Component có sẵn chữ tiếng Anh và tiếng Việt. Chữ là tiếng Việt khi `locale` là tiếng Việt, ví dụ `vi-VN`, và là tiếng Anh trong các trường hợp khác. Ngôn ngữ của điện thoại không làm đổi các chữ này, vì ứng dụng của bạn có thể không có ngôn ngữ đó. Số và ngày cũng theo `locale`, hoặc theo điện thoại khi bạn không truyền.
+Các dòng chữ trong component có sẵn tiếng Anh và tiếng Việt. Khi `locale` là tiếng Việt, ví dụ `vi-VN`, component hiện chữ tiếng Việt, còn lại đều hiện tiếng Anh. Component không tự đổi chữ theo ngôn ngữ của điện thoại, vì ứng dụng của bạn có thể không hỗ trợ ngôn ngữ đó. Số và ngày cũng theo `locale`, hoặc theo điện thoại nếu bạn không truyền.
 
-Để dùng ngôn ngữ khác hoặc thay cách gọi, hãy truyền `t`. Tên các khóa nằm trong bảng Chuỗi văn bản trên từng trang component:
+Nếu muốn dùng ngôn ngữ khác hoặc đổi từ ngữ, bạn truyền `t`. Tên các khóa nằm trong bảng Chuỗi văn bản trên từng trang component:
 
 ```tsx
 import { IspaProvider } from '@ispa-tech/element-react-native'
@@ -160,13 +160,13 @@ export function Texts({ children }: { children: ReactNode }) {
 ## Trên điện thoại
 
 - **Vùng chạm.** Các cỡ `xs`, `sm`, `base`, `md` và `lg` cao 28, 36, 48, 52 và 56. Component nhỏ hơn vẫn nhận chạm trong vùng 48 x 48, trừ button nhỏ nằm bên trong một component khác.
-- **Chữ lớn.** Chiều cao là mức tối thiểu, nên component cao lên theo cỡ chữ của điện thoại và không cắt chữ.
-- **Sheet.** Ô chọn, ngày và giờ mở một sheet từ cạnh dưới. Tooltip hiện khi nhấn giữ.
-- **Table.** `ITable` hiện mỗi hàng thành một card khi chiều rộng dưới 600. Truyền `layout="table"` để giữ dạng cột và cuộn ngang.
+- **Chữ lớn.** Chiều cao chỉ là mức tối thiểu, nên khi người dùng tăng cỡ chữ của điện thoại, component cao lên theo và không cắt chữ.
+- **Sheet.** Select và các component chọn ngày, giờ mở một sheet từ cạnh dưới màn hình. Tooltip hiện khi người dùng nhấn giữ.
+- **Table.** Khi chiều rộng dưới 600, `ITable` hiện mỗi hàng thành một card. Nếu muốn giữ dạng cột và cuộn ngang, hãy truyền `layout="table"`.
 
 ## Table và tree dài
 
-`ITable` và `ITree` cao bằng tổng các hàng và nằm trong trang cuộn bao ngoài. Với dữ liệu dài, hãy đặt `scrolls`. Khi đó phần hàng tự cuộn, và chỉ những hàng gần vùng đang thấy được vẽ:
+Mặc định, `ITable` và `ITree` cao bằng tổng các hàng và cuộn cùng trang chứa chúng. Với dữ liệu dài, bạn hãy đặt `scrolls` để phần hàng tự cuộn. Khi đó, component chỉ render những hàng nằm gần vùng đang thấy:
 
 ```tsx
 import { ITable } from '@ispa-tech/element-react-native'
@@ -195,15 +195,15 @@ Phần tử bao ngoài phải có chiều cao riêng, chẳng hạn một màn h
 
 ## Giữ màn hình chạy nhanh
 
-Component nhận giá trị đơn giản không được vẽ lại khi các giá trị vẫn như cũ. Ba thói quen giúp giữ được điều đó:
+Những component chỉ nhận giá trị đơn giản sẽ không render lại khi các giá trị đó không đổi. Để giữ được như vậy, bạn nên:
 
-- Đặt `columns` của table, `options` của ô chọn và `renderTitle` của tree bên ngoài component, hoặc trong `useMemo`.
-- Đặt hàm xử lý trong `useCallback`, hoặc để React Compiler lo việc này.
-- Khi một bản ghi hoặc một mục thay đổi, hãy truyền một object mới. Sửa bên trong object cũ thì màn hình không đổi.
+- Đặt `columns` của table, `options` của select và `renderTitle` của tree bên ngoài component, hoặc trong `useMemo`.
+- Đặt hàm xử lý trong `useCallback`, hoặc để React Compiler lo phần này.
+- Truyền một object mới khi một bản ghi hoặc một mục thay đổi. Nếu chỉ sửa bên trong object cũ, màn hình sẽ không đổi.
 
 ## Test bằng Jest
 
-Jest không biên dịch các package trong `node_modules`, còn package này viết bằng ES module. Hãy thêm nó vào cấu hình Jest, cạnh React Native:
+Jest không biên dịch các package trong `node_modules`, trong khi package này viết bằng ES module. Vì vậy, bạn cần thêm nó vào cấu hình Jest, bên cạnh React Native:
 
 ```js
 transformIgnorePatterns: ['node_modules/(?!((jest-)?react-native|@react-native|@ispa-tech)/)'],
@@ -211,10 +211,10 @@ transformIgnorePatterns: ['node_modules/(?!((jest-)?react-native|@react-native|@
 
 ## Khác với package React
 
-- React Native không có clipboard. `ICopyButton` nhận hàm `onCopy` để ghi nội dung, ví dụ bằng `expo-clipboard`.
+- React Native không có clipboard, nên `ICopyButton` nhận hàm `onCopy` để ghi nội dung, ví dụ bằng `expo-clipboard`.
 - `IPopover`, `ITooltip` và `IPopconfirm` nhận đúng một phần tử con.
 - `ITable` không có hàng mở rộng, chỉ giữ cố định được cột đầu tiên, và dạng card không sắp xếp được.
-- `ISelect` không cho nhập tag tự do. Ngày và giờ được chọn, không gõ tay.
-- Có `toast` với `IToaster`, là phần mà package React chưa có.
+- `ISelect` không cho nhập tag tự do. Ngày và giờ chỉ chọn được, không gõ tay được.
+- Package này có `toast` với `IToaster`, còn package React thì chưa có.
 
-Repository có [một ứng dụng Expo](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react-native/example) hiện đủ mọi component.
+Để xem đủ mọi component, bạn có thể mở [ứng dụng Expo mẫu](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react-native/example) trong repository.

@@ -7,7 +7,7 @@ iSPA Element es una biblioteca de componentes de código abierto para Vue, Larav
 
 ## Elige tu framework
 
-Todos los paquetes siguen los mismos contratos y tienen el mismo número de versión. No todos tienen los mismos componentes:
+La biblioteca tiene {% component-count platform="vue" /%} componentes. Vue los tiene todos y cada uno de los demás paquetes tiene una parte. Todos los paquetes siguen los mismos contratos y llevan el mismo número de versión:
 
 | Framework | Componentes | Prioridad del proyecto |
 | --- | --- | --- |
@@ -19,43 +19,19 @@ Todos los paquetes siguen los mismos contratos y tienen el mismo número de vers
 | [Svelte](/getting-started/svelte) | {% component-count platform="svelte" /%} | Según lo necesiten los proyectos |
 | [Astro](/getting-started/astro) | {% component-count platform="astro" /%} | Según lo necesiten los proyectos |
 | [Shopify](/getting-started/shopify) | Bloques para el editor de temas | Según lo necesiten los proyectos |
-| [React Native](/getting-started/react-native) | {% component-count platform="react-native" /%} | Una hoja de ruta propia |
-| [Flutter](/getting-started/flutter) | {% component-count platform="flutter" /%} | Una hoja de ruta propia |
+| [React Native](/getting-started/react-native) | {% component-count platform="react-native" /%} | A su propio ritmo |
+| [Flutter](/getting-started/flutter) | {% component-count platform="flutter" /%} | A su propio ritmo |
 
-{% quick-links %}
-
-{% quick-link title="Elige un paquete" icon="lightbulb" href="/getting-started/packages" description="Qué necesita cada paquete, cuántos componentes tiene y en qué se diferencian." /%}
-
-{% quick-link title="Componentes" icon="plugins" href="/components" description="Todos los componentes, con ejemplos en vivo, props, mapa de teclado y ARIA." /%}
-
-{% quick-link title="Vue" icon="installation" href="/getting-started/vue" description="Todos los componentes, dentro de la compilación de Tailwind de tu aplicación." /%}
-
-{% quick-link title="Blade + Alpine" icon="presets" href="/getting-started/blade" description="Componentes para vistas de Laravel, con Alpine para el comportamiento." /%}
-
-{% quick-link title="React y Next.js" icon="installation" href="/getting-started/react" description="Componentes con estilos compilados, para componentes de cliente y de servidor." /%}
-
-{% quick-link title="HTML puro" icon="presets" href="/getting-started/html" description="Una hoja de estilos y un script, sin paso de compilación." /%}
-
-{% quick-link title="Astro" icon="installation" href="/getting-started/astro" description="HTML puro desde el servidor, solo con los estilos que necesita cada página." /%}
-
-{% quick-link title="Svelte y SvelteKit" icon="installation" href="/getting-started/svelte" description="Componentes para Svelte 5, con bindings y acciones de formulario." /%}
-
-{% quick-link title="Shopify" icon="presets" href="/getting-started/shopify" description="26 bloques para el editor de temas, dentro de una app propia." /%}
-
-{% quick-link title="Mendix" icon="presets" href="/getting-started/mendix" description="Widgets conectables para Studio Pro." /%}
-
-{% quick-link title="React Native" icon="installation" href="/getting-started/react-native" description="Componentes nativos para Android e iOS, con o sin Expo." /%}
-
-{% quick-link title="Flutter" icon="installation" href="/getting-started/flutter" description="Widgets para aplicaciones Material, aplicaciones Cupertino y aplicaciones que no usan ninguno de los dos." /%}
-
-{% /quick-links %}
+Para Mendix hay [widgets para Studio Pro](/getting-started/mendix). [Por dónde empezar](/getting-started/where-to-begin) ofrece un punto de partida para un proyecto Laravel existente, un proyecto nuevo de Vue, una aplicación React y una página sin framework.
 
 ## Prueba una aplicación completa
 
-- [Library Management](https://element.ispa.tech/showcase/library/): un mostrador de préstamos con préstamos, devoluciones, libros y lectores. Se ejecuta en el navegador con datos inventados y un servidor simulado.
-- [Admin list](https://examples-element.ispa.tech/demo/admin-list/): filtros, una tabla, un formulario de edición y peticiones lentas y fallidas, en inglés y vietnamita.
+- [Gestión de biblioteca](/showcase/library), hecha con Vue: un mostrador de préstamos con préstamos, devoluciones, libros y lectores.
+- [Proyectos y tareas](/showcase/projects), hecha con React: las tareas de un equipo pequeño, en lista y en tablero.
+- [Inscripción a cursos](/showcase/courses), hecha con Laravel Blade: cursos, alumnos, un límite de plazas y una lista de espera. Necesita un servidor, así que la ejecutas en tu propio equipo.
+- [Lista de administración](https://examples-element.ispa.tech/demo/admin-list/), hecha con Vue: una página con filtros, una tabla y un formulario de edición, en inglés y vietnamita.
 
-Consulta [Demostraciones](/showcase) para ver qué muestra cada una y dónde está su código fuente.
+Todos sus datos son inventados. Consulta [Aplicaciones de ejemplo](/showcase) para ver qué muestra cada una y su código fuente.
 
 ## Empieza con una página que funciona
 
@@ -67,7 +43,7 @@ npx degit iSPA-tech/element-starters/vue my-app
 
 Un proyecto inicial no tiene inicio de sesión ni control de acceso. Consulta [Proyectos iniciales](/starters).
 
-Para construir una página así desde una carpeta vacía, sigue un tutorial: [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react) o [Laravel Blade](/guides/first-crud-blade).
+Para construir una página así desde una carpeta vacía, sigue un tutorial: [Vue](/guides/first-crud-vue), [React](/guides/first-crud-react), [Laravel Blade](/guides/first-crud-blade) o [HTML puro](/guides/first-crud-html). Para añadir la biblioteca a un proyecto que ya tiene páginas, lee [Intégrala en un proyecto con su propio CSS](/guides/existing-project) o [Añádela a un proyecto Laravel](/guides/existing-laravel). Para una sola pantalla, copia un [patrón](/patterns).
 
 ## Qué incluye la biblioteca
 
@@ -97,7 +73,7 @@ La biblioteca se creó primero para pantallas de administración, así que las t
 - **Respuestas que llegan tarde.** Un select que busca en un servidor no ofrece los resultados del texto anterior como respuesta al nuevo. Consulta [Búsqueda en el servidor](/guides/upgrading#busqueda-en-el-servidor).
 - **Guardar dos veces.** Mientras el botón de envío está cargando, una segunda pulsación o Enter no envía nada. En un diálogo, OK sigue ocupado hasta que tu promesa se resuelva. Aun así, el servidor tiene que rechazar un duplicado que cause daño. Consulta [Formularios y diálogos que guardan](/getting-started/vue#formularios-y-dialogos-que-guardan).
 - **Métodos de entrada.** El Enter que termina una palabra en vietnamita o en chino no elige además una opción, ni guarda, ni busca. Consulta [Métodos de entrada](/guides/upgrading#metodos-de-entrada).
-- **Errores del servidor.** Vue coloca los errores de una respuesta 422 de Laravel en sus campos, Blade los lee de la bolsa de errores y React recibe el mensaje a través del elemento de formulario. Consulta [Muestra en un formulario los errores del servidor](/guides/server-errors).
+- **Errores del servidor.** Vue coloca los errores de una respuesta 422 de Laravel en sus campos, Blade los lee de $errors, el error bag de Laravel, y React recibe el mensaje a través del elemento de formulario. Consulta [Muestra en un formulario los errores del servidor](/guides/server-errors).
 
 ## Teclado y accesibilidad
 
@@ -117,15 +93,14 @@ El paquete `@ispa-tech/element-contracts` tiene los nombres de todos los compone
 
 ## Antes de elegirla
 
-- Los adaptadores difieren. React, HTML, Svelte y Astro tienen los componentes que usa la mayoría de las páginas: no tienen, por ejemplo, menú, carga de archivos ni gráficos.
+- Todos los componentes están en fase beta. Están publicados y comprobados, pero sus nombres y su comportamiento todavía pueden cambiar de una versión a otra. Consulta [Estado y soporte](/support).
+- Los paquetes son distintos. React, HTML, Svelte y Astro tienen los componentes que usa la mayoría de las páginas, pero no tienen, por ejemplo, menú, carga de archivos ni gráficos.
 - Blade no tiene gráficos. React no tiene un componente de formulario que valide campos: muestra los errores que le entrega tu biblioteca de formularios.
-- Una versión es una fecha, no una versión semántica. Fija el número exacto y lee las [notas de actualización](/guides/upgrading) antes de cambiarlo.
+- Una versión se compone del año, el mes y un contador; no es una versión semántica. Fija el número exacto y lee las [notas de actualización](/guides/upgrading) antes de cambiarlo.
 - Las comprobaciones en el navegador se ejecutan en Chromium. Prueba en Safari y Firefox las páginas que te importen. Consulta [Compatibilidad con navegadores y límites conocidos](/guides/browser-support).
 - Los componentes de Vue se pueden renderizar en un servidor desde la versión 2026.12.27, pero no se ha probado ninguna aplicación de Nuxt.
 
-{% callout title="Versiones" %}
-Las versiones se numeran por calendario: el año, el mes y el número de versiones publicadas en ese mes, como `2026.12.27`. Todos los paquetes de una versión tienen el mismo número. Actualízalos juntos.
-{% /callout %}
+Todos los paquetes de una versión tienen el mismo número. Actualízalos juntos.
 
 ## Código abierto, licencia MIT
 

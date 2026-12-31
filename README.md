@@ -65,6 +65,12 @@ node scripts/native-pictures.mjs flutter /tmp/flutter-shots
 node scripts/native-pictures.mjs react-native /tmp/react-native-shots
 ```
 
+### Applications, pictures for links, offline copy
+
+- `npm run sync:showcase library` (or `projects`) builds an application of `ispa-element/examples` and copies it to `public/showcase`. The page about it is `src/content/<locale>/showcase/<name>/page.md`, and its facts are in `src/lib/content/showcase.mjs`. The application itself is kept out of search engines; its page is not.
+- `node scripts/social-pictures.mjs http://localhost:3000 <folder with @playwright/test>` makes the pictures that a chat shows for a link (`public/social`), from the titles of the pages. Run it after a title or a picture changes, with the site served.
+- `npm run build:offline` writes the whole documentation as static pages that open from the disk, and a ZIP, to `.offline/`.
+
 ## Deploy
 
 Vercel, from `main`, with `NEXT_PUBLIC_ELEMENT_EXAMPLES_URL` set, and the committed snapshots (`npm run sync` refreshes the contracts and the example sources before a release).

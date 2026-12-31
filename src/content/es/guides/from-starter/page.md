@@ -29,12 +29,12 @@ Escribe `react` o `laravel-blade` en lugar de `vue`. Después arráncalo como in
 
 Las pruebas en el navegador también buscan algunos de estos textos. Cámbialos a la vez, para que las pruebas sigan avisándote cuando algo se rompa.
 
-## 3. Mete tus datos
+## 3. Incorpora tus datos
 
 **Vue y React.** Solo `src/api.ts` sabe de dónde vienen los datos. Por encima de la línea `Mock` están los tipos, y por debajo los registros inventados y las funciones que llaman las páginas.
 
 1. Cambia los tipos por los de tus registros y deja que `npm run build` te muestre cada sitio que ya no encaja.
-2. Cambia las columnas de la lista, las tarjetas que un teléfono muestra en su lugar y los campos del diálogo. Si las filas pasan a tener otra altura, cambia también en la página las dos alturas del marcador gris, para que nada salte después de la primera carga.
+2. Cambia las columnas de la lista, las tarjetas que un teléfono muestra en su lugar y los campos del diálogo. Si las filas pasan a tener otra altura, cambia también en la página las dos alturas del marcador de posición gris, para que nada salte después de la primera carga.
 3. Sustituye todo lo que hay por debajo de la línea `Mock` por peticiones a tu servidor. El README del proyecto inicial tiene este código e indica qué tiene que responder el servidor.
 
 Para los dos primeros pasos no necesitas ningún servidor.

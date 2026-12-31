@@ -15,10 +15,11 @@ Antes de seguir buscando, comprueba dos cosas que explican muchos fallos: todos 
 @source "../node_modules/@ispa-tech/element-vue/dist";
 ```
 
-**Blade.** Las vistas y el plugin de Alpine son dos fuentes. Sin la segunda, el diálogo de `$ispaConfirm` se abre en la esquina de la página, estrecho y con un fondo atenuado muy tenue, porque sus clases se asignan desde JavaScript:
+**Blade.** Las vistas, las clases PHP del paquete y el plugin de Alpine son tres fuentes. Sin la que contiene `src`, un selector de fecha muestra sus días en una sola columna. Sin la última, el diálogo de `$ispaConfirm` se abre en la esquina de la página, estrecho y con un fondo atenuado muy tenue, porque sus clases se asignan desde JavaScript:
 
 ```css
 @source "../../vendor/ispa-tech/element-blade/resources/views";
+@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -26,7 +27,7 @@ Las rutas se cuentan desde `resources/css/app.css`. Laravel conserva las vistas 
 
 **React.** Los estilos vienen de un archivo que la aplicación importa una vez, en su entrada: `import '@ispa-tech/element-css/all.css'`.
 
-**HTML puro.** Un componente que se usa mediante una clase, como `class="ispa-pagination"`, obtiene sus estilos de `@ispa-tech/element-css/<name>.css`. El script de `@ispa-tech/element-html` es necesario para los elementos personalizados, como `<ispa-dialog>`, y para algunos componentes que se usan mediante una clase: el botón de cerrar de un alert, un tag o un badge, los botones de un campo, el botón de alternancia y el estado ocupado que impide una segunda pulsación.
+**HTML puro.** Con `@ispa-tech/element-html`, todos los estilos están en un solo archivo, `element.css`, así que comprueba que la página lo carga. Si usas solo `@ispa-tech/element-css`, cada componente que se usa mediante una clase, como `class="ispa-pagination"`, tiene su propio archivo, `@ispa-tech/element-css/<name>.css`. El script de `@ispa-tech/element-html` es necesario para los elementos personalizados, como `<ispa-dialog>`, y para algunos componentes que se usan mediante una clase: el botón de cerrar de un alert, un tag o un badge, los botones de un campo, el botón de alternancia y el estado ocupado que impide una segunda pulsación.
 
 ## Tailwind CSS 3 se detiene en `@layer base`
 
@@ -46,7 +47,7 @@ Importa el componente por su nombre en el archivo que lo usa, o instala el plugi
 import { IButton } from '@ispa-tech/element-vue'
 ```
 
-Importar por nombre también mantiene pequeño el bundle. En el ejemplo `vue-admin-list`, el JavaScript pesa 814 kB con el plugin y 345 kB con las importaciones por nombre, antes de comprimir (250 kB y 110 kB con gzip).
+Importar por nombre también mantiene pequeño el bundle. En el ejemplo `vue-admin-list`, el JavaScript pesa 812 kB con el plugin y 319 kB con las importaciones por nombre, antes de comprimir (246 kB y 102 kB con gzip, versión 2026.12.17).
 
 ## Un botón tiene un aspecto incorrecto y nada avisa
 
@@ -63,7 +64,7 @@ Las dos últimas filas vienen de Ant Design Vue. El paquete `@ispa-tech/element-
 
 ## `message` o `confirm` no muestra nada
 
-**Causa.** Falta el componente que los dibuja. La llamada entonces no hace nada y la consola no dice nada.
+**Causa.** Falta el componente que los muestra. La llamada entonces no hace nada y la consola no dice nada.
 
 **Solución.** Pon `<IToast />` y `<IConfirm />` una vez cerca de la raíz de la aplicación, en Vue y en React. En Blade, pon `<x-ispa::toast />` y `<x-ispa::strings />` en el layout.
 
@@ -74,7 +75,7 @@ Las dos últimas filas vienen de Ant Design Vue. El paquete `@ispa-tech/element-
 | React: el diálogo sigue abierto después de Cancel, Escape u OK | Un modal y un drawer nunca se cierran por sí solos | Cambia `open` en `onClose`, y en `onOk` cuando haya terminado el trabajo |
 | Vue: OK no cierra el diálogo, o ya no se puede cerrar | `confirm-loading` sigue en `true` | Ponlo en `false` cuando termine la petición, también si falla |
 | Blade: el botón no hace nada | El botón está fuera de cualquier componente de Alpine | Añade `x-data` al botón y usa el `id` del diálogo en `$dispatch('ispa-dialog-open', { id: '…' })` |
-| Blade: el diálogo se cierra antes de que termine la petición | OK cierra enseguida | Entrega la promesa a `$event.detail.wait(…)`, consulta [Formularios y diálogos que guardan](/getting-started/blade#formularios-y-dialogos-que-guardan) |
+| Blade: el diálogo se cierra antes de que termine la petición | OK cierra enseguida | Pasa la promesa a `$event.detail.wait(…)`; consulta [Formularios y diálogos que guardan](/getting-started/blade#formularios-y-dialogos-que-guardan) |
 | Blade: después de un rechazo, la página vuelve sin el diálogo | La página se cargó de nuevo, con el diálogo cerrado | Define `:open`, como en [Tu primer CRUD con Laravel Blade](/guides/first-crud-blade#6-escribe-el-dialogo) |
 
 ## Una tabla con registros de un servidor no tiene páginas, o tiene páginas erróneas
@@ -88,7 +89,7 @@ Las dos últimas filas vienen de Ant Design Vue. El paquete `@ispa-tech/element-
   :pagination="{ current: page, pageSize: 20, total }" @change="({ current }) => load(current)" />
 ```
 
-O desactiva las páginas de la tabla con `:pagination="false"` y pon un `IPagination` debajo, como hacen los [tutoriales](/guides/first-crud-vue). En Blade, entrega el propio paginador a `data-source`.
+O desactiva las páginas de la tabla con `:pagination="false"` y pon un `IPagination` debajo, como hacen los [tutoriales](/guides/first-crud-vue). En Blade, pasa el propio paginador a `data-source`.
 
 Cuando cambie un filtro, pide la página 1. Si no, la persona se queda en la página 4 de una lista que tiene una sola página.
 
@@ -96,13 +97,13 @@ Cuando cambie un filtro, pide la página 1. Si no, la persona se queda en la pá
 
 **Causa.** Un día se convirtió en un instante en UTC, con `toISOString()` o con `new Date('2027-03-01')`.
 
-**Solución.** Conserva un día como el texto `2027-03-01`, consulta [Fechas y horas](/guides/dates).
+**Solución.** Conserva un día como el texto `2027-03-01`; consulta [Fechas y horas](/guides/dates).
 
 ## Recargar una página responde 404
 
 **Causa.** En una aplicación que se ejecuta en el navegador, `/members` no es ningún archivo del servidor.
 
-**Solución.** Haz que el servidor web responda a las direcciones desconocidas con `index.html`. El servidor de desarrollo de Vite lo hace por sí solo, así que el fallo solo aparece en línea.
+**Solución.** Haz que el servidor web responda a las direcciones desconocidas con `index.html`. El servidor de desarrollo de Vite lo hace por sí solo, así que el fallo solo aparece en el sitio publicado.
 
 ## Laravel responde 419 a `fetch`
 
@@ -169,7 +170,7 @@ function onFinishFailed({ outOfDate }: ValidateErrorInfo) {
 
 ## Un rango de fechas u horas escrito intercambia su lugar con el valor anterior
 
-Esto afecta a las versiones hasta la 2026.12.19, en el selector de rango de fechas y en un selector de rango de horas que intercambia las dos horas. Cuando escribes un rango nuevo sobre uno anterior, un inicio posterior al final anterior (o un final anterior al inicio anterior) se intercambia en cuanto pulsas Enter, de modo que el valor anterior ocupa el lugar del que escribiste.
+Esto afecta a las versiones hasta la 2026.12.19, en el selector de rango de fechas y en un selector de rango de horas que intercambia las dos horas. Cuando escribes un rango nuevo sobre uno anterior, un inicio posterior al final anterior (o un final anterior al inicio anterior) se intercambia en cuanto presionas Enter, de modo que el valor anterior ocupa el lugar del que escribiste.
 
 Actualiza a la versión 2026.12.21 o posterior. En ella, el primer valor espera en su campo hasta que escribes el otro.
 
@@ -185,7 +186,7 @@ test: { server: { deps: { inline: [/@ispa-tech/] } } }
 
 **Causa.** Con Telex, pinyin y otros métodos de entrada, Enter puede ser la tecla que termina una palabra. Las versiones hasta la 2026.12.25 pueden tomarlo como un Enter de la página: elige una opción, añade un tag, guarda o busca.
 
-**Solución.** Actualiza a la versión 2026.12.26 o posterior. En un gestor de teclas tuyo, deja en paz esa tecla. Safari la envía después de que la palabra haya terminado, así que comprueba también el código de la tecla:
+**Solución.** Actualiza a la versión 2026.12.26 o posterior. En tu propio manejador de teclado, ignora esa tecla. Safari la envía después de que la palabra haya terminado, así que comprueba también el código de la tecla:
 
 ```ts
 if (event.isComposing || event.keyCode === 229) return
@@ -220,7 +221,7 @@ Para guardar lo que ha escrito una persona, usa un envío del formulario: un env
 
 **Causa.** Se actualizó un solo paquete. Todos los paquetes de una versión llevan el mismo número y están escritos unos para otros: `@ispa-tech/element-react` pide exactamente su propia versión de `@ispa-tech/element-css`, así que npm se detiene con `ERESOLVE`, y las vistas de Blade de una versión con el script de otra pueden conservar fallos antiguos.
 
-**Solución.** Pon todos los paquetes en un mismo número. A partir de la versión 2026.12.26, la herramienta muestra dónde difieren y los fija, consulta [Actualización](/guides/upgrading#actualizar-con-la-herramienta):
+**Solución.** Pon todos los paquetes en un mismo número. A partir de la versión 2026.12.26, la herramienta muestra dónde difieren y los fija; consulta [Actualización](/guides/upgrading#actualizar-con-la-herramienta):
 
 ```bash
 npx @ispa-tech/element-codemod check

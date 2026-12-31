@@ -9,7 +9,7 @@ reduced:
 ---
 # Banner
 
-Đây là một khung dùng chung cho ba loại thông báo. Nội dung chữ do website cung cấp. Component **không có sẵn nội dung pháp lý**. Vì vậy, một thông báo đồng ý chỉ đáp ứng yêu cầu ở mức độ mà phần chữ và các nút bạn đặt vào có đạt được.
+Đây là một khung dùng chung cho ba loại thông báo. Nội dung chữ do website cung cấp. Component **không có sẵn nội dung pháp lý**. Vì vậy, thông báo đồng ý có đạt yêu cầu hay không hoàn toàn tùy vào phần chữ và các nút mà bạn đặt vào.
 
 - `variant`: `announcement` là dải ngang ở phía trên. `consent` là thẻ ngang ở phía dưới, có các nút riêng đặt trong slot `actions`. `popup` là thẻ nhỏ ở góc dưới bên phải. `placement` thay đổi vị trí mặc định, với các giá trị `top`, `bottom`, `bottom-start` hoặc `bottom-end`.
 - Banner luôn có `position: fixed`, nên không đẩy nội dung trang và không gây xê dịch bố cục. Nếu banner không được che các dòng cuối của trang, hãy thêm padding dưới cho trang.

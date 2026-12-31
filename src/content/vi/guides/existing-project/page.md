@@ -1,0 +1,275 @@
+---
+title: Dùng trong dự án có CSS riêng
+description: Những gì xảy ra khi dùng cùng CSS của bạn, Bootstrap, phiên bản Tailwind khác, chế độ tối, Content Security Policy hoặc trang được render trên server, và cách xử lý từng trường hợp.
+---
+
+Mỗi phần dưới đây nêu hiện tượng bạn gặp, nguyên nhân và cách xử lý đã dùng được. Các con số được đo trên những trang thử nhỏ với bản 2026.12.27, trong Chromium. Phép đo so sánh computed style và kích thước của mọi phần tử khi có và khi không có xung đột.
+
+Các package chia thành hai nhóm có cách hoạt động khác nhau:
+
+| Package | CSS của package | Khi có thêm CSS khác |
+| --- | --- | --- |
+| Vue, Blade | Utility của Tailwind, do bước build của bạn tạo ra và nằm trong một cascade layer | Rule của bạn nằm ngoài layer được ưu tiên hơn |
+| React, HTML thuần, Svelte, Astro, `element-css` | File đã biên dịch sẵn, có tên class bắt đầu bằng `ispa-` và không nằm trong layer nào | Rule cho thẻ HTML, chẳng hạn `button { … }`, có độ ưu tiên thấp hơn |
+
+Nếu dự án có nhiều CSS cũ, nhóm thứ hai dễ dùng hơn. Với Laravel, trang [Thêm vào dự án Laravel có sẵn](/guides/existing-laravel) hướng dẫn từng bước.
+
+## Phiên bản Tailwind
+
+| Dự án của bạn | Package dùng được |
+| --- | --- |
+| Tailwind CSS 4.2 trở lên | Mọi package |
+| Tailwind CSS 3 | React, HTML thuần, Svelte, Astro và `element-css`, nạp theo cách bên dưới. Vue và Blade chỉ dùng được sau khi [nâng cấp](https://tailwindcss.com/docs/upgrade-guide) |
+| Không có Tailwind | Các package đã biên dịch sẵn. Với Vue và Blade, bạn phải cài thêm Tailwind, và phần reset của Tailwind làm thay đổi các trang hiện có |
+
+**Hiện tượng với Tailwind 3:** `npm install` dừng lại với lỗi `ERESOLVE` cho `@ispa-tech/element-tokens`, hoặc build dừng lại với thông báo "`@layer base` is used but no matching `@tailwind base` directive is present".
+
+**Cách xử lý:** chỉ import script và không đưa file CSS vào bước build. Ví dụ với package HTML thuần trong dự án Laravel:
+
+```bash
+npm install --save-exact @ispa-tech/element-html@2026.12.27
+cp node_modules/@ispa-tech/element-html/dist/element.css public/element.css
+```
+
+```js
+import '@ispa-tech/element-html'
+```
+
+```html
+<link rel="stylesheet" href="/element.css">
+```
+
+Bạn đặt thẻ `<link>` này sau file CSS của mình. Nếu đặt ngược lại, các đường kẻ giữa những dòng trong bảng sẽ biến mất. Sau mỗi lần cập nhật package, hãy chép lại file này.
+
+### Plugin @tailwindcss/forms
+
+Plugin này đặt kiểu dáng cho mọi ô nhập trên trang.
+
+| Package | Hiện tượng | Cách xử lý |
+| --- | --- | --- |
+| React, HTML thuần và các package đã biên dịch sẵn khác | Checkbox đã chọn có màu tối chứ không theo màu của bạn | Nạp plugin với `strategy: 'class'`. Khi đó, các ô nhập của riêng bạn phải dùng class của plugin, chẳng hạn `form-input` |
+| Blade | Select có hai mũi tên, ô nhập đang focus có thêm một viền thứ hai | Thêm dòng `@source` cho `src`, xem phần [Thêm CSS](/guides/existing-laravel#3-them-css) |
+| Blade | Checkbox và radio không có viền focus | Thêm rule trong phần [Plugin cho form](/guides/existing-laravel#plugin-cho-form) |
+
+Với Tailwind 3, tùy chọn này nằm trong `tailwind.config.js`: `plugins: [forms({ strategy: 'class' })]`. Sau khi thêm, các ô nhập của package HTML thuần trông giống hệt như khi không có plugin.
+
+## Thứ tự của CSS
+
+**Vue và Blade.** Tailwind đứng đầu, sau đó đến token, rồi mới đến `@theme` của bạn:
+
+```css
+@import "tailwindcss";
+@import "@ispa-tech/element-tokens";
+@import "@ispa-tech/element-tokens/dark-variant.css";
+
+@theme static {
+  --color-primary: #1e3a8a;
+}
+```
+
+Nếu `@theme` của bạn đứng trước token, giá trị của token sẽ được ưu tiên. Khi đó, button của bạn chuyển sang màu xanh lơ, và mọi chỗ dùng `bg-primary` trên các trang cũ cũng vậy. Các dòng `@source` có trong hướng dẫn cho [Vue](/getting-started/vue#thiet-lap-tailwind) và [Blade](/getting-started/blade#thiet-lap-tailwind).
+
+**Các package đã biên dịch sẵn.** Với rule cho thẻ HTML và với Bootstrap, thứ tự nạp không làm component thay đổi. Với màu sắc thì thứ tự cũng không ảnh hưởng, xem trang [Theming](/guides/theming#anh-xa-bang-mau-khi-khong-co-tailwind-css).
+
+## Rule cho thẻ HTML không có class
+
+**Hiện tượng:** button mang màu cũ của bạn, ô nhập có hai đường viền, hoặc bảng có những đường kẻ mà component không có.
+
+**Vue và Blade.** Rule của bạn nằm ngoài layer nên được ưu tiên. Với bốn rule cho `button`, `input`, `table` và `th, td`, có 98 trong 270 phần tử của một trang Blade bị thay đổi. Dưới đây là các cách đã thử:
+
+| Vị trí đặt rule của bạn | Số phần tử của component bị thay đổi |
+| --- | --- |
+| Ngoài layer, như ban đầu | 98 trong 270 |
+| Trong `@layer base` | 43 trong 270. Utility chỉ được ưu tiên ở những thuộc tính mà component có đặt giá trị |
+| Trong khối bao ngoài `:where(.old-pages) { … }` | 0 trong 270 |
+
+Vì vậy, bạn hãy dùng khối bao ngoài. Đoạn mã có trong phần [Dự án có CSS riêng](/getting-started/packages#du-an-co-css-rieng), còn với dự án đã dùng Tailwind thì xem [bước 3 của hướng dẫn cho Laravel](/guides/existing-laravel#rule-cua-ban-cho-the-html-khong-co-class).
+
+**Các package đã biên dịch sẵn.** Cũng bốn rule đó làm thay đổi 0 trong 1369 phần tử, dù đặt trước hay sau file CSS của thư viện. Tuy nhiên, những rule có độ ưu tiên cao hơn vẫn ảnh hưởng đến component:
+
+```css
+form button { background: #a8326b; }
+input[type="text"] { border: 2px solid #a8326b; }
+```
+
+Cách xử lý là đưa file CSS của bạn vào một layer. Khi đó, mọi rule không nằm trong layer đều được ưu tiên hơn, mà rule của component thuộc loại này:
+
+```css
+@import url("/css/site.css") layer(site);
+```
+
+Sau khi làm như vậy, component không còn bị thay đổi. Bạn nên nạp toàn bộ CSS của mình theo cách này chứ không chỉ một phần, để thứ tự giữa các rule của bạn vẫn như cũ. Riêng rule có `!important` vẫn được ưu tiên hơn component.
+
+## Bootstrap
+
+Phần này được thử với Bootstrap 5.3.
+
+**React, HTML thuần và các package đã biên dịch sẵn khác dùng chung được với Bootstrap.** Bên trong component chỉ có vài thay đổi nhỏ, chẳng hạn legend của một nhóm chip chiếm hết chiều rộng. Các thẻ HTML không có class mà bạn đặt vào component, như label hay liên kết, sẽ hiển thị theo kiểu của Bootstrap.
+
+**Vue và Blade không dùng chung một trang với Bootstrap được.** Có 26 trong 62 phần tử của một trang Vue bị thay đổi. Button chính chuyển sang màu xanh dương và các button mất góc bo tròn. Ở chiều ngược lại, một `collapse` đang mở của Bootstrap bị ẩn đi.
+
+Nguyên nhân là trùng tên class. Bootstrap và Tailwind đều có `bg-primary`, `px-3`, `collapse` và `container`, trong khi nhiều rule của Bootstrap lại có `!important`. Đưa Bootstrap vào một layer cũng không giải quyết được: vẫn có 23 trong 62 phần tử bị thay đổi, còn `container` của Bootstrap thì mất chiều rộng.
+
+Cách dùng được là mỗi trang chỉ nạp một file CSS. Trong Laravel, bạn tạo `resources/css/element.css` chứa các dòng cho Tailwind và thư viện, còn Bootstrap vẫn để trong `app.css`:
+
+```css
+@import "tailwindcss";
+@import "@ispa-tech/element-tokens";
+@import "@ispa-tech/element-tokens/dark-variant.css";
+@source "../../vendor/ispa-tech/element-blade/resources/views";
+@source "../../vendor/ispa-tech/element-blade/src";
+@source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
+```
+
+Thêm file này vào `input` trong `vite.config.js`, rồi để layout chọn file cần nạp:
+
+```blade
+@vite([request()->routeIs('customers.*') ? 'resources/css/element.css' : 'resources/css/app.css', 'resources/js/app.js'])
+```
+
+**Giới hạn:** trên trang mới, phần điều hướng cũng không còn Bootstrap, nên bạn phải viết thêm một phiên bản khác cho phần này. Với ứng dụng chỉ có một trang duy nhất, như khi dùng Vue Router, bạn không tách được hai bên. Trong trường hợp đó, hãy dùng một package đã biên dịch sẵn.
+
+## Chế độ tối
+
+Component chỉ chuyển sang giao diện tối khi `<html>` có `class="dark"` hoặc `data-theme="dark"`, ngoài ra không có cách nào khác. Các trang của bạn có thể đang làm theo cách khác:
+
+| Trang của bạn | Hiện tượng | Cách xử lý |
+| --- | --- | --- |
+| Chỉ có giao diện sáng | Nếu có `<x-ispa::theme-head />`, người dùng máy đang đặt giao diện tối thấy component màu tối trên nền trang sáng | Bỏ `theme-head` và nút đổi theme. Giữ `dark-variant.css` |
+| Dùng `dark:` và theo cài đặt của máy | Trang tối nhưng component sáng. Nếu có `dark-variant.css`, các class `dark:` của bạn không còn theo cài đặt của máy | Import `system-dark.css` thay cho `dark-variant.css`. Hoặc giữ `dark-variant.css` và để `theme-head` đặt theme |
+| Tự đặt `class="dark"` và có `@custom-variant dark` | Không có lỗi gì, miễn là không dùng `theme-head`, vì thẻ này đặt thêm một theme thứ hai bên cạnh theme của bạn | Bỏ `dark-variant.css`, `theme-head` và nút đổi theme |
+| Dùng tên khác, chẳng hạn `data-bs-theme` của Bootstrap | Component sáng trên trang tối | Đặt thêm `data-theme` trong chính script đó |
+
+Trang [Theming](/guides/theming#dark-mode) có script để đặt trong phần `<head>` của trang, cùng các màu.
+
+## Content Security Policy
+
+Bảng dưới đây cho biết các package cần những gì. Policy được gửi trong header của phản hồi, và số lần vi phạm được đếm trong lúc thao tác với button, hộp thoại, select, switch và thông báo.
+
+| Package | `script-src` | `style-src` |
+| --- | --- | --- |
+| Vue, React, render trong trình duyệt | `'self'` | `'self'` |
+| HTML thuần | `'self'` | `'self'`, thêm `style-src-attr 'unsafe-inline'` nếu markup có thuộc tính `style` |
+| Vue, React, Next.js, render trên server | `'self'`, cùng những gì framework cần cho script của nó | `'self'` và `style-src-attr 'unsafe-inline'` |
+| Blade | `'self' 'unsafe-eval'`, cùng một nonce cho `theme-head` | `'self'` và `style-src-attr 'unsafe-inline'` |
+
+### Blade cần unsafe-eval
+
+**Hiện tượng:** trang vẫn hiển thị nhưng button, switch và select đều không phản ứng khi thao tác. Console có nhắc đến `unsafe-eval`.
+
+**Nguyên nhân:** Alpine.js chạy nội dung trong các thuộc tính như `x-on:click` dưới dạng JavaScript.
+
+**`@alpinejs/csp`, bản build của Alpine dành cho policy nghiêm ngặt, không giải quyết được vấn đề này.** Hộp thoại, câu hỏi trước khi xóa, thông báo, ô chọn ngày và `theme-head` hoạt động được với bản build này. Còn select có tìm kiếm, switch, ô số, auto-complete và ô nhập chữ thì không, vì thuộc tính của chúng chứa `JSON.parse(…)` hoặc hàm, là những thứ bản build này không chấp nhận. Nếu policy của bạn không được phép có `'unsafe-eval'`, hãy dùng package HTML thuần trong các view Blade.
+
+Trong Laravel, một middleware sẽ ghi policy. Tạo file `app/Http/Middleware/ContentSecurityPolicy.php`:
+
+```php
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Vite;
+use Symfony\Component\HttpFoundation\Response;
+
+class ContentSecurityPolicy
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $nonce = Vite::useCspNonce();
+        $response = $next($request);
+
+        $response->headers->set('Content-Security-Policy', implode('; ', [
+            "default-src 'self'",
+            "script-src 'self' 'nonce-{$nonce}' 'unsafe-eval'",
+            "style-src 'self' 'nonce-{$nonce}'",
+            "style-src-attr 'unsafe-inline'",
+            "img-src 'self' data:",
+        ]));
+
+        return $response;
+    }
+}
+```
+
+Đăng ký middleware trong `bootstrap/app.php`, bên trong `withMiddleware`:
+
+```php
+$middleware->web(append: [\App\Http\Middleware\ContentSecurityPolicy::class]);
+```
+
+Nếu layout có `theme-head`, bạn truyền nonce cho thẻ này. Nếu thiếu nonce, theme đã lưu chỉ được áp dụng sau khi trang đã hiển thị, hoặc không bao giờ được áp dụng:
+
+```blade
+<x-ispa::theme-head :nonce="Vite::cspNonce()" />
+```
+
+`<x-ispa::strings />` không cần nonce, vì thẻ này chỉ chứa dữ liệu chứ không chứa script. Bạn cần bổ sung những host mà trang của mình sử dụng, chẳng hạn host cung cấp font. Policy này dành cho các file đã build, vì `npm run dev` nạp file từ một địa chỉ khác.
+
+### Thuộc tính style
+
+**Hiện tượng** khi thiếu `style-src-attr 'unsafe-inline'`: hộp thoại của Blade chỉ rộng bằng phần chữ, tức là 171 px thay vì 400 px. Với HTML thuần, thanh tiến độ, select và sao đánh giá có kích thước sai.
+
+**Nguyên nhân:** markup dùng thuộc tính `style` cho những kích thước do bạn chọn, và policy chặn thuộc tính này. Kiểu dáng do script đặt về sau thì được phép, nên Vue và React render trong trình duyệt không cần khai báo gì thêm. Trang Vue và React render trên server cũng có những thuộc tính như vậy. Trong lần thử, các trang này trông không khác gì sau khi script đã khởi động.
+
+Thuộc tính `style` không chạy được script, nên mức nới lỏng này nhỏ hơn nhiều so với `'unsafe-inline'` cho script.
+
+## Trang render trên server
+
+**Blade** render hoàn chỉnh từng component, nên người dùng đọc được trang trước cả khi Alpine khởi động.
+
+**Next.js.** Một trang dùng App Router, có button, ô nhập, select, bảng và hộp thoại, đã được build với Next.js 16. HTML từ server đã có sẵn các component, và trình duyệt hydrate trang mà không báo gì. Những component nhận hàm cần có `'use client'`, xem phần [Next.js](/getting-started/react#next-js).
+
+**Vue.** Từ bản 2026.12.27, bạn có thể render component bằng `renderToString`.
+
+- **Hiện tượng:** console báo `Hydration completed but contains mismatches` khi trang có hộp thoại.
+- **Nguyên nhân:** hộp thoại được render vào `<body>`, và Vue trả phần này về riêng.
+- **Cách xử lý:** ghi phần đó vào trang, trước `</body>`:
+
+```js
+import { createSSRApp } from 'vue'
+import { renderToString } from 'vue/server-renderer'
+import App from './App.vue'
+
+export async function render() {
+  const context = {}
+  const html = await renderToString(createSSRApp(App), context)
+
+  return `<!doctype html><html lang="en"><body><div id="app">${html}</div>${context.teleports?.body ?? ''}</body></html>`
+}
+```
+
+Bạn thêm file CSS và script của mình như trước. Nếu đang dùng phiên bản cũ hơn, hoặc package vẫn báo `document is not defined`, hãy nâng cấp trước.
+
+## Khi sang năm mới
+
+**Hiện tượng:** đến tháng 1, `npm update` hoặc `composer update` không tìm thấy bản nào mới.
+
+**Nguyên nhân:** số đầu tiên của phiên bản là năm, nên phạm vi `^2026.12.27` không nhận phiên bản nào của năm 2027.
+
+**Cách xử lý:** khai báo đúng số phiên bản cụ thể và đổi mọi package của iSPA Element cùng lúc, sau khi đọc trang [Nâng cấp](/guides/upgrading#pham-vi-dung-dau-mu-dung-o-cuoi-nam).
+
+## Giới hạn đã biết
+
+**Những trường hợp chưa có cách giải quyết:**
+
+- Vue và Blade không dùng được với Tailwind CSS 3, và không dùng chung một trang với Bootstrap được.
+- Blade cần `'unsafe-eval'` trong Content Security Policy.
+
+**Những trường hợp chưa được kiểm tra:**
+
+- Firefox và Safari. Mọi kết quả trên trang này đều được đo trên Chromium.
+- Nuxt, SvelteKit và những trang được server gửi về từng phần (streaming).
+- Svelte và Astro khi có thêm CSS khác hoặc khi có policy. CSS của hai package này có cùng dạng với CSS của React và HTML thuần.
+- Nonce của Next.js. Lần thử đã cho phép script inline bằng `'unsafe-inline'`.
+- Các component tải nội dung từ bên ngoài, như video hay bản đồ, khi có policy. Bạn cần khai báo địa chỉ của nội dung đó trong `frame-src` hoặc `img-src`.
+- `@tailwindcss/forms` với package Vue.
+- Chế độ tối của Bootstrap (`data-bs-theme`) dùng cùng với `data-theme`.
+
+## Bước tiếp theo
+
+- [Thêm vào dự án Laravel có sẵn](/guides/existing-laravel) hướng dẫn trọn vẹn từ đầu đến cuối, có bảng, form và hộp thoại.
+- [Dự án có CSS riêng](/getting-started/packages#du-an-co-css-rieng) có khối bao ngoài cho dự án không dùng Tailwind.
+- [Theming](/guides/theming) hướng dẫn đặt màu của bạn, giao diện sáng và tối.
+- [Xử lý sự cố](/guides/troubleshooting) liệt kê các lỗi khác theo hiện tượng bạn gặp.

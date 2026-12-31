@@ -3,7 +3,7 @@ title: Bắt đầu với Astro
 description: Dùng component trong trang Astro. Component tạo HTML thuần trên server và chỉ kèm phần CSS mà trang cần.
 ---
 
-Package Astro có {% component-count platform="astro" /%} component cho Astro 5 trở lên. Component tạo ra HTML thuần khi trang được build hoặc được yêu cầu, nên trang có đủ nội dung mà không cần script. Dự án không cần framework giao diện, Tailwind CSS hay CSS reset.
+Package Astro có {% component-count platform="astro" /%} component, chạy với Astro 5 trở lên. HTML thuần được tạo ra khi trang được build hoặc khi có người mở trang, nên trang có đủ nội dung mà không cần script. Dự án cũng không cần framework giao diện, Tailwind CSS hay CSS reset.
 
 ## Cài đặt
 
@@ -11,7 +11,7 @@ Package Astro có {% component-count platform="astro" /%} component cho Astro 5 
 npm install --save-exact @ispa-tech/element-astro
 ```
 
-Bạn không phải thiết lập gì thêm. Mỗi component mang theo file CSS của nó, và Astro chỉ đưa vào trang phần CSS của những component có trên trang. Phần script nặng 48 kB sau khi nén gzip, được nạp một lần và chỉ ở những trang có component cần tới.
+Bạn không phải thiết lập gì thêm. Mỗi component mang theo file CSS của nó, và Astro chỉ đưa vào trang phần CSS của những component có mặt ở đó. File script nặng 48 kB sau khi nén gzip, được nạp một lần và chỉ trên những trang có component cần đến.
 
 ## Dùng component
 
@@ -39,11 +39,11 @@ const cities = [
 </html>
 ```
 
-Prop có tên giống package React. Các thuộc tính như `name`, `required` và `aria-label` được đưa vào ô nhập gốc bên trong, còn `class` và `style` nằm trên phần tử bao ngoài.
+Tên prop giống package React. Các thuộc tính như `name`, `required` và `aria-label` được đưa vào ô nhập gốc bên trong, còn `class` và `style` nằm trên phần tử bao ngoài.
 
 ## Giá trị và event
 
-Component Astro không giữ trạng thái trên trình duyệt. Sau khi trang tải xong, component chính là markup của [package HTML thuần](/getting-started/html), và script của bạn đọc giá trị như với mọi form khác:
+Component Astro không giữ trạng thái trên trình duyệt. Sau khi trang tải xong, component chỉ còn là markup của [package HTML thuần](/getting-started/html), nên script của bạn đọc giá trị như với mọi form khác:
 
 ```html
 <script>
@@ -52,14 +52,14 @@ Component Astro không giữ trạng thái trên trình duyệt. Sau khi trang t
 </script>
 ```
 
-- **Không có `onChange`.** Hàm truyền qua prop không xuống tới trình duyệt. Hãy lắng nghe event trong `<script>`.
-- **Modal và drawer.** Button mở hộp thoại bằng `commandfor` và `command="show-modal"`, còn script dùng `showModal()`. Nút OK đóng modal với `returnValue` là `ok`.
-- **Table.** Việc sắp xếp và chọn hàng diễn ra trên trình duyệt. Để phân trang, hãy dùng `paginate()` của Astro cùng `IPagination`, component này tạo ra các liên kết. [Ứng dụng mẫu](https://github.com/iSPA-tech/ispa-element/tree/main/examples/astro) làm theo cách này.
+- **Không có `onChange`.** Hàm truyền qua prop không bao giờ xuống tới trình duyệt, vì vậy bạn cần lắng nghe event trong `<script>`.
+- **Modal và drawer.** Button mở hộp thoại bằng `commandfor` và `command="show-modal"`, còn script thì gọi `showModal()`. Khi người dùng bấm OK, modal đóng lại với `returnValue` là `ok`.
+- **Table.** Việc sắp xếp và chọn hàng diễn ra trên trình duyệt. Để phân trang, bạn dùng `paginate()` của Astro cùng với `IPagination`, component này tạo ra các liên kết. [Ứng dụng mẫu](https://github.com/iSPA-tech/ispa-element/tree/main/examples/astro) làm theo cách này.
 - **View transitions** hoạt động ngay, không cần gọi hàm nào.
 
 ## Form
 
-`IForm` kiểm tra các ô nhập theo quy tắc của trình duyệt và hiện thông báo ngay dưới ô. Server vẫn phải tự kiểm tra dữ liệu nhận được.
+`IForm` kiểm tra các ô nhập theo quy tắc của trình duyệt và hiển thị thông báo lỗi ngay bên dưới ô. Dù vậy, server vẫn phải tự kiểm tra dữ liệu nhận được.
 
 ```html
 <IForm method="post">
@@ -70,13 +70,13 @@ Component Astro không giữ trạng thái trên trình duyệt. Sau khi trang t
 </IForm>
 ```
 
-Khi một nút gửi của form đang ở trạng thái `loading` (`aria-busy="true"`), form không được gửi thêm lần nào: nút gửi khác, phím Enter trong ô nhập và `requestSubmit()` đều không có tác dụng.
+Khi một nút gửi của form đang ở trạng thái `loading` (`aria-busy="true"`), form không thể gửi thêm lần nữa, dù người dùng bấm một nút gửi khác, nhấn Enter trong ô nhập hay mã của bạn gọi `requestSubmit()`.
 
-Từ bản 2026.12.25, ngày hoặc giờ không đọc được vẫn nằm trong trường kèm lý do, và form không được gửi. Trang gửi dữ liệu bằng script cần lắng nghe `ispa:text-error` và chỉ lưu khi lý do là chuỗi rỗng.
+Từ bản 2026.12.25, khi người dùng gõ ngày hoặc giờ không đọc được, nội dung đó vẫn nằm trong ô kèm lý do, và form không được gửi. Nếu trang gửi dữ liệu bằng script, bạn cần lắng nghe `ispa:text-error` và chỉ lưu khi lý do là chuỗi rỗng.
 
 ## Nội dung có markup
 
-Prop nào nhận nội dung React trong package React thì ở đây nhận một chuỗi, hoặc một slot cùng tên. Mỗi mục trong danh sách lấy nội dung từ slot có tên trùng với `key` của mục đó:
+Những prop nhận nội dung React trong package React thì ở đây nhận một chuỗi, hoặc một slot cùng tên. Với danh sách, mỗi mục lấy nội dung từ slot có tên trùng với `key` của mục đó:
 
 ```html
 <ICard>
@@ -92,7 +92,7 @@ Prop nào nhận nội dung React trong package React thì ở đây nhận mộ
 
 ## Chữ hiển thị và ngôn ngữ
 
-Component có sẵn chữ tiếng Anh. Một middleware thay các chữ này cho mọi trang. Tên các khóa nằm trong bảng Chuỗi văn bản trên từng trang component:
+Các dòng chữ có sẵn trong component là tiếng Anh. Bạn có thể thay chúng cho mọi trang bằng một middleware. Tên các key có trong bảng Chuỗi văn bản trên trang của từng component:
 
 ```ts
 // src/middleware.ts
@@ -104,21 +104,21 @@ export const onRequest = defineMiddleware(({ locals }, next) => {
 })
 ```
 
-Những phần mở ra trên trình duyệt, như lịch chọn ngày, đọc cùng bộ chữ này từ `<html>`:
+Những phần chỉ mở ra trên trình duyệt, như lịch chọn ngày, cũng đọc bộ chữ này, nhưng lấy từ `<html>`:
 
 ```html
 <html lang="vi" data-ispa-texts={JSON.stringify(Astro.locals.ispaTexts)}>
 ```
 
-Số và ngày theo prop `locale` của component. Nếu không có, chúng theo phần định tuyến i18n của Astro.
+Số và ngày hiển thị theo prop `locale` của component. Nếu không có prop này, chúng theo cấu hình định tuyến i18n của Astro.
 
 ## Chế độ tối và màu của bạn
 
-Đặt `data-theme="dark"` trên `<html>`. Trang [Theming](/guides/theming) hướng dẫn cách đổi theo hệ điều hành và cách đặt màu riêng.
+Bạn đặt `data-theme="dark"` trên `<html>`. Trang [Theming](/guides/theming) hướng dẫn cách đổi theo hệ điều hành và cách đặt màu riêng.
 
 ## Khác với package React
 
 - `IStatStrip` nhận các ô số liệu qua `items`.
 - Khi `ITimeline` có `progress`, từng mục bên trong cũng cần `progress`.
 - `ITable` không tự phân trang và không có trạng thái đang tải.
-- `IDescriptions` nhận một số cột cố định, không nhận số cột riêng cho từng chiều rộng màn hình.
+- `IDescriptions` chỉ nhận một số cột cố định, không đặt được số cột riêng cho từng chiều rộng màn hình.

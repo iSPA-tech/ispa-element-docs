@@ -1,13 +1,13 @@
 ---
 title: CRUD đầu tiên với Laravel Blade
-description: Từ một ứng dụng Laravel mới đến danh sách sản phẩm có tìm kiếm, phân trang, thêm, sửa, xóa và hiện lỗi kiểm tra dữ liệu tại trường.
+description: Làm một trang danh sách sản phẩm từ ứng dụng Laravel mới, có tìm kiếm, phân trang, thêm, sửa, xóa và hiển thị lỗi kiểm tra dữ liệu ngay tại trường.
 ---
 
-Bạn sẽ xây dựng một trang quản lý sản phẩm: bảng có tìm kiếm và phân trang, hộp thoại để thêm và sửa, câu hỏi xác nhận trước khi xóa. Laravel dựng trang, kiểm tra dữ liệu và lưu vào SQLite. Alpine.js mở các hộp thoại. Bạn không cần tự viết JavaScript.
+Trong bài này, bạn sẽ làm một trang quản lý sản phẩm gồm bảng có tìm kiếm và phân trang, hộp thoại dùng để thêm và sửa, cùng bước hỏi lại trước khi xóa. Laravel tạo HTML, kiểm tra dữ liệu và lưu vào SQLite, còn Alpine.js lo việc mở hộp thoại, nên bạn không phải tự viết JavaScript.
 
-Mỗi khối mã dưới đây là một file hoàn chỉnh, bạn chép nguyên vẹn vào dự án. Trang này cũng có bản dành cho [Vue](/guides/first-crud-vue) và [React](/guides/first-crud-react).
+Mỗi khối mã dưới đây là một file hoàn chỉnh nên bạn có thể chép nguyên vào dự án. Bài này cũng có bản dành cho [Vue](/guides/first-crud-vue) và [React](/guides/first-crud-react).
 
-Bạn cần PHP 8.3 trở lên có extension `intl` và `pdo_sqlite`, Composer, và Node.js 22.12 trở lên kèm npm. Bạn nên biết route, controller và migration là gì.
+Máy của bạn cần có PHP 8.3 trở lên với extension `intl` và `pdo_sqlite`, Composer, và Node.js 22.12 trở lên kèm npm. Bạn cũng nên biết route, controller và migration là gì.
 
 ## 1. Tạo dự án
 
@@ -19,7 +19,7 @@ npm install
 npm install --save-exact alpinejs @ispa-tech/element-alpine@2026.12.27 @ispa-tech/element-tokens@2026.12.27
 ```
 
-`element-blade` cung cấp component dưới dạng thẻ Blade, `element-alpine` xử lý hành vi trong trình duyệt, `element-tokens` chứa bảng màu. Ba package phải có cùng số phiên bản. Dự án Laravel mới đã có sẵn Tailwind CSS, Vite và một cơ sở dữ liệu SQLite.
+`element-blade` cung cấp component dưới dạng thẻ Blade, `element-alpine` xử lý thao tác của người dùng trong trình duyệt, còn `element-tokens` chứa bảng màu. Cả ba package phải có cùng số phiên bản. Dự án Laravel mới đã có sẵn Tailwind CSS, Vite và một cơ sở dữ liệu SQLite.
 
 ## 2. Nạp CSS và script
 
@@ -31,6 +31,7 @@ Thay toàn bộ nội dung `resources/css/app.css`:
 @import "@ispa-tech/element-tokens/dark-variant.css";
 /* Tailwind has to read the classes of the components. The paths start at this file. */
 @source "../../vendor/ispa-tech/element-blade/resources/views";
+@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 
@@ -46,14 +47,14 @@ Alpine.start()
 
 ## 3. Tạo bảng và model
 
-Để Laravel tạo các file:
+Dùng lệnh của Laravel để tạo các file:
 
 ```bash
 php artisan make:model Product --migration --controller
 php artisan make:request ProductRequest
 ```
 
-Migration là file mới nhất trong `database/migrations`, có tên bắt đầu bằng ngày hôm nay. Thay toàn bộ nội dung `database/migrations/*_create_products_table.php`:
+Migration là file mới nhất trong `database/migrations`, tên bắt đầu bằng ngày hôm nay. Thay toàn bộ nội dung `database/migrations/*_create_products_table.php`:
 
 ```php
 <?php
@@ -128,7 +129,7 @@ php artisan migrate --seed
 
 ## 4. Viết quy tắc, controller và route
 
-Thay toàn bộ nội dung `app/Http/Requests/ProductRequest.php`. Thêm và sửa dùng chung các quy tắc này:
+Thay toàn bộ nội dung `app/Http/Requests/ProductRequest.php`. Các quy tắc trong file này dùng cho cả thêm và sửa:
 
 ```php
 <?php
@@ -279,7 +280,7 @@ Tạo file `resources/views/components/layout.blade.php`. Mọi trang của ứn
 
 ## 6. Viết hộp thoại
 
-Một component dùng cho cả thêm và sửa. Tạo file `resources/views/components/product-dialog.blade.php`:
+Việc thêm và sửa dùng chung một component. Tạo file `resources/views/components/product-dialog.blade.php`:
 
 ```blade
 {{-- Without a product it adds one. `opener` is the id of the button that opens it: the focus goes back there. --}}
@@ -323,9 +324,9 @@ Một component dùng cho cả thêm và sửa. Tạo file `resources/views/comp
 </x-ispa::modal>
 ```
 
-- `form-item` tự đọc thông báo của Laravel, và mỗi trường tự lấy lại nội dung đã nhập. Bạn không cần viết `@error` hay `old()`.
-- `novalidate` tắt phần kiểm tra của trình duyệt, nhờ đó chỉ có một bộ quy tắc, nằm trong `ProductRequest`.
-- `send-once` giúp một lần bấm đúp chỉ gửi một yêu cầu. Form xóa cũng có thuộc tính này, để khi mạng chậm mà người dùng xác nhận lần thứ hai thì không có yêu cầu nào được gửi thêm.
+- `form-item` tự đọc thông báo lỗi của Laravel và mỗi trường tự lấy lại nội dung đã nhập, nên bạn không cần viết `@error` hay `old()`.
+- `novalidate` tắt phần kiểm tra có sẵn của trình duyệt. Nhờ vậy chỉ còn một bộ quy tắc duy nhất, nằm trong `ProductRequest`.
+- Nhờ `send-once`, dù người dùng bấm đúp thì cũng chỉ có một yêu cầu được gửi. Form xóa cũng có thuộc tính này, để khi mạng chậm mà người dùng xác nhận thêm lần nữa thì không có gì được gửi thêm.
 
 ## 7. Viết trang
 
@@ -386,7 +387,7 @@ Tạo file `resources/views/products/index.blade.php`:
 </x-layout>
 ```
 
-Trong view, bạn không cần import `Number` và `Js`, vì Laravel đã đặt sẵn tên ngắn cho chúng.
+Trong view, bạn không cần import `Number` và `Js` vì Laravel đã đặt sẵn tên ngắn cho hai class này.
 
 ## 8. Dùng thử
 
@@ -397,21 +398,21 @@ npm run build
 php artisan serve
 ```
 
-Mở `http://127.0.0.1:8000/products` và thử từng trường hợp:
+Mở `http://127.0.0.1:8000/products` rồi thử lần lượt từng trường hợp:
 
 | Thao tác | Kết quả |
 | --- | --- |
-| Sang trang 2, hoặc tìm `clock` | Địa chỉ trang thay đổi theo, nên nút Back, tải lại trang và liên kết chia sẻ đều hoạt động |
-| Tìm `zzz` | "No match" kèm nút quay lại danh sách đầy đủ |
-| Thêm sản phẩm với SKU `P-101` | Trang tải lại với hộp thoại đang mở, thông báo tại trường SKU và nội dung đã nhập |
-| Sửa một sản phẩm | Cũng hộp thoại đó, đã điền sẵn dữ liệu |
-| Xóa một sản phẩm | Câu hỏi xác nhận, sau đó là thông báo |
+| Sang trang 2, hoặc tìm `clock` | Địa chỉ trang thay đổi theo, nên nút Back, thao tác tải lại trang và liên kết chia sẻ đều hoạt động |
+| Tìm `zzz` | Hiện "No match" kèm nút quay lại danh sách đầy đủ |
+| Thêm sản phẩm với SKU `P-101` | Trang tải lại với hộp thoại đang mở, thông báo lỗi ở trường SKU và nội dung đã nhập vẫn còn |
+| Sửa một sản phẩm | Vẫn là hộp thoại đó, đã điền sẵn dữ liệu |
+| Xóa một sản phẩm | Trang hỏi lại trước khi xóa, xóa xong thì hiện thông báo |
 
-Khi đang sửa view, hãy chạy `npm run dev` trong cửa sổ terminal thứ hai, song song với `php artisan serve`. Nếu không, bạn cần chạy lại `npm run build` sau mỗi lần thêm class Tailwind mới.
+Trong lúc sửa view, bạn nên chạy `npm run dev` ở cửa sổ terminal thứ hai, song song với `php artisan serve`. Nếu không, mỗi lần thêm class Tailwind mới bạn phải chạy lại `npm run build`.
 
-**Về status 422.** Khi một form thông thường bị từ chối, Laravel chuyển hướng về trang trước và mang theo các thông báo. Status 422 kèm JSON dành cho yêu cầu do script gửi với `Accept: application/json`. Cùng một `ProductRequest` xử lý được cả hai cách.
+**Về status 422.** Với form thông thường có dữ liệu không hợp lệ, Laravel chuyển hướng và mang các thông báo lỗi sang trang tiếp theo. Status 422 kèm JSON chỉ dùng cho yêu cầu do script gửi với `Accept: application/json`. Cùng một `ProductRequest` xử lý được cả hai trường hợp.
 
-**Khi đang tải và khi có lỗi.** Laravel gửi về trang đã dựng xong, nên chính trình duyệt cho biết trang đang tải. Khi có lỗi, Laravel hiện trang của status 500. Bạn tạo view `resources/views/errors/500.blade.php` để thay bằng một trang có nút thử lại:
+**Khi đang tải và khi có lỗi.** Laravel gửi về trang HTML hoàn chỉnh, nên chính trình duyệt sẽ cho người dùng biết trang đang tải. Còn khi có lỗi, Laravel hiển thị trang mặc định của status 500. Bạn có thể tạo view `resources/views/errors/500.blade.php` để thay bằng một trang có nút thử lại:
 
 ```blade
 <x-layout title="Something went wrong">
@@ -421,7 +422,7 @@ Khi đang sửa view, hãy chạy `npm run dev` trong cửa sổ terminal thứ 
 </x-layout>
 ```
 
-Khi `APP_DEBUG=true`, bạn sẽ thấy trang báo lỗi của Laravel thay cho trang này. Để người dùng mạng chậm biết trang đang được tải, thêm đoạn sau vào layout:
+Nếu `APP_DEBUG=true`, bạn sẽ thấy trang báo lỗi chi tiết của Laravel chứ không thấy trang này. Để người dùng mạng chậm biết trang đang được tải, hãy thêm đoạn sau vào layout:
 
 ```blade
 <div x-data="{ loading: false }" x-on:beforeunload.window="loading = true" x-on:pageshow.window="loading = false">
@@ -429,23 +430,23 @@ Khi `APP_DEBUG=true`, bạn sẽ thấy trang báo lỗi của Laravel thay cho 
 </div>
 ```
 
-Quy tắc `[x-cloak] { display: none }` giữ dòng chữ này ẩn cho tới khi Alpine khởi động. Nếu `resources/css/app.css` chưa có quy tắc đó, bạn hãy thêm vào.
+Quy tắc `[x-cloak] { display: none }` giữ cho dòng chữ này ẩn đến khi Alpine khởi động xong. Nếu `resources/css/app.css` chưa có quy tắc đó, bạn hãy thêm vào.
 
 ## Khi có lỗi
 
 | Hiện tượng | Nguyên nhân và cách xử lý |
 | --- | --- |
 | `Vite manifest not found` | Chưa build CSS và script. Chạy `npm run build` |
-| Component không có màu hoặc khoảng cách | Đường dẫn của một dòng `@source` trong `resources/css/app.css` bị sai. Sửa lại, chạy `php artisan view:clear` rồi build lại |
+| Component không có màu hoặc khoảng cách | Một dòng `@source` trong `resources/css/app.css` có đường dẫn sai. Sửa lại, chạy `php artisan view:clear` rồi build lại |
 | `no such table: products` | Chạy `php artisan migrate --seed` |
-| Bấm button không có gì xảy ra | Script chưa được nạp: kiểm tra `resources/js/app.js` và console của trình duyệt |
+| Bấm nút nhưng không có gì xảy ra | Script chưa được nạp. Kiểm tra `resources/js/app.js` và console của trình duyệt |
 | `composer require` báo thiếu `ext-intl` | Bật extension `intl` của PHP |
 
-Trang [Xử lý sự cố](/guides/troubleshooting) có thêm các trường hợp khác.
+Bạn xem thêm các trường hợp khác ở trang [Xử lý sự cố](/guides/troubleshooting).
 
 ## Bước tiếp theo
 
-- **Thêm đăng nhập** trước khi đưa ứng dụng lên mạng, theo [tài liệu về xác thực của Laravel](https://laravel.com/docs/authentication). Sau đó đặt route sau middleware `auth`, và kiểm tra trong `authorize()` xem ai được làm gì.
-- **Tìm hiểu thêm về form:** [Form và hộp thoại khi đang lưu](/getting-started/blade#form-va-hop-thoai-khi-dang-luu).
+- **Thêm đăng nhập** trước khi đưa ứng dụng lên mạng, theo [tài liệu về xác thực của Laravel](https://laravel.com/docs/authentication). Sau đó, đặt route sau middleware `auth` và dùng `authorize()` để kiểm tra ai được làm gì.
+- **Tìm hiểu thêm về form** ở phần [Form và hộp thoại khi đang lưu](/getting-started/blade#form-va-hop-thoai-khi-dang-luu).
 - [Starter kit cho Laravel Blade](/starters#laravel-blade) có thêm menu, trang thứ hai, bộ lọc, danh sách dạng thẻ trên điện thoại và các bài test.
-- Đặt màu của bạn theo trang [Theming](/guides/theming).
+- Đổi sang màu của bạn theo hướng dẫn ở trang [Theming](/guides/theming).

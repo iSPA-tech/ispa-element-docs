@@ -1,11 +1,11 @@
 ---
 title: Bắt đầu với React và Next.js
-description: Cài component React cùng CSS dựng sẵn, rồi dùng trong ứng dụng Vite hoặc App Router của Next.js.
+description: Cài component React cùng CSS đã biên dịch sẵn, rồi dùng trong ứng dụng Vite hoặc App Router của Next.js.
 ---
 
-Package React có {% component-count platform="react" /%} component cho React 18 trở lên. Phần kiểu dáng là CSS dựng sẵn, nên dự án không cần Tailwind CSS hay CSS reset. Package có sẵn kiểu TypeScript.
+Package React có {% component-count platform="react" /%} component, chạy với React 18 trở lên. Phần CSS đã được biên dịch sẵn nên dự án không cần Tailwind CSS hay CSS reset. Package cũng có sẵn kiểu TypeScript.
 
-Trang này giải thích cách thiết lập và các tùy chọn. Để xây dựng cả một trang từ thư mục trống, hãy làm theo [CRUD đầu tiên với React](/guides/first-crud-react), hoặc chép [starter kit cho React](/starters#react).
+Trang này giải thích cách thiết lập và các tùy chọn. Nếu muốn làm cả một trang từ thư mục trống, hãy theo bài [CRUD đầu tiên với React](/guides/first-crud-react) hoặc chép [starter kit cho React](/starters#react).
 
 ## Cài đặt
 
@@ -13,23 +13,23 @@ Trang này giải thích cách thiết lập và các tùy chọn. Để xây d�
 npm install --save-exact @ispa-tech/element-react @ispa-tech/element-css
 ```
 
-Với ứng dụng, `--save-exact` ghi đúng một phiên bản vào `package.json`; hãy commit cả lockfile. Số phiên bản được đặt theo ngày tháng, không phải semantic version: khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi hành vi. Adapter cũng yêu cầu `@ispa-tech/element-css` đúng cùng phiên bản. Khi nâng cấp, hãy nâng cả hai, sau khi đã đọc [Nâng cấp](/guides/upgrading).
+Với ứng dụng, bạn nên dùng `--save-exact` để ghi đúng một phiên bản vào `package.json`, và commit cả lockfile. Số phiên bản không theo semantic version mà gồm năm, tháng và số thứ tự, như `2026.12.27`. Vì vậy, khoảng `^` sẽ nhận mọi bản phát hành sau đó trong cùng năm, kể cả bản có thay đổi cách hoạt động. Ngoài ra, adapter cần `@ispa-tech/element-css` có đúng số phiên bản của nó. Chỉ nên nâng cấp khi bạn chủ động muốn vậy: đọc trang [Nâng cấp](/guides/upgrading) trước, rồi nâng cả hai package cùng lúc.
 
 ## Nạp CSS
 
-Import file CSS một lần, ở nơi ứng dụng khởi động. File này chứa các token và mọi component, khoảng 37 kB sau khi nén gzip:
+Bạn import file CSS một lần, ở nơi ứng dụng khởi động. File này chứa các token và CSS của mọi component, khoảng 37 kB sau khi nén gzip:
 
 ```ts
 import '@ispa-tech/element-css/all.css'
 ```
 
-Khi chưa nạp CSS, component vẫn hoạt động nhưng không có kiểu dáng.
+Nếu chưa nạp CSS, component vẫn hoạt động nhưng không có kiểu dáng.
 
 {% callout title="Chỉ lấy phần CSS cần dùng" %}
-Để trang nhẹ hơn, hãy import `tokens.css` một lần, rồi import file của những component bạn dùng, như `button.css`. Một số component cần nhiều hơn một file, ví dụ modal cần thêm `button.css`. [README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) liệt kê các file mà từng component cần.
+Để trang nhẹ hơn, bạn có thể import `tokens.css` một lần, rồi chỉ import file của những component mình dùng, như `button.css`. Một số component cần nhiều hơn một file, ví dụ modal cần thêm `button.css`. [README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/react#readme) liệt kê các file mà từng component cần.
 {% /callout %}
 
-Nếu trang của bạn dùng Tailwind CSS 4 và bạn muốn có các utility như `bg-surface` và `text-ink`, hãy cài `@ispa-tech/element-tokens` cùng phiên bản và import sau Tailwind:
+Nếu trang của bạn dùng Tailwind CSS 4 và bạn muốn có các utility như `bg-surface` và `text-ink`, hãy cài `@ispa-tech/element-tokens` cùng phiên bản rồi import sau Tailwind:
 
 ```css
 @import "tailwindcss";
@@ -65,15 +65,15 @@ export function Profile() {
 ```
 
 - `IInput`, `ITextarea` và `ICheckbox` trả về event của trình duyệt, giống ô nhập thông thường. Các component nhập liệu khác trả thẳng giá trị mới, nên bạn viết được `onChange={setNews}`.
-- Switch, slider, đánh giá sao, segmented control, chip và các ô chọn ngày giờ chỉ hiện đúng `value` được truyền vào. Nếu thiếu `value` và `onChange`, bấm vào sẽ không có gì thay đổi. Ô nhập chữ, select, checkbox và radio vẫn dùng được khi không có hai prop này. Khi đó, đặt giá trị ban đầu bằng `defaultValue` hoặc `defaultChecked`.
-- Thuộc tính viết theo tên của React. Ví dụ, `ariaLabel` trong bảng trên trang component là `aria-label` ở đây.
-- Modal và drawer không tự đóng. Hãy đổi `open` trong `onClose`.
-- Khi dữ liệu của tree và table thay đổi, hãy truyền vào một mảng mới. Tree không nhận ra thay đổi nằm bên trong mảng cũ.
-- Package không có component form để kiểm tra dữ liệu. `IFormItem` hiện nhãn, gợi ý và `error` bạn truyền vào, nên dùng được với mọi thư viện form.
+- Switch, slider, đánh giá sao, segmented control, chip và các ô chọn ngày giờ chỉ hiển thị đúng `value` được truyền vào, nên nếu thiếu `value` và `onChange` thì người dùng bấm vào cũng không có gì thay đổi. Riêng ô nhập chữ, select, checkbox và radio vẫn dùng được khi không có hai prop này, và bạn đặt giá trị ban đầu bằng `defaultValue` hoặc `defaultChecked`.
+- Thuộc tính được viết theo tên của React. Ví dụ, `ariaLabel` trong bảng trên trang component thì ở đây là `aria-label`.
+- Modal và drawer không tự đóng, bạn phải đổi `open` trong `onClose`.
+- Khi dữ liệu của tree và table thay đổi, hãy truyền vào một mảng mới, vì tree không nhận ra thay đổi nằm bên trong mảng cũ.
+- Package không có component form để kiểm tra dữ liệu. `IFormItem` chỉ hiển thị nhãn, gợi ý và `error` bạn truyền vào, nhờ vậy dùng được với mọi thư viện form.
 
 ## Thông báo, hộp thoại xác nhận và theme
 
-`message` và `confirm` là các hàm gọi được từ bất kỳ đâu. Mỗi hàm cần một component hiển thị, đặt một lần ở gần gốc của ứng dụng. Nếu thiếu, màn hình không hiện gì và console cũng không báo gì.
+`message` và `confirm` là hai hàm gọi được từ bất kỳ đâu. Mỗi hàm cần một component để hiển thị, đặt một lần ở gần gốc của ứng dụng. Nếu quên đặt component này, màn hình sẽ không hiện gì và console cũng không báo gì.
 
 ```tsx
 import { IConfirm, IThemeSwitch, IToast } from '@ispa-tech/element-react'
@@ -89,7 +89,7 @@ export function Hosts() {
 }
 ```
 
-Nút đổi theme ghi nhớ lựa chọn của người dùng. Với ứng dụng render trên trình duyệt, hãy áp dụng lựa chọn đó trong file khởi động, trước `createRoot(…).render(…)`:
+Nút đổi theme ghi nhớ lựa chọn của người dùng. Với ứng dụng render trên trình duyệt, bạn cần áp dụng lại lựa chọn đó trong file khởi động, trước `createRoot(…).render(…)`:
 
 ```ts
 import { applyTheme, readTheme } from '@ispa-tech/element-react'
@@ -97,9 +97,9 @@ import { applyTheme, readTheme } from '@ispa-tech/element-react'
 applyTheme(readTheme())
 ```
 
-Adapter export hai hàm này từ bản 2026.12.26. Với bản cũ hơn, hãy import từ `@ispa-tech/element-core` và thêm package đó vào dependencies của bạn, cùng số phiên bản. Trang do server render thì cần một đoạn script trong `<head>`, xem [Theming](/guides/theming#dark-mode).
+Adapter export hai hàm này từ bản 2026.12.26. Với bản cũ hơn, bạn import từ `@ispa-tech/element-core` và thêm package đó vào dependencies, cùng số phiên bản. Còn nếu trang được render trên server, bạn cần đặt một đoạn script trong `<head>`, như hướng dẫn ở trang [Theming](/guides/theming#dark-mode).
 
-Component không tô màu nền cho trang. Hãy lấy màu từ token trong CSS của bạn:
+Component không tô màu cho trang, nên bạn cần tự lấy màu từ token trong file CSS của mình:
 
 ```css
 body {
@@ -108,13 +108,13 @@ body {
 }
 ```
 
-Với TypeScript, danh sách cột khai báo riêng được ghi kiểu `ITableColumn<Row>[]`, trong đó `Row` là kiểu của bản ghi.
+Với TypeScript, nếu khai báo danh sách cột thành một biến riêng, bạn ghi kiểu cho biến đó là `ITableColumn<Row>[]`, trong đó `Row` là kiểu của bản ghi.
 
 ## Form và hộp thoại khi đang lưu
 
-Khi một nút gửi của form đang ở trạng thái `loading`, form không được gửi thêm lần nào: nút gửi khác, phím Enter trong ô nhập và `requestSubmit()` đều không có tác dụng, và `onSubmit` không chạy. Lần bấm làm `loading` bật lên vẫn gửi form như bình thường. Nếu code của bạn bật `loading` để kiểm tra dữ liệu rồi tự gọi `requestSubmit()`, hãy tắt `loading` trước lệnh gọi đó.
+Khi một nút gửi của form đang ở trạng thái `loading`, form không thể gửi thêm lần nữa và `onSubmit` cũng không chạy, dù người dùng bấm một nút gửi khác, nhấn Enter trong ô nhập hay mã của bạn gọi `requestSubmit()`. Lần bấm làm `loading` bật lên thì vẫn gửi form như bình thường. Nếu bạn bật `loading` trong lúc kiểm tra dữ liệu rồi tự gọi `requestSubmit()`, hãy tắt `loading` trước khi gọi.
 
-`onOk` của modal có thể trả về một promise. Cho đến khi promise hoàn tất, nút OK ở trạng thái đang xử lý và người dùng không đóng được hộp thoại:
+`onOk` của modal có thể trả về một promise. Trong lúc chờ promise, nút OK ở trạng thái đang xử lý và người dùng không đóng được hộp thoại:
 
 ```tsx
 <IModal
@@ -130,15 +130,15 @@ Khi một nút gửi của form đang ở trạng thái `loading`, form không �
 </IModal>
 ```
 
-Khi promise bị từ chối (reject), hộp thoại vẫn mở và dùng lại được. Bạn cần tự hiện lỗi. Hãy đặt giới hạn thời gian cho yêu cầu, vì hộp thoại sẽ không đóng được nếu promise không bao giờ kết thúc.
+Khi promise bị reject, hộp thoại vẫn mở và thao tác lại được, còn việc hiển thị lỗi là phần của bạn. Hãy đặt giới hạn thời gian cho yêu cầu, vì nếu promise không bao giờ kết thúc thì hộp thoại cũng không bao giờ đóng được.
 
-**Ngày không đọc được.** Từ bản 2026.12.25, date picker và time picker giữ nội dung bị từ chối trong trường kèm lý do, và chặn lần submit của form. Trang không dùng form nhận lý do qua `onTextError` và chỉ lưu khi chuỗi này rỗng. Giá trị là một `Date`; trang [Ngày và giờ](/guides/dates) hướng dẫn cách gửi một ngày mà không bị lệch.
+**Ngày không đọc được.** Từ bản 2026.12.25, khi người dùng gõ ngày hoặc giờ không hợp lệ, ô chọn ngày và ô chọn giờ giữ nguyên nội dung đó, hiển thị lý do và không cho gửi form. Nếu trang không dùng form, bạn nhận lý do qua `onTextError` và chỉ lưu khi lý do là chuỗi rỗng. Giá trị của hai ô này là một `Date`. Trang [Ngày và giờ](/guides/dates) hướng dẫn cách gửi một ngày mà không bị lệch.
 
-**Lỗi từ server.** Truyền thông báo vào `error` của `IFormItem`, xem [Hiển thị lỗi từ server trong form](/guides/server-errors#react).
+**Lỗi từ server.** Bạn truyền nội dung lỗi vào `error` của `IFormItem`. Xem [Hiển thị lỗi từ server trong form](/guides/server-errors#react).
 
 ## Tìm kiếm trên server
 
-Từ bản 2026.12.25, `ISelect` báo nội dung đã gõ qua `onSearch`. `filterOption={false}` để server tự lọc, còn `optionsFor` cho biết `options` đang trả lời văn bản nào, nhờ đó người dùng không chọn nhầm kết quả của lần tìm cũ. Hãy giữ hai thứ trong cùng một giá trị. Nếu server cần, hãy thêm một khoảng chờ trước khi gửi request.
+Từ bản 2026.12.25, `ISelect` báo nội dung người dùng gõ qua `onSearch`. `filterOption={false}` giao việc lọc cho server, còn `optionsFor` cho biết `options` là kết quả của từ khóa nào, nhờ đó người dùng không thể chọn nhầm kết quả của lần tìm trước. Bạn nên giữ từ khóa và kết quả trong cùng một biến. Nếu server cần, hãy thêm một khoảng chờ trước khi gửi yêu cầu.
 
 ```tsx
 import { ISelect } from '@ispa-tech/element-react'
@@ -183,7 +183,7 @@ export function PersonSelect({ find }: { find: (query: string) => Promise<Person
 
 ## Next.js
 
-Package chạy được ngay trong App Router. Import file CSS trong layout gốc:
+Package chạy được ngay trong App Router. Bạn chỉ cần import file CSS trong layout gốc:
 
 ```tsx
 // app/layout.tsx
@@ -199,7 +199,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 }
 ```
 
-Component đặt được trong server component. HTML của nó có trên trang trước khi script chạy:
+Bạn có thể đặt component trong server component, và HTML của nó đã có trên trang trước khi script chạy:
 
 ```tsx
 // app/page.tsx
@@ -214,16 +214,16 @@ export default function Page() {
 }
 ```
 
-- **Hàm cần client component.** Next.js không gửi được một hàm như `onChange`, `onClick` hay `render` từ server component xuống trình duyệt. Hãy đặt component có các hàm này trong file bắt đầu bằng `'use client'`.
-- **Form và server action.** Các ô nhập gửi giá trị theo `name`, nên server action đọc được từ `FormData`. Switch gửi `on` khi bật và không gửi gì khi tắt. Ô số và các ô chọn ngày giờ gửi đúng phần chữ đang hiện trong ô.
-- **Hộp thoại.** Modal và drawer được dựng trên trình duyệt, nên nội dung bên trong không có trong HTML do server trả về.
-- **Ngày.** Server không biết múi giờ của người đọc. Hãy truyền cho ô chọn ngày một `Date` tạo từ ngày, như `new Date(2027, 0, 15)`. Tránh dùng `Date` tạo từ một thời điểm, như `new Date('2027-01-15T00:00:00Z')`.
+- **Hàm phải nằm trong client component.** Next.js không gửi được những hàm như `onChange`, `onClick` hay `render` từ server component xuống trình duyệt, nên bạn hãy đặt component có các hàm này trong file bắt đầu bằng `'use client'`.
+- **Form và server action.** Các ô nhập gửi giá trị theo `name`, nên server action đọc được từ `FormData`. Switch gửi `on` khi bật và không gửi gì khi tắt, còn ô số và các ô chọn ngày gửi đúng phần chữ đang hiện trong ô.
+- **Hộp thoại.** Modal và drawer chỉ được render trên trình duyệt, nên nội dung bên trong không có trong HTML do server trả về.
+- **Ngày.** Server không biết múi giờ của người đọc. Vì vậy, bạn nên truyền cho ô chọn ngày một `Date` tạo từ ngày, như `new Date(2027, 0, 15)`, thay vì tạo từ một thời điểm như `new Date('2027-01-15T00:00:00Z')`.
 
-Repository có [một ứng dụng nhỏ](https://github.com/iSPA-tech/ispa-element/tree/main/examples/next) với form, table và drawer để tham khảo.
+Trong repository có [một ứng dụng nhỏ](https://github.com/iSPA-tech/ispa-element/tree/main/examples/next) với form, table và drawer để bạn tham khảo.
 
 ## Chữ hiển thị và ngôn ngữ
 
-Component có sẵn chữ tiếng Anh, như "Close" và "Today". `IspaProvider` thay các chữ này cho mọi thứ nằm bên trong nó. Tên các khóa nằm trong bảng Chuỗi văn bản trên từng trang component:
+Các dòng chữ có sẵn trong component là tiếng Anh, như "Close" và "Today". `IspaProvider` thay chúng cho mọi component nằm bên trong. Tên các key có trong bảng Chuỗi văn bản trên trang của từng component:
 
 ```tsx
 'use client'
@@ -241,16 +241,16 @@ export function Texts({ children }: { children: ReactNode }) {
 }
 ```
 
-`t` là một hàm, nên trong Next.js, provider phải nằm trong client component như ví dụ trên. Các component hiện số nhận prop `locale`, mặc định là `en-US`.
+Vì `t` là một hàm, provider trong Next.js phải nằm trong client component như ví dụ trên. Các component có hiển thị số nhận prop `locale`, mặc định là `en-US`.
 
 ## Chế độ tối và màu của bạn
 
-Đặt `class="dark"` hoặc `data-theme="dark"` trên `<html>`, hoặc trên phần tử bao quanh các component. Component không tự đổi theo cài đặt của hệ điều hành. Trang [Theming](/guides/theming) có đoạn script làm việc này và hướng dẫn cách đặt màu riêng.
+Bạn đặt `class="dark"` hoặc `data-theme="dark"` trên `<html>`, hoặc trên phần tử bao quanh các component. Component không tự đổi theo cài đặt của hệ điều hành. Nếu cần như vậy, bạn dùng đoạn script trong trang [Theming](/guides/theming), nơi cũng có hướng dẫn đặt màu riêng.
 
 ## Khác với package Vue
 
-- Slot của Vue trở thành một prop nhận nội dung React: `title`, `extra`, `footer`, `action`, `content`, `icon`. Các panel của `ICollapse` nằm trong `items`.
+- Mỗi slot của Vue trở thành một prop nhận nội dung React, gồm `title`, `extra`, `footer`, `action`, `content`, `icon`. Riêng các panel của `ICollapse` nằm trong `items`.
 - `value` và `onChange` thay cho `v-model`.
-- `ISlider` có thêm `onChangeEnd`, chạy một lần khi thả tay khỏi slider. Hãy dùng prop này để lưu dữ liệu.
+- `ISlider` có thêm `onChangeEnd`, chạy một lần khi người dùng thả slider, nên bạn hãy lưu dữ liệu ở đây.
 - `ICard` không có `spotlight`.
-- Không có plugin. Bạn import từng component ở nơi cần dùng, và bundler bỏ qua những component không được import.
+- React không có plugin. Bạn import từng component ở nơi cần dùng, và bundler sẽ loại những component không được import.

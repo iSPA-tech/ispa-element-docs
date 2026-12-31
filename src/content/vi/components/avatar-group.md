@@ -5,7 +5,7 @@ keyboard:
 ---
 # Avatar group
 
-Dùng cho những người cùng làm một việc hoặc cùng tham gia một luồng trao đổi. Vài ảnh đại diện nằm trên một hàng, thay cho một danh sách dài.
+Dùng cho những người cùng làm một việc hoặc cùng tham gia một luồng trao đổi. Thay cho một danh sách dài, component chỉ xếp vài ảnh đại diện trên một hàng.
 
 - `items`: danh sách `{ name, src? }`. Item có `src` hiện ảnh. Item không có `src` hiện chữ cái đầu của `name`, giống `avatar`. `name` là tên truy cập của từng ảnh. Với Blade, bạn cũng có thể truyền các phần tử `<x-ispa::avatar>` qua slot mặc định. Các phần tử này được vẽ đúng như bạn viết, không giới hạn số lượng và không có chip "+N".
 - Các ảnh chồng lên nhau 4px, hoặc 2px khi `small`, và theo một tỷ lệ của kích thước khi kích thước là một số pixel. Mỗi ảnh có viền 2px cùng màu nền, nên mép ảnh vẫn rõ trên mọi nền. Chữ cái đầu nhỏ hơn một chút so với khi `avatar` đứng một mình, nên ảnh kế tiếp không che chữ cái thứ hai.

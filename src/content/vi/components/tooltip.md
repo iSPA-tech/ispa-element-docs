@@ -8,7 +8,7 @@ reduced:
 ---
 # Tooltip
 
-Component bao quanh một phần tử. Nó không thêm phần tử nào của riêng nó quanh phần tử đó, nên bố cục trang không đổi.
+Tooltip bọc quanh một phần tử nhưng không chèn thêm thẻ nào, nên layout của trang không đổi.
 
 ```vue
 <i-tooltip title="Copy the link">
@@ -22,7 +22,7 @@ Component bao quanh một phần tử. Nó không thêm phần tử nào của r
 
 - Tooltip mở sau khoảng trễ khi con trỏ đi vào phần tử kích hoạt. Khi dùng bàn phím, tooltip mở ngay khi focus.
 - Tooltip vẫn mở khi con trỏ nằm trên chính nó, để người dùng có thể chọn văn bản trong đó.
-- Tooltip đóng khi con trỏ rời đi, khi mất focus, và khi nhấn Escape. Phím này được dùng hết tại đó: dialog bao quanh phần tử kích hoạt vẫn mở.
+- Tooltip đóng khi con trỏ rời đi, khi mất focus, và khi nhấn Escape. Lần nhấn Escape đó chỉ đóng tooltip, còn dialog bao quanh phần tử kích hoạt vẫn mở.
 - Tooltip chỉ là gợi ý, không phải tên của phần tử. Nút chỉ có biểu tượng vẫn cần `aria-label`.
 
 ## Phần tử kích hoạt bị disabled

@@ -1,12 +1,12 @@
 ---
 title: Bắt đầu với Laravel Rust
-description: Dùng component React, Svelte hoặc Vue trong ứng dụng Laravel viết bằng Rust, với form do Laravel kiểm tra.
+description: Dùng component React, Svelte hoặc Vue trong ứng dụng Laravel viết bằng Rust, với form được kiểm tra dữ liệu bằng Laravel.
 ---
 
-[Laravel for Rust](https://laravel.com/rust/docs) hiện trang bằng Inertia, nên các package React, Svelte và Vue dùng được ngay mà không phải chỉnh sửa. Không có package riêng cho Rust: bạn viết handler bằng Rust và viết trang bằng một trong ba framework này. Các view MiniJinja chưa có component.
+[Laravel for Rust](https://laravel.com/rust/docs) hiển thị trang qua Inertia, nên các package React, Svelte và Vue dùng được ngay mà không phải chỉnh sửa gì. Thư viện không có package riêng cho Rust. Bạn viết handler bằng Rust, còn trang thì viết bằng một trong ba framework này. Nếu dùng view MiniJinja thì hiện chưa có component.
 
 {% callout title="Laravel for Rust đang là bản beta" %}
-Trước bản 1.0, framework và starter có thể thay đổi sau mỗi lần phát hành. Mã trên trang này đã chạy với bản 0.5.0 của [starter](https://github.com/laravel/rust) và bản 2026.12.12 của các package.
+Trước bản 1.0, framework và starter có thể thay đổi sau mỗi lần phát hành. Mã trên trang này đã được chạy thử với bản 0.5.0 của [starter](https://github.com/laravel/rust) và bản 2026.12.12 của các package.
 {% /callout %}
 
 ## Chọn framework cho giao diện
@@ -17,11 +17,11 @@ Trước bản 1.0, framework và starter có thể thay đổi sau mỗi lần 
 | [Svelte](#svelte) | {% component-count platform="svelte" /%} | Có | Thay React trong starter |
 | [Vue](#vue) | {% component-count platform="vue" /%} | Không | Thay React trong starter |
 
-Nếu không có lý do nào khác, hãy chọn React. Chọn Vue khi bạn cần những component chỉ có ở bản Vue, như menu, toast, upload hoặc chart.
+Nếu chưa có lý do để chọn framework nào, bạn hãy dùng React. Chọn Vue khi cần những component chỉ có ở bản Vue, như menu, toast, upload hoặc chart.
 
 ## Một form viết bằng Rust
 
-Ba trang ở các mục sau hiện cùng một form và dùng chung handler này. Laravel kiểm tra các ô nhập rồi gửi thông báo lỗi về trang:
+Ba trang ở các mục sau có cùng một form và dùng chung handler dưới đây. Laravel kiểm tra dữ liệu rồi gửi thông báo lỗi về trang:
 
 ```rust
 // src/http/handlers/orders.rs
@@ -63,9 +63,9 @@ route.get("/orders/create", orders::create);
 route.post("/orders", orders::store);
 ```
 
-- **Ô chọn ngày** gửi ngày ở dạng `2027-01-15`, và Rust đọc được thành `Date`.
-- **Checkbox** trong form HTML gửi `on` khi được chọn và không gửi gì khi bỏ chọn. Laravel đọc `on` thành `true`, còn `#[serde(default)]` cho trường bị thiếu giá trị `false`.
-- `#[validate(anyone)]` cho phép mọi người gửi form này. Hãy thay dòng này khi chỉ một số người dùng được phép gửi.
+- **Ô chọn ngày** gửi ngày ở dạng `2027-01-15`, và Rust đọc thành kiểu `Date`.
+- **Checkbox** trong form HTML gửi `on` khi được chọn và không gửi gì khi bỏ chọn. Laravel đọc `on` thành `true`, còn khi thiếu trường này, `#[serde(default)]` gán giá trị `false`.
+- `#[validate(anyone)]` cho phép mọi người gửi form này. Nếu chỉ một số người dùng được phép gửi, bạn cần thay dòng này.
 
 ## React
 
@@ -125,17 +125,17 @@ export default function Create() {
 }
 ```
 
-`Form` của Inertia đọc các ô nhập theo `name`. Trang [React và Next.js](/getting-started/react) hướng dẫn các phần còn lại: giá trị, chữ hiển thị và cách chỉ nạp CSS của từng component. Repository có [một ứng dụng nhỏ](https://github.com/iSPA-tech/ispa-element/tree/main/examples/laravel-rust) với form, table và drawer để tham khảo.
+`Form` của Inertia đọc các ô nhập theo `name`. Những nội dung còn lại, gồm giá trị, các dòng chữ trên giao diện và cách chỉ nạp CSS của từng component, có ở trang [React và Next.js](/getting-started/react). Bạn cũng có thể tham khảo [một ứng dụng nhỏ](https://github.com/iSPA-tech/ispa-element/tree/main/examples/laravel-rust) trong repository, có form, table và drawer.
 
 ## Thay React trong starter
 
-Hãy làm bước này trước nếu bạn dùng Svelte hoặc Vue. Gỡ các package React:
+Nếu dùng Svelte hoặc Vue, bạn làm bước này trước. Đầu tiên, gỡ các package React:
 
 ```bash
 npm uninstall react react-dom @types/react @types/react-dom @vitejs/plugin-react @inertiajs/react
 ```
 
-Sau đó sửa các file dưới đây. Những package có tên trong bảng được cài ở hai mục tiếp theo.
+Sau đó sửa các file dưới đây. Những package nhắc đến trong bảng sẽ được cài ở hai mục tiếp theo.
 
 | File | Svelte | Vue |
 | --- | --- | --- |
@@ -147,7 +147,7 @@ Sau đó sửa các file dưới đây. Những package có tên trong bảng đ
 | `resources/js/app.tsx` | Đổi tên thành `app.ts` và import từ `@inertiajs/svelte` | Đổi tên thành `app.ts` và viết như ở [mục Vue](#vue) |
 | `Welcome.tsx` và `Error.tsx` trong `resources/js/pages` | Viết lại thành file `.svelte` | Viết lại thành file `.vue` |
 
-Laravel hiện trang `Error` khi có lỗi, chẳng hạn lỗi 404, nên ứng dụng cần có trang này. Repository có đủ các file cho cả hai cách: [với Svelte](https://github.com/iSPA-tech/ispa-element/tree/main/examples/laravel-rust-svelte) và [với Vue](https://github.com/iSPA-tech/ispa-element/tree/main/examples/laravel-rust-vue).
+Laravel hiển thị trang `Error` khi có lỗi, chẳng hạn lỗi 404, nên ứng dụng cần giữ trang này. Bạn có thể xem đủ các file của cả hai cách trong repository: [với Svelte](https://github.com/iSPA-tech/ispa-element/tree/main/examples/laravel-rust-svelte) và [với Vue](https://github.com/iSPA-tech/ispa-element/tree/main/examples/laravel-rust-vue).
 
 ## Svelte
 
@@ -156,7 +156,7 @@ npm install svelte @inertiajs/svelte @sveltejs/vite-plugin-svelte @ispa-tech/ele
 npm install --save-dev svelte-check
 ```
 
-Component mang theo CSS của nó, nên bạn không phải import file CSS nào. Đây là trang chứa form:
+Mỗi component đã mang theo CSS của nó, nên bạn không phải import file CSS nào. Đây là trang chứa form:
 
 ```html
 <!-- resources/js/pages/Orders/Create.svelte -->
@@ -192,7 +192,7 @@ Component mang theo CSS của nó, nên bạn không phải import file CSS nào
 </main>
 ```
 
-Trang [Svelte và SvelteKit](/getting-started/svelte) hướng dẫn các phần còn lại: binding, snippet và chữ hiển thị.
+Trang [Svelte và SvelteKit](/getting-started/svelte) hướng dẫn tiếp về binding, snippet và các dòng chữ trên giao diện.
 
 ## Vue
 
@@ -201,9 +201,9 @@ npm install vue @inertiajs/vue3 @vitejs/plugin-vue @ispa-tech/element-vue @ispa-
 npm install --save-dev vue-tsc
 ```
 
-Các ô chọn ngày cần `dayjs`.
+Bạn cần cài `dayjs` vì các ô chọn ngày dùng thư viện này.
 
-Component Vue viết kiểu dáng bằng class Tailwind, và starter đã có sẵn Tailwind CSS 4. Trong `resources/css/app.css`, thay dòng `@import 'tailwindcss';` bằng các dòng sau:
+Component Vue được viết bằng class Tailwind, và starter đã có sẵn Tailwind CSS 4. Trong `resources/css/app.css`, bạn thay dòng `@import 'tailwindcss';` bằng các dòng sau:
 
 ```css
 @import 'tailwindcss';
@@ -238,7 +238,7 @@ if (import.meta.env.DEV && typeof document !== 'undefined') {
 }
 ```
 
-Đây là trang chứa form. Component Vue làm việc với `v-model`, nên `useForm` giữ các giá trị:
+Đây là trang chứa form. Vì component Vue làm việc với `v-model`, các giá trị được giữ trong `useForm`:
 
 ```vue
 <!-- resources/js/pages/Orders/Create.vue -->
@@ -274,26 +274,26 @@ const error = (message?: string) => (message ? { validateStatus: 'error', help: 
 </template>
 ```
 
-Trang [Vue](/getting-started/vue) hướng dẫn các phần còn lại: tùy chọn của plugin, icon và chữ hiển thị.
+Trang [Vue](/getting-started/vue) hướng dẫn tiếp về tùy chọn của plugin, icon và các dòng chữ trên giao diện.
 
 ## Render trên server
 
-Với React và Svelte, HTML của trang đầu tiên có thể chứa sẵn component trước khi script chạy. Đặt `INERTIA_SSR=true` trong `.env`, rồi build và khởi động server của Inertia song song với server của Laravel:
+Với React và Svelte, HTML của trang đầu tiên có thể chứa sẵn component trước khi script chạy. Để bật, bạn đặt `INERTIA_SSR=true` trong `.env`, rồi build và khởi động server của Inertia song song với server của Laravel:
 
 ```bash
 npm run build:ssr
 npm run ssr
 ```
 
-- **Với Vue**, hãy giữ `INERTIA_SSR=false` như trong starter. Chưa có lần chạy thử nào cho Vue trong starter này với server dựng trang.
-- **Hộp thoại.** Modal và drawer được dựng trên trình duyệt, nên nội dung bên trong không có trong HTML do server trả về.
+- **Với Vue**, hãy giữ `INERTIA_SSR=false` như trong starter, vì chưa ai chạy thử Vue trong starter này với chế độ render trên server.
+- **Hộp thoại.** Modal và drawer chỉ được tạo trên trình duyệt, nên nội dung bên trong không có trong HTML do server trả về.
 
 ## Chế độ tối
 
-Đặt `data-theme="dark"` trên `<html>` trong `resources/views/app.html`. Starter không đặt màu cho trang, nên hãy dùng màu của token cho `<body>`:
+Đặt `data-theme="dark"` trên thẻ `<html>` trong `resources/views/app.html`. Starter không đặt màu cho trang, nên bạn cần gán màu của token cho `<body>`:
 
 ```html
 <body class="bg-(--color-bg) text-(--color-ink) antialiased">
 ```
 
-Trang [Theming](/guides/theming) hướng dẫn cách đổi theo hệ điều hành và cách đặt màu riêng.
+Nếu muốn trang đổi theo hệ điều hành hoặc dùng màu riêng, bạn xem trang [Theming](/guides/theming).

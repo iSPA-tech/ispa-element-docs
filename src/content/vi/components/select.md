@@ -1,11 +1,11 @@
 ---
-summary: "Trường để chọn một hoặc nhiều tùy chọn từ danh sách. Hỗ trợ tìm kiếm, tag, nhóm tùy chọn và danh sách dài."
+summary: "Ô chọn một hoặc nhiều tùy chọn từ danh sách. Hỗ trợ tìm kiếm, tag, nhóm tùy chọn và danh sách dài."
 keyboard:
   - "mở danh sách; chuyển đến tùy chọn khả dụng kế tiếp hoặc trước đó"
-  - "mở danh sách; chọn tùy chọn đang hoạt động. Enter không bao giờ submit form bao quanh trường"
-  - "mở danh sách, khi không thể gõ vào trường"
-  - "đóng danh sách, bỏ văn bản đã gõ và giữ nguyên giá trị"
-  - "đóng danh sách và chuyển focus sang phần tử kế tiếp; ở chế độ tags, văn bản đã gõ trở thành một tag"
+  - "mở danh sách; chọn tùy chọn đang được đánh dấu. Enter không bao giờ gửi form chứa ô này"
+  - "mở danh sách, khi ô không cho gõ"
+  - "đóng danh sách, bỏ nội dung đã gõ và giữ nguyên giá trị"
+  - "đóng danh sách và chuyển focus sang phần tử kế tiếp; ở chế độ tags, nội dung đã gõ trở thành một tag"
   - "nhảy nhanh trong danh sách"
   - "chế độ multiple và tags: xóa giá trị được chọn gần nhất khi chưa gõ chữ nào"
   - "chế độ một giá trị có allowClear: xóa giá trị khi danh sách đang đóng"
@@ -16,26 +16,26 @@ reduced:
 ---
 # Select
 
-Cho người dùng chọn từ một danh sách. `v-model` giữ giá trị đã chọn. Với chế độ `multiple` và `tags`, giá trị là một mảng.
+Select cho người dùng chọn từ một danh sách. Giá trị đã chọn nằm trong `v-model`, và là một mảng khi dùng chế độ `multiple` hoặc `tags`.
 
 ## Tùy chọn
 
-- `options`: danh sách giá trị, danh sách object dạng `{ label, value, disabled }`, hoặc danh sách nhóm dạng `{ label, options: [...] }`. `fieldNames` đổi tên các trường đó, ví dụ `{ label: 'name', value: 'id', options: 'children', groupLabel: 'title' }`.
-- Hoặc bạn đặt các phần tử `i-select-option` trong slot, có thể bọc trong `i-select-opt-group` hoặc không. Select đọc các phần tử này và tự vẽ hàng, nên `v-for` và `v-if` vẫn hoạt động như trên bất kỳ phần tử nào khác.
-- Object của một tùy chọn còn có thể mang `description` (dòng thứ hai) và `avatar` (URL của ảnh, hoặc `''` để hiện chữ cái đầu của nhãn). Xem mục "Avatar và dòng mô tả" bên dưới.
-- Các giá trị phải là duy nhất: select tìm tùy chọn theo giá trị của nó.
-- Khi trang truyền danh sách mới trong lúc select đang mở, tùy chọn đang hoạt động vẫn giữ trạng thái đó nếu còn trong danh sách. Sau khi người dùng gõ nội dung mới, kết quả khớp đầu tiên trở thành tùy chọn hoạt động.
-- Slot `option` vẽ một hàng từ các trường của tùy chọn. Giá trị đã chọn hiện nội dung hoặc nhãn riêng của tùy chọn đó.
+- `options` nhận danh sách giá trị, danh sách object dạng `{ label, value, disabled }`, hoặc danh sách nhóm dạng `{ label, options: [...] }`. Nếu dữ liệu của bạn dùng tên trường khác, hãy khai báo qua `fieldNames`, ví dụ `{ label: 'name', value: 'id', options: 'children', groupLabel: 'title' }`.
+- Bạn cũng có thể đặt các phần tử `i-select-option` trong slot, có hoặc không bọc trong `i-select-opt-group`. Select đọc các phần tử này rồi tự vẽ từng hàng, nên `v-for` và `v-if` vẫn hoạt động như trên mọi phần tử khác.
+- Object của một tùy chọn còn có thể có `description` (dòng thứ hai) và `avatar` (URL của ảnh, hoặc `''` để hiện chữ cái đầu của nhãn). Xem mục "Avatar và dòng mô tả" bên dưới.
+- Các giá trị không được trùng nhau, vì select tìm tùy chọn theo giá trị.
+- Khi trang truyền danh sách mới trong lúc select đang mở, tùy chọn đang được đánh dấu vẫn giữ nguyên nếu còn trong danh sách. Sau khi người dùng gõ nội dung mới, kết quả khớp đầu tiên được đánh dấu.
+- Slot `option` vẽ một hàng từ các trường của tùy chọn. Với giá trị đã chọn, ô hiển thị nội dung hoặc nhãn riêng của tùy chọn đó.
 
 ## Avatar và dòng mô tả
 
-Tùy chọn có `description` hoặc `avatar` được vẽ thành một hàng hai dòng, cao 48px. Hàng gồm một ảnh tròn 24px (khi `avatar` là `''`, ảnh là chữ cái đầu của hai từ đầu trong nhãn), nhãn, và dòng `description` màu nhạt bên dưới. Mọi hàng trong danh sách có cùng chiều cao, nên danh sách dài vẫn chỉ vẽ các hàng gần vị trí cuộn. Trong ô chọn, giá trị đã chọn chỉ hiện nhãn. Ở chế độ `multiple` và `tags`, tag có thêm ảnh 16px. Nếu bạn truyền slot `option`, slot đó vẽ cả hàng như trước.
+Tùy chọn có `description` hoặc `avatar` được vẽ thành một hàng hai dòng, cao 48px. Hàng gồm một ảnh tròn 24px, nhãn, và dòng `description` màu nhạt bên dưới. Khi `avatar` là `''`, ảnh được thay bằng chữ cái đầu của hai từ đầu trong nhãn. Mọi hàng trong danh sách có cùng chiều cao, nên với danh sách dài, select vẫn chỉ vẽ các hàng gần vị trí cuộn. Trong ô, giá trị đã chọn chỉ hiện nhãn, còn ở chế độ `multiple` và `tags`, tag có thêm ảnh 16px. Nếu bạn truyền slot `option`, slot đó vẽ cả hàng như trước.
 
-Tùy chọn được đặt tên theo hai dòng của nó, nhãn rồi đến mô tả, nên `aria-activedescendant` đọc cả hai; ảnh chỉ để trang trí. Bộ lọc mặc định cũng khớp theo nhãn và mô tả của tùy chọn như vậy, nên gõ username là tìm được người. Với ô chọn người trong trang quản trị: nhãn là tên người, mô tả là username. `select` của Blade nhận các khóa này ở dạng tìm kiếm và dạng nhiều giá trị; thẻ `<select>` gốc mà nó vẽ khi không có `show-search`, `multiple` hay `mode="tags"` chỉ hiện nhãn.
+Trình đọc màn hình đọc cả nhãn lẫn mô tả qua `aria-activedescendant`, vì tên của tùy chọn gồm hai dòng này, còn ảnh chỉ để trang trí. Bộ lọc mặc định cũng khớp theo cả nhãn và mô tả, nên người dùng gõ username là tìm được người. Với ô chọn người trong trang quản trị, nhãn là tên người, còn mô tả là username. `select` của Blade nhận các khóa này ở dạng tìm kiếm và dạng nhiều giá trị. Khi không có `show-search`, `multiple` hay `mode="tags"`, component Blade tạo ra thẻ `<select>` gốc và thẻ này chỉ hiện nhãn.
 
 ## Tìm kiếm
 
-`showSearch` cho phép người dùng gõ vào trường. Danh sách được lọc theo `optionFilterProp` (mặc định là `value` của tùy chọn; thường chọn `label`, còn `children` là văn bản của một `i-select-option`). `filterOption` nhận một hàm `(input, option)` để dùng quy tắc khác, hoặc `false` để không lọc: khi đó trang trả lời event `search` bằng các tùy chọn mới, cho việc tìm kiếm trên server. Chọn một tùy chọn hoặc đóng danh sách sẽ xóa văn bản đã gõ mà không phát `search`, nên trang đặt lại danh sách ở `dropdownVisibleChange` khi cần danh sách đầy đủ. Giá trị đã chọn giữ nhãn của tùy chọn khi câu trả lời tiếp theo không còn chứa nó.
+`showSearch` cho phép người dùng gõ vào ô để tìm. Danh sách được lọc theo `optionFilterProp`, mặc định là `value` của tùy chọn. Thông thường bạn nên đặt là `label`, còn `children` là phần chữ của một `i-select-option`. Để lọc theo cách khác, bạn truyền cho `filterOption` một hàm `(input, option)`. Nếu truyền `false`, select không tự lọc nữa, và trang phải đưa ra các tùy chọn mới mỗi khi nhận event `search`. Đây là cách dùng khi tìm kiếm trên server. Khi người dùng chọn một tùy chọn hoặc đóng danh sách, nội dung đã gõ bị xóa mà không phát `search`. Vì vậy, nếu cần danh sách đầy đủ trở lại, trang tự đặt lại danh sách ở `dropdownVisibleChange`. Giá trị đã chọn vẫn giữ nhãn của nó, dù kết quả tìm kiếm tiếp theo không còn chứa tùy chọn đó.
 
 ### Tìm kiếm trên server
 
@@ -61,66 +61,66 @@ async function search(query) {
 <i-select show-search :filter-option="false" :options="answer.people" :options-for="answer.query" :loading="loading" @search="search" />
 ```
 
-`optionsFor` là văn bản mà `options` đang trả lời. Hãy giữ hai thứ trong cùng một giá trị để chúng thay đổi cùng lúc. Trong lúc người dùng đã gõ văn bản khác, các tùy chọn vẫn hiển thị nhưng bị vô hiệu hóa: Enter, phím mũi tên và cú bấm không lấy kết quả của lần tìm cũ làm kết quả của lần tìm mới, và Enter không gửi form. Khi `optionsFor` trùng với văn bản đã gõ, tùy chọn đầu tiên được chọn sẵn: sau mỗi câu trả lời, kể cả khi đó vẫn là mảng cũ, và ngay lập tức khi người dùng sửa lại lỗi gõ. Khoảng trắng quanh văn bản không được tính.
+`optionsFor` là từ khóa mà `options` đang ứng với. Bạn nên giữ cả hai trong cùng một giá trị để chúng luôn thay đổi cùng lúc. Khi người dùng đã gõ từ khóa khác, các tùy chọn cũ vẫn hiển thị nhưng bị vô hiệu hóa. Nhờ vậy, dù họ nhấn Enter, phím mũi tên hay bấm chuột, kết quả của lần tìm cũ không bị chọn nhầm thành kết quả của lần tìm mới, và Enter cũng không gửi form. Khi `optionsFor` trùng với nội dung đã gõ, tùy chọn đầu tiên được đánh dấu sẵn. Điều này xảy ra sau mỗi lần có kết quả, kể cả khi đó vẫn là mảng cũ, và xảy ra ngay khi người dùng sửa lại lỗi gõ. Khoảng trắng ở hai đầu từ khóa không được tính.
 
-- Câu trả lời đến muộn, khoảng chờ trước khi gửi request và request bị hủy không cần xử lý thêm: các tùy chọn đang thuộc về một văn bản khác.
-- Sau một request thất bại, hãy đặt danh sách rỗng cho văn bản đó và nói rõ trong `notFoundContent` là đã thất bại. Nếu giữ danh sách cũ và văn bản cũ, các tùy chọn vẫn bị vô hiệu hóa cho đến câu trả lời tiếp theo.
-- Trang không tìm khi văn bản ngắn hơn một số ký tự cũng đặt danh sách rỗng cho văn bản đó, và ghi trong `notFoundContent` cần bao nhiêu ký tự. Nếu không, người dùng chỉ thấy các dòng bị vô hiệu hóa.
-- Hàm `filterOption` nhận văn bản đã bỏ khoảng trắng ở hai đầu, và tùy chọn đúng như trang cung cấp.
-- Sau khi chọn, và khi danh sách đóng, trường trống trở lại mà không tìm kiếm. Khi đó chọn được các tùy chọn của lần tìm cuối, và cả các tùy chọn của `''`.
-- Giá trị đã chọn không bị ảnh hưởng, và ở chế độ `tags`, chính văn bản đó, hoặc tùy chọn đúng tên đó, luôn thêm được.
+- Bạn không cần xử lý thêm gì cho kết quả về muộn, khoảng chờ trước khi gửi request và request bị hủy, vì các tùy chọn lúc đó đang thuộc về một từ khóa khác.
+- Sau một request thất bại, hãy đặt danh sách rỗng cho từ khóa đó và báo trong `notFoundContent` rằng việc tìm kiếm đã thất bại. Nếu bạn giữ danh sách cũ và từ khóa cũ, các tùy chọn vẫn bị vô hiệu hóa cho đến khi có kết quả tiếp theo.
+- Nếu trang chỉ tìm khi từ khóa đủ một số ký tự, bạn cũng đặt danh sách rỗng cho những từ khóa ngắn hơn và ghi trong `notFoundContent` cần bao nhiêu ký tự. Nếu không, người dùng chỉ thấy các dòng bị vô hiệu hóa.
+- Hàm `filterOption` nhận từ khóa đã bỏ khoảng trắng ở hai đầu, và nhận tùy chọn đúng như trang cung cấp.
+- Sau khi người dùng chọn, và khi danh sách đóng, ô trống trở lại mà không tìm kiếm. Khi đó họ chọn được các tùy chọn của lần tìm cuối, và cả các tùy chọn của `''`.
+- Các giá trị đã chọn không bị ảnh hưởng. Ở chế độ `tags`, người dùng luôn thêm được chính nội dung đã gõ, hoặc tùy chọn có đúng tên đó.
 
-Khi không có `optionsFor`, select chỉ dựa vào những gì nó nhìn thấy. Sau khi người dùng gõ văn bản mới, không tùy chọn nào được chọn sẵn cho đến khi trang truyền mảng `options` mới, nên Enter không chọn gì, trừ văn bản đó ở chế độ `tags`; và khi `loading` là true mà danh sách vẫn như cũ thì các tùy chọn cũng bị vô hiệu hóa. Cách này không bao được trường hợp trang dựng mảng `options` mới ở mỗi lần render mà không đặt `loading` trong lúc chờ gửi request, câu trả lời đến muộn, hoặc request thất bại. Trong những trường hợp đó hãy truyền `optionsFor`. Trang dựng mảng ngay trong template, như `:options="rows.map(…)"`, cũng vậy: mỗi lần vẽ lại tạo ra một mảng mới từ các dòng cũ, trông giống một câu trả lời.
+Khi không có `optionsFor`, select chỉ dựa vào những gì nó nhận được. Sau khi người dùng gõ nội dung mới, không tùy chọn nào được đánh dấu sẵn cho đến khi trang truyền mảng `options` mới. Vì vậy Enter không chọn gì, trừ chính nội dung đã gõ ở chế độ `tags`. Các tùy chọn cũng bị vô hiệu hóa khi `loading` là true mà danh sách vẫn như cũ. Tuy nhiên, cách này không xử lý được ba trường hợp: trang tạo mảng `options` mới ở mỗi lần render mà không đặt `loading` trong lúc chờ gửi request, kết quả về muộn, và request thất bại. Khi đó bạn cần truyền `optionsFor`. Trang tạo mảng ngay trong template, như `:options="rows.map(…)"`, cũng vậy, vì mỗi lần render lại tạo ra một mảng mới từ các dòng cũ, trông giống như đã có kết quả mới.
 
-Khi `filterOption` là true hoặc là một hàm, select tự lọc và các quy tắc trên không áp dụng.
+Khi `filterOption` là true hoặc là một hàm, select tự lọc nên không cần đến những điều trên.
 
 ### Văn bản của bộ gõ
 
-Bàn phím Telex tiếng Việt hoặc bàn phím pinyin có thể soạn một từ trước khi từ đó được chốt. Trong lúc đó, ở mọi package web, trường hiển thị văn bản và select lọc các tùy chọn của chính nó theo văn bản đó.
+Khi gõ tiếng Việt kiểu Telex hoặc gõ pinyin, bộ gõ có thể ghép một từ trước khi từ đó được chốt. Trong lúc đó, ở mọi package web, ô vẫn hiển thị đoạn chữ đang ghép và select lọc các tùy chọn của chính nó theo đoạn chữ này.
 
-- `search` (`onSearch` trong React) không chạy theo từng bước. Nó mang văn bản ngay khi việc soạn kết thúc, hoặc khi văn bản giữ nguyên 400 ms giữa lúc đang soạn. Mỗi văn bản chỉ đến một lần. Trên Android, phần lớn bàn phím soạn mọi từ, kể cả tiếng Anh: người gõ `heron` rồi chờ sẽ nhận được kết quả.
-- Sau khoảng dừng như vậy, câu trả lời được liệt kê, và có thể chọn bằng Enter khi việc soạn đã xong, hoặc bằng cú bấm.
-- Những gì server tìm được cho văn bản trước đó không được lấy bằng Enter, kể cả khi câu trả lời đó đến trong lúc đang soạn.
-- Phím thuộc về bộ gõ (Enter, Escape, các phím mũi tên) không chọn gì, không thêm tag và không đóng gì, còn ký tự phân tách chỉ kết thúc một tag khi việc soạn đã xong.
-- Chữ cái được so sánh theo bản chất của chúng chứ không theo cách dấu được lưu: "Đặng" tìm được một tên có dấu lưu tách rời, như trong tên tệp của macOS. Bản thân văn bản được truyền đi đúng như đã gõ. `optionsFor` cũng được so sánh theo cách này.
-- Trong Vue và Blade, dấu có được tính: `dang` không tìm ra "Đặng". React, HTML, Svelte và Astro thì tìm ra. Hàm `filterOption` có thể quyết định khác.
+- `search` (`onSearch` trong React) không chạy sau mỗi phím. Event này được phát ngay khi từ đã gõ xong, hoặc khi đoạn chữ đang ghép không đổi trong 400 ms, và mỗi đoạn chữ chỉ được báo một lần. Trên Android, phần lớn bàn phím ghép chữ cho mọi từ, kể cả tiếng Anh, nên người dùng gõ `heron` rồi chờ một chút sẽ nhận được kết quả.
+- Sau khoảng dừng như vậy, kết quả hiện trong danh sách. Người dùng có thể bấm để chọn, hoặc nhấn Enter khi đã gõ xong từ.
+- Phím Enter không chọn kết quả mà server tìm được cho đoạn chữ trước đó, kể cả khi kết quả về trong lúc người dùng còn đang gõ.
+- Khi một phím thuộc về bộ gõ (Enter, Escape, các phím mũi tên), component không chọn gì, không thêm tag và không đóng gì. Ký tự phân tách cũng chỉ kết thúc một tag khi từ đã gõ xong.
+- Các chữ cái được so sánh theo bản chất của chúng, không phụ thuộc cách lưu dấu. Vì vậy "Đặng" tìm được cả tên có dấu lưu tách rời, như trong tên tệp của macOS. Đoạn chữ vẫn được truyền đi đúng như đã gõ. `optionsFor` cũng được so sánh theo cách này.
+- Vue và Blade có phân biệt dấu, nên từ khóa `dang` không tìm ra "Đặng", còn React, HTML, Svelte và Astro thì tìm ra. Bạn có thể đổi cách so sánh bằng hàm `filterOption`.
 
-React: `onSearch` báo nội dung được gõ và xóa. Không có event cho việc mở và đóng, còn nút xóa và việc chọn làm trống văn bản mà không gọi `onSearch`; trong Vue, nút xóa phát `search` với văn bản rỗng. Trang muốn danh sách đầy đủ trở lại sau khi chọn thì tải trong `onChange`.
+Trong React, `onSearch` báo nội dung được gõ và xóa. React không có event cho việc mở và đóng danh sách. Nút xóa và thao tác chọn làm trống nội dung mà không gọi `onSearch`, khác với Vue, nơi nút xóa phát `search` với chuỗi rỗng. Nếu muốn danh sách đầy đủ trở lại sau khi người dùng chọn, bạn tải lại trong `onChange`.
 
-Khi không có `showSearch`, người dùng không gõ được vào trường. Nhấn một chữ cái sẽ nhảy đến tùy chọn bắt đầu bằng chữ đó.
+Khi không có `showSearch`, người dùng không gõ được vào ô. Nếu nhấn một chữ cái, họ được đưa đến tùy chọn bắt đầu bằng chữ đó.
 
 Trong Svelte, Astro và HTML, select tự lọc các tùy chọn của mình và không có tìm kiếm trên server.
 
 ## Nhiều giá trị
 
-`mode="multiple"` hiển thị các giá trị đã chọn dưới dạng tag, và danh sách vẫn mở. `mode="tags"` còn nhận nội dung người dùng tự gõ: nhấn Enter để thêm, và mỗi ký tự trong `tokenSeparators` sẽ kết thúc một tag khi đang gõ hoặc dán. `maxTagCount` hiện đúng số tag đó và đếm số còn lại. Slot `tagRender` vẽ một tag (`{ label, value, closable, onClose }`).
+`mode="multiple"` hiển thị các giá trị đã chọn dưới dạng tag và giữ danh sách mở. `mode="tags"` còn nhận cả nội dung người dùng tự gõ. Họ nhấn Enter để thêm một tag, và mỗi ký tự trong `tokenSeparators` cũng kết thúc một tag khi đang gõ hoặc dán. `maxTagCount` giới hạn số tag được hiện, phần còn lại chỉ hiện số lượng. Slot `tagRender` vẽ một tag (`{ label, value, closable, onClose }`).
 
-Người dùng gõ một tag rồi làm việc khác mà không nhấn Enter là muốn thêm tag đó. Vì vậy văn bản đã gõ, sau khi bỏ khoảng trắng hai đầu, trở thành tag khi focus rời khỏi trường, khi một cú bấm bên ngoài trường đóng danh sách, và khi submit trong lúc focus vẫn ở trong trường, chẳng hạn `requestSubmit()` (Vue và Blade). Văn bản trùng tên một tùy chọn sẽ lấy tùy chọn đó. Tag đã chọn rồi thì giữ nguyên, còn văn bản bị bỏ. Tên của một tùy chọn bị vô hiệu hóa bị bỏ như trước và không có thông báo cho việc này. Escape bỏ văn bản, bấm vào một tùy chọn thì lấy tùy chọn đó, còn việc một cửa sổ khác nổi lên trước không làm thay đổi gì. Với cú bấm rời khỏi trường, giá trị đổi ngay còn tag được vẽ khi cú bấm đã kết thúc, để không nút nào bị đẩy khỏi vị trí con trỏ. Ở chế độ `multiple`, văn bản chỉ dùng để tìm và bị bỏ.
+Khi người dùng gõ một tag rồi chuyển sang việc khác mà không nhấn Enter, component hiểu là họ muốn thêm tag đó. Vì vậy nội dung đã gõ, sau khi bỏ khoảng trắng hai đầu, trở thành tag khi focus rời khỏi ô, khi một cú bấm bên ngoài đóng danh sách, và khi form được gửi trong lúc focus vẫn ở trong ô, chẳng hạn bằng `requestSubmit()` (Vue và Blade). Nếu nội dung trùng tên một tùy chọn, tùy chọn đó được chọn. Nếu tag đã được chọn từ trước, tag giữ nguyên và nội dung vừa gõ bị bỏ. Nếu nội dung là tên của một tùy chọn bị vô hiệu hóa, nó bị bỏ như trước và không có thông báo. Phím Escape bỏ nội dung đã gõ, còn khi bấm vào một tùy chọn thì tùy chọn đó được chọn thay. Việc một cửa sổ khác nổi lên trước không làm thay đổi gì. Với cú bấm ra ngoài ô, giá trị đổi ngay nhưng tag chỉ được vẽ khi cú bấm đã kết thúc, để không nút nào bị đẩy khỏi vị trí con trỏ. Ở chế độ `multiple`, nội dung đã gõ chỉ dùng để tìm nên sẽ bị bỏ.
 
 ## Không có gì để chọn
 
-Khi không có tùy chọn nào, danh sách hiện chuỗi `ispa.select.empty` ("No data"), hoặc nội dung của `notFoundContent`, hoặc slot `notFoundContent`. Đặt `:not-found-content="null"` nếu bạn không muốn hiện danh sách; khi có tùy chọn được nạp về trong lúc select đang mở, danh sách sẽ xuất hiện cạnh trường.
+Khi không có tùy chọn nào, danh sách hiện dòng chữ `ispa.select.empty` ("No data"), hoặc nội dung của `notFoundContent`, hoặc slot `notFoundContent`. Nếu không muốn hiện danh sách trong trường hợp này, bạn đặt `:not-found-content="null"`. Khi có tùy chọn được tải về trong lúc select đang mở, danh sách sẽ xuất hiện cạnh ô.
 
 ## Dạng giá trị
 
-`undefined` và `null` nghĩa là chưa chọn gì. Chuỗi rỗng cũng vậy, trừ khi có một tùy chọn mang giá trị `''` ("Tất cả"): khi đó tùy chọn này được chọn.
+`undefined` và `null` nghĩa là chưa chọn gì. Chuỗi rỗng cũng vậy, trừ khi có một tùy chọn mang giá trị `''` ("Tất cả"), lúc đó tùy chọn này được chọn.
 
-`labelInValue` làm cho giá trị có dạng `{ value, label }`. Nhờ vậy, một giá trị đã không còn trong danh sách tùy chọn vẫn hiện được nhãn. Event `change` mang theo giá trị và tùy chọn (hoặc các tùy chọn). Khi xóa một select đơn, component phát `undefined`.
+Với `labelInValue`, giá trị có dạng `{ value, label }`, nên một giá trị không còn trong danh sách tùy chọn vẫn hiện được nhãn. Event `change` mang theo giá trị và tùy chọn (hoặc các tùy chọn). Khi người dùng xóa giá trị của select đơn, component phát `undefined`.
 
 ## Danh sách dài
 
-Khi có trên 200 tùy chọn, chỉ những hàng gần vị trí cuộn được đưa vào tài liệu. Nhờ vậy, gõ tìm trong danh sách hàng nghìn mục vẫn nhanh. Lúc này mỗi tùy chọn có thêm `aria-setsize` và `aria-posinset`.
+Khi có trên 200 tùy chọn, select chỉ đưa vào tài liệu những hàng gần vị trí cuộn, nên người dùng gõ tìm trong danh sách hàng nghìn mục vẫn nhanh. Lúc này mỗi tùy chọn có thêm `aria-setsize` và `aria-posinset`.
 
 ## Bàn phím và trình đọc màn hình
 
-Ô nhập là combobox. `aria-expanded`, `aria-controls` và `aria-activedescendant` trỏ đến danh sách và tùy chọn đang hoạt động. Focus không bao giờ rời khỏi trường. Bản thân ô nhập luôn để trống, nên một đoạn chữ ẩn (`value-text`) chứa nhãn của mọi tùy chọn đã chọn sẽ mô tả ô nhập (`aria-describedby`, đặt sau id mà trang truyền vào). Nút xóa và các nút trên tag không nằm trong thứ tự Tab: với bàn phím, bạn xóa bằng Backspace hoặc Delete. Nút xóa chiếm chỗ của mũi tên khi con trỏ nằm trên trường, và luôn hiện như vậy trên màn hình không có hover.
+Ô nhập có vai trò combobox, với `aria-expanded`, `aria-controls` và `aria-activedescendant` trỏ đến danh sách và tùy chọn đang được đánh dấu. Focus không bao giờ rời khỏi ô. Vì bản thân ô nhập luôn trống, một đoạn chữ ẩn (`value-text`) chứa nhãn của mọi tùy chọn đã chọn được dùng để mô tả ô (`aria-describedby`, đặt sau id mà trang truyền vào). Nút xóa và các nút trên tag không nằm trong thứ tự Tab, nên khi dùng bàn phím, người dùng xóa bằng Backspace hoặc Delete. Nút xóa thay chỗ mũi tên khi con trỏ nằm trên ô, và luôn hiện trên những màn hình không có hover.
 
 ## Trong biểu mẫu
 
-Component báo thay đổi và sự kiện mất focus cho form item qua tùy chọn plugin `formField`, giống `i-input`. Thông báo mà form item hiện ra sẽ mô tả ô nhập, sau các nhãn đã chọn. Trong biểu mẫu bị disabled, select trông và hoạt động như bị disabled. Khi nằm trong form item, select rộng hết chiều ngang. Ở nơi khác, select chỉ rộng vừa đủ dùng, tối thiểu 120px. Ngoại lệ là khi một class trên phần tử gốc đặt chiều rộng.
+Qua tùy chọn plugin `formField`, component báo cho form item biết khi giá trị thay đổi và khi mất focus, giống `i-input`. Thông báo của form item được dùng để mô tả ô nhập, đặt sau các nhãn đã chọn. Trong form bị disabled, select trông và hoạt động như bị disabled. Khi nằm trong form item, select rộng hết chiều ngang. Ở nơi khác, select chỉ rộng vừa đủ dùng, tối thiểu 120px, trừ khi một class trên phần tử gốc đặt chiều rộng khác.
 
-Select của Blade ở chế độ `multiple` hoặc `mode="tags"` không gửi gì khi rỗng, nên `x-ispa::form` dùng phương thức POST còn gửi thêm field ẩn `_ispa_fields[]` chứa tên của select. Sau một request bị lỗi, việc thiếu giá trị chỉ có nghĩa là "đã bỏ chọn hết" khi tên đó có trong dữ liệu cũ; nếu người dùng đã gửi một form khác trên trang, select giữ giá trị mà trang truyền vào. Select bị disabled không có dấu này. Form GET và `<form>` do trang tự viết không gửi thêm gì, và khi đó việc thiếu giá trị sẽ giữ nguyên giá trị của trang. Code server lưu `$request->all()` nên bỏ `_ispa_fields` ra.
+Select của Blade ở chế độ `multiple` hoặc `mode="tags"` không gửi gì khi rỗng. Vì vậy, `x-ispa::form` dùng phương thức POST gửi thêm field ẩn `_ispa_fields[]` chứa tên của select. Nhờ field này, sau một request bị lỗi, việc thiếu giá trị chỉ được hiểu là "đã bỏ chọn hết" khi tên của select có trong dữ liệu cũ. Nếu người dùng đã gửi một form khác trên trang, select giữ giá trị mà trang truyền vào. Select bị disabled không gửi field này. Form GET và `<form>` do trang tự viết cũng không gửi thêm gì, nên khi thiếu giá trị, select giữ nguyên giá trị của trang. Nếu code trên server lưu `$request->all()`, bạn nên bỏ `_ispa_fields` ra.
 
 ## Lớp expressive
 
-Khi có `data-motion="expressive"`, panel hiện dần và phóng to từ điểm neo (`animate-pop-in`, 160ms). Gốc phóng to theo `data-placement`, nên panel đã lật lên phía trên điểm neo sẽ mở rộng từ phía dưới. Khi có `data-look="expressive"`, panel là một bề mặt kính mờ (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Khi đóng không có hiệu ứng: panel được gỡ ngay lập tức, nên không còn panel mờ dở nào sót lại. Tám tùy chọn đầu tiên cũng hiện dần, cách nhau 15ms.
+Khi có `data-motion="expressive"`, danh sách hiện dần và phóng to từ ô chọn (`animate-pop-in`, 160ms). Gốc phóng to theo `data-placement`, nên khi danh sách đã lật lên phía trên, nó mở rộng từ phía dưới. Khi có `data-look="expressive"`, danh sách dùng bề mặt kính mờ (`bg-glass`, `backdrop-blur-md`, `inset-ring-glass-line`, `shadow-lift`). Lúc đóng không có hiệu ứng, danh sách được gỡ ngay nên không còn sót lại phần đang mờ dở. Tám tùy chọn đầu tiên cũng hiện dần, cách nhau 15ms.

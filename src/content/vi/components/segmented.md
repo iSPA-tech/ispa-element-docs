@@ -13,7 +13,7 @@ reduced:
 ---
 # Segmented
 
-Cho người dùng chọn một trong vài lựa chọn, và tất cả đều hiển thị sẵn. Nếu có hơn năm lựa chọn, hoặc nội dung mỗi lựa chọn dài, hãy dùng select hoặc danh sách radio.
+Dùng khi người dùng chọn một trong vài phương án và tất cả đều nên hiển thị sẵn. Nếu có hơn năm lựa chọn, hoặc nội dung mỗi lựa chọn dài, hãy dùng select hoặc danh sách radio.
 
 ## Lựa chọn
 

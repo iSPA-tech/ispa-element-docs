@@ -23,20 +23,20 @@ Las pruebas son automáticas. Firefox y WebKit son las compilaciones de la herra
 | Comprobaciones | Chromium | Firefox | WebKit |
 | --- | --- | --- | --- |
 | Todos los ejemplos de Vue, React, Blade, HTML y Svelte: claro y oscuro, 375 px, teclado, movimiento reducido, axe | En cada cambio | No | No |
-| Lo que envían los campos y los formularios, como fechas escritas, respuestas tardías y envíos dobles | En cada cambio | Antes de la versión | Antes de la versión |
-| Diálogos superpuestos: foco, Tab, Escape | En cada cambio | Antes de la versión | Antes de la versión |
+| Lo que envían los campos y los formularios, como fechas escritas, respuestas tardías y envíos dobles | En cada cambio | Antes de publicar la versión | Antes de publicar la versión |
+| Diálogos superpuestos: foco, Tab, Escape | En cada cambio | Antes de publicar la versión | Antes de publicar la versión |
 
 Las ejecuciones en Firefox y WebKit encontraron una sola diferencia: el paso con Shift+Tab en Firefox, descrito más abajo. Seis casos de la segunda fila, como los de la caché de páginas, se ejecutaron solo en Chromium.
 
-Los [proyectos iniciales](/starters), las aplicaciones de las [demostraciones](/showcase) y los tutoriales de este sitio solo se probaron en Chromium.
+Los [proyectos iniciales](/starters), las [aplicaciones de ejemplo](/showcase) y los tutoriales de este sitio solo se probaron en Chromium. La excepción es el tutorial de [HTML puro](/guides/first-crud-html), cuya página terminada también se probó en Firefox y WebKit.
 
 ## Lo que no se probó
 
-- Un Safari instalado, ni ningún navegador en un iPhone o un iPad.
+- Un Safari instalado y cualquier navegador en un iPhone o un iPad.
 - Lectores de pantalla, como VoiceOver y NVDA.
 - Los teclados y métodos de entrada de un sistema operativo, como Telex, UniKey y Gboard. Sus eventos se imitaron en las pruebas.
 - Los gestores de contraseñas y el autocompletado de un navegador. También se imitaron.
-- Una aplicación Nuxt. Los componentes solo se dibujaron con el renderizador de servidor de Vue.
+- Una aplicación Nuxt. Los componentes solo se renderizaron con el renderizador de servidor de Vue.
 
 "No probado" no significa "roto". Prueba las páginas que te importan con los navegadores y dispositivos de tus usuarios, y [informa de lo que encuentres](https://github.com/iSPA-tech/ispa-element/issues/new/choose).
 
@@ -49,9 +49,9 @@ Los [proyectos iniciales](/starters), las aplicaciones de las [demostraciones](/
 **Componentes**
 
 - Solo Vue tiene todos los componentes. React, HTML puro, Astro y Svelte no tienen menu, dropdown, upload ni chart. Blade no tiene chart. Cada [página de componente](/components) indica sus plataformas.
-- React no tiene un componente de formulario que compruebe los campos. `IFormItem` muestra el mensaje que le pasas, consulta [Muestra los errores del servidor en un formulario](/guides/server-errors#react).
+- React no tiene un componente de formulario que compruebe los campos. `IFormItem` muestra el mensaje que le pasas; consulta [Muestra los errores del servidor en un formulario](/guides/server-errors#react).
 - Un select puede obtener sus opciones de un servidor mientras una persona escribe en Vue y React, no en Blade, HTML, Svelte ni Astro.
-- Un selector de fecha lee solo el formato que muestra, consulta [Fechas y horas](/guides/dates).
+- Un selector de fecha lee solo el formato que muestra; consulta [Fechas y horas](/guides/dates).
 - El ancho de una columna de tabla es un único número para todos los anchos de pantalla.
 
 **Formularios**
@@ -61,5 +61,5 @@ Los [proyectos iniciales](/starters), las aplicaciones de las [demostraciones](/
 
 **Proyectos**
 
-- El CSS compilado no pasa por una compilación con Tailwind CSS 3, consulta [Solución de problemas](/guides/troubleshooting#tailwind-css-3-se-detiene-en).
-- Una versión es una fecha, no una versión semántica. [Actualización](/guides/upgrading) enumera lo que cambia.
+- El CSS compilado no pasa por una compilación con Tailwind CSS 3; consulta [Solución de problemas](/guides/troubleshooting#tailwind-css-3-se-detiene-en).
+- Una versión es el año, el mes y un contador, no una versión semántica. [Actualización](/guides/upgrading) enumera lo que cambia.

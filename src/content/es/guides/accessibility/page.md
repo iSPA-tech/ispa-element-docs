@@ -65,17 +65,17 @@ Las pruebas dibujan cada componente nativo y lo comprueban, sin navegador y sin 
 
 Las pruebas de React Native se ejecutan con cada cambio en el código. Las de Flutter se inician manualmente antes de publicar una versión.
 
-Un componente comunica a VoiceOver y TalkBack su rol, su estado y su nombre. Cuando una persona tiene activado el movimiento reducido en el teléfono, las hojas y los diálogos se abren al instante.
+Un componente comunica a VoiceOver y TalkBack su rol, su estado y su nombre. Cuando una persona tiene activado el movimiento reducido en el teléfono, los paneles inferiores y los diálogos se abren al instante.
 
 Todavía nadie ha revisado todos los componentes con VoiceOver y TalkBack. Escucha las pantallas que te importen antes de publicar tu aplicación.
 
 ## Páginas sin JavaScript
 
-Cuando es un servidor el que escribe la página, los componentes están en el HTML en su estado final, y la página se puede leer antes de que se ejecute ningún script. Lo que funciona además de eso varía:
+Cuando un servidor genera la página, los componentes están en el HTML en su estado final, y la página se puede leer antes de que se ejecute ningún script. Lo que funciona además de eso varía:
 
 | Paquete | Antes de que se ejecute el script, o sin él |
 | --- | --- |
 | Blade | La página se puede leer y sus formularios envían sus valores. La directiva reveal nunca oculta un elemento que ya está en pantalla. |
 | HTML, Astro, Svelte | Los campos, los select y los campos de fecha son los del navegador, y envían su valor. La [página de HTML](/getting-started/html) enumera lo que falta en cada tipo de componente. |
 | React en Next.js | La página se puede leer. Los campos responden cuando React se ha iniciado. Los modales y los drawers no están en el HTML. |
-| Vue | La aplicación dibuja la página en el navegador, así que no hay nada antes de que se ejecute el script. Un servidor puede dibujarla antes, como hace Nuxt; un panel abierto y un diálogo siguen necesitando el script. |
+| Vue | La aplicación genera la página en el navegador, así que no hay nada antes de que se ejecute el script. Un servidor puede generarla antes, como hace Nuxt; un panel abierto y un diálogo siguen necesitando el script. |

@@ -29,7 +29,7 @@ Biểu đồ đọc lại màu khi thuộc tính `class` hoặc `data-theme` c�
 
 ## Options
 
-`options` được gộp lên trên các option đã dựng sẵn. Object thường được gộp sâu. Mảng và các giá trị khác sẽ thay thế hoàn toàn. Số trên trục giá trị và trong tooltip được định dạng theo locale của plugin (`locale()`).
+`options` được gộp đè lên các option mặc định của component. Object thường được gộp sâu. Mảng và các giá trị khác sẽ thay thế hoàn toàn. Số trên trục giá trị và trong tooltip được định dạng theo locale của plugin (`locale()`).
 
 Trục giá trị bắt đầu từ 0. Với giá trị âm, hãy đặt `options.yaxis.min` (một số, hoặc một hàm nhận giá trị nhỏ nhất), nếu không các giá trị đó sẽ bị cắt mất.
 

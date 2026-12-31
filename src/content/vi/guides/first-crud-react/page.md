@@ -1,13 +1,13 @@
 ---
 title: CRUD đầu tiên với React
-description: Từ thư mục trống đến một danh sách sản phẩm có tìm kiếm, phân trang, thêm, sửa, xóa và hiện lỗi của server ngay tại trường.
+description: Làm một trang danh sách sản phẩm từ thư mục trống, có tìm kiếm, phân trang, thêm, sửa, xóa và hiển thị lỗi của server ngay tại trường bị lỗi.
 ---
 
-Bạn sẽ xây dựng một trang quản lý sản phẩm: bảng có tìm kiếm và phân trang, hộp thoại để thêm và sửa, câu hỏi xác nhận trước khi xóa. Trang lấy dữ liệu từ một server nhỏ, vì vậy bạn cũng thấy được lúc đang tải, lúc danh sách trống, lúc có lỗi và trường hợp chỉ server mới biết một giá trị không hợp lệ.
+Trong bài này, bạn sẽ làm một trang quản lý sản phẩm gồm bảng có tìm kiếm và phân trang, hộp thoại dùng để thêm và sửa, cùng bước hỏi lại trước khi xóa. Trang lấy dữ liệu từ một server nhỏ, nhờ vậy bạn thấy được giao diện khi đang tải, khi danh sách trống, khi có lỗi, và cả khi một giá trị không hợp lệ mà chỉ server mới biết.
 
-Mỗi khối mã dưới đây là một file hoàn chỉnh, bạn chép nguyên vẹn vào dự án. Trang này cũng có bản dành cho [Vue](/guides/first-crud-vue) và [Laravel Blade](/guides/first-crud-blade).
+Mỗi khối mã dưới đây là một file hoàn chỉnh nên bạn có thể chép nguyên vào dự án. Bài này cũng có bản dành cho [Vue](/guides/first-crud-vue) và [Laravel Blade](/guides/first-crud-blade).
 
-Bạn cần Node.js 22.12 trở lên kèm npm, và đã từng viết component React.
+Máy của bạn cần có Node.js 22.12 trở lên kèm npm. Bạn cũng nên từng viết component React trước khi bắt đầu.
 
 ## 1. Tạo dự án
 
@@ -19,11 +19,11 @@ npm install --save-exact @ispa-tech/element-react@2026.12.27 @ispa-tech/element-
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 
-`element-react` chứa các component, `element-css` chứa CSS của chúng. Các component không cần thêm gì khác. Dự án có Tailwind CSS để dàn bố cục cho trang của bạn, và `element-tokens` giúp phần bố cục này dùng cùng bảng màu. Mọi package `@ispa-tech` phải có cùng số phiên bản.
+Nếu npm hỏi có cài `create-vite` không, bạn chọn đồng ý. `element-react` chứa các component, còn `element-css` chứa CSS của chúng. Bản thân component không cần thêm gì khác. Tailwind CSS có mặt ở đây để bạn dàn bố cục cho trang của mình, và `element-tokens` giúp phần bố cục đó dùng chung bảng màu với component. Mọi package `@ispa-tech` phải có cùng số phiên bản.
 
 ## 2. Thiết lập Vite và CSS
 
-Thay toàn bộ nội dung `vite.config.ts`. Phần proxy chuyển mọi yêu cầu bắt đầu bằng `/api` đến server ở bước 3:
+Thay toàn bộ nội dung `vite.config.ts`. Phần proxy trong file này chuyển mọi yêu cầu bắt đầu bằng `/api` đến server mà bạn sẽ tạo ở bước 3:
 
 ```ts
 import tailwindcss from '@tailwindcss/vite'
@@ -68,7 +68,7 @@ createRoot(document.getElementById('root')!).render(
 
 ## 3. Thêm một server nhỏ
 
-Server này tạm thay cho API thật của bạn. Nó giữ vài sản phẩm trong bộ nhớ và quên mọi thay đổi khi dừng. Nó trả lời theo định dạng của Laravel: một trang bản ghi có `data`, `total` và `per_page`; một form bị từ chối có status 422 và `errors`, trong đó mỗi trường có một danh sách thông báo.
+Server này tạm thay cho API thật của bạn. Nó chỉ giữ vài sản phẩm trong bộ nhớ nên mọi thay đổi sẽ mất khi server dừng. Dữ liệu trả về theo đúng định dạng của Laravel: một trang bản ghi có `data`, `total` và `per_page`, còn khi form không hợp lệ thì phản hồi có status 422 và `errors`, trong đó mỗi trường kèm một danh sách thông báo.
 
 Tạo file `server.mjs` trong thư mục dự án, cạnh `package.json`:
 
@@ -132,17 +132,17 @@ createServer(async (request, response) => {
 }).listen(3001, () => console.log('API: http://localhost:3001/api/products'))
 ```
 
-Khởi động server trong một cửa sổ terminal riêng và để nó chạy:
+Khởi động server trong một cửa sổ terminal riêng và cứ để nó chạy:
 
 ```bash
 node server.mjs
 ```
 
-Mở `http://localhost:3001/api/products`. Bạn sẽ thấy năm sản phẩm đầu tiên ở dạng JSON.
+Khi mở `http://localhost:3001/api/products`, bạn sẽ thấy năm sản phẩm đầu tiên ở dạng JSON.
 
 ## 4. Viết phần gửi yêu cầu
 
-Tạo file `src/api.ts`. Đây là file duy nhất biết địa chỉ của server:
+Tạo file `src/api.ts`. Trong toàn bộ dự án, chỉ file này biết địa chỉ của server:
 
 ```ts
 export type Product = { id: number; name: string; sku: string; price: number }
@@ -185,7 +185,7 @@ export function deleteProduct(id: number) {
 
 ## 5. Viết hộp thoại
 
-Một hộp thoại dùng cho cả thêm và sửa. Tạo file `src/ProductDialog.tsx`:
+Việc thêm và sửa dùng chung một hộp thoại. Tạo file `src/ProductDialog.tsx`:
 
 ```tsx
 import { IAlert, IButton, IFormItem, IInput, IInputNumber, IModal } from '@ispa-tech/element-react'
@@ -271,9 +271,9 @@ export default function ProductDialog({ open, product, onClose, onSaved }: Props
 }
 ```
 
-- React không có component form để kiểm tra các trường. Ở đây hàm `check` làm việc đó. Bạn cũng có thể dùng một thư viện form, vì `IFormItem` chỉ hiện `error` mà nó nhận được.
-- Phần kiểm tra trong trình duyệt giúp người dùng không phải chờ một yêu cầu thừa; server vẫn kiểm tra lại tất cả.
-- Khi lưu không thành công, hộp thoại vẫn mở và giữ nguyên nội dung đã nhập.
+- Bản React không có component form để kiểm tra các trường, nên ở đây hàm `check` đảm nhận việc đó. Bạn cũng có thể dùng một thư viện form, vì `IFormItem` chỉ hiển thị `error` mà nó nhận được.
+- Nhờ có phần kiểm tra trong trình duyệt, người dùng biết lỗi ngay mà không phải chờ server. Dù vậy, server vẫn kiểm tra lại tất cả.
+- Nếu lưu không thành công, hộp thoại vẫn mở và giữ nguyên những gì đã nhập.
 
 ## 6. Viết trang
 
@@ -459,34 +459,34 @@ export default function App() {
 }
 ```
 
-Mẫu của Vite còn tạo file `src/App.css`. Không còn chỗ nào dùng file này, bạn có thể xóa.
+Mẫu của Vite còn tạo sẵn file `src/App.css`. Đến đây không còn chỗ nào dùng file này nên bạn có thể xóa.
 
 ## 7. Dùng thử
 
-Server ở bước 3 vẫn đang chạy. Mở cửa sổ terminal thứ hai, trong thư mục dự án:
+Server ở bước 3 vẫn đang chạy, nên bạn mở thêm một cửa sổ terminal thứ hai tại thư mục dự án:
 
 ```bash
 npm run dev
 ```
 
-Mở địa chỉ được in ra và thử từng trường hợp:
+Mở địa chỉ vừa được in ra rồi thử lần lượt từng trường hợp:
 
 | Thao tác | Kết quả |
 | --- | --- |
-| Sang trang 2 | Các dòng cũ còn đó cho đến khi dòng mới về |
-| Tìm `clock`, sau đó tìm `zzz` | Một sản phẩm, sau đó là "No match" kèm nút quay lại danh sách đầy đủ |
-| Thêm sản phẩm và để trống tên | Thông báo của `check` tại trường; không có yêu cầu nào được gửi |
-| Thêm sản phẩm với SKU `P-101` | Thông báo của server tại trường SKU; nội dung đã nhập vẫn còn |
-| Xóa một sản phẩm | Câu hỏi xác nhận, sau đó là thông báo |
-| Dừng `node server.mjs` bằng Ctrl+C rồi tìm kiếm | "The products did not load." Khởi động lại server và bấm **Try again** |
+| Sang trang 2 | Các dòng cũ vẫn hiển thị cho đến khi có dữ liệu mới |
+| Tìm `clock`, sau đó tìm `zzz` | Lần đầu có một sản phẩm, lần sau hiện "No match" kèm nút quay lại danh sách đầy đủ |
+| Thêm sản phẩm và để trống tên | Thông báo của `check` hiện tại trường, không có yêu cầu nào được gửi |
+| Thêm sản phẩm với SKU `P-101` | Thông báo của server hiện tại trường SKU, nội dung đã nhập vẫn còn |
+| Xóa một sản phẩm | Trang hỏi lại trước khi xóa, xóa xong thì hiện thông báo |
+| Dừng `node server.mjs` bằng Ctrl+C rồi tìm kiếm | Hiện "The products did not load." Bạn khởi động lại server và bấm **Try again** |
 
-Sau đó kiểm tra kiểu và tạo bản build:
+Sau khi thử xong, hãy kiểm tra kiểu và tạo bản build:
 
 ```bash
 npm run build
 ```
 
-Các file nằm trong `dist/`. Phần proxy trong `vite.config.ts` chỉ hoạt động khi phát triển. Khi đưa lên mạng, web server của bạn phải chuyển `/api` đến API.
+Kết quả nằm trong thư mục `dist/`. Lưu ý rằng phần proxy trong `vite.config.ts` chỉ hoạt động trong lúc phát triển, nên khi đưa lên mạng, bạn phải cấu hình web server để chuyển `/api` đến API.
 
 ## Khi có lỗi
 
@@ -495,12 +495,12 @@ Các file nằm trong `dist/`. Phần proxy trong `vite.config.ts` chỉ hoạt 
 | Component không có màu hoặc khoảng cách | Thiếu dòng `import '@ispa-tech/element-css/all.css'` trong `src/main.tsx` |
 | Trang không có bố cục | Thiếu `tailwindcss()` trong `vite.config.ts`, hoặc thiếu dòng đầu tiên của `src/index.css` |
 | Vừa mở trang đã thấy "The products did not load." | `server.mjs` chưa chạy, hoặc chương trình khác đang dùng cổng 3001. Đổi cổng ở cuối `server.mjs` và trong `vite.config.ts`, rồi khởi động lại cả hai |
-| Bấm Delete không có gì xảy ra | Thiếu `<IConfirm />` trong `src/App.tsx` |
+| Bấm Delete nhưng không có gì xảy ra | Thiếu `<IConfirm />` trong `src/App.tsx` |
 
-Trang [Xử lý sự cố](/guides/troubleshooting) có thêm các trường hợp khác.
+Bạn xem thêm các trường hợp khác ở trang [Xử lý sự cố](/guides/troubleshooting).
 
 ## Bước tiếp theo
 
-- **Dùng API của bạn.** Chỉ cần sửa `src/api.ts`. Một controller Laravel lọc theo `search`, trả về `Product::paginate(5)` và gọi `$request->validate()` sẽ trả lời đúng định dạng này. Trong model, hãy đặt cast `float` cho `price` để giá đến nơi ở dạng số. API của bạn cần có đăng nhập và phải tự kiểm tra mọi quyền.
-- **Đưa nội dung tìm kiếm vào địa chỉ trang** để nút Back và liên kết chia sẻ hoạt động, đồng thời hiện danh sách dạng thẻ trên điện thoại. [Starter kit cho React](/starters#react) làm sẵn cả hai việc.
-- Tra cứu các component khác trên [trang riêng của chúng](/components), và đặt màu của bạn theo trang [Theming](/guides/theming).
+- **Dùng API của bạn.** Bạn chỉ cần sửa `src/api.ts`. Nếu API viết bằng Laravel, một controller lọc theo `search`, trả về `Product::paginate(5)` và gọi `$request->validate()` là đã có đúng định dạng này. Trong model, hãy đặt cast `float` cho `price` để giá được trả về ở dạng số. API thật cần có đăng nhập và phải tự kiểm tra mọi quyền.
+- **Đưa nội dung tìm kiếm vào địa chỉ trang** để nút Back và liên kết chia sẻ hoạt động đúng, đồng thời hiển thị danh sách dạng thẻ trên điện thoại. [Starter kit cho React](/starters#react) đã làm sẵn cả hai việc.
+- Tra cứu các component khác ở [trang component](/components), và đổi sang màu của bạn theo hướng dẫn ở trang [Theming](/guides/theming).

@@ -3,18 +3,18 @@ title: Bắt đầu với Shopify
 description: Đưa 26 block của iSPA Element vào một app Shopify để người bán thêm vào theme ngay trong trình chỉnh sửa giao diện.
 ---
 
-Bản dành cho Shopify là một theme app extension gồm 26 block. Người bán thêm block vào bất kỳ theme Online Store 2.0 nào trong trình chỉnh sửa giao diện, ở mục Apps, rồi chỉnh chữ và màu ngay tại đó. Bạn không phải sửa file theme nào, và khi gỡ app thì các block cũng được gỡ theo.
+Bản dành cho Shopify là một theme app extension gồm 26 block. Trong trình chỉnh sửa giao diện, người bán vào mục Apps để thêm block vào bất kỳ theme Online Store 2.0 nào, rồi chỉnh chữ và màu ngay tại đó. Bạn không phải sửa file nào của theme, và khi gỡ app thì các block cũng được gỡ theo.
 
 {% callout title="Bạn cần có app riêng" type="warning" %}
-Shopify chỉ cài theme app extension khi nó nằm trong một app. Các block này chưa có trên Shopify App Store. Lập trình viên đưa block vào một app rồi cài app đó vào cửa hàng. Các block đã được kiểm tra trên Chromium với các trang của một cửa hàng giả lập, chưa chạy trong cửa hàng thật, nên hãy dùng thử trong development store trước.
+Shopify chỉ cài được theme app extension khi nó nằm trong một app, mà các block này chưa có trên Shopify App Store. Vì vậy, cần có lập trình viên đưa block vào một app rồi cài app đó vào cửa hàng. Các block mới được kiểm tra trên Chromium với các trang của một cửa hàng giả lập, chưa chạy trong cửa hàng thật, nên bạn hãy dùng thử trong development store trước.
 {% /callout %}
 
 ## Đưa block vào app
 
 Bạn cần [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) và một development store.
 
-1. Tải `element-shopify-<version>.zip` ở mục [releases](https://github.com/iSPA-tech/ispa-element/releases) rồi giải nén. Bên trong có một thư mục tên `element`.
-2. Tạo app nếu bạn chưa có, rồi chép thư mục đó vào thư mục `extensions` của app:
+1. Tải `element-shopify-<version>.zip` ở mục [releases](https://github.com/iSPA-tech/ispa-element/releases) rồi giải nén. Bên trong có thư mục `element`.
+2. Tạo app nếu bạn chưa có, sau đó chép thư mục này vào thư mục `extensions` của app:
 
 ```bash
 shopify app init
@@ -26,13 +26,13 @@ shopify app init
 shopify app dev
 ```
 
-4. Đưa block tới các cửa hàng đã cài app:
+4. Deploy app để những cửa hàng đã cài app nhận được các block:
 
 ```bash
 shopify app deploy
 ```
 
-Các block không cần xin quyền truy cập (access scope) và không cần server. Chúng đọc những dữ liệu Shopify đã có trên trang.
+Các block không cần xin quyền truy cập (access scope) và không cần server, vì chỉ đọc những dữ liệu Shopify đã có trên trang.
 
 ## Các block
 
@@ -43,18 +43,18 @@ Các block không cần xin quyền truy cập (access scope) và không cần s
 | Nội dung | Buttons, Card, Divider, Figures, Gallery, Questions and answers, Read more, Steps, Timeline |
 | Trang | Breadcrumb, Contact form, QR code |
 
-- Block về sản phẩm lấy sản phẩm của trang đang mở. Ở trang khác, người bán chọn sản phẩm trong phần cài đặt của block.
-- Block không có gì để hiện thì không ghi gì ra trang. Ví dụ, Sale badge không xuất hiện khi sản phẩm bán đúng giá.
-- **Rating** hiện các metafield `reviews.rating` và `reviews.rating_count` do app đánh giá ghi vào. Block này không thu thập đánh giá.
-- **Free shipping bar** tính theo tiền tệ của cửa hàng. Người mua thanh toán bằng tiền tệ khác sẽ không thấy block này.
-- **Sale badge** và **Stock** nhận biết được 250 biến thể đầu tiên của sản phẩm.
+- Block về sản phẩm tự lấy sản phẩm của trang đang mở. Khi đặt block ở trang khác, người bán chọn sản phẩm trong phần cài đặt của block.
+- Nếu không có gì để hiển thị, block sẽ không xuất hiện trên trang. Ví dụ, Sale badge không hiện khi sản phẩm bán đúng giá.
+- **Rating** hiển thị các metafield `reviews.rating` và `reviews.rating_count` do app đánh giá ghi vào, còn bản thân block không thu thập đánh giá.
+- **Free shipping bar** tính theo tiền tệ của cửa hàng, nên người mua thanh toán bằng tiền tệ khác sẽ không thấy block này.
+- **Sale badge** và **Stock** chỉ nhận biết được 250 biến thể đầu tiên của sản phẩm.
 
 ## Trong theme
 
-- Mỗi block có giao diện sáng, giao diện tối và một màu nhấn. Tiêu đề và các đoạn chữ dài giữ font của theme.
-- Biến màu của block nằm ngay trên block, nên block không làm đổi màu của theme và theme cũng không làm đổi màu của block.
+- Mỗi block có giao diện sáng, giao diện tối và một màu nhấn. Tiêu đề và các đoạn chữ dài vẫn dùng font của theme.
+- Biến màu được đặt ngay trên từng block, nên màu của block và màu của theme không ảnh hưởng lẫn nhau.
 - Shopify chỉ nạp file CSS và script của một block ở những trang có block đó.
-- Chữ có sẵn tiếng Anh và tiếng Việt, cho cả người mua lẫn người bán. Để thêm một ngôn ngữ, hãy thêm hai file trong `locales` với cùng bộ khóa.
+- Các dòng chữ có sẵn tiếng Anh và tiếng Việt, cho cả người mua lẫn người bán. Muốn có thêm ngôn ngữ khác, bạn tạo thêm hai file trong `locales` với cùng bộ khóa.
 
 ## Giỏ hàng và biến thể
 
@@ -63,6 +63,6 @@ Các block lắng nghe những event tiêu chuẩn của Shopify trên trang bá
 | Event | Phần thay đổi |
 | --- | --- |
 | `shopify:cart:lines-update`, `shopify:cart:discount-update` | Free shipping bar đọc lại giỏ hàng |
-| `shopify:product:select` | Sale badge và Stock hiện biến thể đang chọn |
+| `shopify:product:select` | Sale badge và Stock hiển thị theo biến thể đang chọn |
 
-Nếu theme không phát event `shopify:product:select`, hai block này đọc form của sản phẩm. Nếu theme không phát event nào về giỏ hàng, Free shipping bar hiện số tiền mới ở lần mở trang tiếp theo.
+Nếu theme không phát event `shopify:product:select`, Sale badge và Stock sẽ đọc form của sản phẩm để biết biến thể đang chọn. Còn nếu theme không phát event nào về giỏ hàng, phải đến lần mở trang tiếp theo Free shipping bar mới hiện số tiền mới.

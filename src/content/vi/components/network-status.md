@@ -13,7 +13,7 @@ reduced:
 - Khi offline: thanh hiện `ispa.network-status.offline`, và `data-state` là `offline`. Thanh vẫn hiện cho tới khi kết nối trở lại.
 - Khi trở lại online sau khi đã offline: thanh hiện `ispa.network-status.online` trong 3 giây, `data-state` là `restored`, rồi biến mất. Nếu mất kết nối lại trong 3 giây đó, thanh hiện ngay nội dung offline.
 - Thanh không bao giờ nhận focus và không có gì để bấm, nên không chắn đường đi bằng bàn phím. Chữ tự xuống dòng ở 320px và khi chữ được phóng to 200%.
-- Trình duyệt chỉ cho biết máy có kết nối mạng, chứ không cho biết máy chủ có truy cập được hay không. Vì vậy nội dung thông báo nói dữ liệu "có thể" không được lưu.
+- Trình duyệt chỉ cho biết máy có kết nối mạng, chứ không cho biết có truy cập được server hay không. Vì vậy nội dung thông báo nói dữ liệu "có thể" không được lưu.
 
 ## Chuyển động
 

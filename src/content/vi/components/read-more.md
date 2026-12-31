@@ -12,6 +12,6 @@ Dùng cho mô tả, đánh giá hoặc tiểu sử có thể dài. Đặt văn b
 - `moreLabel` và `lessLabel`: chữ trên nút. Nếu để trống, component dùng chuỗi `ispa.read-more.more` và `ispa.read-more.less`.
 - Nút chỉ xuất hiện khi văn bản bị cắt. Nếu văn bản vừa với `lines`, không có nút và không có gì thay đổi. Component đo lại khi khung đổi kích thước và khi font web tải xong. Nhờ vậy, khi đổi kích thước cửa sổ hoặc font tải chậm, nút được thêm hoặc bỏ mà không cần tải lại trang.
 - Nút có `aria-expanded` và `aria-controls` trỏ tới văn bản. Khi bấm, focus vẫn nằm trên nút.
-- Máy chủ ghi sẵn phần văn bản đã cắt, với hàng chứa nút đã có sẵn nhưng nút đang ẩn. Hàng giữ nguyên chiều cao cho tới khi script đo xong, nên nút xuất hiện mà không đẩy đoạn văn bên dưới xuống. Nếu không có JavaScript, view Blade hiện toàn bộ văn bản, vì khi đó không có nút để mở.
+- HTML từ server đã có sẵn phần văn bản được cắt, với hàng chứa nút đã có sẵn nhưng nút đang ẩn. Hàng giữ nguyên chiều cao cho tới khi script đo xong, nên nút xuất hiện mà không đẩy đoạn văn bên dưới xuống. Nếu không có JavaScript, view Blade hiện toàn bộ văn bản, vì khi đó không có nút để mở.
 - Chiều cao thay đổi ngay, không có hiệu ứng.
 - Khi văn bản đang bị cắt, liên kết nằm ở dòng bị ẩn vẫn nằm trong thứ tự Tab: trong Vue, khi focus vào liên kết đó, văn bản sẽ mở ra.

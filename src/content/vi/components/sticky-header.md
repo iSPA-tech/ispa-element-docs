@@ -13,4 +13,4 @@ reduced:
 - `elevate`: khi trang đã được cuộn, header có viền dưới và bóng mờ nhẹ. Mặc định là `true`. Khoảng trống cho viền luôn được giữ sẵn, nên khi viền xuất hiện, nội dung không bị dịch chuyển.
 - `as`: thẻ HTML của header. Mặc định là `header`. Bạn cũng có thể dùng `nav` hoặc `div`.
 - `data-state` có ba giá trị: `top` khi trang ở đầu, `pinned` khi header đang hiện, và `hidden` khi header đang ẩn.
-- Khi focus bàn phím đi vào header, header hiện ngay và giữ nguyên cho đến khi focus còn nằm trong đó. Một `<details>` đang mở, hoặc một điều khiển có `aria-expanded="true"` nằm trong header, cũng giữ header hiện. Nhờ vậy, menu đang mở không bị trượt đi.
+- Khi focus bàn phím đi vào header, header hiện ngay và giữ nguyên chừng nào focus còn nằm trong đó. Một `<details>` đang mở, hoặc một điều khiển có `aria-expanded="true"` nằm trong header, cũng giữ header hiện. Nhờ vậy, menu đang mở không bị trượt đi.

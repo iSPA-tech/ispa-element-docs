@@ -7,7 +7,7 @@ reduced:
 ---
 # Tag
 
-Nhãn được vẽ bằng các token của element. Nó không có margin riêng: khung chứa đặt khoảng cách giữa các tag bằng `gap`.
+Tag được vẽ bằng các token của Element và không có margin riêng, nên khoảng cách giữa các tag do khung chứa đặt bằng `gap`.
 
 ## Màu sắc
 

@@ -15,7 +15,7 @@ Các ngôi sao có kích thước bằng chữ xung quanh (`class="text-base"` �
 - Chọn lại đúng điểm số đang có sẽ xóa về 0, khi `allowClear` là true.
 - Trong form, điểm 0 được gửi là `0` ở React và Blade. Svelte, Astro và HTML dùng một radio cho mỗi ngôi sao, nên điểm 0 không gửi gì: thiếu tên trong dữ liệu nghĩa là 0.
 - Con trỏ xem trước điểm số ngay dưới nó, và phát `hoverChange`. Giá trị của event là điểm số đang xem trước, hoặc `undefined` khi con trỏ rời đi.
-- Với bàn phím và trình đọc màn hình, component hoạt động như một slider. Phím mũi tên đổi điểm theo từng bước. Khi `disabled`, component chỉ hiện điểm số. Lúc này nó là một hình ảnh có nhãn "3.5 of 5 stars" và không nhận focus.
+- Với bàn phím và trình đọc màn hình, component hoạt động như một slider. Phím mũi tên đổi điểm theo từng bước. Khi `disabled`, component chỉ hiện điểm số, được xem là một hình ảnh có nhãn "3.5 of 5 stars" và không nhận focus.
 
 ## Lớp expressive
 

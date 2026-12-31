@@ -8,7 +8,7 @@ reduced:
 ---
 # Popover
 
-Bọc quanh một phần tử. `title` (hoặc slot `title`) là tiêu đề. Slot `content` là phần nội dung.
+Bọc popover quanh một phần tử. Tiêu đề lấy từ `title` (hoặc slot `title`), còn phần nội dung đặt trong slot `content`.
 
 ```vue
 <i-popover v-model="open" trigger="click" placement="bottomRight" title="Columns">
@@ -21,7 +21,7 @@ Padding là 12px và bo góc 8px. Tiêu đề có cỡ chữ 14px, đậm, và c
 
 ## Hành vi
 
-- `click` là kiểu mặc định: bảng được bật hoặc tắt, đóng khi nhấp ra ngoài hoặc nhấn Escape, và focus chuyển đến điều khiển đầu tiên của bảng.
+- `click` là kiểu mặc định: bảng được bật hoặc tắt, đóng khi nhấp ra ngoài hoặc nhấn Escape, và focus chuyển đến phần tử tương tác đầu tiên trong bảng.
 - `hover` mở bảng sau 0.15 giây kể từ khi con trỏ đi vào, và đóng sau 0.1 giây kể từ khi con trỏ rời đi. Con trỏ có thể nằm trên bảng.
 - `focus` mở bảng khi phần tử kích hoạt nhận focus.
 - `overlayClassName` được thêm vào bảng. `overlayStyle` và `overlayInnerStyle` là các object CSS, được đặt lên bảng với `important`. Lớp ngoài và lớp trong thực ra là cùng một bảng, và style của lớp trong được ưu tiên. `zIndex` không được hỗ trợ, vì bảng nằm ở top layer hoặc bên trong dialog.

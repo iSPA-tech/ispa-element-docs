@@ -50,12 +50,12 @@ Nada de tu código tiene que cambiar. Una prueba quizá sí: mira los dos primer
 
 - **El mes y el año en la cabecera de un calendario se nombran según lo que muestran**, como "December" y "2026", en Vue, React, HTML y Blade. "Choose a month" y "Choose a year" son ahora su descripción. Una prueba que busque estos botones por el nombre antiguo tiene que usar el nuevo.
 - **Un botón de enlace se subraya bajo el puntero** y conserva su color. En el tema oscuro, el color anterior tenía muy poco contraste.
-- **Vue en un servidor.** El select, el auto-complete, el cascader, el dropdown, el popover, el popconfirm, el tooltip y los selectores de fecha y hora detenían un servidor, como con Nuxt, con `document is not defined`. Ahora se pueden dibujar ahí, y la página se hace cargo del marcado en el navegador. Un panel abierto, un diálogo y un drawer se siguen dibujando solo en el navegador.
+- **Vue en un servidor.** El select, el auto-complete, el cascader, el dropdown, el popover, el popconfirm, el tooltip y los selectores de fecha y hora detenían un servidor, como con Nuxt, con `document is not defined`. Ahora se pueden renderizar en el servidor, y la página reutiliza ese HTML en el navegador. Un panel abierto, un diálogo y un drawer se siguen renderizando solo en el navegador.
 - **Formularios de Vue.** Un clic en Cancel ya no se pierde cuando el foco estaba en un campo no válido. El mensaje aparece cuando la pulsación ha terminado, así que no puede desplazar el botón.
 - **Diálogos de Blade.** Un modal o un drawer que vuelve del servidor con campos rechazados empieza con el foco en el primero de ellos. Un elemento con `autofocus` sigue teniendo prioridad.
 - **Listeners de Blade.** Un listener tuyo con un nombre que el propio componente usa, como `x-on:ispa-dialog-open.window` en un modal, ya no desactiva el del componente. Se ejecutan los dos.
 - **Preguntas en Blade.** `x-ispa-confirm` también recibe un objeto, para un título, un texto y las palabras de los botones: `x-ispa-confirm.danger="{ title: 'Delete this post?', content: 'It cannot be restored.', okText: 'Delete' }"`.
-- **Formularios de Blade.** El marcado del slot `help` de un elemento de formulario se dibuja como marcado.
+- **Formularios de Blade.** El marcado del slot `help` de un elemento de formulario se interpreta como HTML.
 - **Blade en el tema oscuro.** Los campos elegidos, las barras, los puntos y los iconos de estado son más claros, para que destaquen sobre una card.
 - **Pantallas táctiles.** Un toque en un toast o en una notificación ya no los deja en la página para siempre, en Vue, React y Blade.
 
@@ -65,7 +65,7 @@ Nada de tu código tiene que cambiar. Una prueba quizá sí: mira los dos primer
 
 Esto trata del texto que un método de entrada compone antes de que sea definitivo, como Telex en vietnamita o pinyin.
 
-- **Enter y Escape que solo terminan una palabra no hacen nada más**, tampoco en Safari, que envía esa tecla después de que la palabra haya terminado. Antes, esa tecla podía elegir una opción, añadir un tag, tomar una sugerencia, guardar un texto editado, confirmar un diálogo, buscar, cambiar la página de una paginación o cerrar una lista, un selector, un popover, un tooltip o un diálogo. Esto vale para Vue, React, Svelte, HTML puro, Astro y Blade con Alpine.
+- **Cuando Enter o Escape solo terminan una palabra, no hacen nada más**, tampoco en Safari, que envía esa tecla después de que la palabra haya terminado. Antes, esa tecla podía elegir una opción, añadir un tag, tomar una sugerencia, guardar un texto editado, confirmar un diálogo, buscar, cambiar la página de una paginación o cerrar una lista, un selector, un popover, un tooltip o un diálogo. Esto vale para Vue, React, Svelte, HTML puro, Astro y Blade con Alpine.
 - **La búsqueda espera a la palabra.** En Vue, React y Blade, un select, un auto-complete y un cascader ya no llaman a `search` (`onSearch`) en cada paso. La llamada llega cuando la palabra está terminada, o cuando el texto lleva 400 ms sin cambiar, una vez por cada texto. Una respuesta al texto anterior no se toma con Enter.
 - En Vue, el texto de un input o de un textarea ya no se pierde cuando una persona sale del campo en medio de una palabra y el navegador no termina antes la composición.
 - Un nombre se encuentra por sus letras, sin importar cómo estén guardados sus signos diacríticos: "Đặng" encuentra un nombre guardado con los signos separados (NFD). `confirmText` y `optionsFor` comparan del mismo modo. El texto se transmite tal como se escribió.
@@ -222,7 +222,7 @@ function onFinishFailed({ outOfDate }: ValidateErrorInfo) {
 Estas son adiciones. Un rango de horas sin las opciones nuevas sigue intercambiando las dos horas sin mostrar ningún mensaje.
 
 - `ITimeRangePicker` en React e `ispaTimePicker` con `range` en Alpine admiten `allowOvernight`, que conserva un final anterior al inicio y muestra "Next day", y `autoSwap`: `true` intercambia las dos horas y muestra "Swapped", `false` rechaza el par.
-- `ISwitch` en Svelte y Astro admite `textOff`. El tag `ispa-popconfirm` toma una pregunta con marcado de `<template data-part="title">` y `<template data-part="description">`.
+- `ISwitch` en Svelte y Astro admite `textOff`. La etiqueta `ispa-popconfirm` admite una pregunta con marcado de `<template data-part="title">` y `<template data-part="description">`.
 - Los selectores de fecha, hora y rango en React admiten un `ref`, que entrega el primer campo.
 - `<x-ispa::embed :youtube-poster="false">` en Blade no carga la imagen del video desde i.ytimg.com. La opción de configuración `ispa-element.embed.youtube_poster` hace lo mismo para todo el sitio. El comportamiento predeterminado no cambia: la imagen se muestra.
 - En un servidor de desarrollo (`NODE_ENV` es `development`), `IButton` en Vue y React escribe una advertencia en la consola cuando recibe un `variant` o un `size` que no conoce. Las pruebas y las compilaciones de producción no muestran nada.

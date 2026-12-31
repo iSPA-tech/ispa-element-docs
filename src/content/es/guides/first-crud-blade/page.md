@@ -3,7 +3,7 @@ title: Tu primer CRUD con Laravel Blade
 description: De una aplicación Laravel vacía a una lista de productos que puedes buscar, paginar, añadir, editar y eliminar, con los errores de la validación en los campos.
 ---
 
-Vas a construir una página para gestionar productos: una tabla con búsqueda y páginas, un diálogo para añadir y editar, y una pregunta antes de eliminar. Laravel dibuja la página, comprueba los datos y los guarda en SQLite. Alpine.js abre los diálogos. No escribes JavaScript propio.
+Vas a construir una página para gestionar productos: una tabla con búsqueda y páginas, un diálogo para añadir y editar, y una pregunta antes de eliminar. Laravel genera el HTML de la página, comprueba los datos y los guarda en SQLite. Alpine.js abre los diálogos. No escribes JavaScript propio.
 
 Cada bloque de código de abajo es un archivo completo. Cópialo tal cual. La misma página existe para [Vue](/guides/first-crud-vue) y para [React](/guides/first-crud-react).
 
@@ -31,6 +31,7 @@ Sustituye todo el contenido de `resources/css/app.css`:
 @import "@ispa-tech/element-tokens/dark-variant.css";
 /* Tailwind has to read the classes of the components. The paths start at this file. */
 @source "../../vendor/ispa-tech/element-blade/resources/views";
+@source "../../vendor/ispa-tech/element-blade/src";
 @source "../../node_modules/@ispa-tech/element-alpine/dist/classes.txt";
 ```
 

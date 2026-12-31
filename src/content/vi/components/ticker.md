@@ -1,5 +1,5 @@
 ---
-summary: "Một dòng tin ngắn chạy chậm và luôn có nút tạm dừng. Khi khách yêu cầu giảm chuyển động, dòng tin chuyển thành thanh cuộn bằng tay."
+summary: "Một dòng tin ngắn chạy chậm và luôn có nút tạm dừng. Khi người dùng yêu cầu giảm chuyển động, dòng tin chuyển thành thanh cuộn bằng tay."
 keyboard:
   - "ở nút tạm dừng: tạm dừng hoặc chạy lại vòng lặp"
   - "đi qua từng liên kết, mỗi liên kết một lần; khi focus nằm trên một liên kết thì vòng lặp dừng"
@@ -18,7 +18,7 @@ Dòng tin tức trên thanh đầu trang, gồm một hoặc hai tin có ngày, 
 - Item có thể đến sau khi mount: vòng lặp bắt đầu khi item đầu tiên xuất hiện. Bất cứ khi nào dòng tin không chạy vòng lặp, nó cuộn được bằng tay.
 - `href` của item dùng scheme chạy mã (`javascript:`, `vbscript:`, `data:`) không được ghi ra thành liên kết.
 - Nút tạm dừng hiện khi vòng lặp đang chạy. Vòng lặp cũng dừng khi con trỏ nằm trên dòng tin (`pauseOnHover`, mặc định bật), khi focus nằm trên một liên kết trong dòng, và khi tab đang bị ẩn.
-- Khi khách bật giảm chuyển động: không có vòng lặp, không có bản sao thứ hai và không có nút tạm dừng. Dòng tin là một thanh có cùng chiều cao, cuộn ngang bằng tay. Thanh này nhận focus qua Tab, để bàn phím có thể cuộn. Khi `autoplay` tắt, component cũng hoạt động như vậy.
+- Khi người dùng bật giảm chuyển động: không có vòng lặp, không có bản sao thứ hai và không có nút tạm dừng. Dòng tin là một thanh có cùng chiều cao, cuộn ngang bằng tay. Thanh này nhận focus qua Tab, để bàn phím có thể cuộn. Khi `autoplay` tắt, component cũng hoạt động như vậy.
 
 ## Lớp expressive
 

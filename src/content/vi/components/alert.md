@@ -10,15 +10,15 @@ keyboard:
 
 `default` là biến thể trung tính, dùng nền chìm. `info`, `success`, `warning` và `danger` dùng nền màu nhạt theo trạng thái, với chữ màu tối. Nếu bạn truyền một variant không có trong danh sách, thông báo sẽ hiển thị như `default`. `accent` thêm một viền bên trái, có màu theo variant.
 
-`none` không có màu nào, dành cho một class của trang: class đó đặt màu nền và màu chữ. Biểu tượng là biểu tượng của `default`.
+`none` không có màu nào, dành cho trường hợp bạn muốn một class của trang tự đặt màu nền và màu chữ. Biểu tượng khi đó giống với `default`.
 
 ## Vai trò
 
-`danger` và `warning` dùng `role="alert"`, nên trình đọc màn hình sẽ đọc ngay. Các variant còn lại dùng `role="status"`. Chỉ dùng `danger` và `warning` cho những việc người dùng cần xử lý. Đừng dùng chúng để trang trí.
+`danger` và `warning` dùng `role="alert"`, nên trình đọc màn hình sẽ đọc ngay, còn các variant khác dùng `role="status"`. Chỉ dùng `danger` và `warning` cho những việc người dùng cần xử lý. Đừng dùng chúng để trang trí.
 
 ## Hiển thị
 
-`modelValue` bật hoặc tắt thông báo (dùng với `v-model`). Khi bấm nút đóng, thông báo sẽ ẩn đi (focus quay về nơi nó đã đến từ đó). Sau đó nó phát `update:modelValue` với giá trị `false`, và phát `close` kèm sự kiện click. Thông báo cũng tự ẩn nếu bạn không gắn `v-model`.
+`modelValue` bật hoặc tắt thông báo (dùng với `v-model`). Khi bấm nút đóng, thông báo sẽ ẩn đi và focus quay về nơi nó đã ở trước đó. Sau đó component phát `update:modelValue` với giá trị `false`, và phát `close` kèm sự kiện click. Thông báo cũng tự ẩn nếu bạn không gắn `v-model`.
 
 ## Nội dung
 

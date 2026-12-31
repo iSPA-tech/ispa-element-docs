@@ -13,7 +13,7 @@ reduced:
 ---
 # Tree
 
-Cây theo kiểu treeview của WAI-ARIA. Cả cây chỉ có một điểm dừng Tab. Các phím mũi tên di chuyển giữa các nút. Mỗi hàng có `aria-level`, `aria-setsize` và `aria-posinset`.
+Cây theo mẫu treeview của WAI-ARIA, cả cây chỉ có một điểm dừng Tab và bạn di chuyển giữa các nút bằng phím mũi tên. Mỗi hàng có `aria-level`, `aria-setsize` và `aria-posinset`.
 
 ## Dữ liệu
 
@@ -28,7 +28,7 @@ Cây theo kiểu treeview của WAI-ARIA. Cả cây chỉ có một điểm dừ
 - `expandedKeys`, `selectedKeys` và `checkedKeys` đều có thể được gắn bằng `v-model:expandedKeys` và tương tự. Nếu không gắn, cây tự giữ trạng thái của nó.
 - `select(selectedKeys, { selected, node, selectedNodes, event })`. Nhấn vào một nút đang được chọn sẽ bỏ chọn nó.
 - `check(checkedKeys, { checked, node, checkedNodes })`. Chọn một nút cha sẽ chọn mọi nút bên dưới nó. Nút cha được chọn khi tất cả nút con được chọn. Khi chỉ một số nút con được chọn, nút cha ở trạng thái chọn một nửa. Nút bị disabled, cùng mọi nút bên dưới nó, giữ nguyên trạng thái khi bạn nhấn vào nút cha; nút cha đó ở trạng thái chọn một nửa cho đến khi nút bị disabled cũng được chọn, và lần nhấn thứ hai bỏ chọn các nút mà lần nhấn đầu đã chọn. Khóa được chọn mà không có trong `treeData` (nút của nó chưa tải) vẫn nằm trong danh sách, trừ khi `parentKeys` cho biết khóa đó nằm dưới nút đang bị bỏ chọn: xem mục "Khóa đã chọn mà chưa tải". `unplacedKeys` trong phần thông tin là các khóa đã chọn mà không có gì cho biết chúng nằm ở đâu (Vue, React).
-  Khóa đã bị server xóa sẽ không bao giờ có nút, và người dùng không bỏ được nó. Nếu server từ chối khóa như vậy, hãy loại chúng sau khi đã tải xong toàn bộ:
+  Khóa đã bị server xóa sẽ không bao giờ có nút, và người dùng không bỏ được nó. Nếu server báo lỗi vì những khóa như vậy, hãy loại chúng sau khi đã tải xong toàn bộ:
   `checkedKeys = checkedKeys.filter((key) => allKeys.has(key))`.
 - `expand(expandedKeys, { expanded, node })`.
 - `node` là data node được bọc lại. Nó gồm các trường của node, `key`, `title` và `dataRef`. `dataRef` chính là data node gốc, và trang có thể thay đổi nó.
@@ -41,7 +41,7 @@ Trong Blade, khi có `load-url` và `name`, khóa trong `checked-keys` mà nút 
 
 ## Khóa đã chọn mà chưa tải
 
-Cây tải nút con dần đang giữ những khóa đã lưu mà nó chưa có nút. Cây không thể biết khóa như vậy nằm dưới nút nào, và không bao giờ bỏ một khóa mà nó không biết. **Khi không có `parentKeys`, bỏ chọn một nút cha chưa tải vẫn để nguyên các khóa đã lưu bên dưới nó, và chúng được gửi lại.** Trong một cây phân quyền, đó là một quyền mà người dùng tưởng đã gỡ. `data-unplaced` trên cây là số khóa loại này, và không có mặt khi không có khóa nào.
+Cây tải nút con dần đang giữ những khóa đã lưu mà nó chưa có nút. Cây không thể biết khóa như vậy nằm dưới nút nào, và không bao giờ bỏ một khóa mà nó không biết. **Khi không có `parentKeys`, bỏ chọn một nút cha chưa tải vẫn để nguyên các khóa đã lưu bên dưới nó, và chúng được gửi lại.** Với cây phân quyền, nghĩa là người dùng tưởng đã gỡ một quyền nhưng thực ra quyền đó vẫn còn. `data-unplaced` trên cây là số khóa loại này, và không có mặt khi không có khóa nào.
 
 `parentKeys` là khóa cha của từng khóa đã chọn mà chưa tải, `{ 'books.write': 'books' }`. Khóa cha cũng chưa tải thì cần có mục của riêng nó. Khi có prop này:
 

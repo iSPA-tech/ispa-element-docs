@@ -1,15 +1,15 @@
 ---
 title: Ghi công
-description: Các dự án mã nguồn mở mà iSPA Element lấy ý tưởng hoặc sử dụng mã nguồn, cùng tác giả và giấy phép của từng dự án.
+description: Các dự án mã nguồn mở mà iSPA Element lấy ý tưởng hoặc sử dụng mã nguồn, kèm tác giả và giấy phép của từng dự án.
 ---
 
-iSPA Element miễn phí theo giấy phép MIT. Thư viện được xây dựng dựa trên công sức của những người và dự án trong trang này. Xin cảm ơn tất cả.
+iSPA Element miễn phí theo giấy phép MIT và được xây dựng dựa trên công sức của những người và dự án có tên trong trang này. Xin cảm ơn tất cả.
 
 ## Ý tưởng và chuyển động
 
-[Lucian UX/UI Prompt](https://lucianlabs.dev/uxui-prompt/) của [Seokwoooo](https://github.com/Seokwoooo/lucian-uxui) là một bộ sưu tập các phần tử giao diện. Nhiều component của iSPA Element bắt đầu từ một phần tử trong đó, ví dụ countdown, code block, theme switch và ticker. Riêng pricing toggle được chuyển từ mã nguồn của dự án này.
+[Lucian UX/UI Prompt](https://lucianlabs.dev/uxui-prompt/) của [Seokwoooo](https://github.com/Seokwoooo/lucian-uxui) là một bộ sưu tập các phần tử giao diện. Nhiều component của iSPA Element được phát triển từ một phần tử trong đó, ví dụ countdown, code block, theme switch và ticker. Riêng pricing toggle được chuyển thẳng từ mã nguồn của dự án này.
 
-Giấy phép MIT, bản quyền (c) 2026 Seokwoooo. [Tệp ghi công trong kho mã](https://github.com/iSPA-tech/ispa-element/blob/main/CREDITS.md) liệt kê từng component cùng phần tử gốc, và có toàn văn giấy phép.
+Giấy phép MIT, bản quyền (c) 2026 Seokwoooo. [File ghi công trong repository](https://github.com/iSPA-tech/ispa-element/blob/main/CREDITS.md) liệt kê từng component cùng phần tử mà nó bắt nguồn, và có toàn văn giấy phép.
 
 ## Biểu tượng
 
@@ -20,7 +20,7 @@ Giấy phép MIT, bản quyền (c) 2026 Seokwoooo. [Tệp ghi công trong kho m
 
 ## Thư viện
 
-Các package dành cho web dùng bốn thư viện đầu. React Native cũng dùng các thư viện đó, trừ Floating UI. Package Flutter chỉ dùng `intl`.
+Các package dành cho web dùng bốn thư viện đầu trong bảng. React Native cũng dùng các thư viện đó, trừ Floating UI, còn package Flutter chỉ dùng `intl`.
 
 | Thư viện | Dùng để | Giấy phép |
 | --- | --- | --- |
@@ -30,4 +30,4 @@ Các package dành cho web dùng bốn thư viện đầu. React Native cũng d�
 | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) | Tạo mã QR | MIT |
 | [intl](https://pub.dev/packages/intl) | Định dạng ngày và số trong Flutter | BSD 3-Clause |
 
-Nếu trang này còn thiếu dự án nào hoặc có thông tin chưa đúng, bạn hãy [mở một issue](https://github.com/iSPA-tech/ispa-element/issues) để chúng tôi sửa.
+Nếu trang này còn thiếu dự án nào hoặc có thông tin chưa đúng, bạn hãy [mở một issue](https://github.com/iSPA-tech/ispa-element/issues) để người bảo trì sửa lại.

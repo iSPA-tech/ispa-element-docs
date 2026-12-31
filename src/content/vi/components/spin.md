@@ -6,13 +6,13 @@ reduced:
 ---
 # Spin
 
-Vòng xoay báo rằng đang tải.
+Vòng xoay cho biết nội dung đang tải.
 
 - Dùng riêng: hiện một vòng xoay. Nếu có `tip`, nội dung này hiện bên dưới vòng xoay.
-- Bao quanh nội dung (slot mặc định): khi `spinning` là true, nội dung bị làm mờ và không thể tương tác (`inert`), còn vòng xoay nằm giữa. Khi `spinning` là false, chỉ hiện nội dung. Trong Vue, control đang có focus được nhận lại focus khi tải xong, trừ khi người dùng đã chuyển sang chỗ khác.
+- Bao quanh nội dung (slot mặc định): khi `spinning` là true, nội dung bị làm mờ và không thể tương tác (`inert`), còn vòng xoay nằm giữa. Khi `spinning` là false, chỉ hiện nội dung. Trong Vue, phần tử đang có focus sẽ nhận lại focus khi tải xong, trừ khi người dùng đã chuyển sang chỗ khác.
 - `indicator` (một VNode, hoặc slot `indicator`) thay thế vòng xoay mặc định.
 
-Trình đọc màn hình đọc "Loading" (chuỗi `ispa.spin.loading`, hoặc nội dung của `tip`) một lần, ở mức lịch sự. Khi giảm chuyển động, vòng xoay không quay.
+Trình đọc màn hình đọc "Loading" (chuỗi `ispa.spin.loading`, hoặc nội dung của `tip`) một lần, ở chế độ polite. Khi giảm chuyển động, vòng xoay không quay.
 
 ## Flutter
 

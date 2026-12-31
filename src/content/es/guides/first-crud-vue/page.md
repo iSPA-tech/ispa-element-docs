@@ -5,7 +5,7 @@ description: De una carpeta vacía a una lista de productos que puedes buscar, p
 
 Vas a construir una página para gestionar productos: una tabla con búsqueda y páginas, un diálogo para añadir y editar, y una pregunta antes de eliminar. La página se comunica con un pequeño servidor, así que también verás los estados lento, vacío y de error, y un valor que solo el servidor puede rechazar.
 
-Cada bloque de código de abajo es un archivo completo. Cópialo tal cual. La misma página está en React [aquí](/guides/first-crud-react), y en Laravel Blade [aquí](/guides/first-crud-blade).
+Cada bloque de código de abajo es un archivo completo. Cópialo tal cual. Los tutoriales de [React](/guides/first-crud-react) y [Laravel Blade](/guides/first-crud-blade) construyen la misma página.
 
 Necesitas Node.js 22.12 o posterior con npm. Conviene que ya hayas escrito algún componente de Vue.
 
@@ -19,7 +19,7 @@ npm install --save-exact @ispa-tech/element-vue@2026.12.27 @ispa-tech/element-to
 npm install --save-dev tailwindcss @tailwindcss/vite
 ```
 
-`element-vue` tiene los componentes y `element-tokens` sus colores. Tailwind CSS genera los estilos, y los selectores de fecha necesitan `dayjs`. Todos los paquetes `@ispa-tech` deben tener la misma versión.
+Si npm pregunta si puede instalar `create-vite`, responde que sí. `element-vue` tiene los componentes y `element-tokens` sus colores. Tailwind CSS genera los estilos, y los selectores de fecha necesitan `dayjs`. Todos los paquetes `@ispa-tech` deben tener la misma versión.
 
 ## 2. Configura Vite y los estilos
 
@@ -252,7 +252,7 @@ async function save(values: Record<string, unknown>) {
 ```
 
 - Las reglas de `rules` se comprueban en el navegador antes de que se ejecute `finish`. Le ahorran una petición a la persona; el servidor sigue comprobándolo todo.
-- `setFieldErrors` coloca los mensajes del servidor debajo de los campos. [Muestra en un formulario los errores del servidor](/guides/server-errors) da los detalles.
+- `setFieldErrors` coloca los mensajes del servidor debajo de los campos. [Muestra los errores del servidor en un formulario](/guides/server-errors) da los detalles.
 - Cuando el guardado falla, el diálogo sigue abierto y conserva lo escrito.
 
 ## 6. Escribe la página
@@ -458,5 +458,5 @@ Hay más en [Solución de problemas](/guides/troubleshooting).
 ## Siguientes pasos
 
 - **Usa tu propia API.** Cambia solo `src/api.ts`. Un controlador de Laravel que filtre por `search`, devuelva `Product::paginate(5)` y llame a `$request->validate()` responde en este formato; dale a `price` el cast `float` en el modelo, para que llegue como número. Tu API necesita un inicio de sesión y tiene que comprobar ella misma cada permiso.
-- **Guarda la búsqueda en la dirección,** para que el botón Atrás y un enlace compartido funcionen, y dibuja tarjetas en un teléfono: el [proyecto inicial de Vue](/starters#vue) hace ambas cosas.
+- **Guarda la búsqueda en la dirección,** para que el botón Atrás y un enlace compartido funcionen, y muestra tarjetas en el teléfono: el [proyecto inicial de Vue](/starters#vue) hace ambas cosas.
 - Consulta otros componentes en sus [páginas](/components) y define tus propios colores con los [temas](/guides/theming).

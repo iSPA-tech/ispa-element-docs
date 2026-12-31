@@ -13,7 +13,7 @@ Dùng cho nút thích, lưu hoặc yêu thích. Bấm một lần để bật, b
 - `label` là tên của nút và không bao giờ đổi, ví dụ "Thích" hoặc "Lưu bài". Trạng thái được ghi trong `aria-pressed`, không phải trong tên. Vì vậy trình đọc màn hình đọc là "Thích, toggle button, pressed".
 - `icon` là `heart` (mặc định), `bookmark` hoặc `star`. Khi tắt, icon là đường viền. Khi bật, icon được tô đầy và đổi sang màu của hành động: đỏ với `heart`, còn các icon khác dùng màu thương hiệu.
 - `count` hiện sau nhãn, dùng `tabular-nums` và có chỗ cho ba chữ số. Nhờ vậy, khi số đổi từ 99 sang 100, độ rộng nút không bị nhảy. Số này do trang quản lý: hãy đổi `count` cùng lúc với `pressed`. Khi `count` là `null`, không có số nào hiện ra.
-- Trạng thái đổi ngay khi người dùng bấm. Với Vue, component phát `update:pressed` (dùng `v-model:pressed`) và `change` kèm giá trị mới. Với Blade, component phát `ispa-toggle-button-change` với `detail: { pressed }`. Trang tự lưu và tự hoàn tác. Nếu server từ chối, hãy đặt lại `pressed` và `count`.
+- Trạng thái đổi ngay khi người dùng bấm. Với Vue, component phát `update:pressed` (dùng `v-model:pressed`) và `change` kèm giá trị mới. Với Blade, component phát `ispa-toggle-button-change` với `detail: { pressed }`. Việc lưu và hoàn tác là của trang, nên nếu server báo lỗi, bạn đặt lại `pressed` và `count`.
 - Khi `loading` bật, mọi lần bấm đều bị bỏ qua: không có `click` nào được phát và lần bấm không submit form. Nút có `aria-busy="true"` và `aria-disabled="true"`. Nút vẫn giữ focus vì không bị `disabled`.
 - Với Blade, trang có thể đổi trạng thái của nút bằng sự kiện `ispa-toggle-button-set` gửi đến nút, với `detail: { pressed?, count?, loading? }`.
 

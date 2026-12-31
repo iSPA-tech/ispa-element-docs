@@ -3,7 +3,7 @@ summary: "Dải có viền gồm các ô thống kê, ngăn cách bằng đườ
 ---
 # Stat strip
 
-Lưới các ô `i-stat-tile` nằm trong một khung chứa. Mỗi ô vẽ cạnh phải và cạnh dưới của nó. Dải sẽ cắt bỏ các cạnh ngoài cùng. Các tile bên trong bỏ viền và bo góc riêng của chúng.
+Lưới các ô `i-stat-tile` nằm trong một khung chứa. Mỗi ô bỏ viền và bo góc riêng, chỉ vẽ cạnh phải và cạnh dưới, còn dải sẽ cắt bỏ các cạnh ngoài cùng.
 
 ## Số cột
 

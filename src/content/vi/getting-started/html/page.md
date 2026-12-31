@@ -1,13 +1,15 @@
 ---
 title: Bắt đầu với HTML thuần
-description: Dùng component trên bất kỳ trang nào với một file CSS và một file script, không cần framework hay bước build.
+description: Dùng component trên bất kỳ trang nào chỉ với một file CSS và một file script, không cần framework hay bước build.
 ---
 
-`@ispa-tech/element-html` gồm một file CSS và một file script cho các trang không dùng framework, như website tĩnh, theme PHP hoặc WordPress, trang dùng htmx, hay trang báo cáo. Package có {% component-count platform="html" /%} component. Trang không cần bước build, không cần Tailwind CSS và không cần CSS reset.
+`@ispa-tech/element-html` gồm một file CSS và một file script, dành cho các trang không dùng framework như website tĩnh, theme PHP hoặc WordPress, trang dùng htmx hay trang báo cáo. Package có {% component-count platform="html" /%} component và không đòi hỏi bước build, Tailwind CSS hay CSS reset.
+
+Nếu muốn làm cả một trang từ thư mục trống, hãy theo bài [CRUD đầu tiên với HTML thuần](/guides/first-crud-html).
 
 ## Dùng thử
 
-Lưu đoạn sau thành một file rồi mở bằng trình duyệt:
+Bạn lưu đoạn sau thành một file rồi mở bằng trình duyệt:
 
 ```html
 <!doctype html>
@@ -38,11 +40,18 @@ Lưu đoạn sau thành một file rồi mở bằng trình duyệt:
 </html>
 ```
 
-Hãy giữ số phiên bản trong địa chỉ. Nhờ vậy, bản phát hành mới không làm trang của bạn thay đổi trước khi bạn kịp thử.
+Bạn nên giữ số phiên bản trong địa chỉ, để khi có bản phát hành mới, trang không tự thay đổi trước khi bạn kịp thử.
 
 ## Cài đặt
 
-**Đặt trên server của bạn.** Chép `element.css` và `element.iife.js` từ thư mục `dist` của package npm vào website:
+**Đặt trên server của bạn.** Bạn tải package npm về một lần rồi chép hai file của nó vào website, ở ví dụ này là vào thư mục `assets`:
+
+```bash
+npm install --save-exact @ispa-tech/element-html@2026.12.27
+cp node_modules/@ispa-tech/element-html/dist/element.css node_modules/@ispa-tech/element-html/dist/element.iife.js assets/
+```
+
+Sau đó trang nạp hai file từ thư mục này:
 
 ```html
 <link rel="stylesheet" href="/assets/element.css" />
@@ -63,31 +72,31 @@ import '@ispa-tech/element-html/element.css'
 | File | Sau khi nén gzip | Nội dung |
 | --- | --- | --- |
 | `element.css` | 28 kB | Token cho chế độ sáng và tối, cùng kiểu dáng của mọi component |
-| `element.iife.js`, hoặc `element.js` dạng module | 48 kB | Phần hành vi. Chỉ nạp một trong hai file. |
+| `element.iife.js`, hoặc `element.js` dạng module | 48 kB | Script xử lý thao tác. Chỉ nạp một trong hai file. |
 
 ## Cách component hoạt động
 
-Bạn tự viết markup, nên nội dung có trên trang trước khi script chạy. Component chia thành bốn loại:
+Markup do bạn tự viết, nên nội dung đã có trên trang trước khi script chạy. Component chia thành bốn loại:
 
 | Loại | Component | Khi không có script |
 | --- | --- | --- |
-| Chỉ gồm class | Button, badge, tag, card, steps, timeline, tiến độ, số liệu, phân trang, checkbox, radio, switch, đánh giá sao và một số component khác | Vẫn như vậy, chỉ khác là nút đóng của tag và badge không có tác dụng, và button đang xử lý vẫn nhận lượt bấm |
-| Phần tử có sẵn của trình duyệt, được hỗ trợ thêm | Modal và drawer (`<dialog>`), popover, collapse (`<details>`), ô nhập chữ, ô số | Vẫn mở và gửi giá trị được. Thiếu lớp nền tối, phần khóa cuộn trang và các button trong ô nhập. |
-| Thẻ bao quanh phần tử có sẵn | Select có tìm kiếm, ô chọn ngày giờ, slider, tab, table, tree, lightbox, popconfirm | Phần tử có sẵn vẫn hoạt động: select và lịch của trình duyệt, danh sách thường, liên kết tới ảnh |
-| Thẻ tự vẽ nội dung | Nút copy, tooltip, mã QR, số đếm, đồng hồ đếm ngược | Không được vẽ. Mã QR, số đếm và đồng hồ đếm ngược hiện phần bạn viết bên trong thẻ. |
+| Chỉ gồm class | Button, badge, tag, card, steps, timeline, tiến độ, số liệu, phân trang, checkbox, radio, switch, đánh giá sao và một số component khác | Vẫn như vậy, chỉ khác là nút đóng của tag và badge không có tác dụng, còn button đang xử lý vẫn bấm được |
+| Phần tử có sẵn của trình duyệt, được bổ sung thêm | Modal và drawer (`<dialog>`), popover, collapse (`<details>`), ô nhập chữ, ô số | Vẫn mở và gửi giá trị được, nhưng thiếu lớp nền tối, phần khóa cuộn trang và các nút trong ô nhập. |
+| Thẻ bao quanh phần tử có sẵn | Select có tìm kiếm, ô chọn ngày giờ, slider, tab, table, tree, lightbox, popconfirm | Các phần tử có sẵn vẫn hoạt động: select và lịch của trình duyệt, danh sách thường, liên kết tới ảnh |
+| Thẻ tự tạo nội dung | Nút copy, tooltip, mã QR, số đếm, đồng hồ đếm ngược | Không hiển thị. Riêng mã QR, số đếm và đồng hồ đếm ngược hiện phần bạn viết bên trong thẻ. |
 
-Khi không có script, popconfirm không hỏi lại và button thực hiện ngay công việc của nó. Trước khi xóa dữ liệu không khôi phục được, hãy hỏi lại thêm một lần ở phía server.
+Khi không có script, popconfirm không hỏi lại mà nút được bấm sẽ thực hiện công việc ngay. Vì vậy, trước khi xóa dữ liệu không khôi phục được, bạn nên hỏi lại một lần nữa ở phía server.
 
-Bạn có thể sao chép markup từ các [trang component](/components): chọn nền tảng HTML rồi mở phần mã của ví dụ. Mỗi component có một class cho kiểu và một class cho cỡ. Phần tử con nào thay đổi theo lựa chọn đó cũng có class riêng.
+Bạn có thể sao chép markup từ các [trang component](/components) bằng cách chọn nền tảng HTML rồi mở phần mã của ví dụ. Mỗi component có một class cho kiểu và một class cho cỡ. Nếu phần tử con thay đổi theo kiểu hoặc cỡ thì phần tử đó cũng có class riêng.
 
 ## Trạng thái đến từ thuộc tính
 
-Component không có class cho trạng thái "bị khóa" hay "đang bật". Kiểu dáng đi theo chính những thuộc tính mà trình đọc màn hình sử dụng:
+Component không có class nào cho trạng thái "bị khóa" hay "đang bật". Kiểu dáng được quyết định bởi chính những thuộc tính mà trình đọc màn hình sử dụng:
 
 | Thuộc tính | Đặt trên | Hiển thị |
 | --- | --- | --- |
 | `disabled` | Button, ô nhập | Mờ đi |
-| `aria-busy="true" aria-disabled="true"` | Button | Đang xử lý. Button vẫn giữ focus nhưng bỏ qua các lần bấm. |
+| `aria-busy="true" aria-disabled="true"` | Button | Đang xử lý. Button vẫn giữ focus nhưng không nhận thao tác bấm. |
 | `aria-invalid="true"` | Ô nhập | Viền đỏ |
 | `checked` | Checkbox, radio, switch, chip, sao | Đang bật |
 | `aria-pressed="true"` | Toggle button | Đang bật |
@@ -96,9 +105,9 @@ Component không có class cho trạng thái "bị khóa" hay "đang bật". Ki�
 
 ## Form
 
-Giá trị luôn là giá trị của ô nhập gốc bên trong component. Form gửi giá trị này theo `name`, và bạn vẫn nhận các event `input`, `change` quen thuộc từ ô đó.
+Giá trị của component luôn là giá trị của ô nhập gốc bên trong. Form gửi giá trị này theo `name`, và bạn vẫn nhận các event `input`, `change` quen thuộc từ ô đó.
 
-Sau khi script của bạn đặt lại giá trị, hoặc đổi markup bên trong một thẻ, hãy gọi `refresh()` trên thẻ đó. Nếu không, thẻ vẫn hiện nội dung cũ:
+Khi script của bạn đặt lại giá trị hoặc đổi markup bên trong một thẻ, hãy gọi `refresh()` trên thẻ đó. Nếu không, thẻ vẫn hiển thị nội dung cũ:
 
 ```js
 const city = document.querySelector('#city')
@@ -106,7 +115,7 @@ city.value = 'hue'
 city.closest('ispa-select').refresh()
 ```
 
-Đặt `<ispa-form>` bao quanh `<form>` để kiểm tra các ô nhập theo quy tắc của trình duyệt và hiện thông báo ngay dưới ô:
+Nếu đặt `<ispa-form>` bao quanh `<form>`, các ô nhập sẽ được kiểm tra theo quy tắc của trình duyệt và thông báo lỗi hiện ngay bên dưới ô:
 
 ```html
 <ispa-form>
@@ -127,15 +136,15 @@ city.closest('ispa-select').refresh()
 </ispa-form>
 ```
 
-Server vẫn phải tự kiểm tra dữ liệu nhận được.
+Dù vậy, server vẫn phải tự kiểm tra dữ liệu nhận được.
 
-Khi một nút gửi của form có `aria-busy="true"`, script không cho form gửi thêm lần nào: nút gửi khác, phím Enter trong ô nhập và `requestSubmit()` đều không có tác dụng. Hãy gỡ thuộc tính này khi xử lý xong. Riêng `form.submit()` không bị chặn.
+Khi một nút gửi của form có `aria-busy="true"`, script không cho gửi form thêm lần nữa, dù người dùng bấm một nút gửi khác, nhấn Enter trong ô nhập hay mã của bạn gọi `requestSubmit()`. Bạn cần gỡ thuộc tính này khi xử lý xong. Riêng `form.submit()` không bị chặn.
 
-Từ bản 2026.12.25, ngày hoặc giờ không đọc được vẫn nằm trong trường kèm lý do, và form không được gửi. Trang gửi dữ liệu bằng script cần lắng nghe `ispa:text-error` và chỉ lưu khi lý do là chuỗi rỗng.
+Từ bản 2026.12.25, khi người dùng gõ ngày hoặc giờ không đọc được, nội dung đó vẫn nằm trong ô kèm lý do, và form không được gửi. Nếu trang gửi dữ liệu bằng script, bạn cần lắng nghe `ispa:text-error` và chỉ lưu khi lý do là chuỗi rỗng.
 
 ## Hộp thoại
 
-Button mở hộp thoại bằng hai thuộc tính, không cần bạn viết script. Với trình duyệt chưa hỗ trợ hai thuộc tính này, script của package làm thay:
+Bạn không cần viết script để mở hộp thoại, chỉ cần thêm hai thuộc tính cho button. Trên trình duyệt chưa hỗ trợ hai thuộc tính này, script của package sẽ làm thay:
 
 ```html
 <button type="button" class="ispa-button ispa-button--default ispa-button--base" commandfor="terms" command="show-modal">
@@ -143,11 +152,11 @@ Button mở hộp thoại bằng hai thuộc tính, không cần bạn viết sc
 </button>
 ```
 
-`command="close"` đóng hộp thoại và trả về `value` của button, còn `command="request-close"` hủy hộp thoại. [Trang modal](/components/modal) có markup đầy đủ.
+`command="close"` đóng hộp thoại và trả về `value` của button, còn `command="request-close"` là hủy hộp thoại. [Trang modal](/components/modal) có markup đầy đủ.
 
 ## Event
 
-Event của các thẻ có nổi bọt (bubble) và có tên bắt đầu bằng `ispa:`. Với một số event, trang có thể trả lời sau: button ở trạng thái đang xử lý cho tới khi promise hoàn tất.
+Event của các thẻ có bubble và có tên bắt đầu bằng `ispa:`. Với một số event, trang có thể trả lời sau bằng một promise, và button giữ trạng thái đang xử lý cho đến khi promise hoàn tất.
 
 ```js
 document.querySelector('#publish').addEventListener('ispa:confirm', (event) => {
@@ -155,22 +164,22 @@ document.querySelector('#publish').addEventListener('ispa:confirm', (event) => {
 })
 ```
 
-[README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/html#readme) liệt kê mọi thẻ cùng thuộc tính và event của chúng.
+[README của package](https://github.com/iSPA-tech/ispa-element/tree/main/packages/html#readme) liệt kê mọi thẻ cùng thuộc tính và event của từng thẻ.
 
 ## Nội dung được thêm sau
 
-Phần nội dung do htmx, hiệu ứng chuyển trang hoặc script của bạn thêm vào sau vẫn hoạt động ngay, không cần gọi hàm nào.
+Khi htmx, hiệu ứng chuyển trang hoặc script của bạn thêm nội dung vào trang, component trong đó hoạt động ngay mà không cần gọi hàm nào.
 
 ## Chữ hiển thị và ngôn ngữ
 
-Các thẻ mặc định dùng tiếng Anh. Thuộc tính `data-ispa-texts` thay các chữ này cho cả trang khi đặt trên `<html>`, hoặc cho một thẻ. Tên các khóa nằm trong bảng Chuỗi văn bản trên từng trang component:
+Các dòng chữ có sẵn trong thẻ là tiếng Anh. Muốn thay chúng, bạn dùng thuộc tính `data-ispa-texts`, đặt trên `<html>` để áp dụng cho cả trang hoặc đặt trên một thẻ riêng. Tên các key có trong bảng Chuỗi văn bản trên trang của từng component:
 
 ```html
 <html lang="vi" data-ispa-texts='{"ispa.datepicker.today": "Hôm nay", "ispa.popconfirm.cancel": "Hủy"}'>
 ```
 
-Ngày, số và tên tháng theo ngôn ngữ trong `lang`.
+Ngày, số và tên tháng hiển thị theo ngôn ngữ trong `lang`.
 
 ## Chế độ tối và màu của bạn
 
-Đặt `data-theme="dark"` trên `<html>`. Component không tự đổi theo cài đặt của hệ điều hành. File CSS cũng không tô màu phần trang bên ngoài component. Trang [Theming](/guides/theming) hướng dẫn cả hai việc.
+Bạn đặt `data-theme="dark"` trên `<html>`. Component không tự đổi theo cài đặt của hệ điều hành, và file CSS cũng không tô màu phần trang bên ngoài component. Trang [Theming](/guides/theming) hướng dẫn cách làm cả hai.
