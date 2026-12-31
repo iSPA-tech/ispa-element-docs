@@ -54,7 +54,7 @@ el contenedor aparece. Un segundo diálogo lanzado mientras hay uno abierto se m
 
 ## Blade y Alpine
 
-Blade no tiene un tag `confirm`. `@ispa-tech/element-alpine` ofrece el mismo diálogo de dos formas. Pon `x-ispa-confirm` en un botón de envío o en un enlace: el
+Blade no tiene una etiqueta `confirm`. `@ispa-tech/element-alpine` ofrece el mismo diálogo de dos formas. Pon `x-ispa-confirm` en un botón de envío o en un enlace: el
 clic pregunta primero, Cancel lo detiene y OK lo deja pasar. `.danger` pone OK en rojo. El elemento tiene que estar dentro de un componente de Alpine, así que añade `x-data`
 cuando no lo esté: sin uno, el clic pasa y no se pregunta nada.
 
@@ -62,7 +62,7 @@ cuando no lo esté: sin uno, el clic pasa y no se pregunta nada.
 <x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="'Delete this post?'">Delete</x-ispa::button>
 ```
 
-Para un título y un texto propios en OK, entrega un objeto con las opciones de `$ispaConfirm`:
+Para definir un título y el texto del botón OK, pasa un objeto con las opciones de `$ispaConfirm`:
 
 ```blade
 <x-ispa::button native-type="submit" x-data x-ispa-confirm.danger="{ title: 'Delete this post?', content: 'It cannot be restored.', okText: 'Delete' }">Delete</x-ispa::button>

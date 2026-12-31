@@ -1,6 +1,6 @@
 ---
 title: Tu primer CRUD con React
-description: De una carpeta vacía a una lista de productos que puedes buscar, paginar, añadir, editar y eliminar, con los errores de un servidor en los campos.
+description: De una carpeta vacía a una aplicación de React con una lista de productos que puedes buscar, paginar, añadir, editar y eliminar, con los errores de un servidor en los campos.
 ---
 
 Vas a construir una página para gestionar productos: una tabla con búsqueda y páginas, un diálogo para añadir y editar, y una pregunta antes de eliminar. La página se comunica con un pequeño servidor, así que también verás los estados lento, vacío y de error, y un valor que solo el servidor puede rechazar.

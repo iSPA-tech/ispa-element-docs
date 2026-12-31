@@ -52,7 +52,7 @@ página. `{{ }}` escapa como en todas partes. Fuera de la etiqueta de una tabla 
 ```
 
 Un `LengthAwarePaginator` (`paginate()`) también da el total, el tamaño de página, la página actual y el nombre del parámetro de página, así que se puede omitir `pagination`.
-Una clave que `pagination` sí indique tiene prioridad, y `false` no dibuja ninguna. Un `Paginator` o un `CursorPaginator` (`simplePaginate()`,
+Una clave que `pagination` sí indique tiene prioridad, y con `false` no se muestra la paginación. Un `Paginator` o un `CursorPaginator` (`simplePaginate()`,
 `cursorPaginate()`) no tiene total: la tabla dibuja las filas y ningún número de página, y `{{ $posts->links() }}` debajo de ella da los botones de anterior y siguiente.
 Esto empieza en la versión 2026.12.26; antes, pasa `$posts->items()` con `total` y `pageSize`.
 

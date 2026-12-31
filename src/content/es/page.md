@@ -73,7 +73,7 @@ La biblioteca se creó primero para pantallas de administración, así que las t
 - **Respuestas que llegan tarde.** Un select que busca en un servidor no ofrece los resultados del texto anterior como respuesta al nuevo. Consulta [Búsqueda en el servidor](/guides/upgrading#busqueda-en-el-servidor).
 - **Guardar dos veces.** Mientras el botón de envío está cargando, una segunda pulsación o Enter no envía nada. En un diálogo, OK sigue ocupado hasta que tu promesa se resuelva. Aun así, el servidor tiene que rechazar un duplicado que cause daño. Consulta [Formularios y diálogos que guardan](/getting-started/vue#formularios-y-dialogos-que-guardan).
 - **Métodos de entrada.** El Enter que termina una palabra en vietnamita o en chino no elige además una opción, ni guarda, ni busca. Consulta [Métodos de entrada](/guides/upgrading#metodos-de-entrada).
-- **Errores del servidor.** Vue coloca los errores de una respuesta 422 de Laravel en sus campos, Blade los lee de $errors, el error bag de Laravel, y React recibe el mensaje a través del elemento de formulario. Consulta [Muestra en un formulario los errores del servidor](/guides/server-errors).
+- **Errores del servidor.** Vue coloca los errores de una respuesta 422 de Laravel en sus campos, Blade los lee del error bag de Laravel y React recibe el mensaje a través del elemento de formulario. Consulta [Muestra los errores del servidor en un formulario](/guides/server-errors).
 
 ## Teclado y accesibilidad
 
@@ -81,13 +81,13 @@ Los ejemplos de cada componente web se abren en Chromium y se comprueban solo co
 
 ## Para agentes de programación
 
-El paquete `@ispa-tech/element-contracts` tiene los nombres de todos los componentes para cada adaptador web. Una skill para Claude Code y Codex los consulta para la versión instalada. Este sitio también se sirve como Markdown y JSON, desde [llms.txt](https://element.ispa.tech/llms.txt). Consulta [Uso de iSPA Element con agentes de IA](/guides/ai-agents).
+El paquete `@ispa-tech/element-contracts` tiene los nombres de todos los componentes para cada adaptador web. Una skill para Claude Code y Codex los consulta para la versión instalada. Este sitio también se sirve como Markdown y JSON, desde [llms.txt](https://element.ispa.tech/llms.txt). Consulta [Usar iSPA Element con agentes de IA](/guides/ai-agents).
 
 ## Principios
 
 - **El contrato primero.** Cada componente tiene un contrato que enumera sus props, slots, eventos, mapa de teclado, atributos ARIA y movimiento. Una prueba y un control en el navegador verifican el componente contra ese contrato, así que las tablas de la página de un componente reflejan lo que hace el código.
 - **Tokens, no temas.** Los colores, las curvas y las duraciones son variables CSS en la web, y un objeto de tema en React Native y Flutter. Aplicas tu propia paleta asignando valores a unos pocos nombres semánticos. Consulta [Temas](/guides/theming).
-- **Legible antes de JavaScript.** Cuando es un servidor el que escribe la página, como con Blade, Next.js, Astro y SvelteKit, el contenido está en el HTML antes de que se ejecute ningún script.
+- **Legible antes de JavaScript.** Cuando un servidor genera la página, como con Blade, Next.js, Astro y SvelteKit, el contenido está en el HTML antes de que se ejecute ningún script.
 - **Sereno por defecto.** La capa expresiva, con más movimiento y profundidad, es opcional y hay que activarla. Consulta [Capa expresiva](/guides/expressive).
 - **Accesible por defecto.** Los componentes web se comprueban en modo claro y oscuro, a 375px, solo con el teclado, con movimiento reducido y con axe. Los nativos tienen sus propias comprobaciones. Consulta [Accesibilidad y movimiento](/guides/accessibility).
 

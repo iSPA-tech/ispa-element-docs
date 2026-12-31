@@ -42,7 +42,7 @@ oscuro no vea un destello claro:
   `<x-ispa::theme-head nonce="{{ $nonce }}" />`.
 - Vue: llama a `applyTheme(readTheme())` en el punto de entrada de la aplicación, antes de `mount`. Las dos funciones vienen de `@ispa-tech/element-vue`, desde la versión 2026.12.26.
   En una versión anterior, impórtalas de `@ispa-tech/element-core` y añade ese paquete a tus propias dependencias en la misma versión.
-- React: las mismas dos funciones de `@ispa-tech/element-react` en el punto de entrada de la aplicación, antes de `render`. Una página que dibuja un servidor necesita en su lugar un script en
+- React: las mismas dos funciones de `@ispa-tech/element-react` en el punto de entrada de la aplicación, antes de `render`. Una página que se genera en un servidor necesita en su lugar un script en
   `<head>`.
 
 ## Capa expresiva

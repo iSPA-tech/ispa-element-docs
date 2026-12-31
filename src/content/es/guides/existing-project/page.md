@@ -19,7 +19,7 @@ Para un proyecto con mucho CSS antiguo, el segundo tipo es el más sencillo. Par
 | Tu proyecto | Qué funciona |
 | --- | --- |
 | Tailwind CSS 4.2 o posterior | Todos los paquetes |
-| Tailwind CSS 3 | React, HTML puro, Svelte, Astro y `element-css`, cargados como se indica abajo. Vue y Blade, solo después de la [actualización](https://tailwindcss.com/docs/upgrade-guide) |
+| Tailwind CSS 3 | React, HTML puro y `element-css`, cargados como se indica abajo. Svelte y Astro no se probaron. Vue y Blade, solo después de la [actualización](https://tailwindcss.com/docs/upgrade-guide) |
 | Sin Tailwind | Los paquetes compilados. Vue y Blade necesitan que añadas Tailwind, y su reset cambia tus páginas actuales |
 
 **Lo que ves con Tailwind 3:** `npm install` se detiene con `ERESOLVE` para `@ispa-tech/element-tokens`, o la compilación se detiene con "`@layer base` is used but no matching `@tailwind base` directive is present".
@@ -69,7 +69,7 @@ En Tailwind 3, la opción está en `tailwind.config.js`: `plugins: [forms({ stra
 
 Si tu `@theme` estuviera antes que los tokens, prevalecerían los valores de estos: tu botón se volvería cian, y también cada `bg-primary` de tus páginas antiguas. Las líneas con `@source` están en la guía de [Vue](/getting-started/vue#configura-tailwind) y en la de [Blade](/getting-started/blade#configura-tailwind).
 
-**Paquetes compilados.** Con las reglas para elementos sin clase y con Bootstrap, el orden no cambió nada en los componentes. Tampoco importa para los colores; consulta [Temas](/guides/theming#asigna-la-paleta-de-un-sitio-sin-tailwind-css).
+**Paquetes compilados.** Con las reglas para elementos sin clase y con Bootstrap, el orden no cambió nada en los componentes. Tailwind CSS 3 es la excepción: ahí la hoja de estilos de la biblioteca va al final; consulta [Versiones de Tailwind](#versiones-de-tailwind). Tus colores en `:root { … }` prevalecen en los dos órdenes, pero no desde dentro de una capa; consulta [Temas](/guides/theming#asigna-la-paleta-de-un-sitio-sin-tailwind-css).
 
 ## Reglas para elementos sin clase
 
@@ -98,13 +98,13 @@ Pon tu hoja de estilos en una capa. Las reglas que no están en una capa prevale
 @import url("/css/site.css") layer(site);
 ```
 
-Después de esto, los componentes quedaron sin cambios. Carga de esta manera todo tu CSS y no solo una parte, para que tus reglas conserven el orden entre ellas. Una regla con `!important` sigue prevaleciendo.
+Después de esto, los componentes quedaron sin cambios. Carga de esta manera todo tu CSS y no solo una parte, para que tus reglas conserven el orden entre ellas. Tus valores para los colores de la biblioteca, como `--color-primary`, son la excepción: déjalos en un archivo fuera de la capa, o no tendrán efecto. Una regla con `!important` sigue prevaleciendo.
 
 ## Bootstrap
 
 Probado con Bootstrap 5.3.
 
-**React, HTML puro y los demás paquetes compilados funcionan junto a él.** Dentro de los componentes solo cambiaron detalles, como la leyenda de un grupo de chips, que ocupa todo el ancho. Los elementos sin clase que pones dentro de un componente, como una etiqueta o un enlace, tienen el aspecto que define Bootstrap.
+**React y HTML puro funcionan junto a él.** Dentro de los componentes solo cambiaron detalles, como la leyenda de un grupo de chips, que ocupa todo el ancho. Los elementos sin clase que pones dentro de un componente, como una etiqueta o un enlace, tienen el aspecto que define Bootstrap.
 
 **Vue y Blade no pueden compartir una página con él.** Cambiaron 26 de los 62 elementos de una página de Vue. Un botón primario se volvió azul y los botones perdieron sus esquinas redondeadas. En el sentido contrario, un `collapse` de Bootstrap abierto se volvió invisible.
 
@@ -206,6 +206,12 @@ Si tu layout tiene el componente del tema, dale el nonce. Sin él, el tema guard
 ```
 
 `<x-ispa::strings />` no necesita un nonce, porque contiene datos y ningún script. Añade los hosts que usen tus páginas, como uno para las fuentes. Esta política es para los archivos compilados: `npm run dev` carga desde otra dirección.
+
+**Tus propios atributos `onclick` dejan de funcionar** con esta política, porque un nonce no los cubre. En Laravel Breeze ocurre con el enlace "Log Out", que entonces termina en una página de error. En `resources/views/layouts/navigation.blade.php`, sustituye su `onclick="…"` en los dos lugares:
+
+```blade
+x-on:click.prevent="$el.closest('form').submit()"
+```
 
 ### Atributos de estilo
 

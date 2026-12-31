@@ -48,7 +48,7 @@ El panel trabaja sobre un borrador: no se emite nada mientras se está haciendo 
 - Los nombres de los meses y de los días de la semana, y el primer día de la semana, proceden de `Intl` y del `locale` del plugin.
 - `disabledDate(current)` recibe un valor dayjs (un `Date` cuando dayjs no está cargado). Un día deshabilitado lleva
   `aria-disabled` y no se puede elegir; el teclado sí puede llegar a él.
-- En HTML, Astro y Svelte, los `min` y `max` del input nativo se bloquean de la misma forma, también para una fecha escrita, y también con `novalidate`.
+- En HTML, Astro y Svelte, las fechas fuera de los `min` y `max` del input nativo se bloquean de la misma forma, también si se escriben, y también con `novalidate`.
 - `showTime` (o `{ format, use12Hours, hourStep, minuteStep, secondStep }`) añade columnas de horas, minutos y segundos.
   El valor se confirma con **OK**; sin `showTime`, elegir un día lo confirma y cierra el panel.
 - `presets`: `[{ label, value }]`; un clic establece el valor. Después de la cuadrícula hay un botón **Today**.

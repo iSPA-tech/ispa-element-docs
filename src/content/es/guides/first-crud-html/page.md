@@ -684,7 +684,7 @@ Hay más en [Solución de problemas](/guides/troubleshooting).
 
 ## Límites
 
-- **La página necesita su script.** Sin JavaScript no muestra productos. Si tiene que funcionar sin él, haz que tu servidor genere las filas y reciba los formularios.
+- **La página necesita su script.** Sin JavaScript no muestra productos. Si tiene que funcionar sin él, tu servidor tiene que generar las filas y recibir los formularios.
 - **Un mensaje desaparece a los 6 segundos,** incluso con el puntero encima, y no tiene botón para cerrarlo. Los toasts de los paquetes de Vue y React pueden hacer más.
 - **La búsqueda y la página no están en la dirección.** Una recarga vuelve a empezar en la página 1, y el botón Atrás sale de la página.
 - **El servidor tiene que comprobarlo todo otra vez.** También tiene que saber quién puede hacer qué. La página solo ahorra una petición a las personas.
