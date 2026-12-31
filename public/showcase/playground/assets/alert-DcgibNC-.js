@@ -1,1 +1,0 @@
-import{C as e,O as t,W as s,_ as r,d as i,h as a,z as o}from"./vue-CUroz4OE.js";import{n}from"./dist-CxNQVPnb.js";var c=r({__name:`alert`,props:{p:{}},setup(r){return(c,l)=>(t(),i(s(n),e({title:`The import has finished`},r.p),{default:o(()=>[...l[0]||=[a(`42 contacts were added.`,-1)]]),_:1},16))}});export{c as default};

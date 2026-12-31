@@ -10,9 +10,126 @@
  ],
  "patterns": [
   {
+   "id": "account-settings",
+   "title": "Account settings",
+   "summary": "Profile, preferences, theme and password.",
+   "group": "Account",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=account-settings",
+     "components": [
+      "alert",
+      "button",
+      "checkbox",
+      "form",
+      "form-item",
+      "input",
+      "select",
+      "skeleton",
+      "theme-switch"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=account-settings",
+     "components": [
+      "alert",
+      "button",
+      "checkbox",
+      "form-item",
+      "input",
+      "select",
+      "skeleton",
+      "theme-switch"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: use `server-errors` for each form and the theme switch of the Blade package."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `load()` returning `{ name, email, language, digest }`, `saveProfile`, `savePreferences`, `changePassword({ current_password, password, password_confirmation })`; the last three reject with `{ errors }` as Laravel does.\n- The theme is `IThemeSwitch`: it is kept in `localStorage` and set as `data-theme` on `<html>`. Call `applyTheme(readTheme())` in a script before the page draws, or a stored dark theme flashes light."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Three forms. A save of one does not send, reset or hide what is typed in another.\n- The theme changes at once and belongs to the device; language and e-mail belong to the account and need Save.\n- The password fields are emptied after success. The server checks the current password; this page cannot."
+    },
+    {
+     "title": "Known limits",
+     "text": "- No avatar, two-factor or session list. Changing the e-mail address is saved as it is: confirmation is the server's work.\n- To ask before the page is left with changes, see `unsaved-changes`."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Each part is a section with a heading; errors stand at their fields and the first one gets the focus.\n- Password fields have the `autocomplete` values that password managers read, and none of them blocks pasting."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- One Save button for everything: a refused password then blocks the name.\n- Sending the password with the profile form, or writing it to a log or the address.\n- Putting the theme on the server only, so that every device gets the same.\n- Changing the e-mail address without asking the person to confirm it."
+    }
+   ]
+  },
+  {
+   "id": "activity-list",
+   "title": "Recent activity with an overview chart",
+   "summary": "Entries per day, a date filter and the list.",
+   "group": "Dashboard",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=activity-list",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "range-picker",
+      "spin"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=activity-list",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "range-picker",
+      "spin"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: the Blade patterns cover full-page requests only."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Prop: `load({ from, to }, signal)` returning `{ id, at, who, action }`, with `at` as an ISO moment and the days as `YYYY-MM-DD` or `null`.\n- No chart library: the bars are SVG rectangles.\n- The server filters by day in a time zone; say which one, and use the same one for the labels."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- The newest request wins. A failed load says so, keeps what was there and offers Retry.\n- The chart has one bar for each day from the first to the last entry, quiet days included, for the newest 14 of them.\n- \"Show as table\" swaps the bars for a table of the same numbers."
+    },
+    {
+     "title": "Known limits",
+     "text": "- The counts are of the entries that `load` returned. If the list is cut or paged, ask the server for the counts.\n- One series. For more, or for axes and tooltips, use a chart library."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Every bar has its day and its number as text; the bar itself is decoration and is hidden from screen readers. Nothing is told by colour.\n- The table has a row header for each day. The count of entries is announced after a filter."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- A chart drawn on a canvas with no text beside it.\n- Leaving out days without entries, so that two weeks look like two days.\n- Filtering by UTC days while showing local ones."
+    }
+   ]
+  },
+  {
    "id": "audit-history",
    "title": "History of changes, grouped by day",
-   "summary": "Who changed what, before and after, with load more.",
+   "summary": "Who changed what, with load more.",
    "group": "Data management",
    "frameworks": {
     "vue": {
@@ -63,6 +180,57 @@
    ]
   },
   {
+   "id": "background-progress",
+   "title": "Progress of a long operation",
+   "summary": "Job progress, resume, cancel and result.",
+   "group": "User interaction",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=background-progress",
+     "components": [
+      "alert",
+      "button",
+      "progress"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=background-progress",
+     "components": [
+      "alert",
+      "button",
+      "progress"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: a Blade page would poll with a script of its own or reload."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `start()` returning `{ id }`, `status(id, signal)` returning `{ state, percent, message?, url? }` or `null`, and `cancel(id)`.\n- The server runs the job in a queue and checks that the job belongs to the person who asks."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- One status request at a time; the next is planned after the answer, so answers cannot arrive out of order. An answer to an older question is dropped.\n- Polling stops when the component goes away and when the job ends. The id stays in `localStorage`, so returning or reloading picks the job up.\n- A failed status request keeps the last progress, says so and asks again, more slowly.\n- Cancel asks the server and then reads what happened: a job that finished first is shown as finished."
+    },
+    {
+     "title": "Known limits",
+     "text": "- One job of a kind at a time and one storage key; put the user id in the key on a shared computer.\n- Nothing notifies a person who does not come back; send an e-mail or a notification from the server for that."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The progress bar has a name. The result is announced by a status region; the percentage is also text."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- `setInterval` with a slow server: requests pile up and an old answer overwrites a new one.\n- A timer that goes on after the page was left.\n- Keeping the job only in memory: a reload starts a second export.\n- Telling the person it was cancelled before the server said so."
+    }
+   ]
+  },
+  {
    "id": "browser-back",
    "title": "Form values after Back, a reload or autofill",
    "summary": "What a browser puts back into fields, and what the page has to do.",
@@ -91,7 +259,7 @@
   {
    "id": "bulk-selection",
    "title": "Act on selected rows",
-   "summary": "Select rows, confirm once and keep the selection when it fails.",
+   "summary": "Select rows and confirm once.",
    "group": "Data management",
    "frameworks": {
     "vue": {
@@ -140,7 +308,7 @@
   {
    "id": "cascading-select",
    "title": "A select that depends on another select",
-   "summary": "The second list follows the first and never shows stale options.",
+   "summary": "A second list that follows the first.",
    "group": "Forms",
    "frameworks": {
     "vue": {
@@ -185,7 +353,7 @@
   {
    "id": "confirm-delete",
    "title": "Confirm before deleting",
-   "summary": "A question beside the button; a failed delete stays open and says so.",
+   "summary": "Asks first; a failed delete stays open.",
    "group": "User interaction",
    "frameworks": {
     "vue": {
@@ -241,7 +409,7 @@
   {
    "id": "create-edit-dialog",
    "title": "Create or edit a record in a dialog",
-   "summary": "One dialog to add and edit; asks before input is lost.",
+   "summary": "Add and edit; asks before input is lost.",
    "group": "Forms",
    "frameworks": {
     "vue": {
@@ -331,7 +499,7 @@
   {
    "id": "dashboard-statistics",
    "title": "Dashboard figures that open a list",
-   "summary": "Each figure loads and fails on its own and links to its list.",
+   "summary": "Figures that load alone and open a list.",
    "group": "Dashboard",
    "frameworks": {
     "vue": {
@@ -376,7 +544,7 @@
   {
    "id": "date-range-filter",
    "title": "Filter by a date range",
-   "summary": "Filter a list by first and last day, sent as calendar days.",
+   "summary": "Filter a list by first and last day.",
    "group": "Dashboard",
    "frameworks": {
     "vue": {
@@ -427,7 +595,7 @@
   {
    "id": "date-validation",
    "title": "Validate a date and a date range in a form",
-   "summary": "Required, not past, end after start; text that is no date is never sent.",
+   "summary": "Required, not past, end after start.",
    "group": "Forms",
    "frameworks": {
     "vue": {
@@ -469,7 +637,7 @@
   {
    "id": "editable-cell",
    "title": "Edit a cell of a table in place",
-   "summary": "One cell saves on Enter or blur; a failure keeps the text.",
+   "summary": "Saves one cell; a failure keeps the text.",
    "group": "Data management",
    "frameworks": {
     "vue": {
@@ -518,7 +686,7 @@
   {
    "id": "file-upload",
    "title": "File upload",
-   "summary": "Choose files, upload with progress and refuse bad ones early.",
+   "summary": "Upload with progress, refuse bad files.",
    "group": "Forms",
    "frameworks": {
     "vue": {
@@ -528,6 +696,15 @@
       "alert",
       "button",
       "upload"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=file-upload",
+     "components": [
+      "alert",
+      "button",
+      "progress"
      ]
     }
    },
@@ -586,7 +763,7 @@
   {
    "id": "form-array",
    "title": "A form with a list of rows",
-   "summary": "Add, remove and reorder rows, with a rule for each row and one for the whole list.",
+   "summary": "Add, remove and reorder checked rows.",
    "group": "Forms",
    "frameworks": {
     "vue": {
@@ -661,7 +838,7 @@
   {
    "id": "list-states",
    "title": "Loading, empty, error and ready",
-   "summary": "The states of a list, with old rows kept when a reload fails.",
+   "summary": "Loading, empty, error and old rows.",
    "group": "User interaction",
    "frameworks": {
     "vue": {
@@ -682,6 +859,15 @@
       "button",
       "empty",
       "skeleton"
+     ]
+    },
+    "blade": {
+     "live": true,
+     "preview": "public-blade/list-states.html",
+     "components": [
+      "alert",
+      "button",
+      "empty"
      ]
     }
    },
@@ -708,7 +894,7 @@
   {
    "id": "login",
    "title": "Login form",
-   "summary": "Email and password with one request per press and one message for a wrong pair.",
+   "summary": "One request and one message for a wrong pair.",
    "group": "Account",
    "frameworks": {
     "vue": {
@@ -769,7 +955,7 @@
   {
    "id": "multi-step-form",
    "title": "A form in several steps",
-   "summary": "Each step is checked, going back keeps values, one submit.",
+   "summary": "Checked steps, values kept, one submit.",
    "group": "Forms",
    "frameworks": {
     "vue": {
@@ -821,6 +1007,58 @@
    ]
   },
   {
+   "id": "no-access-and-error",
+   "title": "No access, not found and server error",
+   "summary": "Pages for 403, 404 and 500.",
+   "group": "User interaction",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=no-access-and-error",
+     "components": [
+      "button"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=no-access-and-error",
+     "components": [
+      "button"
+     ]
+    },
+    "blade": {
+     "live": true,
+     "preview": "public-blade/no-access-and-error.html",
+     "components": [
+      "button"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `status` (403, 404 or 500), `home`, and optionally `retry()` and `reference`.\n- Blade: publish one view for each code under `resources/views/errors/`."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- The page replaces the content: put it where the route view would be, inside the application shell when the person is signed in.\n- Retry is offered only when you pass `retry`; a second press while it runs does nothing, and a second failure is said.\n- Never offer to repeat a request that changed data unless the server can recognise the repeat (see `retry-operation`)."
+    },
+    {
+     "title": "Known limits",
+     "text": "- Laravel's own debug page replaces the 500 view while `APP_DEBUG` is on."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- One `h1`, which takes the focus when the page appears in a single-page application. The code is text, not only a picture."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- A blank page or a toast for a route the person may not open.\n- A message that shows the stack trace, a table name or whether a hidden record exists: answer 404 where 403 would tell that it does.\n- Hiding the button in the menu and nothing else: the server must refuse the request.\n- A 500 view that reads the signed-in user or the database."
+    }
+   ]
+  },
+  {
    "id": "number-limits",
    "title": "Number field with a minimum and maximum",
    "summary": "min and max replace a typed value without a message.",
@@ -849,7 +1087,7 @@
   {
    "id": "permissions-matrix",
    "title": "Matrix of permissions by role",
-   "summary": "A table of checkboxes with group select; saves only the changes.",
+   "summary": "Checkboxes by role; saves only changes.",
    "group": "Data management",
    "frameworks": {
     "vue": {
@@ -922,7 +1160,7 @@
   {
    "id": "record-detail",
    "title": "A table with a record detail dialog",
-   "summary": "Open, edit or delete a record, keeping the focus.",
+   "summary": "Open, edit or delete, keeping focus.",
    "group": "Data management",
    "frameworks": {
     "vue": {
@@ -1021,8 +1259,8 @@
   },
   {
    "id": "responsive-admin-page",
-   "title": "Admin page whose menu becomes a drawer",
-   "summary": "Skip link, side menu or drawer by width, page heading and focus.",
+   "title": "Application shell for an admin page",
+   "summary": "Side menu or drawer, breadcrumb, actions.",
    "group": "Navigation",
    "frameworks": {
     "vue": {
@@ -1037,6 +1275,15 @@
     "react": {
      "live": true,
      "preview": "react.html?pattern=responsive-admin-page",
+     "components": [
+      "breadcrumb",
+      "button",
+      "drawer"
+     ]
+    },
+    "blade": {
+     "live": true,
+     "preview": "public-blade/responsive-admin-page.html",
      "components": [
       "breadcrumb",
       "button",
@@ -1071,7 +1318,7 @@
   {
    "id": "responsive-table",
    "title": "A table that works on a phone",
-   "summary": "Scroll with a fixed action, or cards on a phone.",
+   "summary": "Scroll with a fixed action, or cards.",
    "group": "Data management",
    "frameworks": {
     "vue": {
@@ -1127,6 +1374,61 @@
    ]
   },
   {
+   "id": "retry-operation",
+   "title": "Retry a failed load or send",
+   "summary": "Repeats a failure, never sends twice.",
+   "group": "User interaction",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=retry-operation",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "skeleton",
+      "tag"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=retry-operation",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "skeleton",
+      "tag"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: a Blade page repeats an action with a new request; use `send-once` on its form."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `load(signal)` returning `{ id, label, detail? }`, and `send(id, key)` that rejects with `{ message }`.\n- `key` comes from `crypto.randomUUID()`, which needs HTTPS or `localhost`.\n- The server has to store the key and answer a repeat with the first result. Without that a send whose answer was lost can happen twice."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- One request per row at a time: a second press while it runs does nothing. Other rows stay usable.\n- A failed row says so in words, gives the reason and offers Retry with the same key. The key is dropped after success.\n- A list that does not load offers Retry; a failed reload keeps the rows."
+    },
+    {
+     "title": "Known limits",
+     "text": "- The states live in the component: after a reload the list has to say what was already sent.\n- For the states of a list alone see `list-states`; for field errors of a form see `server-errors`."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Every action names its row. The button keeps the focus while it waits; when it is replaced by \"Sent\", the focus goes there.\n- A status line counts what was sent and what was not."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- A new key for every attempt: the server then cannot recognise a repeat.\n- Retrying by itself a request that changes data, with no key.\n- A toast as the only sign of a failure: it is gone before the person acts.\n- Disabling the whole list while one row is sent."
+    }
+   ]
+  },
+  {
    "id": "same-field-names",
    "title": "Several forms with the same field names",
    "summary": "Blade: form-key keeps old input and errors in the form that was sent.",
@@ -1155,7 +1457,7 @@
   {
    "id": "search-filters-url",
    "title": "Search and filters kept in the address",
-   "summary": "Filters live in the URL: reload, sharing and Back keep the list.",
+   "summary": "Filters in the URL survive reload and Back.",
    "group": "Data management",
    "frameworks": {
     "vue": {
@@ -1180,6 +1482,15 @@
       "input",
       "select",
       "spin"
+     ]
+    },
+    "blade": {
+     "live": true,
+     "preview": "public-blade/search-filters-url.html",
+     "components": [
+      "button",
+      "empty",
+      "input"
      ]
     }
    },
@@ -1232,7 +1543,7 @@
   {
    "id": "server-errors",
    "title": "Server validation errors in a form",
-   "summary": "Shows a 422 answer at its fields and keeps the typed values.",
+   "summary": "A 422 answer at its fields, values kept.",
    "group": "Forms",
    "frameworks": {
     "vue": {
@@ -1291,7 +1602,7 @@
   {
    "id": "server-pagination",
    "title": "Table with pages from the server",
-   "summary": "A table that asks the server for one page and shows only the newest answer.",
+   "summary": "One page at a time; only the newest answer.",
    "group": "Data management",
    "frameworks": {
     "vue": {
@@ -1347,7 +1658,7 @@
   {
    "id": "status-badge",
    "title": "Status badge",
-   "summary": "One map from a domain status to a word and a colour.",
+   "summary": "One map from status to word and colour.",
    "group": "Data management",
    "frameworks": {
     "vue": {
@@ -1421,7 +1732,7 @@
   {
    "id": "unsaved-changes",
    "title": "Guard unsaved changes on a full page",
-   "summary": "Asks before a changed page is left, with a router or not.",
+   "summary": "Asks before a changed page is left.",
    "group": "Forms",
    "frameworks": {
     "vue": {
@@ -1443,6 +1754,17 @@
       "button",
       "input",
       "modal",
+      "textarea"
+     ]
+    },
+    "blade": {
+     "live": true,
+     "preview": "public-blade/unsaved-changes.html",
+     "components": [
+      "button",
+      "form",
+      "form-item",
+      "input",
       "textarea"
      ]
     }
