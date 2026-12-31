@@ -25,6 +25,8 @@ const staticSections: Navigation[] = [
         links: [
             { title: 'Overview', href: '/' },
             { title: 'Choose a package', href: '/getting-started/packages' },
+            { title: 'Playground', href: '/playground' },
+            { title: 'Patterns', href: '/patterns' },
             { title: 'Showcase', href: '/showcase' },
             { title: 'Starters', href: '/starters' },
         ],

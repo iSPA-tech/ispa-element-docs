@@ -1,0 +1,1 @@
+var e={};throw Error(`Could not resolve "dayjs" imported by "@ispa-tech/element-vue". Is it installed?`);export{e as default};

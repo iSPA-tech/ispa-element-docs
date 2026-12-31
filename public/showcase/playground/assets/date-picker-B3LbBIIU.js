@@ -1,0 +1,1 @@
+import{C as e,O as t,V as n,W as r,_ as i,d as a}from"./vue-B7UaDSt_.js";import{l as o}from"./dist-BdC-Tcd1.js";var s=i({__name:`date-picker`,props:{p:{}},setup(i){let s=n(`2026-12-14`);return(n,c)=>(t(),a(r(o),e({modelValue:s.value,"onUpdate:modelValue":c[0]||=e=>s.value=e,"value-format":`YYYY-MM-DD`,"aria-label":`Due date`},i.p),null,16,[`modelValue`]))}});export{s as default};

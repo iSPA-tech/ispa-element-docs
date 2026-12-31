@@ -9,6 +9,7 @@ import { loadContracts, titleCase } from './contracts.mjs'
 import { componentPageMarkdown } from './component-page.mjs'
 import { groupOf, groupOrder } from './groups.mjs'
 import { labels } from './labels.mjs'
+import { patternGallery } from './patterns.mjs'
 import { registryReference } from './registry.mjs'
 
 export const locales = ['en', 'vi', 'es']
@@ -157,7 +158,7 @@ export function getPage(locale, slug) {
 
   // An English fallback keeps its generated tables in English too.
   const textLocale = isRealPage(locale, slug) ? locale : defaultLocale
-  markdown = markdown?.replace('{% registry-reference /%}', () => registryReference(textLocale))
+  markdown = markdown?.replace('{% registry-reference /%}', () => registryReference(textLocale)).replace('{% pattern-gallery /%}', patternGallery)
 
   return markdown ? { markdown, frontmatter: parseFrontmatter(markdown) } : null
 }

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-static>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blade pattern: login</title>
+    <script type="module" crossorigin src="/showcase/patterns/assets/keep-focus-BtfxLw1T.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/preload-helper-iimWaZd9.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/command-filter-BhfjlvHI.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/blade-main-B0YXjvDI.js"></script>
+    <link rel="stylesheet" crossorigin href="/showcase/patterns/assets/blade-main-DlHm2I74.css">
+  </head>
+  <body class="bg-bg text-ink">
+    <main class="mx-auto max-w-3xl p-4">
+<div class="mx-auto w-full max-w-sm">
+    <h1 class="mb-4 text-xl font-semibold">Sign in</h1>
+    
+    <form
+    class="i-form [:where(&amp;)]:text-sm/[1.5714285714285714] [:where(&amp;)]:text-ink" x-data="{ busy: false }" x-on:submit="busy ? $event.preventDefault() : (busy = true)" x-on:pageshow.window="busy = false"
+    method="post"
+     action="/login"             >
+            <input type="hidden" name="_token" value="BIenfcidkDSnxly0oSZGB5IvjYYFan22UfOmen7O" autocomplete="off">                        
+    <fieldset class="contents" ><div data-field="email" class="i-form-item align-top [:where(:not([class*=space-y-])&gt;&amp;:not(:last-child))]:mb-6 [:where(:not(.i-box)&gt;&amp;:last-child)]:mb-6">
+        <div class="flex flex-col" data-part="row">
+                            <div
+                    data-part="label-col"
+                                        class="pb-2 text-start leading-[22px] whitespace-normal "
+                >
+                    <label
+                         for="ispa-input-2a75a2-1"                         data-part="label"
+                        class="relative max-w-full items-center text-sm text-ink/88 flex h-[22px]"
+                    >
+                                                    <span aria-hidden="true" class="me-1 inline-block font-[SimSun,sans-serif] text-sm leading-none text-danger dark:text-danger-ink" data-part="required">*</span>
+                                                Email
+                                            </label>
+                </div>
+                        <div
+                data-part="control"
+                                                class="flex min-w-0 flex-[1_1_auto] flex-col "
+            >
+                <div class="relative flex min-h-8 items-center" data-part="control-input">
+                    <div class="max-w-full flex-auto"><span class="i-input inline-flex min-w-0 items-stretch align-middle h-8 text-sm w-full" data-size="base">
+        <span class="relative flex min-w-0 flex-1 items-center gap-1.5 bg-surface text-ink inset-ring forced-colors:border forced-colors:border-[CanvasText] transition-[box-shadow,background-color] duration-fast ease-standard motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus expressive:transition-[box-shadow,background-color,outline-width,outline-offset] expressive:duration-fast px-[11px] rounded-lg inset-ring-border-strong hover:inset-ring-primary has-[:focus-visible]:inset-ring-primary " data-part="field" data-focus-ring>
+                <input id="ispa-input-2a75a2-1" type="email" name="email" value="" class="h-full min-w-0 flex-1 bg-transparent p-0 text-inherit outline-none placeholder:text-ink-faint disabled:cursor-not-allowed border-0 bg-none text-[length:inherit] focus:ring-0 focus:ring-offset-0" autocomplete="username" required="required" />
+        
+                                    </span>
+        </span></div>
+                </div>
+                                            </div>
+        </div>
+    </div>
+        <div data-field="password" class="i-form-item align-top [:where(:not([class*=space-y-])&gt;&amp;:not(:last-child))]:mb-6 [:where(:not(.i-box)&gt;&amp;:last-child)]:mb-6">
+        <div class="flex flex-col" data-part="row">
+                            <div
+                    data-part="label-col"
+                                        class="pb-2 text-start leading-[22px] whitespace-normal "
+                >
+                    <label
+                         for="ispa-input-2a75a2-3"                         data-part="label"
+                        class="relative max-w-full items-center text-sm text-ink/88 flex h-[22px]"
+                    >
+                                                    <span aria-hidden="true" class="me-1 inline-block font-[SimSun,sans-serif] text-sm leading-none text-danger dark:text-danger-ink" data-part="required">*</span>
+                                                Password
+                                            </label>
+                </div>
+                        <div
+                data-part="control"
+                                                class="flex min-w-0 flex-[1_1_auto] flex-col "
+            >
+                <div class="relative flex min-h-8 items-center" data-part="control-input">
+                    <div class="max-w-full flex-auto"><span x-data="{ init() { this.read(); this.$nextTick(() =&gt; this.read()) }, read() { this.text = this.$root.querySelector(&#039;[x-ref=input]&#039;).value }, text: &#039;&#039;, search: false, limit: null, visible: false, count() { const n = typeof Intl.Segmenter === &#039;function&#039; ? [...new Intl.Segmenter(undefined, { granularity: &#039;grapheme&#039; }).segment(this.text)].length : [...this.text].length; return this.limit === null ? String(n) : n + &#039; / &#039; + this.limit }, toggle(input, button) { if (document.activeElement === button) { this.visible = !this.visible; return } const from = input.selectionStart, to = input.selectionEnd; this.visible = !this.visible; this.$nextTick(() =&gt; { input.focus(); if (from !== null &amp;&amp; to !== null) input.setSelectionRange(from, to) }) }, send(input, text) { input.dispatchEvent(new CustomEvent(&#039;search&#039;, { detail: text, bubbles: true })) }, clear(input) { input.value = &#039;&#039;; input.dispatchEvent(new Event(&#039;input&#039;, { bubbles: true })); if (this.search) this.send(input, &#039;&#039;); input.focus() } }" x-on:reset.document="setTimeout(() =&gt; read())" x-on:pageshow.window="setTimeout(() =&gt; read())" class="i-input inline-flex min-w-0 items-stretch align-middle h-8 text-sm w-full" data-size="base">
+        <span class="relative flex min-w-0 flex-1 items-center gap-1.5 bg-surface text-ink inset-ring forced-colors:border forced-colors:border-[CanvasText] transition-[box-shadow,background-color] duration-fast ease-standard motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus expressive:transition-[box-shadow,background-color,outline-width,outline-offset] expressive:duration-fast px-[11px] rounded-lg inset-ring-border-strong hover:inset-ring-primary has-[:focus-visible]:inset-ring-primary " data-part="field" data-focus-ring>
+                <input id="ispa-input-2a75a2-3" type="password" name="password" value="" x-ref="input" x-on:input="text = $event.target.value" :type="visible ? &#039;text&#039; : &#039;password&#039;" class="h-full min-w-0 flex-1 bg-transparent p-0 text-inherit outline-none placeholder:text-ink-faint disabled:cursor-not-allowed border-0 bg-none text-[length:inherit] focus:ring-0 focus:ring-offset-0" autocomplete="current-password" required="required" />
+        
+                                            <button type="button" class="relative flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ink-faint before:absolute before:-inset-1 hover:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed"  hidden x-bind:hidden="false" aria-label="Show password" aria-pressed="false" x-bind:aria-pressed="visible ? 'true' : 'false'" data-part="visibility" x-on:mousedown.prevent x-on:click="toggle($refs.input, $el)">
+                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" />
+                    <circle cx="10" cy="10" r="2.25" />
+                    <path x-show="!visible" d="M3.5 3.5l13 13" />
+                </svg>
+            </button>
+            </span>
+        </span></div>
+                </div>
+                                            </div>
+        </div>
+    </div>
+        <div data-field="remember" class="i-form-item align-top [:where(:not([class*=space-y-])&gt;&amp;:not(:last-child))]:mb-6 [:where(:not(.i-box)&gt;&amp;:last-child)]:mb-6">
+        <div class="flex flex-col" data-part="row">
+                        <div
+                data-part="control"
+                                                class="flex min-w-0 flex-[1_1_auto] flex-col "
+            >
+                <div class="relative flex min-h-8 items-center" data-part="control-input">
+                    <div class="max-w-full flex-auto"><label class="i-checkbox inline-flex items-center gap-2 text-sm text-ink cursor-pointer">
+    <span class="relative inline-flex size-4 shrink-0">
+        <input type="checkbox" name="remember" class="peer size-4 cursor-[inherit] appearance-none rounded-sm bg-surface inset-ring inset-ring-border-strong transition-colors duration-fast ease-standard checked:bg-primary checked:inset-ring-primary aria-[checked=mixed]:bg-primary aria-[checked=mixed]:inset-ring-primary enabled:hover:inset-ring-primary disabled:bg-surface-sunken disabled:checked:bg-border-strong disabled:checked:inset-ring-border-strong disabled:aria-[checked=mixed]:bg-border-strong disabled:aria-[checked=mixed]:inset-ring-border-strong motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText] forced-colors:checked:border-[Highlight] forced-colors:checked:bg-[Highlight] forced-colors:aria-[checked=mixed]:border-[Highlight] forced-colors:aria-[checked=mixed]:bg-[Highlight] forced-colors:disabled:border-[GrayText] forced-colors:disabled:checked:border-[GrayText] forced-colors:disabled:checked:bg-[GrayText] forced-colors:disabled:aria-[checked=mixed]:border-[GrayText] forced-colors:disabled:aria-[checked=mixed]:bg-[GrayText] border-0 bg-none text-[length:inherit] focus:ring-0 focus:ring-offset-0"  />
+        
+        <svg class="pointer-events-none absolute inset-0 hidden size-4 text-on-primary forced-colors:text-[HighlightText] peer-checked:block peer-aria-[checked=mixed]:hidden" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-part="tick">
+            <path class="expressive:animate-draw expressive:[stroke-dasharray:12]" d="M4 8.5l2.5 2.5L12 5.5" />
+        </svg>
+        <svg class="pointer-events-none absolute inset-0 hidden size-4 text-on-primary forced-colors:text-[HighlightText] peer-aria-[checked=mixed]:block" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-part="bar">
+            <path d="M4.5 8h7" />
+        </svg>
+    </span>
+            <span data-part="label">Keep me signed in</span>
+        <input type="hidden" name="_ispa_fields[]" value="remember" data-part="field-marker" />
+</label></div>
+                </div>
+                                            </div>
+        </div>
+    </div>
+        <button type="submit" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-primary text-on-primary hover:bg-primary-hover inset-ring-transparent h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px depth:shadow-soft depth:hover:shadow-lift forced-colors:border forced-colors:border-[ButtonText] w-full" x-bind:aria-busy="busy"> Sign in</button></fieldset>
+</form>
+</div>
+
+    </main>
+<script type="application/json" data-ispa-strings>{"confirm.ok":"OK","confirm.cancel":"Cancel","confirm.type-to-confirm":"Type {text} to confirm","notification.dismiss":"Dismiss","tree.error":"The items could not be loaded. Try again.","cascader.empty":"No data","cascader.clear":"Clear","cascader.remove":"Remove","upload.remove":"Remove :name","upload.uploading":":name: uploading","upload.progress":":name: :percent%","upload.done":":name: uploaded","upload.error":":name: upload failed","upload.error_detail":":name: upload failed, :message","upload.failed":"Upload failed","upload.wait":"Still uploading: :name. Wait until the upload is finished, or remove the file."}</script>
+
+  </body>
+</html>

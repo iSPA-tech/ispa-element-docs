@@ -10,19 +10,19 @@ import { type SiteLocale } from '@/lib/site-locale'
 
 export function DocsLayout({
     children,
-    frontmatter: { title },
+    frontmatter: { title, wide },
     nodes,
     locale,
     contentLang,
 }: {
     children: React.ReactNode
-    frontmatter: { title?: string }
+    /** `wide` gives the column of the table of contents to the page. */
+    frontmatter: { title?: string; wide?: boolean }
     nodes: Array<Node>
     locale?: SiteLocale
     /** Language of the text when the page has no translation in the reader's language. */
     contentLang?: string
 }) {
-    const tableOfContents = collectSections(nodes)
 
     return (
         <>
@@ -34,7 +34,7 @@ export function DocsLayout({
                 <PrevNextLinks />
                 {locale && !contentLang && <TranslationNote locale={locale} />}
             </div>
-            <TableOfContents tableOfContents={tableOfContents} contentLang={contentLang} />
+            {!wide && <TableOfContents tableOfContents={collectSections(nodes)} contentLang={contentLang} />}
         </>
     )
 }

@@ -1,0 +1,1 @@
+var e=(...e)=>e.filter(Boolean).join(` `)||void 0;export{e as t};

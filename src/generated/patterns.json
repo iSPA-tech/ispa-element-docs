@@ -1,0 +1,1501 @@
+{
+ "version": "2026.12.26",
+ "groups": [
+  "Navigation",
+  "Data management",
+  "Forms",
+  "User interaction",
+  "Dashboard",
+  "Account"
+ ],
+ "patterns": [
+  {
+   "id": "audit-history",
+   "title": "History of changes, grouped by day",
+   "summary": "Who changed what, before and after, with load more.",
+   "group": "Data management",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=audit-history",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "skeleton",
+      "timeline",
+      "timeline-item"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=audit-history",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "skeleton",
+      "timeline",
+      "timeline-item"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: the Blade patterns cover full-page requests only."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Prop: `load(cursor, signal)` answering `{ entries, next }`; `next` is null on the last page. Entries come newest first.\n- An entry is `{ id, at, who, action, changes: [{ field, before, after }] }`."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Days are the reader's local days. A page that continues a day joins its group.\n- Load more sends one request. Its failure keeps what is shown and offers Retry.\n- Empty and first-load failure are states of their own."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Each day is a heading above a list. Before and after are written as words, not shown by colour or strikethrough.\n- After more entries came the focus is on the first of them, because the button may be gone."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Grouping by the date part of the UTC string.\n- Page numbers for a log that grows at the top: entries repeat. Use a cursor.\n- An old value and a new one side by side with only an arrow: a screen reader reads two values with no meaning."
+    }
+   ]
+  },
+  {
+   "id": "browser-back",
+   "title": "Form values after Back, a reload or autofill",
+   "summary": "What a browser puts back into fields, and what the page has to do.",
+   "group": "Navigation",
+   "frameworks": {},
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- 2026.12.26 or newer for the components; before it a field could show one value and send another after Back."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Browsers put values back without any event. A field that the browser owns (Blade without `x-model`, HTML, Astro, React `defaultValue`) keeps the value that came back. A field of a page model (`v-model`, `x-model`, `value`) shows the value of the model again.\n- A page from the page cache comes back as it was. `send-once` is open again.\n- `lookup contract form --body` has what each way to submit checks, and what only the server can check."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Nothing to add."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Waiting for a `change` event after Back: there is none. Read the fields at `pageshow`.\n- Relying on the browser to refuse a second order after Back: the server does that.\n- `autocomplete=\"off\"` on a sign-in form: password managers need `username` and `current-password`."
+    }
+   ]
+  },
+  {
+   "id": "bulk-selection",
+   "title": "Act on selected rows",
+   "summary": "Select rows, confirm once and keep the selection when it fails.",
+   "group": "Data management",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=bulk-selection",
+     "components": [
+      "alert",
+      "button",
+      "popconfirm",
+      "table"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=bulk-selection",
+     "components": [
+      "alert",
+      "button",
+      "popconfirm",
+      "table"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: the Blade patterns cover full-page requests only."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `list()`, `archive(ids)`.\n- The rows are all on one page. With server pages, decide whether the selection is per page."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- The button is off with nothing selected; one request per confirmation.\n- Success removes the rows and clears the selection; failure keeps both."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The count is announced. Vue names each row box with `row-label`; React 2026.12.22 has no such prop."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Selecting by row position: set the row key.\n- Clearing the selection before the server answered."
+    }
+   ]
+  },
+  {
+   "id": "cascading-select",
+   "title": "A select that depends on another select",
+   "summary": "The second list follows the first and never shows stale options.",
+   "group": "Forms",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=cascading-select",
+     "components": [
+      "button",
+      "select"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=cascading-select",
+     "components": [
+      "button",
+      "select"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: the Blade patterns cover full-page requests only."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `countries()` and `cities(country, signal)`, each answering `{ value, label }[]`.\n- React has no `cascader`. Vue has one for a tree that is already in the page; this pattern is for lists from a server."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- The second select is off until the first has a value. Changing the first empties the second at once.\n- Only the answer for the chosen first value is shown.\n- A failed list offers Retry; the focus goes to the select that was retried."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Each select has a visible label. Waiting and failure are announced."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Keeping the old child value when the parent changes: the form then holds a city of another country.\n- Filling the child with whichever answer arrives last."
+    }
+   ]
+  },
+  {
+   "id": "confirm-delete",
+   "title": "Confirm before deleting",
+   "summary": "A question beside the button; a failed delete stays open and says so.",
+   "group": "User interaction",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=confirm-delete",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "popconfirm"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=confirm-delete",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "popconfirm"
+     ]
+    },
+    "blade": {
+     "live": true,
+     "preview": "public-blade/confirm-delete.html",
+     "components": [
+      "button",
+      "form",
+      "popconfirm"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `list()`, `remove(id)`; `remove` rejects when it fails.\n- Blade: a `DELETE` form; the server authorises and redirects with a message."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Cancel has the focus first. The promise of the confirm handler keeps OK busy, so one request is sent.\n- Vue and React: a rejected promise keeps the question open. Blade: the page reloads, so show the failure from the session.\n- Blade without JavaScript sends the form at once."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Each button names its record. Escape returns the focus to the button; after a delete it goes to the next row or the heading."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Catching the error inside the handler and resolving: the question closes as if it had worked.\n- Removing the row before the server answered.\n- React has a `confirm()` function only from 2026.12.24: with an older one use `IPopconfirm` or `IModal`."
+    }
+   ]
+  },
+  {
+   "id": "create-edit-dialog",
+   "title": "Create or edit a record in a dialog",
+   "summary": "One dialog to add and edit; asks before input is lost.",
+   "group": "Forms",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=create-edit-dialog",
+     "components": [
+      "alert",
+      "button",
+      "form",
+      "form-item",
+      "input",
+      "modal",
+      "spin"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=create-edit-dialog",
+     "components": [
+      "alert",
+      "button",
+      "form-item",
+      "input",
+      "modal",
+      "spin"
+     ]
+    },
+    "blade": {
+     "live": false,
+     "preview": "public-blade/create-edit-dialog.html",
+     "components": [
+      "alert",
+      "button",
+      "form",
+      "form-item",
+      "input",
+      "modal"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `list()`, `load(id, signal)`, `save(person)`; `save` rejects when it fails, with `{ errors: { field: [text] } }` for values that the server refuses.\n- Vue: `setFieldErrors` of the form, from 2026.12.24.\n- React: no form component, so the checks are in the file.\n- Blade: needs 2026.12.25 or newer, for `form-key`, `send-once` and `opener`. `person` is a record that the page has loaded, so there is nothing to load or to retry."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Edit loads the record when the dialog opens; an answer for a record that is no longer open is ignored.\n- Cancel, the close button, Escape and a press outside close an unchanged record and ask first for a changed one. A reload of the page asks too while there are changes.\n- Save sends one request however often it is pressed; while it runs the dialog stays. A failed save keeps the text and says so.\n- A list that does not load says so and offers Retry. After a successful save it says that the record was saved.\n- A failed load of one record offers Retry.\n- Blade: a refused request comes back with its dialog open, the typed values and the messages; the other dialogs of the page show neither. `send-once` lets one request through. It does not replace a check on the server.\n- What the server refuses stands at its field and leaves when the value changes. Errors without a field are in the alert above the form."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The first field gets the focus once it exists; closing returns it to the button that opened the dialog.\n- After a save the row can be gone, because it no longer matches the list. The focus then goes to the row that took its place, else to the heading. After a refusal it goes to the first field in error (Blade: to the heading of the summary). In Blade a save loads the page again: say what was saved in a `status`.\n- Each Edit button has the name of its record."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Closing on Cancel without comparing with the loaded values.\n- Loading the list again inside the `try` of the save: its failure is then reported as a failed save, or not at all.\n- A save button that only shows `loading`: also return early while a save runs.\n- Checking only for `document.body` after a row is gone: the dialog puts the focus on what stands around its button, which is no control.\n- One dialog for each record: one is enough, and a new record is the same dialog without an id. Do not build a general form generator for it.\n- Blade: several forms with a field `name` and no `form-key`: a refused one fills all of them.\n- React: render the discard dialog before the edit dialog, or the focus cannot leave."
+    }
+   ]
+  },
+  {
+   "id": "crud-screen",
+   "title": "Management page with list, create, edit and delete",
+   "summary": "Which patterns make a whole CRUD page, and in which order.",
+   "group": "Data management",
+   "frameworks": {},
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- The recipe [add-crud-screen](../../recipes/add-crud-screen.md) has the steps; this names the source for each."
+    },
+    {
+     "title": "Behaviour",
+     "text": "1. List and pages: `lookup pattern server-pagination`; filters: `search-filters-url`; nothing found, failed: `list-states`.\n2. Create and edit: `create-edit-dialog`; errors of a 422: `server-errors`; Laravel forms on one page: `same-field-names`.\n3. Delete: `confirm-delete`. Sending once: `send-once`.\n4. Phone: `responsive-table`, `responsive-admin-page`."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- After a dialog or a delete the focus goes to a control that exists: `lookup pattern focus-after-reload`."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Copying all of them for a page that needs two."
+    }
+   ]
+  },
+  {
+   "id": "dashboard-statistics",
+   "title": "Dashboard figures that open a list",
+   "summary": "Each figure loads and fails on its own and links to its list.",
+   "group": "Dashboard",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=dashboard-statistics",
+     "components": [
+      "button",
+      "stat-tile"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=dashboard-statistics",
+     "components": [
+      "button",
+      "stat-tile"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: the Blade patterns cover full-page requests only."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Prop: `figures`, a list of `{ key, label, href, load(signal) }`. Keep the list the same object between draws.\n- `href` is the list with its filter in the address; `search-filters-url` reads it. In Vue, `to` uses the application's router when there is one."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Every figure has its own skeleton and its own failure; one that fails does not hide the others.\n- A failed figure is not a link and is never shown as 0. Retry loads that one only."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- A figure is one link whose name is its label and value. Retry names the figure; the focus moves to the link once it is back."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- `Promise.all` over the figures: one failure empties the dashboard.\n- Showing 0 while loading or after a failure.\n- A Retry button inside the link of the tile.\n- A link whose list does not use the same filter as the count."
+    }
+   ]
+  },
+  {
+   "id": "date-range-filter",
+   "title": "Filter by a date range",
+   "summary": "Filter a list by first and last day, sent as calendar days.",
+   "group": "Dashboard",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=date-range-filter",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "range-picker",
+      "spin"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=date-range-filter",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "range-picker",
+      "spin"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: the Blade patterns cover full-page requests only."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Prop: `load({ from, to }, signal)` with `YYYY-MM-DD` strings or `null`.\n- Vue: `value-format=\"YYYY-MM-DD\"`. React: the picker gives `Date` objects and the file formats them in local time."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Clearing the picker loads everything. The newest request wins."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Both inputs have names from their placeholders; the group has a label; the result count is announced.\n- Known in the 2026.12.22 popup (library, not this file): the month and year buttons have an `aria-label` without their visible text, and axe reports the contrast of a cell in Vue.\n- Typed days leave the popup open until a press outside or Tab.\n- Vue: text that is no date stays in its field with a message, and the filter keeps the last accepted range. React does the same from 2026.12.25; before, it put the old day back without a message."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- `toISOString().slice(0, 10)`: it is the UTC day.\n- Passing `Date` objects to the API and letting each layer pick a time zone."
+    }
+   ]
+  },
+  {
+   "id": "date-validation",
+   "title": "Validate a date and a date range in a form",
+   "summary": "Required, not past, end after start; text that is no date is never sent.",
+   "group": "Forms",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=date-validation",
+     "components": [
+      "alert",
+      "button",
+      "date-picker",
+      "form",
+      "form-item",
+      "range-picker"
+     ]
+    }
+   },
+   "without": [
+    "React has no form component. From 2026.12.25 its pickers keep refused text and stop the submit themselves; check other rules in your form code.",
+    "No Blade version was written: check the dates with the rules of the Laravel request."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `save(values)`, which rejects when it fails, and an optional `initial` value of a saved record.\n- From 2026.12.24 in Vue, from 2026.12.25 in the other web adapters. With an older version, the old date is sent or comes back."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- From 2026.12.25, in every web adapter a date or time that cannot be read stays in the field with the reason and stops the submit, also with `novalidate`. Without a form, watch `onTextError`, `ontexterror`, `ispa:text-error` or `text-error`. A button with `formnovalidate` skips this check but still raises `submit`, and the rules of a Vue form still run; `form.submit()` in a script skips everything.\n- The values are `YYYY-MM-DD` texts (`value-format`), so they are compared and sent as they are, without a time zone.\n- Text that is no date, a day that does not exist and a past day stay in the field with the reason. The model keeps the last accepted value, and nothing is sent.\n- `finish` gets `{ delivery: 'YYYY-MM-DD', stay: ['YYYY-MM-DD', 'YYYY-MM-DD'] }`.\n- `finishFailed` gets `{ values, errorFields: [{ name, errors }], outOfDate }`. The file lists the reasons above the form. With `outOfDate` the form gave up: submit again.\n- `disabled-date` checks what a person picks or types, not what the page writes. The rules check that too, such as a saved date that has passed.\n- The first and the last day of a stay must differ."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- A refused submit focuses the first field in error. Each field has `aria-invalid` and its reason as its description.\n- The reason also stands in an alert above the form."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Checking only with `disabled-date`: a date that the page set is not checked.\n- Saving in `@submit`: it comes before the checks. Save in `@finish`.\n- `new Date('2026-03-01')` to compare: it is midnight UTC. Compare the texts.\n- A required rule for a range without `type: 'array'`."
+    }
+   ]
+  },
+  {
+   "id": "editable-cell",
+   "title": "Edit a cell of a table in place",
+   "summary": "One cell saves on Enter or blur; a failure keeps the text.",
+   "group": "Data management",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=editable-cell",
+     "components": [
+      "alert",
+      "button",
+      "editable-text",
+      "table"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=editable-cell",
+     "components": [
+      "alert",
+      "button",
+      "editable-text",
+      "table"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: the Blade patterns cover full-page requests only."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `list()` and `save(id, name)`; `save` rejects when it fails.\n- The library's editable text does the field itself: Enter, blur, Escape, the lock while saving and the focus."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Enter or leaving the field saves; an unchanged text sends nothing. Escape puts the old text back.\n- A failed save keeps the typed text in the open field with the reason. An empty text is refused.\n- One save for a record at a time, also after the table was reloaded while one was running.\n- A list that answers after a save does not put the old text back."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The pencil and the field are named after the record. After Enter or Escape the focus is on the pencil of the cell; after leaving the field it stays where the person went."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Keeping the \"saving\" flag only inside the cell: a reload draws a new cell, and a second save overtakes the first.\n- Writing the answer of an older list over a newer edit.\n- A narrow column: the open field then shows a few letters. Give the text a minimum width; the table scrolls.\n- Showing the new text before the server said yes and dropping the typed text on failure."
+    }
+   ]
+  },
+  {
+   "id": "file-upload",
+   "title": "File upload",
+   "summary": "Choose files, upload with progress and refuse bad ones early.",
+   "group": "Forms",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=file-upload",
+     "components": [
+      "alert",
+      "button",
+      "upload"
+     ]
+    }
+   },
+   "without": [
+    "Blade has `x-ispa::upload`, but no tested Blade pattern was written for it."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `action`, the upload address, or `send(file, progress, signal)` when your own client sends. A real app adds the CSRF header.\n- React has no upload component: the file is a native input with `IProgress` for each file, and `action` is sent with `XMLHttpRequest`."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Wrong type and count are refused by the component; size is checked in `before-upload`.\n- A failed file stays listed as an error. In React it has Retry; in Vue it can be removed and chosen again.\n- Removing a file that is being sent stops its request; leaving the page stops all of them."
+    },
+    {
+     "title": "Known limits",
+     "text": "- No drag and drop in React, no resumable or chunked upload, no preview of images."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The button opens the chooser by keyboard. Progress is shown as a bar and as words, and refusals are alerts."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Trusting `accept` and the size check: the server must check again.\n- Saving the parent form while files are still uploading."
+    }
+   ]
+  },
+  {
+   "id": "focus-after-reload",
+   "title": "Focus after a page reload",
+   "summary": "Blade: a dialog open after a reload names its opener.",
+   "group": "Navigation",
+   "frameworks": {},
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Blade: `opener` on `<x-ispa::modal>` and `<x-ispa::drawer>`, from 2026.12.25."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- `<x-ispa::modal id=\"add\" :open=\"$errors->any()\" opener=\"add-button\">`: on close the focus goes to the control with that id. A dialog that a press opened still returns it to what was pressed.\n- A refused form with `error-summary` takes the focus to the summary."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Close the dialog with Escape after a reload and check where the focus is."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- A handler on `ispa-after-close` that moves the focus by hand; `opener` does that."
+    }
+   ]
+  },
+  {
+   "id": "form-array",
+   "title": "A form with a list of rows",
+   "summary": "Add, remove and reorder rows, with a rule for each row and one for the whole list.",
+   "group": "Forms",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=form-array",
+     "components": [
+      "button",
+      "form",
+      "form-item",
+      "input"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=form-array",
+     "components": [
+      "alert",
+      "button",
+      "form-item",
+      "input"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: rows that are added and moved need state in the page."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `initial` (the rows at the start) and `save(values)`, which rejects when it fails.\n- React: no form component, so the checks are in the file."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Each row has a `key` of its own, never the index. A message stays with its row when the row moves or another one is removed.\n- Each row needs a name. The list needs one to five rows with different names.\n- The message of the list stands at the \"Add guest\" button and follows the edits after the first submit.\n- A submit that a rule refuses sends nothing. `save` gets the rows without their keys, in the order on screen."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- After adding, the new field has the focus. After removing, the field of the next row, or else the \"Add guest\" button.\n- After moving, the focus stays with the moved row, and a polite status says its new place.\n- A refused submit focuses the first field in error, or the \"Add guest\" button for the list."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- `:key=\"index\"` (React: `key={index}`): the message and the typed text then stay at the place, not with the row.\n- Buttons without a type that submit the form. `IButton` is `type=\"button\"` unless you say otherwise.\n- Vue: a row rule named `rows.name`. The name of a field in a row is a path: `['guests', index, 'name']`.\n- Leaving the focus on a button that was removed or disabled."
+    }
+   ]
+  },
+  {
+   "id": "input-methods",
+   "title": "Typing Vietnamese and other input methods",
+   "summary": "Search, Enter and values while Telex or pinyin composes a word.",
+   "group": "Forms",
+   "frameworks": {},
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- 2026.12.26 or newer. In 2026.12.25 and older an Enter that only ends a word can choose an option or add a tag, in Safari above all."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- While a word is composed, Enter, Escape and the arrows belong to the input method: nothing is chosen, closed or saved.\n- `search` (`onSearch`) comes at the end of the word, or when the text has stood still for 400 ms, as phone keyboards compose every word.\n- `IInput` and `ITextarea` of Vue give the value at the end of the word, as `v-model` does on a native field."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Nothing to add."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- A key handler of the page without `if (event.isComposing || event.keyCode === 229) return`. The second part is for Safari.\n- Comparing names with `===`: letters can be stored with their marks apart. Compare `text.normalize('NFC')` on both sides, on the server too.\n- Searching at every key without `options-for`: see `lookup pattern remote-select`."
+    }
+   ]
+  },
+  {
+   "id": "list-states",
+   "title": "Loading, empty, error and ready",
+   "summary": "The states of a list, with old rows kept when a reload fails.",
+   "group": "User interaction",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=list-states",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "skeleton"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=list-states",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "skeleton"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Prop: `load(signal)`. Blade: `rows` and `failed`, which the controller sets."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Blade has no loading state: the page comes when the rows are there. Retry loads the same address again.\n- `null` rows mean not loaded; an empty list means nothing exists. The two never look alike.\n- A failed reload keeps the rows and says they may be old."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The first load is a named status, the region is `aria-busy` while loading, and Retry is a button."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Showing the empty state while the first request runs.\n- Clearing the rows on reload or failure."
+    }
+   ]
+  },
+  {
+   "id": "login",
+   "title": "Login form",
+   "summary": "Email and password with one request per press and one message for a wrong pair.",
+   "group": "Account",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=login",
+     "components": [
+      "alert",
+      "button",
+      "checkbox",
+      "form",
+      "form-item",
+      "input"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=login",
+     "components": [
+      "alert",
+      "button",
+      "checkbox",
+      "form-item",
+      "input"
+     ]
+    },
+    "blade": {
+     "live": false,
+     "preview": "public-blade/login.html",
+     "components": [
+      "button",
+      "checkbox",
+      "form",
+      "form-item",
+      "input"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Vue and React prop: `login({ email, password, remember })`, rejecting on refusal. Blade prop: `action`.\n- Rate limits, CSRF and session are the server's job."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Same message for unknown email and wrong password; the password is emptied and focused.\n- Blade: the server redirects back with `auth.failed` on `email`; the password is not refilled."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Labels, `autocomplete=\"username\"` and `current-password` so password managers work."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Saying which of the two was wrong.\n- Blocking paste in the password field.\n- A form without `method=\"post\"`: if the script fails, the password lands in the address."
+    }
+   ]
+  },
+  {
+   "id": "multi-step-form",
+   "title": "A form in several steps",
+   "summary": "Each step is checked, going back keeps values, one submit.",
+   "group": "Forms",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=multi-step-form",
+     "components": [
+      "alert",
+      "button",
+      "form",
+      "form-item",
+      "input",
+      "radio-group",
+      "steps"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=multi-step-form",
+     "components": [
+      "alert",
+      "button",
+      "form-item",
+      "input",
+      "radio-group",
+      "steps"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: a Blade wizard keeps its steps in the session, which this example does not run."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Prop: `submit(values)`; it rejects when it fails.\n- Vue: one `IForm` per step over one model. React: no form component, so each step has its own check."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Next checks only the fields of the step. Back checks nothing and keeps everything.\n- Enter in a field is Next, and on the last step Create.\n- One submit however often it is pressed; while it runs Back and Create wait. A failed submit stays on the last step."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- A new step gets the focus on its heading, which says \"Step 2 of 3\". The steps bar marks the current step.\n- A refused Next puts the focus on the first wrong field."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- One form with every rule: the first Next then fails on fields of later steps.\n- Fields that keep their state inside the step: going back shows them empty.\n- Leaving the focus on a Next button that now belongs to another step."
+    }
+   ]
+  },
+  {
+   "id": "number-limits",
+   "title": "Number field with a minimum and maximum",
+   "summary": "min and max replace a typed value without a message.",
+   "group": "Forms",
+   "frameworks": {},
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- `lookup contract input-number --body` has the table per adapter."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Vue, React and Blade with Alpine: leaving the field, or Enter, moves a typed number to the nearest limit, so no rule or server ever sees it.\n- Svelte, Astro and HTML: a native number field; the browser refuses the submit and says why, unless the form has `novalidate` or the button `formnovalidate`.\n- To let a rule or the server answer, leave `min` and `max` out and give the limits to the rule."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The limits are announced on the field."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Relying on `min` and `max` as validation: check on the server.\n- Vue, saving after `await form.validate()` with the focus still in the field (Ctrl+S, autosave): from 2026.12.26 the call rejects when the typed text is not the value yet. Older releases give the value before. Submit the form instead: that reads the text first."
+    }
+   ]
+  },
+  {
+   "id": "permissions-matrix",
+   "title": "Matrix of permissions by role",
+   "summary": "A table of checkboxes with group select; saves only the changes.",
+   "group": "Data management",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=permissions-matrix",
+     "components": [
+      "alert",
+      "button",
+      "checkbox"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=permissions-matrix",
+     "components": [
+      "alert",
+      "button",
+      "checkbox"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: the Blade patterns cover full-page requests only."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `load()` answering `{ roles, groups, granted }` and `save(changes)`, a list of `{ role, permission, granted }`.\n- A native table: the matrix needs checkboxes in its headers and group rows.\n- The page only shows and edits. The server decides who may change which role."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- The box of a column or of a group is checked, unchecked or mixed; a press on a mixed box grants all.\n- Only what differs from the last save is sent. Undo returns to it. What is ticked during a save stays a change.\n- A failed save keeps the ticks. Reload and closing the tab ask while there are changes."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Every box is named with its permission and role. Tab moves box by box, Space ticks. The table scrolls on a narrow screen."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Boxes without names: a screen reader hears \"checkbox\" many times.\n- Sending the whole matrix: it overwrites what another person changed in the meantime.\n- Storing the mixed state instead of working it out from the boxes."
+    }
+   ]
+  },
+  {
+   "id": "range-draft",
+   "title": "A range or time still being chosen when the form is sent",
+   "summary": "Save commits a complete choice and refuses half of one.",
+   "group": "Forms",
+   "frameworks": {},
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Pickers with an **OK** button: range with `show-time`, time range, date with `show-time`, time. From 2026.12.25, every web adapter."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- A submit, Enter, Tab away, or a press anywhere outside (also the empty page) commits a complete and valid choice before the press does its work.\n- Half a pair stays, marked invalid with the reason, and the form is not sent.\n- Only Escape restores the old value. A scroll by touch does nothing.\n- A page without a form saves only while the reason is empty: `textError` (Vue), `onTextError` (React), `ontexterror` (Svelte), `ispa:text-error` (HTML, Astro), `text-error` (Blade)."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The reason is under the field and is its message; the field that stops the submit gets the focus."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- A Cancel button of the page that only closes: a press on it commits first, so write the old value back.\n- Expecting a check with `formnovalidate`: the event comes, the pickers are not asked. `form.submit()` raises no event at all. The server checks both."
+    }
+   ]
+  },
+  {
+   "id": "record-detail",
+   "title": "A table with a record detail dialog",
+   "summary": "Open, edit or delete a record, keeping the focus.",
+   "group": "Data management",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=record-detail",
+     "components": [
+      "alert",
+      "button",
+      "form",
+      "form-item",
+      "input",
+      "modal",
+      "popconfirm",
+      "table"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=record-detail",
+     "components": [
+      "alert",
+      "button",
+      "form-item",
+      "input",
+      "modal",
+      "popconfirm",
+      "table"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: the Blade patterns cover full-page requests only."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `list()`, `save(person)` and `remove(id)`; `save` and `remove` reject when they fail.\n- The table shows what `list` gives. To load more of a record when it opens, and to ask before unsaved input is dropped, see `create-edit-dialog`.\n- React: no form component, so the checks are in the file."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- One dialog shows the record, and turns into its form with Edit. Cancel goes back without a change.\n- While the form has changes, Escape, the close button and a press outside do not close the dialog; it says to save or cancel.\n- Delete asks first. A failed save or delete keeps the dialog and says so.\n- After a delete the dialog closes and the row leaves the table."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Closing returns the focus to the button of the row.\n- When that row is gone, the focus goes to the button of the next row, else of the one before it, else to the heading.\n- After Edit the first field has the focus; back in the view it is on Edit.\n- Each Open button has the name of its record."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Moving the focus right after `open = false`: the dialog still has it. Use `after-close` (React: `onAfterOpenChange`).\n- Leaving the focus to the dialog after a delete: the button it would return to is gone.\n- A table without `row-key`: a button then belongs to another record after a delete."
+    }
+   ]
+  },
+  {
+   "id": "remote-select",
+   "title": "Select with options from the server",
+   "summary": "Searches as you type, keeps the label.",
+   "group": "Forms",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=remote-select",
+     "components": [
+      "select"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=remote-select",
+     "components": [
+      "form-item",
+      "select"
+     ]
+    }
+   },
+   "without": [
+    "No Blade version was written: the Blade patterns cover full-page requests only."
+   ],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Prop: `search(term, signal)` answering `[{ value, label }]`.\n- Vue and React from 2026.12.25: `ISelect` with `show-search`, `:filter-option=\"false\"`, `@search` and `options-for` (`showSearch`, `filterOption={false}`, `onSearch`, `optionsFor`). `IAutoComplete` of Vue takes `options-for` too. Blade, HTML, Svelte and Astro have no server search of this kind.\n- React 2026.12.24 and older: `ISelect` has no `onSearch`; search in an `IInput` and show the answer in the select."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Waits 250 ms after typing; an older answer is dropped.\n- The chosen option stays listed with its label after another search, below the new rows, so that Enter takes a new row.\n- A failure is written under the field.\n- `optionsFor` is the text that the options answer: Enter cannot choose a result of an older search. Keep both in one value that only the newest request sets (`answer = { query, rows }`), and on a failure set `{ query, rows: [] }`."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Fields have labels; the choice is announced; the keyboard chooses with arrows and Enter."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Leaving the local filter on: it hides what the server found by another field.\n- Server search without `optionsFor`: a late answer, a failed request, or `:options=\"rows.map(…)\"` can offer old rows for new text.\n- Showing the raw value when the chosen option is not in the latest answer."
+    }
+   ]
+  },
+  {
+   "id": "responsive-admin-page",
+   "title": "Admin page whose menu becomes a drawer",
+   "summary": "Skip link, side menu or drawer by width, page heading and focus.",
+   "group": "Navigation",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=responsive-admin-page",
+     "components": [
+      "breadcrumb",
+      "button",
+      "drawer"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=responsive-admin-page",
+     "components": [
+      "breadcrumb",
+      "button",
+      "drawer"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `items`, a list of `{ key, label, href, actions? }`, the first one the home page; `start`, the key of the first page; `appName`.\n- Vue: the content is the default slot (`{ page }`), a button of the page raises `action`. React: `children(page)` and `onAction`.\n- Blade: `items`, `current`, the content as the slot and the buttons as the `actions` slot. It needs the Alpine plugin.\n- The current page is kept here so that the file runs alone: take it from your router instead and put your page in place of the line of text."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- From 1024 px the menu is at the side and can be folded away; the choice is remembered on the device. Below that a Menu button opens it in a drawer.\n- Choosing a page closes the drawer and moves the focus to the page heading. A window made wide closes the drawer.\n- The breadcrumb is the home page and this page, and the home page has none. The actions of the page stand beside the heading and wrap below it on a phone."
+    },
+    {
+     "title": "Known limits",
+     "text": "- One level of menu. A second level needs its own list and a longer breadcrumb.\n- Blade: every choice is a full page request, so the focus starts at the top of the new page."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The first Tab is \"Skip to content\". One `main`, one `h1`, the menus are `nav` elements with a name, the current page has `aria-current`.\n- The fold button says what it will do and has `aria-expanded`. Closing the drawer without a choice returns the focus to the Menu button.\n- The actions are a named group, not an ARIA toolbar: each button stays in the Tab order."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Hiding the side menu with CSS and leaving no other way to it on a phone.\n- A skip link that changes the address of a hash router.\n- Returning the focus to the Menu button after a page was chosen.\n- Folding the menu into a rail of letters or unnamed icons: nobody can read it."
+    }
+   ]
+  },
+  {
+   "id": "responsive-table",
+   "title": "A table that works on a phone",
+   "summary": "Scroll with a fixed action, or cards on a phone.",
+   "group": "Data management",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=responsive-table",
+     "components": [
+      "button",
+      "table",
+      "tag"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=responsive-table",
+     "components": [
+      "button",
+      "table",
+      "tag"
+     ]
+    },
+    "blade": {
+     "live": true,
+     "preview": "public-blade/responsive-table.html",
+     "components": [
+      "button",
+      "table",
+      "tag"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Which one",
+     "text": "| Choose | When |\n|---|---|\n| `ScrollTable` | People compare rows, sort, or select many. Columns have to stay in line. One short action, or a menu, fits in the fixed column. |\n| `TableOrCards` | People look for one record, read it and act on it. Two to six fields. Two or three actions, or long text. |\n| Fewer columns | The left out ones are on the page of the record. In Vue and Blade a column takes `responsive` (Blade: `className` with `max-md:hidden`). |\n\nAt 360 px a fixed column of 84 px leaves about 240 px for the others. Two fixed buttons leave half of that: choose cards or a menu."
+    },
+    {
+     "title": "Dependencies",
+     "text": "- Props: `rows` and `edit(person)`. Blade: `edit` is a function that returns the address of the page.\n- React `ITable` has no `scroll`, `fixed` or `responsive`: `ScrollTable.tsx` holds the last column with Tailwind utilities.\n- Blade: sorting is a link (`?sort=joined&order=ascend`), so the controller sorts."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- `ScrollTable`: the table scrolls inside its box and the page does not. The fixed column stays at the end.\n- `TableOrCards`: table and cards show the same rows and the same `fields`. CSS shows one of them, at `md` (768 px).\n- Cards have no header to sort by. When order matters on a phone, put a select with the orders above the list."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Every button has the name of its record, in the table and on the card.\n- The hidden one has `display: none`: it is not read and takes no focus.\n- `ScrollTable`: `scroll-padding` keeps a focused header clear of the fixed column. The table scrolls with the arrow keys once a control in it has the focus.\n- Cards are a list, so a screen reader says how many there are; the buttons are large."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- `fixed` without a width on every column, or without `scroll.x`: the columns shrink, or the table runs out of its box.\n- An `id` in a row of `TableOrCards`: it is in the page twice.\n- A table with one column on a phone that repeats the others as text: a screen reader then reads \"row 3, column 1\" for what is a list.\n- `overflow-x-auto` around the page: headers and dialogs then move with it."
+    }
+   ]
+  },
+  {
+   "id": "same-field-names",
+   "title": "Several forms with the same field names",
+   "summary": "Blade: form-key keeps old input and errors in the form that was sent.",
+   "group": "Forms",
+   "frameworks": {},
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Blade, from 2026.12.25. The controller stays as it is, but it has to redirect with the input, as `$request->validate()` does."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Laravel keeps errors in bags and old input in one flat list, so a named bag (`validateWithBag`) does nothing for `old()`.\n- `<x-ispa::form :form-key=\"'reject-'.$row->id\">` posts the key as `_ispa_form`. After a refusal only that form shows errors, summary and typed values. Field names do not change.\n- `error-bag=\"name\"` names the bag the form reads; alone it keeps errors apart, not input.\n- A dialog around the form: `:open=\"\\IspaTech\\Element\\Blade\\Support::refused('reject-12')\"`."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The ids of the messages differ from form to form."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- A random key, or one that changes after the redirect: nothing is shown.\n- `back()->withErrors()` without `withInput()`.\n- A field outside the tag of its form (`form=\"id\"`, or in the slot of a wrapper): it does not know the key.\n- `old()` and `$errors` in the page's own markup are still Laravel's and shared."
+    }
+   ]
+  },
+  {
+   "id": "search-filters-url",
+   "title": "Search and filters kept in the address",
+   "summary": "Filters live in the URL: reload, sharing and Back keep the list.",
+   "group": "Data management",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=search-filters-url",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "input",
+      "select",
+      "spin"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=search-filters-url",
+     "components": [
+      "alert",
+      "button",
+      "empty",
+      "input",
+      "select",
+      "spin"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Prop: `search(query, signal)`.\n- Blade: `action`, `rows`, `q` and `status`; the controller reads and checks the parameters.\n- No router: it uses `history.pushState`. In a router app, replace `read` and `write` with the router, or two sources of truth appear."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Blade is a GET form and needs no script: a page load for each search.\n- Typing does not search; Enter or Search applies, Clear empties.\n- Unknown values in the address are ignored; other parameters stay.\n- The newest request wins, even when the backend ignores the abort signal."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The form is a `search` landmark, every field has a label, and the result count is announced."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Reading the URL only on first load: Back then changes the address and not the list.\n- Writing a history entry for every key press."
+    }
+   ]
+  },
+  {
+   "id": "send-once",
+   "title": "Stop a form from being sent twice",
+   "summary": "Send-once in Blade, a busy button in Vue and React.",
+   "group": "Forms",
+   "frameworks": {},
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Blade: `send-once` on `<x-ispa::form>`, from 2026.12.25. It needs the Alpine plugin.\n- Vue and React: `loading` on the submit button."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Blade: the first submit goes, the next ones are stopped until the page is replaced, by click, Enter, another button or `requestSubmit()`. The pressed button keeps its `name` and `value`. `send-once=\"5000\"` opens the form again after that time, for a download or a 204.\n- Blade, a form that the page sends itself: `x-on:submit.prevent=\"$dispatch('ispa-send-wait', save($el))\"` holds it until the promise settles; `ispa-send-again` opens it at once.\n- Vue and React: while a submit button has `loading`, the form is not sent again. Set it when the request starts, clear it when the request ends, and return early from the save while one runs."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- No button is disabled, so the focus stays. A held Blade form has `data-sending` for a style."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Disabling the button by hand: its `name` and `value` leave the request.\n- Calling `form.submit()` in a script: use `form.requestSubmit()`. A button with `formnovalidate` is held like any other.\n- Relying on it for a payment or an order: `form.submit()` in a script is neither stopped nor counted, and a second tab or a repeated request still arrives twice. The server has to refuse the duplicate (unique index or idempotency key)."
+    }
+   ]
+  },
+  {
+   "id": "server-errors",
+   "title": "Server validation errors in a form",
+   "summary": "Shows a 422 answer at its fields and keeps the typed values.",
+   "group": "Forms",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=server-errors",
+     "components": [
+      "alert",
+      "button",
+      "form",
+      "form-item",
+      "input"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=server-errors",
+     "components": [
+      "alert",
+      "button",
+      "form-item",
+      "input"
+     ]
+    },
+    "blade": {
+     "live": true,
+     "preview": "public-blade/server-errors.html",
+     "components": [
+      "alert",
+      "button",
+      "form",
+      "form-item",
+      "input"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Prop: `save(values)` rejecting with `{ message, errors: { field: [text] } }`. Blade: the error bag of `$request->validate()`. From 2026.12.25, forms with the same field names need `form-key` (`pattern same-field-names`), `send-once` stops a second submit, and a dialog with the form takes `opener`.\n- The Vue file needs 2026.12.24, the first release whose `IForm` has `setFieldErrors(errors, values?)`. With 2026.12.23 or older, pass `validate-status` and `help` to the items, keep each message with the value that was sent, and hide it when the value differs."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- A message leaves when its value changes. In React it returns if the old value is typed again; in Vue it does not.\n- Vue: errors for a field that was edited, or for a form that was submitted again or reset, come back in `stale` and are not shown. The file then asks to save again.\n- Errors of keys without a field go into the summary (Vue: `unknown`).\n- Other failures show a general message."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The first field in error gets the focus (Blade: the summary heading), with `aria-invalid` and the message as its description."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Calling `setErrors` or `setFieldError`: the method is `setFieldErrors`, in Vue only. `lookup show form --notes` says whether the installed version has it.\n- Handing over a copy of the values (`{ ...values }`), or not reading `unknown` and `stale`: the person then sees nothing.\n- Keying rows by their index: give them the id, so that a message goes with its row.\n- Calling `resetFields` after a refusal: the person loses the input.\n- Keeping the server message after the value changed."
+    }
+   ]
+  },
+  {
+   "id": "server-pagination",
+   "title": "Table with pages from the server",
+   "summary": "A table that asks the server for one page and shows only the newest answer.",
+   "group": "Data management",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=server-pagination",
+     "components": [
+      "alert",
+      "button",
+      "pagination",
+      "table"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=server-pagination",
+     "components": [
+      "alert",
+      "button",
+      "pagination",
+      "table"
+     ]
+    },
+    "blade": {
+     "live": true,
+     "preview": "public-blade/server-pagination.html",
+     "components": [
+      "button",
+      "empty",
+      "pagination"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Prop: `load({ page, pageSize }, signal)` answering `{ rows, total }`. Blade: rows, total and page from a Laravel paginator."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- An older answer never replaces a newer one.\n- A new page size starts at page 1. The components differ on their own: Vue keeps the first item in view, React keeps the page number. From 2026.12.24, Blade goes to page 1 (before, it kept the page number), and `keepOnResize` (`item` or `page`) chooses; `lookup show pagination` says whether the installed version has it.\n- A page past the end moves to the last page (Blade: a link to the first).\n- A failed page keeps the rows and offers Retry."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Page buttons are reachable by keyboard; the current page has `aria-current`; the total is announced."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- React `ITable` has `sortOrder` in a column only from 2026.12.24, and no page change of its own for a server: use `IPagination` beside it with `pagination={false}`.\n- Relying on `AbortController` alone.\n- Passing all rows as `data-source` and letting the table cut pages of server data."
+    }
+   ]
+  },
+  {
+   "id": "status-badge",
+   "title": "Status badge",
+   "summary": "One map from a domain status to a word and a colour.",
+   "group": "Data management",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=status-badge",
+     "components": [
+      "tag"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=status-badge",
+     "components": [
+      "tag"
+     ]
+    },
+    "blade": {
+     "live": true,
+     "preview": "public-blade/status-badge.html",
+     "components": [
+      "tag"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- None. Make one badge per domain (orders, users), not one for all."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- An unknown status is shown as itself in a neutral colour."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The word carries the meaning; colour only repeats it."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- A map written again in each page, so one status has two colours.\n- A badge with a colour and no word."
+    }
+   ]
+  },
+  {
+   "id": "table-cell",
+   "title": "Buttons and components in a table cell",
+   "summary": "Blade: @ispaCell draws a column with any Blade.",
+   "group": "Data management",
+   "frameworks": {},
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Blade: `@ispaCell`, from 2026.12.25. Vue: the `bodyCell` slot. Other adapters: `lookup show table`."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Write it directly inside the tag of the table. It has `$record`, `$value`, `$index` and the variables of the page, and `{{ }}` escapes.\n\n```blade\n<x-ispa::table :columns=\"$columns\" :data-source=\"$rows\">\n    @ispaCell('actions')\n        <x-ispa::button href=\"{{ route('people.edit', $record['id']) }}\">Edit {{ $record['name'] }}</x-ispa::button>\n    @endIspaCell\n</x-ispa::table>\n```\n\n- A key without a column draws nothing. The expanded row still takes a function."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Give each button the name of its record."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- `'cells' => ['actions' => fn () => '<x-ispa::button>Edit</x-ispa::button>']`: Blade tags inside a string are not compiled, and the closure's text is escaped. A closure returns text or `Htmlable`, such as `view(...)`.\n- Wrapping `Blade::render` in `new HtmlString` for data a person typed: the data is then compiled as Blade."
+    }
+   ]
+  },
+  {
+   "id": "unsaved-changes",
+   "title": "Guard unsaved changes on a full page",
+   "summary": "Asks before a changed page is left, with a router or not.",
+   "group": "Forms",
+   "frameworks": {
+    "vue": {
+     "live": true,
+     "preview": "vue.html?pattern=unsaved-changes",
+     "components": [
+      "alert",
+      "button",
+      "input",
+      "modal",
+      "textarea"
+     ]
+    },
+    "react": {
+     "live": true,
+     "preview": "react.html?pattern=unsaved-changes",
+     "components": [
+      "alert",
+      "button",
+      "input",
+      "modal",
+      "textarea"
+     ]
+    }
+   },
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- Props: `initial`, `save(values)` and `leave()`, which goes to the other page in your way.\n- Blade: `action`, `name`, `about`; it needs the Alpine plugin and asks with the browser's own dialog only.\n- For a record in a dialog, use `create-edit-dialog`."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- Blade: typing marks the form as changed, also when the text is typed back; a page that comes back with errors counts as changed.\n- Reload, closing the tab and a plain link to another document: the browser asks, only while there are changes.\n- Navigation inside the page calls `confirmLeave()`, which answers true at once for an unchanged form.\n- What is typed while a save runs still counts as unsaved. A failed save keeps everything."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- The question is a modal dialog; Escape keeps editing and the focus returns to where it was."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- A `beforeunload` listener that stays on while nothing changed.\n- Comparing with the values from before the last save.\n- Using `window.confirm` inside a router guard: it cannot be styled and blocks tests."
+    },
+    {
+     "title": "Routers",
+     "text": "`confirmLeave` is all a router needs. These lines were written from the type declarations of the routers and were not run here.\n\n- vue-router, inside this component: `onBeforeRouteLeave(() => confirmLeave())`. Then `leave` is `router.push(...)` and the button must not ask a second time: call `leave()` directly.\n- React Router (data or framework mode only), inside this component: `const blocker = useBlocker(dirty)`, and in an effect `if (blocker.state === 'blocked') void confirmLeave().then((yes) => (yes ? blocker.proceed() : blocker.reset()))`. Then call `leave()` directly too.\n- Without a router, the back button of a single-page application is not covered."
+    }
+   ]
+  },
+  {
+   "id": "upgrade",
+   "title": "Move a project to another version of the library",
+   "summary": "One tool sets every package to one exact number; you install and test.",
+   "group": "User interaction",
+   "frameworks": {},
+   "without": [],
+   "sections": [
+    {
+     "title": "Dependencies",
+     "text": "- `@ispa-tech/element-codemod` from 2026.12.26. The recipe [upgrade-version](../../recipes/upgrade-version.md) has the whole path."
+    },
+    {
+     "title": "Behaviour",
+     "text": "- `npx @ispa-tech/element-codemod upgrade --version <number> --dry-run` shows the changes and the release notes to act on. Without `--dry-run` it writes the `package.json` files and prints the install command, which you run. Then `verify`; `undo` takes it back.\n- The number has no leading zeros in npm: `2027.1.1`, not `2027.01.01`.\n- The year is the major version, so `^2026.12.25` never reaches 2027. The tool pins exact numbers.\n- Peer ranges, Composer and pub are only reported: change those by hand after a test."
+    },
+    {
+     "title": "Accessibility",
+     "text": "- Nothing to add."
+    },
+    {
+     "title": "Common mistakes",
+     "text": "- Moving one package only: all of them carry one number.\n- Changing the number without the lock file: `check` calls it stale."
+    }
+   ]
+  }
+ ]
+}

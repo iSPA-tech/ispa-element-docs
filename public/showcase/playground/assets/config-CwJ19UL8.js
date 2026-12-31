@@ -1,0 +1,1 @@
+import{r,t}from"./react-CJc4BsAg.js";var n=r();t();var e=n.createContext({t:(r,t)=>t}),i=()=>n.useContext(e);export{i as t};

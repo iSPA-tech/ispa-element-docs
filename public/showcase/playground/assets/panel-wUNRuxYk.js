@@ -1,0 +1,1 @@
+var e=`expressive:animate-pop-in expressive:[animation-duration:160ms] expressive:data-[placement^=top]:origin-bottom expressive:data-[placement^=bottom]:origin-top expressive:data-[placement^=left]:origin-right expressive:data-[placement^=right]:origin-left`,t=`depth:bg-glass depth:backdrop-blur-md depth:inset-ring-glass-line depth:shadow-lift`;export{e as n,t};

@@ -1,0 +1,1 @@
+import"./cx-CXH3-T2K.js";import{t}from"./i-select-9GA_zUqf.js";import{t as e}from"./react-CJc4BsAg.js";var n=e(),r=[{value:`hue`,label:`Hue`},{value:`hanoi`,label:`Hanoi`},{value:`dalat`,label:`Da Lat`}];function i({p:e}){return n.jsx(t,{options:r,placeholder:`Choose a city`,"aria-label":`City`,...e})}export{i as default};

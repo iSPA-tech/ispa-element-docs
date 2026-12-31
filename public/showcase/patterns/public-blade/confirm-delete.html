@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blade pattern: confirm-delete</title>
+    <script type="module" crossorigin src="/showcase/patterns/assets/keep-focus-BtfxLw1T.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/preload-helper-iimWaZd9.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/command-filter-BhfjlvHI.js"></script>
+    <script type="module" crossorigin src="/showcase/patterns/assets/blade-main-B0YXjvDI.js"></script>
+    <link rel="stylesheet" crossorigin href="/showcase/patterns/assets/blade-main-DlHm2I74.css">
+  </head>
+  <body class="bg-bg text-ink">
+    <main class="mx-auto max-w-3xl p-4">
+<div class="flex justify-between gap-2"><span>Ada Sample</span><form
+    class="i-form [:where(&amp;)]:text-sm/[1.5714285714285714] [:where(&amp;)]:text-ink inline" x-data="{ sent: false }" x-on:submit="sent ? $event.preventDefault() : (sent = true)" x-on:pageshow.window="sent = false"
+    method="post"
+     action="/people/1"             >
+            <input type="hidden" name="_token" value="BIenfcidkDSnxly0oSZGB5IvjYYFan22UfOmen7O" autocomplete="off">                        <input type="hidden" name="_method" value="DELETE">            
+    <fieldset class="contents" ><div x-data="ispaPopconfirm({&quot;open&quot;:false,&quot;placement&quot;:&quot;top&quot;,&quot;disabled&quot;:false,&quot;danger&quot;:true})" x-modelable="open" class="i-popconfirm inline-flex">
+    <span class="contents" data-part="trigger"><button aria-label="Delete Ada Sample" type="submit" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-danger-ink inset-ring-danger hover:bg-danger-soft h-8 px-3 text-sm rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]"> Delete</button></span>
+    <div
+        id="ispa-popconfirm-2a75a2-13"
+        role="dialog"
+        tabindex="-1"
+        aria-labelledby="ispa-popconfirm-2a75a2-13-title"
+         aria-describedby="ispa-popconfirm-2a75a2-13-description"         class="fixed top-0 left-0 z-2100 w-max max-w-xs animate-fade-in rounded-lg bg-surface p-3 text-sm text-ink shadow-lg inset-ring inset-ring-border outline-none expressive:animate-pop-in expressive:[animation-duration:160ms] expressive:data-[placement^=top]:origin-bottom expressive:data-[placement^=bottom]:origin-top expressive:data-[placement^=left]:origin-right expressive:data-[placement^=right]:origin-left depth:bg-glass depth:backdrop-blur-md depth:inset-ring-glass-line depth:shadow-lift"
+        data-part="panel"
+         hidden     >
+        <div class="flex items-start gap-2">
+            <svg class="mt-0.5 size-4 shrink-0 text-danger" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-part="icon">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"></path>
+            </svg>
+            <div class="min-w-0 flex-1 wrap-break-word">
+                <div id="ispa-popconfirm-2a75a2-13-title" class="font-medium" data-part="title">Delete Ada Sample?</div>
+                                    <div id="ispa-popconfirm-2a75a2-13-description" class="mt-1 text-ink-muted" data-part="description">This cannot be undone.</div>
+                            </div>
+        </div>
+        <div class="mt-3 flex justify-end gap-2" data-part="actions">
+            <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-surface text-ink inset-ring-border-strong hover:bg-surface-hover px-2 py-1 text-xs rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="cancel"> Cancel</button>
+            <button type="button" class="inline-flex items-center justify-center gap-1.5 font-semibold inset-ring transition-all bg-danger-soft text-danger-ink inset-ring-transparent hover:opacity-90 px-2 py-1 text-xs rounded-md expressive:active:scale-[.97] expressive:active:duration-120 expressive:hover:-translate-y-px forced-colors:border forced-colors:border-[ButtonText]" data-part="ok"> Delete</button>
+        </div>
+    </div>
+</div></fieldset>
+</form>
+</div>
+    </main>
+<script type="application/json" data-ispa-strings>{"confirm.ok":"OK","confirm.cancel":"Cancel","confirm.type-to-confirm":"Type {text} to confirm","notification.dismiss":"Dismiss","tree.error":"The items could not be loaded. Try again.","cascader.empty":"No data","cascader.clear":"Clear","cascader.remove":"Remove","upload.remove":"Remove :name","upload.uploading":":name: uploading","upload.progress":":name: :percent%","upload.done":":name: uploaded","upload.error":":name: upload failed","upload.error_detail":":name: upload failed, :message","upload.failed":"Upload failed","upload.wait":"Still uploading: :name. Wait until the upload is finished, or remove the file."}</script>
+
+  </body>
+</html>

@@ -46,6 +46,8 @@ const navigationTitleMap: Record<string, Record<SiteLocale, string>> = {
     'Choose a package': { en: 'Choose a package', vi: 'Chọn package', es: 'Elige un paquete' },
     Docs: { en: 'Docs', vi: 'Tài liệu', es: 'Docs' },
     Components: { en: 'Components', vi: 'Component', es: 'Componentes' },
+    Playground: { en: 'Playground', vi: 'Playground', es: 'Playground' },
+    Patterns: { en: 'Patterns', vi: 'Mẫu giao diện', es: 'Patrones' },
     Showcase: { en: 'Showcase', vi: 'Ứng dụng mẫu', es: 'Demostraciones' },
     Starters: { en: 'Starters', vi: 'Starter kit', es: 'Proyectos iniciales' },
     'Getting started': { en: 'Getting started', vi: 'Bắt đầu', es: 'Primeros pasos' },

@@ -4,11 +4,14 @@ import { Callout } from '@/components/Callout'
 import { QuickLink, QuickLinks, MethodColor } from '@/components/QuickLinks'
 import { CodeTabs, CodeTabItem } from '@/components/CodeTabs'
 import { ExampleFrame } from '@/components/ExampleFrame'
+import { Pattern } from '@/components/patterns/Pattern'
+import { Playground } from '@/components/playground/Playground'
 import { PlatformSwitch } from '@/components/PlatformSwitch'
 import { StatusBadge } from '@/components/StatusBadge'
 import examples from '@/generated/examples.json'
 import pictures from '@/generated/pictures.json'
 import platformsOf from '@/generated/platforms.json'
+import { loadPatterns } from '@/lib/content/patterns.mjs'
 import { examplePlatforms } from '@/lib/content/platforms.mjs'
 
 const withExamples = (id) => examplePlatforms.filter((platform) => examples[id]?.[platform])
@@ -71,6 +74,29 @@ const tags = {
             return new Tag(this.render, { available: withExamples(node.transformAttributes(config).id) })
         },
         render: PlatformSwitch,
+    },
+    // {% playground /%}: the controls, the preview and the code of src/generated/playground.
+    playground: {
+        selfClosing: true,
+        render: Playground,
+    },
+    // {% pattern id="login" %} title, summary, notes {% /pattern %}, written by src/lib/content/patterns.mjs. The notes start at the first h4.
+    pattern: {
+        attributes: {
+            id: { type: String, required: true },
+        },
+        transform(node, config) {
+            const { id } = node.transformAttributes(config)
+            const { version, patterns } = loadPatterns()
+            const { title, frameworks, without } = patterns.find((pattern) => pattern.id === id)
+            const first = node.children.findIndex((child) => child.type === 'heading' && child.attributes.level === 4)
+            const [head, notes] = [node.children.slice(0, first), node.children.slice(first)].map((children) =>
+                children.flatMap((child) => child.transform(config))
+            )
+
+            return new Tag(this.render, { id, title, version, frameworks, without, notes }, head)
+        },
+        render: Pattern,
     },
     // {% component-count platform="react" /%}: how many components a platform has, as a number in the text.
     'component-count': {

@@ -77,7 +77,7 @@ function plain(markdoc) {
       names.add(attributes(a).name)
       return ''
     })
-    .replace(/\{% \/?(quick-links|platform-switch|code-tabs|code-tab-item)\b[^%]*%\}/g, '')
+    .replace(/\{% \/?(quick-links|platform-switch|playground|pattern|code-tabs|code-tab-item)\b[^%]*%\}/g, '')
     .replace(/\]\((\/[^)\s]*)\)/g, (_, href) => `](${absolute(href)})`)
     .replace(/\n{3,}/g, '\n\n')
     // The cards of the start page become one list.
