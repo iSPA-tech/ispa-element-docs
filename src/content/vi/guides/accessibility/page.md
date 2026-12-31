@@ -22,7 +22,7 @@ Các ví dụ của package Vue, Blade, React, HTML và Svelte được mở tr�
 
 Danh sách trên mỗi trang component, trong mục Tham chiếu, cho biết những mục kiểm tra nào áp dụng cho component đó.
 
-Với Vue, Blade và React, các bài kiểm tra chạy mỗi khi code thay đổi. Với HTML, Svelte và các block Shopify, chúng được chạy thủ công trước khi phát hành. Component Astro không có lượt kiểm tra riêng: một bài test so sánh những gì chúng ghi ra với các ví dụ HTML.
+Với Vue, Blade, React, HTML và Svelte, các bài kiểm tra chạy mỗi khi code thay đổi. Với các block Shopify, chúng được chạy thủ công trước khi phát hành. Component Astro không có lượt kiểm tra riêng: một bài test so sánh những gì chúng ghi ra với các ví dụ HTML.
 
 ## Bàn phím
 

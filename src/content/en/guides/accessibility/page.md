@@ -22,7 +22,7 @@ The examples of the Vue, Blade, React, HTML and Svelte packages are opened in Ch
 
 The list on each component page, under Reference, shows which checks apply to it.
 
-For Vue, Blade and React the checks run on every change to the code. For HTML, Svelte and the Shopify blocks they are started by hand before a release. The Astro components have no run of their own: a test compares what they write with the HTML examples.
+For Vue, Blade, React, HTML and Svelte the checks run on every change to the code. For the Shopify blocks they are started by hand before a release. The Astro components have no run of their own: a test compares what they write with the HTML examples.
 
 ## Keyboard
 
